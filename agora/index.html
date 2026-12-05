@@ -299,6 +299,8 @@ function paginate(a){
  const pi=body.findIndex(b=>b.t==='p'),qi=body.findIndex((b,i)=>i>pi&&b.t==='p');
  if(qi>0)body.splice(Math.min(qi+2,body.length),0,{t:'q',x:(w=>w.length>22?w.slice(0,22).join(' ')+'…':w.join(' '))(firstSent(body[qi].x).split(/\s+/))});
  const tail=[{t:'o'}].concat(a.bio?[{t:'b',x:a.bio}]:[]);
+ if(mode==='m'){const all=body.concat(tail).map(itemHTML).join('');
+  a._pages=[first(all).replace('<div class="folio">',`<div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio">`)];a._n=1;return}
  const keep=P.length>1?body.length-1:body.length;
  let [h,rest]=fill(first,body.slice(0,keep));const pages=[h];rest=rest.concat(body.slice(keep),tail);
  let g=60;while(rest.length&&g--){const [hl,rl]=fill(last,rest);if(!rl.length){pages.push(hl);rest=[];break}const [hm,rm]=fill(mid,rest);pages.push(hm);rest=rm}
@@ -406,7 +408,7 @@ $('#stage').addEventListener('pointerdown',e=>{sd=!/INPUT|TEXTAREA|SELECT|BUTTON
 $('#stage').addEventListener('pointerup',e=>{if(!sd)return;sd=false;const dx=e.clientX-sx,dy=e.clientY-sy;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx>0?cur+1:cur-1)});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const nm=layout();
- if(N&&nm!==mode){cur=nm==='m'?(cur===0?0:2*cur-1):Math.ceil(cur/2);mode=nm;build()}},120)});
+ if(N&&nm!==mode){const ca=curArt();mode=nm;makeSeq();cur=cap(nm==='m'?(cur===0?0:2*cur-1):Math.ceil(cur/2),nm==='d'?L:N-1);build();if(ca&&ca._p)goSeq(ca._p)}},120)});
 
 /* ===== البدء ===== */
 /* ===== أدوات القارئ: الروابط والمشاركة والتنقل ===== */
