@@ -133,18 +133,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pg h3{font:700 30px/1.5 var(--ui);color:#2F5F7A;margin:10px 0 8px;flex:none}
 .small{font-family:var(--ui);font-size:15px;color:var(--muted)}
 .cover{padding:30px 36px;align-items:center;text-align:center;background:url(img/cover.jpg) 58% center/cover}
-.cover .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(250,245,232,.93) 0%,rgba(250,245,232,.7) 30%,rgba(250,245,232,0) 52%,rgba(250,245,232,0) 66%,rgba(250,245,232,.88) 80%,rgba(250,245,232,.96) 100%)}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(250,245,232,.95) 0%,rgba(250,245,232,.82) 34%,rgba(250,245,232,.25) 52%,rgba(250,245,232,0) 60%,rgba(250,245,232,0) 66%,rgba(250,245,232,.88) 80%,rgba(250,245,232,.96) 100%)}
 .cover>*{position:relative}
 .cover .sp{flex:1}
 .cover::before,.back-c::before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,250,235,.9);outline:1px solid #C2A46A;outline-offset:3px;pointer-events:none;border-radius:4px;z-index:2}
 .cover .mea{width:100%}
 .cover .gl{width:100%;height:110px;margin-top:2px;flex:none}
-.cover .gk{font:700 22px var(--ui);letter-spacing:14px;color:#9A8040;margin-top:2px;flex:none}
-.cover h1{font:800 104px/1.4 var(--ui);color:#2F5F7A;text-shadow:0 2px 0 rgba(255,253,245,.8);margin:0;flex:none}
-.cover .sb{font:600 24px var(--ui);color:#3F5F55;margin:0 0 6px;flex:none}
+.cover .gk{font:800 24px var(--ui);letter-spacing:14px;color:#6B5218;text-shadow:0 0 10px rgba(255,252,242,.95);margin-top:2px;flex:none}
+.cover h1{font:800 104px/1.4 var(--ui);color:#1F4A64;text-shadow:0 0 14px rgba(255,252,242,.95),0 2px 0 rgba(255,253,245,.9);margin:0;flex:none}
+.cover .pl{background:rgba(252,248,237,.88);border:1px solid rgba(189,167,102,.55);border-radius:18px;padding:10px 22px;box-shadow:0 6px 22px rgba(120,95,40,.12);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);flex:none;max-width:92%}
+.cover .sb{font:700 26px/1.7 var(--ui);color:#24433A;margin:8px 0 6px}
 .cover .tp{width:78%;max-height:240px;flex:1;min-height:0;margin:6px 0}
-.cover .iss{font:700 19px var(--ui);color:#6E5F33;flex:none}
-.cover .au{font:700 24px var(--ui);color:#2F5F7A;margin:2px 0 8px;flex:none}
+.cover .iss{font:700 22px/1.7 var(--ui);color:#4F3F14;flex:none}
+.cover .au{font:800 28px var(--ui);color:#1F4A64;margin:0;flex:none}
 .about .big{font:700 56px/1.4 var(--ui);color:#2F5F7A;text-align:center;margin:10px 0 0}
 .about .gr{font:700 20px var(--ui);letter-spacing:10px;color:#9A8040;text-align:center}
 .toc a{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:.8em;line-height:1.6;cursor:pointer;text-decoration:none;color:inherit}
@@ -172,7 +173,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .book.m .folio{position:static;margin-top:16px}
 .kick span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .book.m .pg h2{font-size:34px}
-.book.m .cover h1{font-size:84px}.book.m .cover .tp{flex:none;max-height:none}.book.m .cover .gl{height:80px}
+.book.m .cover .iss{font-size:19px}.book.m .cover h1{font-size:84px}.book.m .cover .tp{flex:none;max-height:none}.book.m .cover .gl{height:80px}
 .book.m .wf textarea{height:170px}
 </style>
 
@@ -233,10 +234,10 @@ function temple(){
 }
 function cover(){
  return `<div class="pg cover"><div class="veil"></div>
- <div class="gk" style="margin-top:14px">ΑΓΟΡΑ</div><h1>${esc(CONFIG.name)}</h1><p class="sb">${esc(CONFIG.sub)}</p>
+ <div class="gk" style="margin-top:14px">ΑΓΟΡΑ</div><h1>${esc(CONFIG.name)}</h1><div class="pl"><p class="sb" style="margin:0">${esc(CONFIG.sub)}</p></div>
  <div class="sp"></div>
- <div class="iss" style="font-size:22px;color:#2F5F7A">مقالات أحمد بن سالم وأقلام القرّاء</div>
- <div class="au">أحمد بن سالم</div><div class="mea" style="margin-bottom:10px"></div></div>`;
+ <div class="pl" style="margin-bottom:6px"><div class="iss">مقالات أحمد بن سالم وأقلام القرّاء</div>
+ <div class="au">أحمد بن سالم</div></div><div class="mea" style="margin-bottom:10px"></div></div>`;
 }
 function about(){
  return `<div class="pg about">${wc('back','20% 45%','sm')}
