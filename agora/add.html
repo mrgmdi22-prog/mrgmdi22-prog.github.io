@@ -30,6 +30,7 @@ ol{padding-inline-start:22px}
 <p class="lead">املأ النموذج، وستحصل على نصٍّ جاهز تلصقه في ملف <b>articles.js</b>.</p>
 <form id="f">
  <div><label for="t">عنوان المقال</label><input id="t" required></div>
+ <div><label for="sub">عنوان فرعي (اختياري)</label><input id="sub" placeholder="مثال: (من المضنون به على غير أهله)"></div>
  <div class="r">
   <div><label for="sec">الباب</label><select id="sec">
    <option value="wijdan">وجدانيات</option><option value="tarikh">تاريخ</option><option value="fikr">فكر</option><option value="adab">أدب</option>
@@ -41,7 +42,7 @@ ol{padding-inline-start:22px}
   <div><label for="bio">نبذة قصيرة عنه (اختياري)</label><input id="bio" placeholder="مثال: معلّمة تحب كتابة الخواطر"></div>
  </div>
  <div><label for="d">تاريخ النشر</label><input id="d" type="date"></div>
- <div><label for="b">نص المقال</label><textarea id="b" required></textarea><div class="hint">افصل بين الفقرات بسطر فارغ. تُعرض الفقرة الأولى في الصفحة الأولى مع اقتباس من الفقرة الثانية، وبقية الفقرات في الصفحة المقابلة.</div></div>
+ <div><label for="b">نص المقال</label><textarea id="b" required></textarea><div class="hint">كل سطر يصير فقرة. العنوان الداخلي ضعه بين نجمتين في سطر وحده مثل: *الدهر والتقدير*، والآية التي تبدأ بـ﴿ تظهر في سطر مستقل بتنسيق خاص. يمتدّ المقال الطويل على صفحات إضافية تلقائياً.</div></div>
  <button type="submit">جهّز المقال</button>
 </form>
 <div id="out">
@@ -64,8 +65,9 @@ const sq=v=>"'"+v.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ')+"
 $('#f').onsubmit=e=>{e.preventDefault();
  const reader=$('#au').value==='reader';
  const by=reader?($('#rn').value.trim()||'قارئ'):'أحمد بن سالم';
- const body=$('#b').value.trim().replace(/\r/g,'').replace(/\n{3,}/g,'\n\n');
+ const body=$('#b').value.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^\*(.+)\*$/);return m?'## '+m[1].trim():l}).join('\n\n');
  let c=`{id:${Date.now()},sec:'${$('#sec').value}',author:'${reader?'reader':'ahmed'}',by:${sq(by)},date:'${$('#d').value}',`;
+ if($('#sub').value.trim())c+=`sub:${sq($('#sub').value.trim())},`;
  if(reader&&$('#bio').value.trim())c+=`bio:${sq($('#bio').value.trim())},`;
  c+=`title:${sq($('#t').value.trim())},body:${q(body)}},\n`;
  $('#code').value=c;$('#out').style.display='block';$('#msg').textContent='';$('#out').scrollIntoView({behavior:'smooth'})};

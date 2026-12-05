@@ -94,6 +94,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ft.sm{height:96px}
 .folio{z-index:3}.folio span{background:rgba(251,247,236,.88);padding:1px 12px;border-radius:99px}
 .book.m .wc{margin:-54px -24px 14px;height:170px}
+.fit .sh{font:700 1.08em/1.6 var(--ui);color:#2F5F7A;margin:.5em 0 .35em}
+.fit .vr{text-align:center;color:#3F5F55;font-size:1.04em;margin:.1em 0 .9em}
 .bio{font-size:.78em;line-height:1.8;color:#46423A;border-top:1px solid #DCCFA8;padding-top:8px;margin-top:4px}.bio b{color:#2F5F7A}
 .pg h3{font:700 30px/1.5 var(--ui);color:#2F5F7A;margin:10px 0 8px;flex:none}
 .small{font-family:var(--ui);font-size:15px;color:var(--muted)}
@@ -135,6 +137,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:899px){.fz{right:auto;left:10px;top:8px}.fz button{width:38px;height:34px;font-size:16px}}
 .book.m .fit{flex:none;overflow:visible}
 .book.m .folio{position:static;margin-top:16px}
+.kick span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .book.m .pg h2{font-size:34px}
 .book.m .cover h1{font-size:84px}.book.m .cover .tp{flex:none;max-height:none}.book.m .cover .gl{height:80px}
 .book.m .wf textarea{height:170px}
@@ -239,7 +242,7 @@ let MEAS=null;
 function meas(html){if(!MEAS){MEAS=document.createElement('div');MEAS.className='book d';MEAS.style.cssText=`position:fixed;left:0;top:0;z-index:-5;width:${DW}px;height:${DH}px;visibility:hidden;pointer-events:none`;document.body.appendChild(MEAS)}
  MEAS.innerHTML=html;const f=MEAS.querySelector('.fit');f.style.fontSize=baseFs+'px';return f}
 const over=f=>f.scrollHeight>f.clientHeight+1;
-function itemHTML(it){return it.t==='p'?`<p>${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">«${esc(it.x)}»</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>عن الكاتب:</b> ${esc(it.x)}</div>`}
+function itemHTML(it){return it.t==='p'?`<p>${esc(it.x)}</p>`:it.t==='h'?`<h4 class="sh">${esc(it.x)}</h4>`:it.t==='v'?`<p class="vr">${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">«${esc(it.x)}»</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>عن الكاتب:</b> ${esc(it.x)}</div>`}
 function fill(tpl,items){
  const f=meas(tpl('')),done=[];let rest=items.slice();
  while(rest.length){const it=rest[0];f.insertAdjacentHTML('beforeend',itemHTML(it));
@@ -251,14 +254,17 @@ function fill(tpl,items){
    else if(!done.length){done.push(it);rest.shift()}
   }else if(!done.length){done.push(it);rest.shift()}
   break}
+ if(done.length>1&&done[done.length-1].t==='h'&&rest.length)rest.unshift(done.pop());
  return [tpl(done.map(itemHTML).join('')),rest]}
 function paginate(a){
  const s=secOf(a.sec),P=paras(a.body);
  const first=x=>`<div class="pg">${wc(s.img,s.pos)}<div class="kick"><span>${s.icon} ${s.name}</span>${badges(a)}</div><div class="mea"></div>
- <h2>${esc(a.title)}</h2><div class="by">بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة</div><div class="fit">${x}</div><div class="folio">%%F%%</div></div>`;
- const mid=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="folio"><span>%%F%%</span></div></div>`;
- const last=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>%%F%%</span></div></div>`;
- const body=P.map(x=>({t:'p',x}));if(P.length>1)body.splice(1,0,{t:'q',x:(w=>w.length>22?w.slice(0,22).join(' ')+'…':w.join(' '))(firstSent(P[1]).split(/\s+/))});
+ <h2>${esc(a.title)}</h2>${a.sub?`<div class="by" style="margin:-4px 0 4px;font-size:18px">${esc(a.sub)}</div>`:''}<div class="by">بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة</div><div class="fit">${x}</div><div class="folio">%%F%%</div></div>`;
+ const mid=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="folio"><span>%%F%%</span></div></div>`;
+ const last=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>%%F%%</span></div></div>`;
+ const body=P.map(x=>x.startsWith('## ')?{t:'h',x:x.slice(3)}:x.startsWith('﴿')?{t:'v',x}:{t:'p',x});
+ const pi=body.findIndex(b=>b.t==='p'),qi=body.findIndex((b,i)=>i>pi&&b.t==='p');
+ if(qi>0)body.splice(Math.min(qi+2,body.length),0,{t:'q',x:(w=>w.length>22?w.slice(0,22).join(' ')+'…':w.join(' '))(firstSent(body[qi].x).split(/\s+/))});
  const tail=[{t:'o'}].concat(a.bio?[{t:'b',x:a.bio}]:[]);
  const keep=P.length>1?body.length-1:body.length;
  let [h,rest]=fill(first,body.slice(0,keep));const pages=[h];rest=rest.concat(body.slice(keep),tail);
