@@ -131,7 +131,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fit .vr{text-align:center;color:#3F5F55;font-size:1.04em;margin:.1em 0 .9em}
 .bio{font-size:.78em;line-height:1.8;color:#46423A;border-top:1px solid #DCCFA8;padding-top:8px;margin-top:4px}.bio b{color:#2F5F7A}
 .pg h3{font:700 30px/1.5 var(--ui);color:#2F5F7A;margin:10px 0 8px;flex:none}
-.small{font-family:var(--ui);font-size:15px;color:var(--muted)}
+.small{font-family:var(--ui);font-size:18px;font-weight:600;color:#4A4536}
 .cover{padding:30px 36px;align-items:center;text-align:center;background:url(img/cover.jpg) 58% center/cover}
 .cover .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(250,245,232,.95) 0%,rgba(250,245,232,.82) 34%,rgba(250,245,232,.25) 52%,rgba(250,245,232,0) 60%,rgba(250,245,232,0) 66%,rgba(250,245,232,.88) 80%,rgba(250,245,232,.96) 100%)}
 .cover>*{position:relative}
@@ -146,8 +146,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cover .tp{width:78%;max-height:240px;flex:1;min-height:0;margin:6px 0}
 .cover .iss{font:700 22px/1.7 var(--ui);color:#4F3F14;flex:none}
 .cover .au{font:800 28px var(--ui);color:#1F4A64;margin:0;flex:none}
-.about .big{font:700 56px/1.4 var(--ui);color:#2F5F7A;text-align:center;margin:10px 0 0}
-.about .gr{font:700 20px var(--ui);letter-spacing:10px;color:#9A8040;text-align:center}
+.about .big{font:800 56px/1.4 var(--ui);color:#1F4A64;text-align:center;margin:10px 0 0}
+.about .gr{font:800 22px var(--ui);letter-spacing:10px;color:#6B5218;text-align:center}
 .toc a{display:flex;align-items:baseline;gap:8px;padding:3px 0;font-size:.8em;line-height:1.6;cursor:pointer;text-decoration:none;color:inherit}
 .toc a:hover b{color:#2F5F7A}
 .toc b{font-family:var(--ui);font-weight:600;font-size:.94em}.toc em{font-style:normal;font-family:var(--ui);font-size:.7em;color:var(--muted)}
@@ -164,9 +164,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btnm.gh{background:#E4EFE8;color:#46806F}
 .wo textarea{width:100%;height:230px;padding:10px 12px;border-radius:12px;border:1.5px solid #DCD2B6;background:#FFFEFA;font-size:17px;font-family:var(--read);line-height:1.8}
 .back-c{align-items:center;text-align:center;background:url(img/acropolis.jpg) 40% center/cover}
-.back-c .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(250,245,232,.9) 0%,rgba(250,245,232,.55) 26%,rgba(250,245,232,0) 45%,rgba(250,245,232,.15) 62%,rgba(250,245,232,.94) 82%)}
+.back-c .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(250,245,232,.95) 0%,rgba(250,245,232,.8) 30%,rgba(250,245,232,.2) 48%,rgba(250,245,232,.1) 62%,rgba(250,245,232,.6) 78%)}
 .back-c>*{position:relative}
-.back-c h2{font-size:64px;margin:6px 0 0}.back-c p{font-family:var(--ui);margin:4px 0;font-size:19px;color:#46423A}
+.back-c h2{font-size:64px;margin:6px 0 0;color:#1F4A64;text-shadow:0 0 14px rgba(255,252,242,.95)}.back-c p{font-family:var(--ui);margin:4px 0;font-size:21px;font-weight:600;color:#33302A}
+.back-c .pl{background:rgba(252,248,237,.9);border:1px solid rgba(189,167,102,.55);border-radius:18px;padding:12px 22px;box-shadow:0 6px 22px rgba(120,95,40,.12);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);flex:none;max-width:92%}
 .book.m .pg{padding:54px 24px 64px;overflow-y:auto}
 @media(max-width:899px){.fz{right:auto;left:10px;top:8px}.fz button{width:38px;height:34px;font-size:16px}}
 .book.m .fit{flex:none;overflow:visible}
@@ -324,9 +325,9 @@ function writePage(){
 }
 function backCover(){
  return `<div class="pg back-c"><div class="veil"></div>
- <div class="gk" style="font:700 20px var(--ui);letter-spacing:12px;color:#9A8040;margin-top:14px">ΑΓΟΡΑ</div><h2>${esc(CONFIG.name)}</h2><p class="small" style="color:#46423A">${esc(CONFIG.sub)}</p>
+ <div class="gk" style="font:800 22px var(--ui);letter-spacing:12px;color:#6B5218;margin-top:14px;text-shadow:0 0 10px rgba(255,252,242,.95)">ΑΓΟΡΑ</div><h2>${esc(CONFIG.name)}</h2><div class="pl" style="margin-top:6px"><p class="small" style="margin:0">${esc(CONFIG.sub)}</p></div>
  <div class="sp" style="flex:1"></div>
- <p style="font-weight:700;color:#2F5F7A;font-size:24px">أحمد بن سالم</p><p>كاتب محتوى أدبي وفكري</p><p class="small">وجدانيات · تاريخ · فكر · أدب · فلك · سياحة · تربية · مجتمع</p><p class="small" style="margin-bottom:14px">ahmedchoices.com</p></div>`;
+ <div class="pl" style="margin-bottom:14px"><p style="font-weight:800;color:#1F4A64;font-size:26px;margin:0">أحمد بن سالم</p><p>كاتب محتوى أدبي وفكري</p><p class="small">وجدانيات · تاريخ · فكر · أدب · فلك · سياحة · تربية · مجتمع</p><p class="small" style="margin-bottom:0">ahmedchoices.com</p></div></div>`;
 }
 let SEQ=[],PAGE_ART=[];const SITE='https://ahmedchoices.com/agora/';
 function makeSeq(){
