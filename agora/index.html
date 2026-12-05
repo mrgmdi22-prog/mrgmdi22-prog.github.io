@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أغورا — مجلة أحمد بن سالم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--ui:'El Messiri',serif;--read:'Amiri',serif;--ink:#2F2B26;--muted:#5C574D;--aeg:#2F5F7A;--olive:#8EA573;--gold:#BDA766;--rose:#E3A39C}
 *{box-sizing:border-box}html,body{height:100%}
@@ -67,7 +67,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div class="fz"><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button></div>
 <div class="bar">
   <button id="prev">→ السابق</button>
-  <button id="toFont">الخط</button>
   <button class="opt" data-go="3">الفهرس</button>
   <span id="lbl"></span>
   <button class="opt" id="toWrite">اكتب معنا</button>
@@ -94,7 +93,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .book.m .ft{margin:10px -24px -64px;height:160px}
 .ft.sm{height:96px}
 .folio{z-index:3}.folio span{background:rgba(251,247,236,.88);padding:1px 12px;border-radius:99px}
-.book.m .wc{margin:-34px -24px 14px;height:170px}
+.book.m .wc{margin:-54px -24px 14px;height:170px}
 .bio{font-size:.78em;line-height:1.8;color:#46423A;border-top:1px solid #DCCFA8;padding-top:8px;margin-top:4px}.bio b{color:#2F5F7A}
 .pg h3{font:700 30px/1.5 var(--ui);color:#2F5F7A;margin:10px 0 8px;flex:none}
 .small{font-family:var(--ui);font-size:15px;color:var(--muted)}
@@ -132,7 +131,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .back-c .veil{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(250,245,232,.9) 0%,rgba(250,245,232,.55) 26%,rgba(250,245,232,0) 45%,rgba(250,245,232,.15) 62%,rgba(250,245,232,.94) 82%)}
 .back-c>*{position:relative}
 .back-c h2{font-size:64px;margin:6px 0 0}.back-c p{font-family:var(--ui);margin:4px 0;font-size:19px;color:#46423A}
-.book.m .pg{padding:34px 24px 64px;overflow-y:auto}
+.book.m .pg{padding:54px 24px 64px;overflow-y:auto}
 @media(max-width:899px){.fz{right:auto;left:10px;top:8px}.fz button{width:38px;height:34px;font-size:16px}}
 .book.m .fit{flex:none;overflow:visible}
 .book.m .folio{position:static;margin-top:16px}
@@ -142,11 +141,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 
 <style>
-#fontPanel{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:80;background:#FFFDF8;border:1.5px solid #DCD2B6;border-radius:18px;padding:14px 16px;box-shadow:0 14px 34px rgba(60,50,30,.2);font-family:var(--ui);width:min(560px,94vw);text-align:center}
-#fontPanel[hidden]{display:none}
-#fontPanel p{margin:0 0 8px;font-size:18px;color:#46423A}
-#fontPanel button{display:block;width:100%;border:1.5px solid #E2D7B8;background:#FFFEFA;border-radius:12px;padding:8px 14px;margin:6px 0;cursor:pointer;font-size:22px;color:#2F2B26;text-align:right}
-#fontPanel button.on{border-color:#2F5F7A;background:#E6F0EE;color:#2F5F7A}
 .secop{padding:0;justify-content:center;align-items:center;text-align:center;background-size:cover;background-position:center}
 .secop .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(250,245,232,.92) 0%,rgba(250,245,232,.8) 34%,rgba(250,245,232,.15) 70%)}
 .secop>*{position:relative}
@@ -157,7 +151,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sl a b{display:block;font-size:1em;color:#2F2B26}.sl a em{font-style:normal;font-size:.75em;color:var(--muted)}
 .sl a:hover b{color:#2F5F7A}
 </style>
-<div id="fontPanel" hidden><p>اختر الخط الذي يريح عينك:</p><div id="fontList"></div></div>
 </div></div>
 
 <script src="articles.js"></script>
@@ -241,18 +234,37 @@ function author(){
  <div class="fit"><p class="dc">معلّمٌ ومرشدٌ سياحي وراصدٌ للأفلاك، يكتب في الوجدانيات والتاريخ والفكر والأدب والفلك والسياحة والتربية والمجتمع.</p><p>يؤمن أن الكلمة الهادئة تصل أبعد من الصوت العالي، وأن القارئ شريكٌ في المقال لا متفرّج عليه.</p></div>
  <div class="ft sm" style="background-image:url(img/d5.jpg)"></div><div class="folio"><span>${ar(4)}</span></div></div>`;
 }
-function artRight(a){
- const s=secOf(a.sec),P=paras(a.body),q=firstSent(P[1]||P[0]);
- return `<div class="pg">${wc(s.img,s.pos)}<div class="kick"><span>${s.icon} ${s.name}</span>${badges(a)}</div><div class="mea"></div>
- <h2>${esc(a.title)}</h2><div class="by">بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة</div>
- <div class="fit"><p class="dc">${esc(P[0])}</p><blockquote class="pq">«${esc(q)}»</blockquote></div><div class="folio">${ar(a._p)}</div></div>`;
-}
-function artLeft(a){
+/* ===== تقسيم المقال على الصفحات تلقائياً ===== */
+let MEAS=null;
+function meas(html){if(!MEAS){MEAS=document.createElement('div');MEAS.className='book d';MEAS.style.cssText=`position:fixed;left:0;top:0;z-index:-5;width:${DW}px;height:${DH}px;visibility:hidden;pointer-events:none`;document.body.appendChild(MEAS)}
+ MEAS.innerHTML=html;const f=MEAS.querySelector('.fit');f.style.fontSize=baseFs+'px';return f}
+const over=f=>f.scrollHeight>f.clientHeight+1;
+function itemHTML(it){return it.t==='p'?`<p>${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">«${esc(it.x)}»</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>عن الكاتب:</b> ${esc(it.x)}</div>`}
+function fill(tpl,items){
+ const f=meas(tpl('')),done=[];let rest=items.slice();
+ while(rest.length){const it=rest[0];f.insertAdjacentHTML('beforeend',itemHTML(it));
+  if(!over(f)){done.push(it);rest.shift();continue}
+  f.lastChild.remove();
+  if(it.t==='p'){const w=it.x.split(/\s+/);let lo=0,hi=w.length;
+   while(lo<hi){const m=Math.ceil((lo+hi)/2);f.insertAdjacentHTML('beforeend',`<p>${esc(w.slice(0,m).join(' '))}</p>`);const o=over(f);f.lastChild.remove();o?hi=m-1:lo=m}
+   if(lo>=4&&w.length-lo>=2){done.push({t:'p',x:w.slice(0,lo).join(' ')});rest[0]={t:'p',x:w.slice(lo).join(' ')}}
+   else if(!done.length){done.push(it);rest.shift()}
+  }else if(!done.length){done.push(it);rest.shift()}
+  break}
+ return [tpl(done.map(itemHTML).join('')),rest]}
+function paginate(a){
  const s=secOf(a.sec),P=paras(a.body);
- return `<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name}</span></div><div class="mea"></div>
- <div class="fit" style="margin-top:14px">${P.slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}<div class="ornm">❖</div>${a.bio?`<div class="bio"><b>عن الكاتب:</b> ${esc(a.bio)}</div>`:''}</div>
- <div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>${ar(a._p+1)}</span></div></div>`;
-}
+ const first=x=>`<div class="pg">${wc(s.img,s.pos)}<div class="kick"><span>${s.icon} ${s.name}</span>${badges(a)}</div><div class="mea"></div>
+ <h2>${esc(a.title)}</h2><div class="by">بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة</div><div class="fit">${x}</div><div class="folio">%%F%%</div></div>`;
+ const mid=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="folio"><span>%%F%%</span></div></div>`;
+ const last=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>%%F%%</span></div></div>`;
+ const body=P.map(x=>({t:'p',x}));if(P.length>1)body.splice(1,0,{t:'q',x:(w=>w.length>22?w.slice(0,22).join(' ')+'…':w.join(' '))(firstSent(P[1]).split(/\s+/))});
+ const tail=[{t:'o'}].concat(a.bio?[{t:'b',x:a.bio}]:[]);
+ const keep=P.length>1?body.length-1:body.length;
+ let [h,rest]=fill(first,body.slice(0,keep));const pages=[h];rest=rest.concat(body.slice(keep),tail);
+ let g=60;while(rest.length&&g--){const [hl,rl]=fill(last,rest);if(!rl.length){pages.push(hl);rest=[];break}const [hm,rm]=fill(mid,rest);pages.push(hm);rest=rm}
+ if(pages.length%2)pages.push(`<div class="pg secop" style="background-image:url(img/${s.img}.jpg)"><div class="veil"></div><div class="ornm" style="font-size:42px;color:#9A8040">❖</div><div class="folio"><span>%%F%%</span></div></div>`);
+ a._pages=pages;a._n=pages.length}
 function readersPage(){
  const R=SORTED.filter(a=>a.author==='reader');
  const sq=READERS_P;
@@ -280,9 +292,10 @@ let SEQ=[];
 function makeSeq(){
  SORTED=[...ARTICLES].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
  GROUPS=SECTIONS.map(s=>({s,arts:SORTED.filter(a=>a.sec===s.id)})).filter(g=>g.arts.length);
- let p=5;GROUPS.forEach(g=>{g.at=p;p+=2;g.arts.forEach(a=>{a._p=p;p+=2})});READERS_P=p;WRITE_P=p+1;
+ SORTED.forEach(paginate);
+ let p=5;GROUPS.forEach(g=>{g.at=p;p+=2;g.arts.forEach(a=>{a._p=p;p+=a._n})});READERS_P=p;WRITE_P=p+1;
  SEQ=[cover(),about(),editor(),toc(),author()];
- GROUPS.forEach(g=>{SEQ.push(secRight(g),secLeft(g));g.arts.forEach(a=>SEQ.push(artRight(a),artLeft(a)))});
+ GROUPS.forEach(g=>{SEQ.push(secRight(g),secLeft(g));g.arts.forEach(a=>a._pages.forEach((h,k)=>SEQ.push(h.replace('%%F%%',ar(a._p+k)))))});
  SEQ.push(readersPage(),writePage(),backCover());
  if(SEQ.length%2)SEQ.splice(SEQ.length-1,0,`<div class="pg"><div class="mea"></div><div class="ornm" style="margin:auto">❖</div></div>`);
  N=SEQ.length;L=N/2;
@@ -336,7 +349,8 @@ function fit(){
 
 /* ===== الأحداث ===== */
 $('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
-$('#fp').onclick=()=>{baseFs=Math.min(30,baseFs+1);fit()};$('#fm').onclick=()=>{baseFs=Math.max(19,baseFs-1);fit()};
+function repag(){const old=cur;makeSeq();cur=cap(old,mode==='d'?L:N-1);build()}
+$('#fp').onclick=()=>{baseFs=Math.min(30,baseFs+2);repag()};$('#fm').onclick=()=>{baseFs=Math.max(20,baseFs-2);repag()};
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){goSeq(+g.dataset.go);return}
  const a=e.target.closest('[data-act]');if(!a)return;
@@ -355,14 +369,9 @@ $('#stage').addEventListener('pointerup',e=>{if(!sd)return;sd=false;const dx=e.c
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const nm=layout();
  if(N&&nm!==mode){cur=nm==='m'?(cur===0?0:2*cur-1):Math.ceil(cur/2);mode=nm;build()}},120)});
 
-/* ===== رفّ الأعداد واختيار الخط ===== */
-const FONTS=[['El Messiri','Amiri','المسيري للعناوين، وأميري للنص'],['Amiri','Amiri','أميري للعناوين والنص'],['El Messiri','Noto Naskh Arabic','المسيري للعناوين، ونسخ للنص'],['Aref Ruqaa','Amiri','الرقعة للعناوين، وأميري للنص']];
-function setFont(k){const F=FONTS[+k]||FONTS[0];const r=document.documentElement.style;
- r.setProperty('--ui',`'${F[0]}',serif`);r.setProperty('--read',`'${F[1]}',serif`);try{localStorage.setItem('agoraFont2',k)}catch(e){}
- $('#fontList').innerHTML=FONTS.map((f,i)=>`<button data-font="${i}" class="${i==k?'on':''}"><span style="font-family:'${f[0]}';font-weight:700;color:#2F5F7A">${f[2]}</span><br><span style="font-family:'${f[1]}'">الكلمة الطيبة صدقة، والقراءة رفيقُ الروح.</span></button>`).join('');
- document.fonts&&Promise.all([document.fonts.load(`700 20px '${F[0]}'`),document.fonts.load(`20px '${F[1]}'`)]).then(()=>{if(N)fit()}).catch(()=>{})}
-let f0='0';try{f0=localStorage.getItem('agoraFont2')||f0}catch(e){}
-setFont(f0);makeSeq();mode=layout();build();
+/* ===== البدء ===== */
+mode=layout();makeSeq();build();
+if(document.fonts){Promise.all([document.fonts.load("700 20px 'El Messiri'"),document.fonts.load("20px 'Amiri'")]).then(()=>repag()).catch(()=>{})}
 </script>
 </body>
 </html>
