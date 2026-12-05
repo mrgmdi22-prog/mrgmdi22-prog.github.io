@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحرير — أغورا</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2F2B26;--muted:#5C574D;--blue:#2F5F7A;--line:#E2D7B8;--paper:#FFFDF8;--bg:#F7F1E4;--ok:#3F7A5E;--bad:#A6493F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;font-size:18px;line-height:1.8}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{margin:0;font:700 30px 'El Messiri',serif;color:var(--blue)}
+header .sp{flex:1}
+.btn{border:1.5px solid #DCD2B6;background:#FFFEFA;border-radius:99px;padding:7px 18px;font-weight:700;cursor:pointer;color:var(--blue);text-decoration:none;white-space:nowrap}
+.btn:hover{background:#E6F0EE}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.main:hover{background:#244C62}
+.btn.danger{color:var(--bad)}
+.btn.danger.arm{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.wrap{display:grid;grid-template-columns:330px 1fr;gap:20px;padding:20px 22px;max-width:1400px;margin:0 auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.list input{width:100%;padding:8px 14px;border:1.5px solid #DCD2B6;border-radius:99px;background:#fff;margin-bottom:10px}
+.list .items{max-height:calc(100vh - 230px);overflow-y:auto}
+.it{display:block;width:100%;text-align:right;border:0;background:none;padding:9px 10px;border-radius:12px;cursor:pointer;line-height:1.5}
+.it:hover{background:#F2ECDB}.it.on{background:#E6F0EE}
+.it b{display:block;font-size:17px}.it small{color:var(--muted);font-size:14px}
+.sec-h{font:700 16px 'El Messiri',serif;color:#9A8040;margin:10px 4px 2px}
+form label{display:block;font-weight:700;margin:0 0 4px;font-size:17px}
+form .f{margin-bottom:14px}
+form input,form select,form textarea{width:100%;padding:9px 14px;border:1.5px solid #DCD2B6;border-radius:12px;background:#fff;outline:none}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--blue)}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#body{min-height:420px;font-family:'Amiri',serif;font-size:21px;line-height:2;resize:vertical}
+.hint{font-size:15px;color:var(--muted);margin-top:4px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tools button{border:1.5px solid #DCD2B6;background:#FFFEFA;border-radius:10px;padding:3px 12px;cursor:pointer;font-size:15px}
+.imgbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.imgbox img{width:160px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#eee}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#msg{font-weight:700}
+#msg.ok{color:var(--ok)}#msg.bad{color:var(--bad)}
+.set{display:none;margin:0 22px 0;padding:16px 20px;background:#FFF8E6;border:1px solid #EAD9A8;border-radius:16px}
+.set.show{display:block}
+.set ol{margin:6px 0 10px;padding-inline-start:22px}
+.set input{width:100%;max-width:520px;padding:8px 14px;border:1.5px solid #DCD2B6;border-radius:12px;direction:ltr}
+.empty{color:var(--muted);text-align:center;padding:40px 10px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.list .items{max-height:300px}.r3{grid-template-columns:1fr}.r2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <h1>لوحة التحرير</h1>
+ <span id="who" class="hint"></span>
+ <span class="sp"></span>
+ <button class="btn" id="newBtn">＋ مقال جديد</button>
+ <button class="btn" id="setBtn">⚙️ الإعداد</button>
+ <a class="btn" href="./" target="_blank">📖 افتح المجلة</a>
+</header>
+
+<div class="set" id="set">
+ <b>ربط لوحة التحرير بموقعك (مرة واحدة على كل جهاز)</b>
+ <p style="margin:6px 0">حتى تنشر اللوحة مباشرة على موقعك تحتاج «مفتاحاً» من GitHub. يُحفظ المفتاح في متصفح جهازك فقط، ولا يراه أحد غيرك.</p>
+ <ol>
+  <li>ادخل GitHub، ثم: صورتك ← Settings ← Developer settings ← Personal access tokens ← <b>Fine-grained tokens</b> ← <b>Generate new token</b>.</li>
+  <li>في <b>Repository access</b> اختر <b>Only select repositories</b> ثم المستودع <b>mrgmdi22-prog.github.io</b>.</li>
+  <li>في <b>Permissions</b> اختر <b>Contents</b> واجعلها <b>Read and write</b>، ثم اضغط Generate token وانسخ المفتاح.</li>
+  <li>الصقه هنا واضغط «حفظ المفتاح».</li>
+ </ol>
+ <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+ <div class="acts"><button class="btn main" id="tokSave">حفظ المفتاح</button><button class="btn" id="tokDel">حذف المفتاح من هذا الجهاز</button><span id="tokMsg" class="hint"></span></div>
+</div>
+
+<div class="wrap">
+ <aside class="panel list">
+  <input id="q" type="search" placeholder="ابحث في المقالات…">
+  <div class="items" id="items"><div class="empty">جاري التحميل…</div></div>
+ </aside>
+ <main class="panel">
+  <form id="f" autocomplete="off">
+   <div class="f"><label for="title">عنوان المقال</label><input id="title" required></div>
+   <div class="f"><label for="sub">عنوان فرعي (اختياري)</label><input id="sub"></div>
+   <div class="r3">
+    <div class="f"><label for="sec">الباب</label><select id="sec"></select></div>
+    <div class="f"><label for="author">الكاتب</label><select id="author"><option value="ahmed">أحمد بن سالم</option><option value="reader">قارئ</option></select></div>
+    <div class="f"><label for="date">تاريخ النشر</label><input id="date" type="date"></div>
+   </div>
+   <div class="r2" id="readerRow">
+    <div class="f"><label for="by">اسم القارئ</label><input id="by"></div>
+    <div class="f"><label for="bio">نبذة عن القارئ (اختياري)</label><input id="bio"></div>
+   </div>
+   <div class="f"><label>صورة المقال (اختيارية)</label>
+    <div class="imgbox"><img id="imgPrev" alt=""><div><input id="imgFile" type="file" accept="image/*" style="max-width:260px"><div class="hint" id="imgNote">بدون صورة تظهر لوحة الباب.</div><button type="button" class="btn" id="imgDel" style="margin-top:4px">إزالة الصورة</button></div></div>
+   </div>
+   <div class="f"><label for="body">نص المقال</label>
+    <div class="tools"><button type="button" data-w="h">عنوان داخلي</button><button type="button" data-w="v">آية ﴿ ﴾</button></div>
+    <textarea id="body" required></textarea>
+    <div class="hint">اترك سطراً فارغاً بين الفقرات. العنوان الداخلي ضعه بين نجمتين في سطر وحده: *العنوان*. الآية التي تبدأ بـ﴿ تظهر في سطر مستقل بتنسيق خاص.</div>
+   </div>
+   <div class="acts">
+    <button class="btn main" type="submit" id="saveBtn">💾 حفظ ونشر</button>
+    <button class="btn danger" type="button" id="delBtn">🗑 حذف المقال</button>
+    <span id="msg"></span>
+   </div>
+  </form>
+ </main>
+</div>
+
+<script>
+const OWNER='mrgmdi22-prog',REPO='mrgmdi22-prog.github.io',BRANCH='main',PATH='agora/articles.js',IMGDIR='agora/img/';
+const SECTIONS=[['wijdan','وجدانيات'],['tarikh','تاريخ'],['fikr','فكر'],['adab','أدب'],['falak','فلك'],['siyaha','سياحة'],['tarbiya','تربية'],['mujtama','مجتمع']];
+const $=s=>document.querySelector(s);
+let ARTS=[],HEAD='',SHA=null,curId=null,pendingImg=null,imgVal='';
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const token=()=>store.get('agoraTok')||'';
+function say(t,c){const m=$('#msg');m.textContent=t;m.className=c||''}
+$('#sec').innerHTML=SECTIONS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+
+/* ---------- GitHub ---------- */
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){
+ const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`+(opt.method?'':`?ref=${BRANCH}&t=${Date.now()}`),{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token(),...(opt.headers||{})}});
+ if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===401?'المفتاح غير صحيح أو انتهت صلاحيته.':r.status===403||r.status===404?'المفتاح لا يملك صلاحية الكتابة على المستودع.':r.status===409?'تغيّر الملف من مكان آخر؛ أعد تحميل الصفحة وحاول مجدداً.':(j.message||('خطأ '+r.status)))}
+ return r.json()}
+
+/* ---------- قراءة وكتابة articles.js ---------- */
+function parse(txt){const i=txt.indexOf('const ARTICLES=[');HEAD=txt.slice(0,i);return new Function(txt+';return ARTICLES;')()}
+const sq=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ')+"'";
+const bq=v=>'`'+String(v).replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${')+'`';
+function serialize(){
+ const rows=ARTS.map(a=>{let s=`{id:${a.id},sec:'${a.sec}',author:'${a.author}',by:${sq(a.by)},date:'${a.date}',`;
+  if(a.img)s+=`img:${sq(a.img)},`;if(a.bio)s+=`bio:${sq(a.bio)},`;s+=`title:${sq(a.title)},`;if(a.sub)s+=`sub:${sq(a.sub)},`;
+  return s+`body:${bq(a.body)}},\n`});
+ return HEAD+'const ARTICLES=[\n/* ↓↓↓ ضع المقال الجديد هنا ↓↓↓ */\n'+rows.join('')+'];\n'}
+
+async function load(){
+ try{
+  let txt;
+  if(token()){const j=await gh(PATH);SHA=j.sha;txt=b64d(j.content);$('#who').textContent='متصل بموقعك ✓'}
+  else{txt=await (await fetch('articles.js?t='+Date.now())).text();$('#who').textContent='غير متصل — اضغط «الإعداد» لربط اللوحة';$('#set').classList.add('show')}
+  ARTS=parse(txt);renderList();newArticle();
+ }catch(e){$('#items').innerHTML=`<div class="empty">تعذّر التحميل: ${e.message}</div>`}}
+
+/* ---------- القائمة ---------- */
+function renderList(){const q=$('#q').value.trim();
+ const html=SECTIONS.map(([k,n])=>{const L=ARTS.filter(a=>a.sec===k&&(!q||(a.title+a.body+a.by).includes(q)));
+  return L.length?`<div class="sec-h">${n}</div>`+L.map(a=>`<button class="it ${a.id===curId?'on':''}" data-id="${a.id}"><b>${a.title.replace(/</g,'&lt;')}</b><small>${a.by.replace(/</g,'&lt;')} · ${a.date}</small></button>`).join(''):''}).join('');
+ $('#items').innerHTML=html||'<div class="empty">لا توجد مقالات.</div>'}
+$('#q').oninput=renderList;
+$('#items').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openArticle(+b.dataset.id)};
+
+/* ---------- النموذج ---------- */
+const toEdit=t=>t.split('\n\n').map(p=>p.startsWith('## ')?'*'+p.slice(3)+'*':p).join('\n\n');
+function fromEdit(t){t=t.replace(/\r/g,'').trim();
+ let paras=/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split('\n');
+ return paras.map(p=>p.split('\n').map(l=>l.trim()).filter(Boolean).join('\n')).filter(Boolean)
+  .map(p=>{const m=p.match(/^\*([^\n*]+)\*$/);return m?'## '+m[1].trim():p}).join('\n\n')}
+function setImg(v){imgVal=v||'';const p=$('#imgPrev');if(pendingImg){p.src=pendingImg.url}else if(imgVal){p.src='img/'+(imgVal.includes('.')?imgVal:imgVal+'.jpg')}else p.removeAttribute('src');
+ $('#imgNote').textContent=pendingImg?'صورة جديدة ستُرفع عند الحفظ.':imgVal?'هذه صورة المقال.':'بدون صورة تظهر لوحة الباب.'}
+function fillForm(a){$('#title').value=a.title||'';$('#sub').value=a.sub||'';$('#sec').value=a.sec||'fikr';$('#author').value=a.author||'ahmed';
+ $('#by').value=a.author==='reader'?a.by:'';$('#bio').value=a.bio||'';$('#date').value=a.date||new Date().toISOString().slice(0,10);
+ $('#body').value=toEdit(a.body||'');pendingImg=null;$('#imgFile').value='';setImg(a.img);toggleReader();disarm();say('')}
+function openArticle(id){curId=id;fillForm(ARTS.find(a=>a.id===id));renderList();$('#delBtn').style.display='';scrollTo({top:0,behavior:'smooth'})}
+function newArticle(){curId=null;fillForm({});renderList();$('#delBtn').style.display='none';$('#title').focus()}
+function toggleReader(){$('#readerRow').style.display=$('#author').value==='reader'?'':'none'}
+$('#author').onchange=toggleReader;$('#newBtn').onclick=newArticle;
+
+/* أدوات النص */
+document.querySelector('.tools').onclick=e=>{const w=e.target.dataset.w;if(!w)return;const t=$('#body'),a=t.selectionStart,b=t.selectionEnd,sel=t.value.slice(a,b);
+ const ins=w==='h'?`\n\n*${sel||'عنوان داخلي'}*\n\n`:`\n\n﴿${sel||'نص الآية'}﴾\n\n`;t.setRangeText(ins,a,b,'end');t.focus()};
+
+/* الصورة: تصغير ثم رفع عند الحفظ */
+$('#imgFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1400/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.82);pendingImg={url,b64:url.split(',')[1]};setImg(imgVal);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)};
+$('#imgDel').onclick=()=>{pendingImg=null;$('#imgFile').value='';setImg('')};
+
+/* حفظ */
+async function publish(msg){
+ if(!token()){$('#set').classList.add('show');throw new Error('اربط اللوحة بموقعك أولاً من «الإعداد».')}
+ const r=await gh(PATH,{method:'PUT',body:JSON.stringify({message:msg,content:b64e(serialize()),sha:SHA,branch:BRANCH})});SHA=r.content.sha}
+$('#f').onsubmit=async e=>{e.preventDefault();const btn=$('#saveBtn');btn.disabled=true;say('جاري الحفظ…');
+ const backup=JSON.stringify(ARTS);
+ try{
+  let img=imgVal;
+  if(pendingImg){if(!token())throw new Error('اربط اللوحة بموقعك أولاً من «الإعداد».');const name='a'+Date.now()+'.jpg';await gh(IMGDIR+name,{method:'PUT',body:JSON.stringify({message:'Agora: image '+name,content:pendingImg.b64,branch:BRANCH})});img=name}
+  const reader=$('#author').value==='reader';
+  const a={id:curId??(Math.max(0,...ARTS.map(x=>x.id))+1),sec:$('#sec').value,author:reader?'reader':'ahmed',by:reader?($('#by').value.trim()||'أحد القرّاء'):'أحمد بن سالم',date:$('#date').value||new Date().toISOString().slice(0,10),img:img||'',bio:reader?$('#bio').value.trim():'',title:$('#title').value.trim(),sub:$('#sub').value.trim(),body:fromEdit($('#body').value)};
+  if(!a.body)throw new Error('نص المقال فارغ.');
+  const i=ARTS.findIndex(x=>x.id===a.id);if(i>=0)ARTS[i]=a;else ARTS.unshift(a);
+  await publish((i>=0?'Agora: edit ':'Agora: add ')+a.title);
+  curId=a.id;pendingImg=null;$('#imgFile').value='';setImg(a.img);renderList();$('#delBtn').style.display='';
+  say('تم الحفظ والنشر ✓ سيظهر في المجلة خلال دقيقة أو دقيقتين.','ok');
+ }catch(err){ARTS=JSON.parse(backup);say(err.message,'bad')}
+ btn.disabled=false};
+
+/* حذف بخطوتين */
+let armT;function disarm(){const b=$('#delBtn');b.classList.remove('arm');b.textContent='🗑 حذف المقال';clearTimeout(armT)}
+$('#delBtn').onclick=async()=>{const b=$('#delBtn');
+ if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='اضغط مرة أخرى لتأكيد الحذف';armT=setTimeout(disarm,5000);return}
+ disarm();const backup=JSON.stringify(ARTS);const a=ARTS.find(x=>x.id===curId);say('جاري الحذف…');
+ try{ARTS=ARTS.filter(x=>x.id!==curId);await publish('Agora: delete '+a.title);newArticle();say('تم حذف المقال ✓','ok')}
+ catch(err){ARTS=JSON.parse(backup);say(err.message,'bad')}};
+
+/* المفتاح */
+$('#setBtn').onclick=()=>$('#set').classList.toggle('show');
+$('#tokSave').onclick=async()=>{const v=$('#tok').value.trim();if(!v)return;store.set('agoraTok',v);$('#tok').value='';$('#tokMsg').textContent='جاري التحقق…';
+ try{await gh(PATH);$('#tokMsg').textContent='تم الربط ✓';$('#set').classList.remove('show');load()}catch(e){store.del('agoraTok');$('#tokMsg').textContent=e.message}};
+$('#tokDel').onclick=()=>{store.del('agoraTok');$('#tokMsg').textContent='حُذف المفتاح من هذا الجهاز.';load()};
+
+load();
+</script>
+</body>
+</html>

@@ -61,17 +61,46 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bar button:hover{background:#E6F0EE}.bar button:disabled{opacity:.4;cursor:default}
 .bar .home{border:1.5px solid #DCD2B6;background:#FFFDF8;border-radius:99px;padding:8px 18px;font-weight:700;font-size:18px;color:#3E6E80;text-decoration:none;white-space:nowrap}
 .bar .home:hover{background:#E6F0EE}
+.bar button span.t,.bar .home span.t{white-space:nowrap}
 .bar #lbl{min-width:120px;text-align:center;font-weight:700;color:#46423A;font-size:17px}
 .fz{position:fixed;top:10px;right:12px;z-index:50;display:flex;gap:6px}
 .fz button{border:1.5px solid #DCD2B6;background:rgba(255,253,248,.92);border-radius:99px;width:44px;height:40px;font-weight:700;font-size:18px;cursor:pointer;color:#2F5F7A}
 @media(max-width:640px){.bar{gap:6px}.bar button,.bar .home{padding:8px 12px;font-size:16px}.bar #lbl{min-width:70px;font-size:15px}.bar .opt{display:none}}
-@media(max-width:430px){.bar #lbl{display:none}}
+@media(max-width:640px){.bar .t{display:none}}
+@media(max-width:440px){.bar #lbl{display:none}}
 </style>
+<style>
+#listP{position:fixed;inset:0;z-index:90;background:rgba(60,55,40,.35);display:flex;justify-content:flex-start}
+#listP[hidden]{display:none}
+#listP .in{width:min(440px,100%);height:100%;background:#FFFDF8;overflow-y:auto;padding:20px 22px 40px;box-shadow:-10px 0 30px rgba(0,0,0,.15);font-family:var(--ui)}
+#listP h3{margin:0 0 10px;font:700 30px var(--ui);color:#2F5F7A;display:flex;align-items:center}
+#listP h3 button{margin-inline-start:auto;border:1.5px solid #DCD2B6;background:#fff;border-radius:99px;width:40px;height:40px;font-size:20px;cursor:pointer}
+#listP input{width:100%;padding:9px 16px;border:1.5px solid #DCD2B6;border-radius:99px;font:inherit;font-size:18px;margin-bottom:8px;background:#fff}
+#listP .sh{font:700 18px var(--ui);color:#9A8040;margin:14px 0 4px}
+#listP a{display:block;padding:8px 10px;border-radius:12px;cursor:pointer;text-decoration:none;color:#2F2B26;line-height:1.5}
+#listP a:hover{background:#F2ECDB}
+#listP a b{display:block;font-size:19px;font-weight:700}#listP a small{font-size:15px;color:#5C574D}
+#listP .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+#listP .nav a{display:inline-block;border:1.5px solid #DCD2B6;border-radius:99px;padding:4px 14px;font-size:16px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2F5F7A;color:#fff;padding:10px 22px;border-radius:99px;font:700 17px var(--ui);z-index:95;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+.pg,.pg *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pg input,.pg textarea,.pg select{-webkit-user-select:text;user-select:text}
+@media print{body{display:none!important}}
+</style>
+<div id="listP" hidden><div class="in">
+ <h3>كل المقالات <button id="listX" aria-label="إغلاق">×</button></h3>
+ <div class="nav"><a data-go="0">الغلاف</a><a data-go="3">الفهرس</a><a id="lpWrite">اكتب معنا</a><a href="https://ahmedchoices.com/">الصفحة الرئيسية</a></div>
+ <input id="lq" type="search" placeholder="ابحث في العناوين والنصوص…">
+ <div id="lres"></div>
+</div></div>
+<div id="toast"></div>
 <div class="fz"><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button></div>
 <div class="bar">
   <button id="prev">→ السابق</button>
-  <a class="home" href="https://ahmedchoices.com/">🏠 الرئيسية</a>
-  <button class="opt" data-go="3">الفهرس</button>
+  <a class="home" href="https://ahmedchoices.com/" title="الصفحة الرئيسية">🏠<span class="t"> الرئيسية</span></a>
+  <button id="toList" title="كل المقالات">📑<span class="t"> المقالات</span></button>
+  <button id="share" title="مشاركة الرابط">🔗<span class="t"> مشاركة</span></button>
   <span id="lbl"></span>
   <button class="opt" id="toWrite">اكتب معنا</button>
   <button id="next">التالي ←</button>
@@ -193,7 +222,7 @@ function band(kinds){
  const uses=kinds.map((k,i)=>`<use href="#${k}" x="${(w/n)*(i+.5)-30}" y="4" width="58" height="58"/>`).join('');
  return `<svg class="band" viewBox="0 0 ${w} 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${wave}" stroke="#B9C9A0" stroke-width="2.5" fill="none"/>${uses}</svg>`;
 }
-const wc=(img,pos,c='')=>`<div class="wc ${c}" style="background-image:url(img/${img}.jpg);background-position:${pos}"></div>`;
+const wc=(img,pos,c='')=>`<div class="wc ${c}" style="background-image:url(img/${img.includes('.')?img:img+'.jpg'});background-position:${pos}"></div>`;
 function badges(a){return (a.author==='reader'?'<span class="bd r">قلم قارئ</span>':'')+(a.sample?'<span class="bd">نموذج</span>':'')}
 
 /* ===== الصفحات ===== */
@@ -298,14 +327,14 @@ function backCover(){
  <div class="sp" style="flex:1"></div>
  <p style="font-weight:700;color:#2F5F7A;font-size:24px">أحمد بن سالم</p><p>كاتب محتوى أدبي وفكري</p><p class="small">وجدانيات · تاريخ · فكر · أدب · فلك · سياحة · تربية · مجتمع</p><p class="small" style="margin-bottom:14px">ahmedchoices.com</p></div>`;
 }
-let SEQ=[];
+let SEQ=[],PAGE_ART=[];const SITE='https://ahmedchoices.com/agora/';
 function makeSeq(){
  SORTED=[...ARTICLES].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
  GROUPS=SECTIONS.map(s=>({s,arts:SORTED.filter(a=>a.sec===s.id)})).filter(g=>g.arts.length);
  SORTED.forEach(paginate);
  let p=5;GROUPS.forEach(g=>{g.at=p;p+=2;g.arts.forEach(a=>{a._p=p;p+=a._n})});READERS_P=p;WRITE_P=p+1;
- SEQ=[cover(),about(),editor(),toc(),author()];
- GROUPS.forEach(g=>{SEQ.push(secRight(g),secLeft(g));g.arts.forEach(a=>a._pages.forEach((h,k)=>SEQ.push(h.replace('%%F%%',ar(a._p+k)))))});
+ SEQ=[cover(),about(),editor(),toc(),author()];PAGE_ART=[];
+ GROUPS.forEach(g=>{SEQ.push(secRight(g),secLeft(g));g.arts.forEach(a=>a._pages.forEach((h,k)=>{PAGE_ART[SEQ.length]=a;SEQ.push(h.replace('%%F%%',ar(a._p+k)))}))});
  SEQ.push(readersPage(),writePage(),backCover());
  if(SEQ.length%2)SEQ.splice(SEQ.length-1,0,`<div class="pg"><div class="mea"></div><div class="ornm" style="margin:auto">❖</div></div>`);
  N=SEQ.length;L=N/2;
@@ -352,14 +381,14 @@ function goSeq(s){go(mode==='d'?Math.ceil(s/2):s)}
 function ui(){
  const max=mode==='d'?L:N-1;$('#prev').disabled=cur===0;$('#next').disabled=cur===max;
  let t;if(mode==='d'){t=cur===0?'الغلاف':cur===L?'الغلاف الخلفي':`${ar(2*cur-1)} – ${ar(2*cur)}`}else t=cur===0?'الغلاف':cur===N-1?'الغلاف الخلفي':`صفحة ${ar(cur)}`;
- $('#lbl').textContent=t}
+ $('#lbl').textContent=t;syncHash()}
 function fit(){
  document.querySelectorAll('.fit').forEach(el=>{let s=baseFs;el.style.fontSize=s+'px';
   if(mode!=='d')return;let g=50;while(el.scrollHeight>el.clientHeight+1&&s>15&&g--){s-=.5;el.style.fontSize=s+'px'}})}
 
 /* ===== الأحداث ===== */
 $('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
-function repag(){const old=cur;makeSeq();cur=cap(old,mode==='d'?L:N-1);build()}
+function repag(){const a=curArt(),old=cur;makeSeq();cur=cap(old,mode==='d'?L:N-1);build();if(a&&a._p)goSeq(a._p)}
 $('#fp').onclick=()=>{baseFs=Math.min(30,baseFs+2);repag()};$('#fm').onclick=()=>{baseFs=Math.max(20,baseFs-2);repag()};
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){goSeq(+g.dataset.go);return}
@@ -380,7 +409,31 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const 
  if(N&&nm!==mode){cur=nm==='m'?(cur===0?0:2*cur-1):Math.ceil(cur/2);mode=nm;build()}},120)});
 
 /* ===== البدء ===== */
-mode=layout();makeSeq();build();
+/* ===== أدوات القارئ: الروابط والمشاركة والتنقل ===== */
+function curArt(){if(mode==='d')return PAGE_ART[2*cur]||PAGE_ART[2*cur-1]||null;return PAGE_ART[cur]||null}
+function syncHash(){if(!window.H0Done&&typeof H0!=='undefined'&&H0&&!curArt())return;window.H0Done=true;const a=curArt();try{history.replaceState(null,'',a?'#a-'+a.id:location.pathname+location.search)}catch(e){}}
+function fromHash(){const m=location.hash.match(/^#a-(\d+)$/);if(!m)return;const a=ARTICLES.find(x=>x.id===+m[1]);if(a&&a._p)goSeq(a._p)}
+addEventListener('hashchange',fromHash);
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+$('#share').onclick=async()=>{const a=curArt(),url=SITE+(a?'#a-'+a.id:''),title=a?a.title+' — أغورا':'مجلة أغورا';
+ if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);toast(a?'نُسخ رابط المقال ✓':'نُسخ رابط المجلة ✓')}catch(e){prompt0(url)}};
+function prompt0(url){toast('الرابط: '+url)}
+function renderList(){const q=$('#lq').value.trim();
+ $('#lres').innerHTML=GROUPS.map(g=>{const L=g.arts.filter(a=>!q||(a.title+a.body+a.by+(a.sub||'')).includes(q));
+  return L.length?`<div class="sh">${g.s.icon} ${g.s.name}</div>`+L.map(a=>`<a data-go="${a._p}"><b>${esc(a.title)}</b><small>${esc(a.by)} · صفحة ${ar(a._p)}</small></a>`).join(''):''}).join('')||'<p>لا توجد نتائج.</p>'}
+$('#toList').onclick=()=>{renderList();$('#listP').hidden=false;setTimeout(()=>$('#lq').focus(),50)};
+$('#listX').onclick=()=>$('#listP').hidden=true;
+$('#listP').addEventListener('click',e=>{if(e.target.id==='listP'||e.target.closest('[data-go]'))setTimeout(()=>$('#listP').hidden=true,0)});
+$('#lq').oninput=renderList;
+$('#lpWrite').onclick=()=>{$('#listP').hidden=true;goSeq(WRITE_P)};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#listP').hidden=true});
+/* حماية النص من النسخ */
+const editable=t=>t&&t.closest&&t.closest('input,textarea,select');
+['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!editable(e.target)){e.preventDefault();if(ev==='copy')toast('النص محفوظ الحقوق لكاتبه')}}));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[acpsu]$/i.test(e.key)&&!editable(e.target)){e.preventDefault()}});
+
+const H0=location.hash;mode=layout();makeSeq();build();if(H0){try{history.replaceState(null,'',H0)}catch(e){}fromHash()}
 if(document.fonts){Promise.all([document.fonts.load("700 20px 'El Messiri'"),document.fonts.load("20px 'Amiri'")]).then(()=>repag()).catch(()=>{})}
 </script>
 </body>
