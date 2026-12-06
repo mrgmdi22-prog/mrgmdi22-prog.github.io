@@ -4,377 +4,305 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>اختيارات أحمد | Ahmed Choices</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="أحمد بن سالم، مرشد سياحي وراصد للأفلاك من الباحة: جولات سياحية، وليالي رصد، ومجلة أغورا. Al-Baha tours, stargazing nights and the Agora magazine.">
 <meta property="og:title" content="اختيارات أحمد | الباحة بعين مرشدها">
-<meta property="og:description" content="مسارات الباحة، وليالي الرصد، وخيرات أهلها، وحكايات دروبها.">
+<meta property="og:description" content="جولات الباحة، وليالي الرصد، ومجلة أغورا.">
 <meta property="og:image" content="https://ahmedchoices.com/assets/art/hero-1600.jpg">
-<meta name="theme-color" content="#FBFCFA">
+<meta name="theme-color" content="#FBF8F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: a watercolour travel journal. Each chapter is a painted page whose edges
-   bleed into white paper, with its caption written beside it; the carved Sarawat
-   window pattern runs between chapters like a bookmark ribbon. One light theme by design. */
+/* هوية «دفتر السراة»: ورق دافئ، ولوحات مائية في إطارات على هيئة نوافذ السراة المقوّسة،
+   ونقش النافذة السروية شريطاً يفصل الفصول. لوحة ألوان واحدة مستمدة من اللوحات نفسها:
+   فيروز النافذة، وحجر السراة، وعرعر الجبل، وغسق السماء، وذهب الشمس. */
 :root{
   color-scheme:light;
-  --paper:#FBFCFA;
-  --card:#FFFFFF;
-  --ink:#28383D;
-  --ink-soft:#56686D;
-  --line:#E2E8E4;
-  --teal:#23827C;      /* the window's turquoise */
-  --teal-wash:#DDF1EE;
-  --sand:#A9733F;      /* rock and earth */
-  --sand-wash:#F7ECDD;
-  --sky:#3F729B;
-  --sky-wash:#E5F0F8;
-  --sage:#4F7F5C;
-  --sage-wash:#E6F0E4;
-  --blossom:#B45F79;
-  --blossom-wash:#FBEDF0;
-  --sun:#E5BC3F;
+  --paper:#FBF8F1; --paper2:#F4EEE1; --card:#FFFEFB;
+  --ink:#2A3438; --soft:#5E6A6C; --line:#E9E2D3;
+  --turq:#23827C; --turq-w:#E1F1EE;
+  --ochre:#B0703A; --ochre-w:#F7EBDB;
+  --juniper:#4F7F5C; --juniper-w:#E6F0E2;
+  --dusk:#5A609C; --dusk-w:#ECEBF6;
+  --gold:#E2B443; --gold-w:#FBF2D9;
   --wa:#1E9E55;
   --display:'El Messiri','IBM Plex Sans Arabic',Tahoma,sans-serif;
   --body:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;
   --hand:'Aref Ruqaa','El Messiri',serif;
+  --arch:999px 999px 26px 26px;
+  --shadow:0 1px 2px rgba(42,52,56,.04),0 14px 34px -20px rgba(42,52,56,.28);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:19px;scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{font-size:20px;scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
+@media (max-width:620px){html{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--body);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .35 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.35;text-wrap:balance}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.35;text-wrap:balance}
 body.l-ar .en{display:none!important}
 body.l-en .ar{display:none!important}
 body.l-en{--hand:'El Messiri',serif}
 
-/* ===== Header ===== */
+/* ===== نقش النافذة السروية ===== */
+.ribbon{height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='24' viewBox='0 0 56 24'%3E%3Crect width='56' height='24' fill='%23E1F1EE'/%3E%3Cpath d='M14 4L22 12L14 20L6 12Z' fill='none' stroke='%2323827C' stroke-width='2'/%3E%3Ccircle cx='14' cy='12' r='2.2' fill='%23E2B443'/%3E%3Cellipse cx='37' cy='7' rx='2.3' ry='4.8' transform='rotate(-40 37 7)' fill='%23E2B443'/%3E%3Cellipse cx='46' cy='7' rx='2.3' ry='4.8' transform='rotate(40 46 7)' fill='%23E2B443'/%3E%3Cellipse cx='37' cy='17' rx='2.3' ry='4.8' transform='rotate(40 37 17)' fill='%23E2B443'/%3E%3Cellipse cx='46' cy='17' rx='2.3' ry='4.8' transform='rotate(-40 46 17)' fill='%23E2B443'/%3E%3C/svg%3E") repeat-x center/auto 24px;border-block:1.5px solid #B9DED8}
+.orn{display:flex;align-items:center;gap:12px;color:var(--c,var(--turq))}
+.orn::before,.orn::after{content:"";height:1.5px;width:34px;background:currentColor;opacity:.45}
+.orn i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid currentColor;flex:none}
+.kicker{font-family:var(--hand);font-size:1.35rem;line-height:1.5;color:var(--c,var(--turq))}
+
+/* ===== الشريط العلوي ===== */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:31}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(251,252,250,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(251,248,241,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:70px}
-.brand{font-family:var(--display);font-weight:700;font-size:1.3rem;white-space:nowrap;display:flex;align-items:center;gap:10px}
-.brand i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F6DE8A 0 30%,transparent 31%),radial-gradient(circle at 50% 55%,var(--teal-wash) 0 64%,transparent 65%);box-shadow:inset 0 0 0 2px var(--teal);flex-shrink:0}
-.links{display:none;gap:2px;margin-inline-start:12px}
-.links a{font-weight:500;font-size:.95rem;color:var(--ink-soft);padding:8px 13px;border-radius:999px}
-.links a:hover{background:var(--teal-wash);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.3rem;white-space:nowrap}
+.mark{width:34px;height:34px;flex:none}
+.links{display:none;gap:2px;margin-inline-start:14px}
+.links a{font-weight:500;font-size:.95rem;color:var(--soft);padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:var(--turq-w);color:var(--ink)}
 .top-end{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
 .lang{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.9rem}
-.lang:hover{border-color:var(--teal)}
-.menubtn{flex:0 0 46px;width:46px;min-width:46px;height:46px;min-height:46px;box-sizing:border-box;padding:0 10px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;display:grid;place-content:center;gap:6px}
+.lang:hover{border-color:var(--turq)}
+.menubtn{width:46px;height:46px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;display:grid;place-content:center;gap:6px;flex:none}
 .menubtn span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink)}
-@media (min-width:1000px){.links{display:flex}.menubtn{display:none}}
-
-/* Mobile menu sheet */
-.scrim{position:fixed;inset:0;background:rgba(40,56,61,.3);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
-.sheet{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(86vw,340px);background:var(--paper);z-index:41;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 24px;overflow-y:auto;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;box-shadow:0 0 30px rgba(40,56,61,.15)}
+@media (min-width:1060px){.links{display:flex}.menubtn{display:none}}
+.scrim{position:fixed;inset:0;background:rgba(42,52,56,.3);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(86vw,350px);background:var(--paper);z-index:41;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 26px;overflow-y:auto;visibility:hidden;opacity:0;transform:translateX(16px);transition:opacity .25s,visibility .25s,transform .25s;box-shadow:0 0 40px rgba(42,52,56,.18)}
 .menu-open .scrim{opacity:1;pointer-events:auto}
-.menu-open .sheet{transform:none!important;visibility:visible;opacity:1}
-.sheet .close{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);font-size:1.5rem;line-height:1;margin-bottom:12px;background:var(--card)}
-.sheet nav{display:grid;gap:6px}
-.sheet nav a{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:1.08rem}
-.sheet nav a i{width:12px;height:12px;border-radius:50%;background:var(--c)}
-.sheet h4{font-family:var(--display);font-size:1rem;color:var(--ink-soft);margin:22px 4px 8px}
-.sheet .fr-mini{display:grid;gap:4px}
-.sheet .fr-mini a{padding:9px 14px;border-radius:12px;font-weight:500}
-.sheet .fr-mini a:hover{background:var(--teal-wash)}
+.menu-open .sheet{visibility:visible;opacity:1;transform:none}
+.sheet .close{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);font-size:1.5rem;line-height:1;margin-bottom:14px;background:var(--card)}
+.sheet nav{display:grid;gap:8px}
+.sheet nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:1.05rem}
+.sheet nav a i{width:34px;height:34px;border-radius:11px;background:var(--w);display:grid;place-items:center;flex:none}
+.sheet nav a i::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+.sheet h4{font-size:.95rem;color:var(--soft);margin:22px 4px 8px}
+.sheet .mini{display:grid;gap:2px}
+.sheet .mini a{padding:9px 14px;border-radius:12px;font-weight:500}
+.sheet .mini a:hover{background:var(--turq-w)}
 
-/* ===== Hero ===== */
-.hero{position:relative;background:linear-gradient(180deg,var(--sky-wash) 0%,var(--paper) 78%)}
-.hero .wrap > div{min-width:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-top:22px;padding-bottom:34px}
-.hero-paint{margin:0 calc(-1 * max(18px,env(safe-area-inset-left,0px)))}
-.hero-paint img{width:100%;height:auto;aspect-ratio:1600/893;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 78% 74% at 50% 50%,#000 58%,transparent 100%)}
-.hand{font-family:var(--hand);font-size:1.25rem;color:var(--sand);line-height:1.6}
-.hero h1{font-size:clamp(2.3rem,7.5vw,3.6rem);margin-top:4px}
-.hero .lead{font-size:1.15rem;color:var(--ink-soft);max-width:34ch;margin-top:10px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:1.05rem;padding:13px 24px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);transition:border-color .2s,transform .2s}
-.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
-.btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#FFFFFF;box-shadow:0 8px 20px rgba(30,158,85,.2)}
-.btn.wa:hover{border-color:var(--wa)}
-.btn.small{font-size:.95rem;padding:9px 18px}
-.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;color:var(--ink-soft);font-size:.98rem}
-.facts li{display:flex;align-items:center;gap:8px}
-.facts li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.facts b{color:var(--ink);font-weight:600}
-.quick{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin-top:22px;scrollbar-width:none}
-.quick::-webkit-scrollbar{display:none}
-.quick a{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.95rem}
-.quick a i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-@media (min-width:1000px){
-  .hero .wrap{grid-template-columns:1fr 1.3fr;align-items:center;gap:20px;padding-top:40px;padding-bottom:50px}
-  .hero-paint{margin:0;order:2}
-  .quick{display:none}
+/* ===== الغلاف ===== */
+.hero{position:relative;padding:34px 0 46px;background:radial-gradient(700px 360px at 85% 0%,var(--turq-w),transparent 70%),radial-gradient(600px 320px at 5% 30%,var(--gold-w),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:center}
+.hero .htext{min-width:0}
+.window{position:relative;padding:12px;border-radius:var(--arch);background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.window::after{content:"";position:absolute;inset:5px;border-radius:var(--arch);border:2px solid var(--c,var(--turq));opacity:.55;pointer-events:none}
+.window img{width:100%;height:auto;aspect-ratio:4/4.2;object-fit:cover;border-radius:var(--arch)}
+.window.wide img{aspect-ratio:16/11}
+.hero .window{max-width:520px;justify-self:center;width:100%}
+.hero .sun{position:absolute;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 46%,rgba(226,180,67,.25) 47% 68%,transparent 69%);top:-18px;inset-inline-end:-14px;z-index:2}
+.stars{position:absolute;inset:auto auto -12px -10px;width:110px;height:60px;z-index:2;opacity:.9}
+.hero h1{font-size:clamp(2.5rem,7.8vw,4rem);line-height:1.2;margin:6px 0 10px}
+.hero h1 em{font-style:normal;color:var(--turq);position:relative}
+.hero .lead{font-size:1.15rem;color:var(--soft);max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:1.05rem;padding:13px 26px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;box-shadow:0 12px 24px -12px rgba(30,158,85,.7)}
+.btn.tone{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 12px 24px -14px var(--c)}
+.btn.small{font-size:.95rem;padding:9px 18px;border-radius:13px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.9rem}
+.badge i{width:24px;height:24px;border-radius:50%;background:var(--w);display:grid;place-items:center}
+.badge i svg{width:14px;height:14px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:960px){
+  .hero{padding:56px 0 70px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:60px}
+  .hero .window{order:2}
 }
 
-/* Carved-window ribbon */
-.ribbon{height:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2252%22%20height%3D%2222%22%20viewBox%3D%220%200%2052%2022%22%3E%3Crect%20width%3D%2252%22%20height%3D%2222%22%20fill%3D%22%23DDF1EE%22/%3E%3Cpath%20d%3D%22M13%203.5%20L20.5%2011%20L13%2018.5%20L5.5%2011Z%22%20fill%3D%22none%22%20stroke%3D%22%233FA59C%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2211%22%20r%3D%222%22%20fill%3D%22%23E5BC3F%22/%3E%3Cellipse%20cx%3D%2235%22%20cy%3D%226.5%22%20rx%3D%222.2%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-40%2035%206.5%29%22%20fill%3D%22%23E5BC3F%22/%3E%3Cellipse%20cx%3D%2243%22%20cy%3D%226.5%22%20rx%3D%222.2%22%20ry%3D%224.6%22%20transform%3D%22rotate%2840%2043%206.5%29%22%20fill%3D%22%23E5BC3F%22/%3E%3Cellipse%20cx%3D%2235%22%20cy%3D%2215.5%22%20rx%3D%222.2%22%20ry%3D%224.6%22%20transform%3D%22rotate%2840%2035%2015.5%29%22%20fill%3D%22%23E5BC3F%22/%3E%3Cellipse%20cx%3D%2243%22%20cy%3D%2215.5%22%20rx%3D%222.2%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-40%2043%2015.5%29%22%20fill%3D%22%23E5BC3F%22/%3E%3C/svg%3E") repeat-x center/auto 22px;border-block:1px solid #BFE3DD}
+/* ===== الأبواب الأربعة ===== */
+.doors{padding:56px 0 20px}
+.shead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:30px}
+.shead h2{font-size:clamp(1.9rem,5.2vw,2.7rem)}
+.shead p{color:var(--soft);max-width:48ch}
+.dgrid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.dgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+.door{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform .25s}
+.door:hover{transform:translateY(-4px)}
+.door .window{padding:8px;width:100%}
+.door .window::after{inset:3px}
+.door .window img{aspect-ratio:3/3.6;height:auto}
+.door h3{font-size:1.3rem;margin-top:10px}
+.door p{color:var(--soft);font-size:.92rem;line-height:1.6}
+@media (max-width:620px){.door h3{font-size:1.12rem}.door p{font-size:.85rem}}
 
-/* ===== Chapters ===== */
-.chapter{position:relative;padding:56px 0 30px}
-.chapter + .chapter{border-top:1px solid var(--line)}
-.ch-head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:center;margin-bottom:26px}
-.paint{margin:0 calc(-1 * max(18px,env(safe-area-inset-left,0px)))}
-.paint img{width:100%;height:auto;aspect-ratio:1600/893;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 76% 72% at 50% 50%,#000 56%,transparent 100%);mask-image:radial-gradient(ellipse 76% 72% at 50% 50%,#000 56%,transparent 100%)}
-.ch-text{min-width:0}
-.kicker{font-family:var(--hand);font-size:1.3rem;color:var(--c)}
-.ch-text h2{font-size:clamp(1.9rem,5.5vw,2.6rem);margin-top:2px}
-.ch-text > p{color:var(--ink-soft);font-size:1.08rem;max-width:42ch;margin-top:8px}
-.ch-text .ctas{margin-top:18px}
-@media (min-width:900px){
-  .ch-head{grid-template-columns:1.15fr 1fr;gap:34px}
-  .paint{margin:0}
-  .chapter.flip .ch-head{grid-template-columns:1fr 1.15fr}
-  .chapter.flip .paint{order:2}
+/* ===== الفصول ===== */
+.chapter{position:relative;padding:76px 0 40px}
+.chapter.tint{background:linear-gradient(180deg,transparent,var(--w) 22%,var(--w) 78%,transparent)}
+.chead{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;margin-bottom:34px}
+.chead .tx{min-width:0}
+.chead h2{font-size:clamp(2rem,5.6vw,2.9rem);margin:2px 0 8px}
+.chead .tx > p{color:var(--soft);font-size:1.08rem;max-width:44ch}
+.feather{position:relative}
+.feather img{width:100%;height:auto;aspect-ratio:1600/893;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 76% 72% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 76% 72% at 50% 50%,#000 58%,transparent 100%)}
+@media (min-width:920px){
+  .chead{grid-template-columns:1fr 1.15fr;gap:46px}
+  .chapter.flip .chead{grid-template-columns:1.15fr 1fr}
+  .chapter.flip .chead .feather,.chapter.flip .chead .window{order:-1}
 }
-.sub{font-family:var(--display);font-size:1.5rem;margin:34px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-/* Shared card */
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.grid.routes{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-@media (max-width:620px){.grid.routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.route{padding:10px}.route h3{font-size:1.02rem}.route .btn.small{flex:1 1 100%;padding:8px 10px;font-size:.88rem}.grid.routes>.route:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}
+@media (min-width:900px){.grid.exps{grid-template-columns:repeat(3,1fr)}}
 
-/* Routes */
-.route{padding:14px;display:flex;flex-direction:column;gap:10px}
-.route .thumb{display:block}
-.route img{width:100%;height:auto;aspect-ratio:800/352;object-fit:cover;object-position:center bottom;border-radius:14px;background:var(--sand-wash)}
-.route h3{font-size:1.2rem;padding:0 4px}
-.route .rdesc{color:var(--ink-soft);font-size:.98rem;line-height:1.75;padding:0 4px}
-.route .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding:0 2px 2px}
-
-/* Wash band (booking) */
-.band{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding:22px 26px;border-radius:24px;background:var(--wash)}
+/* تجارب */
+.exp{padding:20px;display:flex;gap:16px;align-items:flex-start;transition:transform .2s,border-color .2s}
+.exp:hover{transform:translateY(-3px);border-color:var(--c)}
+.exp .ic{width:54px;height:54px;border-radius:18px;background:var(--w);display:grid;place-items:center;flex:none}
+.exp .ic svg{width:28px;height:28px;stroke:var(--c);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.exp h3{font-size:1.2rem}
+.exp p{color:var(--soft);font-size:.95rem;line-height:1.65}
+.band{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;border-radius:26px;background:var(--card);border:1.5px dashed var(--c)}
 .band h3{font-size:1.35rem}
-.band p{color:var(--ink-soft);margin-top:2px;max-width:48ch}
+.band p{color:var(--soft)}
 
-/* Places */
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab{padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:.92rem}
-.tab[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#FFFFFF}
-.place{padding:18px 20px;display:flex;flex-direction:column;gap:4px}
-.place[hidden]{display:none}
-.place .where{font-size:.9rem;color:var(--sand);font-weight:600}
-.place h3{font-size:1.18rem}
-.place p{color:var(--ink-soft);font-size:.98rem}
-.place a{margin-top:auto;padding-top:8px;font-weight:600;color:var(--teal)}
-.place a:hover{text-decoration:underline}
-.note{font-size:.9rem;color:var(--ink-soft);margin-top:12px}
-
-/* Sky */
-.skygrid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
-@media (min-width:800px){.skygrid{grid-template-columns:.9fr 1.3fr}}
-.moon{padding:0 0 22px;text-align:center;background:var(--card);overflow:hidden}
-.moon::before{content:"";display:block;height:150px;background:var(--moon-art) center/cover;margin-bottom:-58px}
-.moon .emo{position:relative;width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 6px 18px rgba(63,114,155,.18)}
-.moon h3,.moon .pct,.moon .tip{margin-inline:22px}
-.moon .emo{font-size:3.6rem;line-height:1}
-.moon h3{font-size:1.5rem;margin-top:4px}
-.moon .pct{color:var(--sky);font-weight:600}
-.moon .tip{background:var(--sky-wash);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:.98rem;color:var(--ink-soft);border:1px solid var(--line)}
-.events{padding:20px 24px}
-.events h3{font-size:1.25rem;margin-bottom:4px}
-.ev{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
-.ev:first-child{border-top:none}
-.ev .d{background:var(--sky-wash);color:var(--sky);border-radius:14px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3;height:max-content;font-variant-numeric:tabular-nums}
-.ev .d small{display:block;font-weight:500;font-size:.78rem}
-.ev.star .d{background:#FBF1D2;color:#93700F}
+/* السماء */
+.skygrid{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:860px){.skygrid{grid-template-columns:.85fr 1.15fr}}
+.moon{overflow:hidden;text-align:center;padding-bottom:22px}
+.moon .art{height:150px;background:url(assets/art/moon-800.jpg) center/cover}
+.moon .emo{width:100px;height:100px;margin:-50px auto 0;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:3.6rem;line-height:1;box-shadow:0 10px 24px -10px rgba(90,96,156,.45);position:relative}
+.moon h3{font-size:1.5rem;margin-top:6px}
+.moon .pct{color:var(--dusk);font-weight:600}
+.moon .tip{margin:14px 22px 0;background:var(--dusk-w);border-radius:16px;padding:12px 16px;color:var(--soft);font-size:.97rem}
+.events{padding:22px 24px}
+.events h3{font-size:1.3rem;margin-bottom:6px}
+.ev{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:14px 0;border-top:1px dashed var(--line)}
+.ev:first-child{border-top:0}
+.ev .d{position:relative;background:var(--dusk-w);color:var(--dusk);border-radius:14px;text-align:center;padding:8px 4px;font-weight:700;line-height:1.3;height:max-content;font-variant-numeric:tabular-nums;font-family:var(--display);font-size:1.3rem}
+.ev .d small{display:block;font-family:var(--body);font-weight:500;font-size:.75rem}
+.ev.star .d{background:var(--gold-w);color:#8F6B12}
 .ev b{display:block;font-size:1.05rem}
-.ev p{color:var(--ink-soft);font-size:.95rem}
-.news{padding:18px 20px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s}
-.news:hover{border-color:var(--c)}
-.news .tag{font-size:.85rem;font-weight:600;color:var(--c)}
-.news h3{font-size:1.1rem;line-height:1.5}
-.news p{color:var(--ink-soft);font-size:.95rem}
-.news .src{margin-top:auto;padding-top:6px;font-size:.85rem;color:var(--ink-soft)}
+.ev p{color:var(--soft);font-size:.95rem}
 
-/* Store */
-.scat{padding:20px 22px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,transform .2s}
-.scat:hover{border-color:var(--blossom);transform:translateY(-2px)}
-.scat h3{font-size:1.25rem}
-.scat p{color:var(--ink-soft)}
-.scat .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blossom)}
+/* المعرض */
+.gallery{padding:80px 0 50px}
+.post{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pc{margin:0;background:var(--card);padding:10px 10px 12px;border-radius:6px;box-shadow:0 2px 4px rgba(42,52,56,.06),0 18px 30px -22px rgba(42,52,56,.5);transform:rotate(var(--r,0deg));transition:transform .3s}
+.pc:hover{transform:rotate(0) scale(1.03);z-index:2}
+.pc img{width:100%;height:auto;aspect-ratio:800/520;object-fit:cover;border-radius:3px}
+.pc figcaption{font-family:var(--hand);font-size:1.15rem;color:var(--soft);padding:8px 6px 0;line-height:1.5}
+.post .pc:nth-child(3n+1){--r:-1.6deg}.post .pc:nth-child(3n+2){--r:1.2deg}.post .pc:nth-child(3n){--r:-.6deg}
+@media (max-width:620px){.post{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 6px 18px;grid-template-columns:none}.pc{scroll-snap-align:center}}
 
-/* Stories */
-.story{padding:20px 22px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
-.story:hover{border-color:var(--sand);transform:translateY(-2px)}
-.story .stag{font-family:var(--hand);font-size:1.1rem;color:var(--sand)}
-.story h3{font-size:1.3rem}
-.story p{color:var(--ink-soft)}
-.story .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--sand)}
+/* أغورا */
+.agora-banner{position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr}
+@media (min-width:900px){.agora-banner{grid-template-columns:1fr 1fr}}
+.agora-banner img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.agora-banner .tx{padding:36px 34px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:linear-gradient(160deg,var(--juniper-w),var(--card) 70%)}
+.agora-banner h2{font-size:clamp(2.2rem,6vw,3.2rem);letter-spacing:.5px}
+.agora-banner p{color:var(--soft);max-width:40ch}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.topics > span{font-size:.88rem;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #CFE0C9;color:var(--juniper)}
+.laurel{width:64px;height:40px}
 
-/* Gallery */
-.gallery{padding:50px 0 40px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--paper),var(--sky-wash) 60%,var(--paper))}
-.gallery h2{font-size:clamp(1.8rem,5vw,2.4rem);margin-top:2px}
-.gstrip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,78%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 14px;scrollbar-width:thin}
-.gitem{margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 10px 12px}
-.gitem img{width:100%;height:auto;aspect-ratio:800/447;object-fit:cover;border-radius:14px}
-.gitem figcaption{font-family:var(--hand);font-size:1.15rem;color:var(--ink-soft);padding:8px 6px 0}
-@media (min-width:900px){.gstrip{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible}.gitem:nth-child(-n+2){grid-column:span 3}.gitem:nth-child(n+3){grid-column:span 2}}
-/* Writing */
-.svc{padding:20px 22px}
-.projbox{padding:26px}
-.projbox .svc{box-shadow:none}
-.svc h3{font-size:1.25rem}
-.svc p{color:var(--ink-soft);margin-top:4px}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
-.steps li{display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:600}
-.steps b{width:38px;height:38px;border-radius:50%;background:var(--teal-wash);color:var(--teal);display:grid;place-items:center;flex-shrink:0;font-family:var(--display)}
+/* الخدمات */
+.svcs{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:900px){.svcs{grid-template-columns:1fr 1fr}}
+.svc{overflow:hidden;display:flex;flex-direction:column}
+.svc .pic{height:170px;overflow:hidden;position:relative}
+.svc .pic img{width:100%;height:100%;object-fit:cover}
+.svc .pic::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,var(--card))}
+.svc .body{padding:4px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc .who{font-family:var(--hand);font-size:1.25rem;color:var(--c)}
+.svc h3{font-size:1.5rem}
+.svc .body > p{color:var(--soft)}
+.svc ul{list-style:none;display:grid;gap:8px;margin:2px 0 8px}
+.svc li{display:flex;gap:10px;align-items:flex-start}
+.svc li::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--c);margin-top:.7em;flex:none}
+.svc .btn{margin-top:auto;align-self:flex-start}
 
-/* About & contact */
-.contact{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
-@media (min-width:860px){.contact{grid-template-columns:1fr 1fr}}
-.about{padding:26px}
-.about h3{font-size:1.5rem}
-.about p{color:var(--ink-soft);margin-top:8px}
+/* مواقعي */
+.sgroups{display:grid;gap:26px}
+.sgroup h3{display:flex;align-items:center;gap:10px;font-size:1.15rem;color:var(--soft);margin-bottom:12px}
+.sgroup h3::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--c)}
+.site{padding:18px 20px;display:flex;gap:14px;align-items:center;transition:transform .2s,border-color .2s}
+.site:hover{transform:translateY(-3px);border-color:var(--c)}
+.site .gl{width:52px;height:52px;border-radius:16px;background:var(--w);display:grid;place-items:center;flex:none}
+.site .gl svg{width:26px;height:26px;stroke:var(--c);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.site b{display:block;font-size:1.12rem}
+.site small{display:block;color:var(--soft);font-size:.9rem;line-height:1.5}
+.site > span:last-child{min-width:0}
+.site .dom{overflow-wrap:anywhere;display:block;direction:ltr;text-align:right;color:var(--c);font-weight:600;font-size:.8rem;margin-top:2px}
+body.l-en .site .dom{text-align:left}
+
+/* عني وتواصل */
+.contact{display:grid;gap:18px;grid-template-columns:1fr;align-items:start}
+@media (min-width:880px){.contact{grid-template-columns:1fr 1fr}}
+.about{padding:28px;position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,var(--turq),var(--gold),var(--ochre),var(--juniper),var(--dusk))}
+.about h3{font-size:1.6rem;margin-top:6px}
+.about p{color:var(--soft);margin-top:8px}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.roles span{font-size:.9rem;font-weight:600;padding:5px 14px;border-radius:999px;background:var(--sage-wash);color:var(--sage)}
-form.card{padding:26px;display:grid;gap:14px}
-form h3{font-size:1.35rem}
+.roles > span{font-size:.9rem;font-weight:600;padding:5px 14px;border-radius:999px;background:var(--w);color:var(--c)}
+form.card{padding:28px;display:grid;gap:14px}
+form h3{font-size:1.4rem}
 label{font-weight:600;font-size:.95rem;margin-bottom:-8px}
 input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper);font-size:1rem}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#FFFFFF}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--turq);background:#fff}
 textarea{min-height:120px;resize:vertical}
-.fnote{font-size:.88rem;color:var(--ink-soft)}
+.fnote{font-size:.88rem;color:var(--soft)}
 
-.ch-head.mini{margin-top:46px;margin-bottom:0}
-.ch-head.mini h2{font-size:clamp(1.7rem,4.5vw,2.2rem)}
-@media (min-width:900px){.ch-head.mini{grid-template-columns:1fr 1fr}.ch-head.mini .paint{order:2}}
-.closing{max-width:860px;margin:10px auto 0;padding-inline:18px}
+/* الختام والتذييل */
+.closing{max-width:900px;margin:30px auto 0;padding-inline:20px}
 .closing img{width:100%;height:auto;aspect-ratio:1600/893;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 80% 72% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 72% at 50% 50%,#000 55%,transparent 100%)}
-/* Friendly sites + footer */
-.friends{padding:44px 0 10px}
-.friends h2{font-size:1.5rem}
-.friends > .wrap > p{color:var(--ink-soft);margin-top:2px}
-.fr{padding:14px 18px;display:flex;flex-direction:column;transition:border-color .2s}
-.fr:hover{border-color:var(--teal)}
-.fr b{font-size:1.08rem}
-.fr small{color:var(--ink-soft);font-size:.92rem}
-footer{margin-top:34px}
-footer b{color:var(--ink);font-family:var(--display)}
-
-@media (max-width:620px){
-  html{font-size:18px}
-  .band{padding:20px}
-  .ctas .btn{flex:1 1 auto}
-  .ev{grid-template-columns:74px 1fr}
-}
-
-/* ===== v2: hub structure ===== */
-.links a.on{background:var(--teal-wash);color:var(--ink)}
-.worlds{padding:34px 0 8px}
-.worlds .wh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.worlds .wh h2{font-size:clamp(1.5rem,4.5vw,2rem)}
-.worlds .wh p{color:var(--ink-soft)}
-.wgrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (min-width:900px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-.tile{position:relative;padding:20px 20px 18px;border-radius:22px;background:var(--wash);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .2s,border-color .2s}
-.tile:hover{transform:translateY(-2px);border-color:var(--c)}
-.tile .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
-.tile h3{font-size:1.3rem}
-.tile p{color:var(--ink-soft);font-size:.95rem;line-height:1.65}
-.tile .go{margin-top:auto;font-weight:600;color:var(--c);font-size:.95rem}
-@media (max-width:620px){.tile{padding:16px;min-height:140px}.tile h3{font-size:1.12rem}.tile p{font-size:.88rem}}
-
-.story.feature{background:var(--sage-wash);border-color:#CFE0CC}
-.story.feature h3{font-size:1.7rem}
-@media (min-width:900px){.story.feature{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:26px 30px}.story.feature .fx{flex:1}.story.feature .go{margin:0;padding:0}}
-.sub-label{font-family:var(--hand);font-size:1.3rem;color:var(--sand);margin:30px 0 12px}
-
-.dual{display:grid;gap:16px;grid-template-columns:1fr}
-@media (min-width:900px){.dual{grid-template-columns:1fr 1fr}}
-.svc2{padding:26px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--c)}
-.svc2 .who{font-family:var(--hand);font-size:1.2rem;color:var(--c)}
-.svc2 h3{font-size:1.45rem}
-.svc2 > p{color:var(--ink-soft)}
-.svc2 ul{list-style:none;display:grid;gap:8px;margin:4px 0 6px}
-.svc2 li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
-.svc2 li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:.65em;flex-shrink:0}
-.svc2 .btn{margin-top:auto;align-self:flex-start}
-
-.sites{padding:56px 0 20px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--paper),var(--teal-wash) 120%)}
-.sites h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-top:2px}
-.sites .lead2{color:var(--ink-soft);max-width:52ch;margin-top:6px}
-.sgroup{margin-top:26px}
-.sgroup h3{font-family:var(--display);font-size:1.15rem;color:var(--ink-soft);display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sgroup h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
-.site{padding:16px 20px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,transform .2s}
-.site:hover{border-color:var(--c);transform:translateY(-2px)}
-.site b{font-size:1.18rem}
-.site small{color:var(--ink-soft);font-size:.95rem}
-.site .dom{direction:ltr;text-align:start;font-size:.85rem;color:var(--c);font-weight:600;margin-top:6px}
-body.l-en .site .dom{text-align:start}
-
-.wafab{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;width:52px;height:52px;opacity:.95;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(30,158,85,.35)}
-.wafab svg{width:28px;height:28px;fill:#fff}
-body{padding-bottom:0}
-footer .copy{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-
-footer{background:var(--sand-wash);border-top:1px solid var(--line)}
-footer .fcols{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:30px}
-@media (min-width:900px){footer .fcols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
-footer h4{font-family:var(--display);font-size:1.05rem;margin-bottom:8px}
-footer .fcols a{display:block;padding:4px 0;color:var(--ink-soft);font-weight:500}
-footer .fcols a:hover{color:var(--teal)}
+footer{background:var(--paper2)}
+footer .fcols{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:34px}
+@media (min-width:900px){footer .fcols{grid-template-columns:1.5fr 1fr 1fr 1fr}}
 footer .fb{grid-column:1/-1}
 @media (min-width:900px){footer .fb{grid-column:auto}}
-footer .fb p{color:var(--ink-soft);font-size:.95rem;margin-top:6px;max-width:34ch}
-footer .copy{border-top:1px solid #E6D8C3;margin-top:24px;padding:16px 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer .fb .brand{font-size:1.25rem}
+footer .fb p{color:var(--soft);font-size:.95rem;margin-top:8px;max-width:34ch}
+footer h4{font-size:1.05rem;margin-bottom:8px}
+footer .fcols > div > a:not(.btn){display:block;padding:4px 0;color:var(--soft);font-weight:500}
+footer .fcols > div > a:not(.btn):hover{color:var(--turq)}
+footer .copy{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 calc(78px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wafab{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;width:54px;height:54px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(30,158,85,.6)}
+.wafab svg{width:28px;height:28px;fill:#fff}
 
-/* ===== v3: simple, one accent ===== */
-:root{
-  --paper:#FDFCF9; --ink:#24343A; --ink-soft:#52656B; --line:#E7E9E4;
-  --teal:#1F7A74; --teal-wash:#EAF4F2;
-  --sand:#1F7A74; --sand-wash:#EAF4F2;
-  --sky:#1F7A74; --sky-wash:#EAF4F2;
-  --sage:#1F7A74; --sage-wash:#EAF4F2;
-  --blossom:#1F7A74; --blossom-wash:#EAF4F2;
-}
-html{font-size:20px}
-@media (max-width:620px){html{font-size:19px}}
-body{background:var(--paper)}
-.ribbon{display:none}
-.top{background:rgba(253,252,249,.96)}
-.hero{background:none}
-.hand,.kicker,.sub-label,.story .stag{font-family:var(--body);font-weight:600;font-size:1rem;color:var(--teal);letter-spacing:0}
-.paint img,.hero-paint img,.closing img{-webkit-mask-image:none;mask-image:none;border-radius:24px}
-.paint,.hero-paint{margin-inline:0}
-.chapter{padding:48px 0 20px;border-top:1px solid var(--line)}
-.chapter + .chapter{border-top:1px solid var(--line)}
-.card{border-radius:18px;box-shadow:none}
-.band,.tile,.story.feature{background:var(--card)}
-.gallery,.sites{background:none}
-footer{background:var(--teal-wash)}
-.btn{border-radius:14px}
-.btn.wa{box-shadow:none}
-.ev.star .d{background:var(--teal-wash);color:var(--teal)}
-.moon::before{display:none}
-.moon{padding-top:22px}
-.svc2{border-top:none}
-.facts,.steps{display:none}
-.tile .dot,.sgroup h3::before,.sheet nav a i,.quick a i{background:var(--teal)}
-.gstrip{padding-top:12px}
-.route .btn.wa{background:var(--teal-wash);color:var(--teal);border-color:transparent}
+/* ظهور لطيف عند التمرير */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body class="l-ar">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40"><path d="M6 38V18a14 14 0 0 1 28 0v20z" fill="#E1F1EE" stroke="#23827C" stroke-width="2.4"/><circle cx="20" cy="17" r="5.5" fill="#E2B443"/><path d="M6 31c5-4 9-4 14-1s9 3 14-1v9H6z" fill="#23827C" opacity=".85"/></symbol>
+    <symbol id="i-cave" viewBox="0 0 24 24"><path d="M3 20c0-8 4-14 9-14s9 6 9 14"/><path d="M9 20c0-4 1.3-7 3-7s3 3 3 7"/></symbol>
+    <symbol id="i-spring" viewBox="0 0 24 24"><path d="M8 4c-1 2 1 3 0 5M12 3c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5"/><path d="M3 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></symbol>
+    <symbol id="i-village" viewBox="0 0 24 24"><path d="M3 21V11l5-3 5 3v10M13 21V7l4-3 4 3v14M3 21h18"/><path d="M7 14h2M16 10h2M16 14h2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+    <symbol id="i-incense" viewBox="0 0 24 24"><path d="M8 21h8l-1-6H9z"/><path d="M12 15V9M10 6c0-1.5 2-1.5 2-3M14 7c0-1.5-2-1.5-2-3"/></symbol>
+    <symbol id="i-stones" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V12M10 20V6M16 20v-9M22 20H2"/></symbol>
+    <symbol id="i-path" viewBox="0 0 24 24"><path d="M3 20l5-9 4 5 3-4 6 8z"/><circle cx="17" cy="6" r="2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 16h16l-3 4H7z"/><path d="M12 3v13M12 4c4 2 5 6 5 10h-5M12 6c-3 2-4 5-4 8h4"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  </defs>
+</svg>
 
 <header class="top">
   <div class="wrap">
     <button class="menubtn" id="menubtn" aria-label="القائمة / Menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span><span></span></button>
-    <a class="brand" href="#top"><i aria-hidden="true"></i><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></a>
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></a>
     <nav class="links" aria-label="الأقسام">
       <a href="#routes"><span class="ar">السياحة</span><span class="en">Travel</span></a>
       <a href="#sky"><span class="ar">النجوم</span><span class="en">Stars</span></a>
       <a href="#agora"><span class="ar">أغورا</span><span class="en">Agora</span></a>
+      <a href="#services"><span class="ar">خدمات</span><span class="en">Services</span></a>
+      <a href="#sites"><span class="ar">مواقعي</span><span class="en">My sites</span></a>
       <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
     </nav>
     <div class="top-end">
@@ -387,237 +315,257 @@ footer{background:var(--teal-wash)}
 <aside class="sheet" id="sheet" aria-label="القائمة">
   <button class="close" id="closebtn" aria-label="إغلاق / Close">×</button>
   <nav>
-    <a href="#routes" style="--c:var(--sand)"><i></i><span class="ar">السياحة وجولات الباحة</span><span class="en">Travel &amp; tours</span></a>
-    <a href="#sky" style="--c:var(--sky)"><i></i><span class="ar">النجوم وسماء الليلة</span><span class="en">Stars &amp; tonight's sky</span></a>
-    <a href="#agora" style="--c:var(--sage)"><i></i><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></a>
-    <a href="#services" style="--c:var(--teal)"><i></i><span class="ar">خدمات: التحرير والتقنية في التعليم</span><span class="en">Services: writing &amp; ed-tech</span></a>
-    <a href="#sites" style="--c:var(--sky)"><i></i><span class="ar">مواقعي</span><span class="en">My sites</span></a>
-    <a href="#contact" style="--c:var(--sage)"><i></i><span class="ar">عنّي وتواصل معي</span><span class="en">About &amp; contact</span></a>
+    <a href="#routes" style="--c:var(--ochre);--w:var(--ochre-w)"><i></i><span class="ar">السياحة وجولات الباحة</span><span class="en">Travel &amp; tours</span></a>
+    <a href="#sky" style="--c:var(--dusk);--w:var(--dusk-w)"><i></i><span class="ar">النجوم وسماء الليلة</span><span class="en">Stars &amp; tonight's sky</span></a>
+    <a href="#agora" style="--c:var(--juniper);--w:var(--juniper-w)"><i></i><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></a>
+    <a href="#services" style="--c:var(--turq);--w:var(--turq-w)"><i></i><span class="ar">خدمات الكتابة والتعليم</span><span class="en">Writing &amp; teaching services</span></a>
+    <a href="#sites" style="--c:var(--gold);--w:var(--gold-w)"><i></i><span class="ar">مواقعي</span><span class="en">My sites</span></a>
+    <a href="#contact" style="--c:var(--juniper);--w:var(--juniper-w)"><i></i><span class="ar">عنّي وتواصل معي</span><span class="en">About &amp; contact</span></a>
   </nav>
   <h4><span class="ar">اختصارات</span><span class="en">Shortcuts</span></h4>
-  <div class="fr-mini">
+  <div class="mini">
     <a href="tours.html"><span class="ar">تجارب سياحية بصحبة مرشد</span><span class="en">Guided experiences</span></a>
     <a href="agora/"><span class="ar">افتح مجلة أغورا</span><span class="en">Open Agora</span></a>
+    <a href="vark.html"><span class="ar">اختبار فارك</span><span class="en">VARK test</span></a>
   </div>
   <h4><span class="ar">مواقع تعليمية</span><span class="en">Learning sites</span></h4>
-  <div class="fr-mini">
+  <div class="mini">
     <a href="https://step.ahmedchoices.com/"><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></a>
     <a href="https://rihla.ahmedchoices.com/"><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></a>
     <a href="https://arabic.ahmedchoices.com/"><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></a>
-    <a href="vark.html"><span class="ar">اختبار فارك</span><span class="en">VARK test</span></a>
   </div>
 </aside>
 
 <main id="top">
 
-<!-- ===== Hero ===== -->
+<!-- ===== الغلاف ===== -->
 <section class="hero">
   <div class="wrap">
-    <figure class="hero-paint">
-      <img src="assets/art/hero-1600.jpg" srcset="assets/art/hero-800.jpg 800w, assets/art/hero-1600.jpg 1600w" sizes="(min-width:1000px) 58vw, 100vw" width="1600" height="893" alt="لوحة مائية: منظر من تحت صخرة معلّقة على وادٍ أخضر وقمم صخرية في الباحة" fetchpriority="high">
+    <figure class="window" style="--c:var(--turq)">
+      <span class="sun" aria-hidden="true"></span>
+      <img src="assets/art/hero-1600.jpg" srcset="assets/art/hero-800.jpg 800w, assets/art/hero-1600.jpg 1600w" sizes="(min-width:960px) 44vw, 100vw" width="1600" height="893" alt="لوحة مائية: منظر من تحت صخرة معلّقة على وادٍ أخضر وقمم صخرية في الباحة" fetchpriority="high">
+      <svg class="stars" viewBox="0 0 110 60" aria-hidden="true"><path d="M20 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L11 37l6-1z" fill="#E2B443"/><circle cx="58" cy="20" r="3" fill="#E2B443"/><circle cx="80" cy="42" r="2.2" fill="#23827C"/><circle cx="96" cy="16" r="1.8" fill="#E2B443"/></svg>
     </figure>
-    <div>
-      <p class="hand"><span class="ar">مرشد سياحي وراصد للأفلاك من الباحة</span><span class="en">A tour guide and sky observer from Al-Baha</span></p>
-      <h1><span class="ar">الباحة بعين مرشدها</span><span class="en">Al-Baha through a guide's eyes</span></h1>
+    <div class="htext">
+      <p class="kicker"><span class="ar">مرشد سياحي وراصد للأفلاك من الباحة</span><span class="en">A tour guide and sky observer from Al-Baha</span></p>
+      <h1><span class="ar">الباحة <em>بعين</em> مرشدها</span><span class="en">Al-Baha through a <em>guide's</em> eyes</span></h1>
       <p class="lead"><span class="ar">جولات في جبالها وقراها، وليالٍ تحت سمائها، ومجلة لأقلام القرّاء.</span><span class="en">Tours through its mountains and villages, nights under its sky, and a magazine of readers' pieces.</span></p>
       <div class="ctas">
         <a class="btn wa order" data-p="جولة سياحية بصحبة مرشد | Guided tour" href="#"><span class="ar">احجز جولة</span><span class="en">Book a tour</span></a>
-        <a class="btn" href="tours.html"><span class="ar">التجارب</span><span class="en">Experiences</span></a>
+        <a class="btn" href="tours.html"><span class="ar">تصفّح التجارب</span><span class="en">See the experiences</span></a>
       </div>
-      <nav class="quick" aria-label="الأقسام">
-        <a href="#routes"><span class="ar">السياحة</span><span class="en">Travel</span></a>
-        <a href="#sky"><span class="ar">النجوم</span><span class="en">Stars</span></a>
-        <a href="#agora"><span class="ar">أغورا</span><span class="en">Agora</span></a>
-        <a href="#services"><span class="ar">خدمات</span><span class="en">Services</span></a>
-      </nav>
+      <div class="badges">
+        <span class="badge" style="--c:var(--turq);--w:var(--turq-w)"><i><svg><use href="#i-badge"/></svg></i><span class="ar">مرشد مرخّص من وزارة السياحة</span><span class="en">Licensed by the Ministry of Tourism</span></span>
+        <span class="badge" style="--c:var(--dusk);--w:var(--dusk-w)"><i><svg><use href="#i-moon"/></svg></i><span class="ar">ليالي رصد في مواقع مظلمة</span><span class="en">Dark-sky stargazing</span></span>
+      </div>
     </div>
   </div>
 </section>
 <div class="ribbon" aria-hidden="true"></div>
 
-<!-- ===== Travel ===== -->
-<section class="chapter" id="routes" style="--c:var(--sand);--wash:var(--sand-wash)">
+<!-- ===== الأبواب ===== -->
+<section class="doors">
   <div class="wrap">
-    <div class="ch-head">
-      <figure class="paint"><img src="assets/art/tunnel-1600.jpg" srcset="assets/art/tunnel-800.jpg 800w, assets/art/tunnel-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: طريق جبلي يدخل نفقاً تحت جبال السراة والضباب"></figure>
-      <div class="ch-text">
-        <span class="kicker"><span class="ar">السياحة</span><span class="en">Travel</span></span>
-        <h2><span class="ar">جولات الباحة</span><span class="en">Al-Baha tours</span></h2>
-        <p><span class="ar">جولات بصحبة مرشد في جبال الباحة وقراها وكهوفها، تحجزها معي مباشرة عبر واتساب.</span><span class="en">Guided tours through the mountains, villages and caves of Al-Baha, book them directly with me on WhatsApp.</span></p>
-        <div class="ctas">
-          <a class="btn wa order" data-p="جولة سياحية بصحبة مرشد | Guided tour" href="#"><span class="ar">احجز جولة</span><span class="en">Book a tour</span></a>
-          <a class="btn" href="tours.html"><span class="ar">التجارب</span><span class="en">Experiences</span></a>
-        </div>
-      </div>
+    <div class="shead rv">
+      <span class="orn"><i></i></span>
+      <h2><span class="ar">أربعة أبواب على الباحة</span><span class="en">Four doors onto Al-Baha</span></h2>
+      <p><span class="ar">اختر باباً، وادخل منه.</span><span class="en">Pick a door and step in.</span></p>
     </div>
-
-
+    <div class="dgrid">
+      <a class="door rv" href="#routes"><figure class="window" style="--c:var(--ochre)"><img src="assets/art/tunnel-800.jpg" width="800" height="447" loading="lazy" alt=""></figure><h3><span class="ar">السياحة</span><span class="en">Travel</span></h3><p><span class="ar">جولات بصحبة مرشد</span><span class="en">Guided tours</span></p></a>
+      <a class="door rv" href="#sky"><figure class="window" style="--c:var(--dusk)"><img src="assets/art/night-peak-800.jpg" width="800" height="447" loading="lazy" alt=""></figure><h3><span class="ar">النجوم</span><span class="en">Stars</span></h3><p><span class="ar">سماء الليلة ومواعيدها</span><span class="en">Tonight's sky</span></p></a>
+      <a class="door rv" href="#agora"><figure class="window" style="--c:var(--juniper)"><img src="assets/art/stories-800.jpg" width="800" height="447" loading="lazy" alt=""></figure><h3><span class="ar">أغورا</span><span class="en">Agora</span></h3><p><span class="ar">مقالات وأقلام القرّاء</span><span class="en">Articles &amp; readers</span></p></a>
+      <a class="door rv" href="#services"><figure class="window" style="--c:var(--turq)"><img src="assets/art/window-800.jpg" width="800" height="447" loading="lazy" alt=""></figure><h3><span class="ar">خدمات</span><span class="en">Services</span></h3><p><span class="ar">الكتابة والتقنية في التعليم</span><span class="en">Writing &amp; ed-tech</span></p></a>
+    </div>
   </div>
 </section>
 
-<!-- ===== Stars ===== -->
-<section class="chapter flip" id="sky" style="--c:var(--sky);--wash:var(--sky-wash)">
+<!-- ===== السياحة ===== -->
+<section class="chapter tint" id="routes" style="--c:var(--ochre);--w:var(--ochre-w)">
   <div class="wrap">
-    <div class="ch-head">
-      <figure class="paint"><img src="assets/art/meteor-1600.jpg" srcset="assets/art/meteor-800.jpg 800w, assets/art/meteor-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: رجلان من الأزمنة الأولى يشيران إلى شهاب يعبر سماء مرصّعة بالنجوم قرب نار مخيم"></figure>
-      <div class="ch-text">
+    <div class="chead">
+      <div class="tx rv">
+        <span class="kicker"><span class="ar">السياحة</span><span class="en">Travel</span></span>
+        <h2><span class="ar">جولات الباحة</span><span class="en">Al-Baha tours</span></h2>
+        <p><span class="ar">جولات بصحبة مرشد في جبال الباحة وقراها وكهوفها، تحجزها معي مباشرة عبر واتساب.</span><span class="en">Guided tours through the mountains, villages and caves of Al-Baha, booked directly with me on WhatsApp.</span></p>
+      </div>
+      <figure class="feather rv"><img src="assets/art/tihama-1600.jpg" srcset="assets/art/tihama-800.jpg 800w, assets/art/tihama-1600.jpg 1600w" sizes="(min-width:920px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: كرسي على حافة صخرية تطل على أودية تهامة تحت السحاب"></figure>
+    </div>
+    <div class="grid exps">
+      <a class="card exp rv" href="tours.html"><span class="ic"><svg><use href="#i-cave"/></svg></span><span><h3><span class="ar">كهوف شدا</span><span class="en">Shada Caves</span></h3><p><span class="ar">صخور ودروب وحكايات المكان.</span><span class="en">Rocks, trails and local tales.</span></p></span></a>
+      <a class="card exp rv" href="tours.html"><span class="ic"><svg><use href="#i-spring"/></svg></span><span><h3><span class="ar">العين الحارة</span><span class="en">The Hot Spring</span></h3><p><span class="ar">ماء دافئ ينبع من الجبل.</span><span class="en">Warm water from the mountain.</span></p></span></a>
+      <a class="card exp rv" href="tours.html"><span class="ic"><svg><use href="#i-village"/></svg></span><span><h3><span class="ar">القرى الأثرية</span><span class="en">Heritage Villages</span></h3><p><span class="ar">بيوت الحجر وحصون السراة.</span><span class="en">Stone houses and Sarawat forts.</span></p></span></a>
+      <a class="card exp rv" href="tours.html" style="--c:var(--dusk);--w:var(--dusk-w)"><span class="ic"><svg><use href="#i-star"/></svg></span><span><h3><span class="ar">ليلة رصد النجوم</span><span class="en">Stargazing Night</span></h3><p><span class="ar">سماء صافية بعيدة عن الأضواء.</span><span class="en">Clear skies far from the lights.</span></p></span></a>
+      <a class="card exp rv" href="tours.html"><span class="ic"><svg><use href="#i-incense"/></svg></span><span><h3><span class="ar">درب البخور</span><span class="en">The Incense Road</span></h3><p><span class="ar">على خطى القوافل القديمة.</span><span class="en">In the steps of old caravans.</span></p></span></a>
+      <a class="card exp rv" href="tours.html"><span class="ic"><svg><use href="#i-stones"/></svg></span><span><h3><span class="ar">الدوائر الحجرية</span><span class="en">The Stone Circles</span></h3><p><span class="ar">أسرار من الأزمنة الأولى.</span><span class="en">Secrets from early times.</span></p></span></a>
+    </div>
+    <div class="band rv">
+      <div><h3><span class="ar">جاهز للرحلة؟</span><span class="en">Ready to go?</span></h3><p><span class="ar">أخبرني بالتجربة والموعد وعدد المرافقين، وأرتّب لك الجولة.</span><span class="en">Tell me the experience, date and group size, and I will plan the tour.</span></p></div>
+      <a class="btn wa order" data-p="جولة سياحية بصحبة مرشد | Guided tour" href="#"><span class="ar">احجز جولة</span><span class="en">Book a tour</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== النجوم ===== -->
+<section class="chapter flip tint" id="sky" style="--c:var(--dusk);--w:var(--dusk-w)">
+  <div class="wrap">
+    <div class="chead">
+      <div class="tx rv">
         <span class="kicker"><span class="ar">النجوم</span><span class="en">Stars</span></span>
         <h2><span class="ar">سماء الباحة الليلة</span><span class="en">Tonight's sky over Al-Baha</span></h2>
         <p><span class="ar">أمسية في موقع مظلم بعيد عن الأضواء، مع مرشد يعرّفك بالنجوم والكواكب.</span><span class="en">An evening at a dark-sky spot with a guide who shows you the stars and planets.</span></p>
-        <div class="ctas">
-          <a class="btn wa order" data-p="ليلة رصد | Stargazing night" href="#"><span class="ar">احجز ليلة رصد</span><span class="en">Book a stargazing night</span></a>
-        </div>
+        <div class="ctas"><a class="btn tone order" data-p="ليلة رصد | Stargazing night" href="#"><span class="ar">احجز ليلة رصد</span><span class="en">Book a stargazing night</span></a></div>
       </div>
+      <figure class="feather rv"><img src="assets/art/meteor-1600.jpg" srcset="assets/art/meteor-800.jpg 800w, assets/art/meteor-1600.jpg 1600w" sizes="(min-width:920px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: رجلان يشيران إلى شهاب يعبر سماء مرصّعة بالنجوم قرب نار مخيم"></figure>
     </div>
     <div class="skygrid">
-      <div class="card moon" style="--moon-art:url(assets/art/moon-800.jpg)">
+      <div class="card moon rv">
+        <div class="art" aria-hidden="true"></div>
         <div class="emo" id="moonEmo" aria-hidden="true">🌙</div>
         <h3 id="moonName"></h3>
         <div class="pct" id="moonPct"></div>
         <div class="tip" id="moonTip"></div>
       </div>
-      <div class="card events">
+      <div class="card events rv">
         <h3><span class="ar">مواعيد قادمة في السماء</span><span class="en">Coming up in the sky</span></h3>
         <div id="events"></div>
       </div>
     </div>
-    <div id="news" hidden>
-      <h3 class="sub"><span class="ar">جديد السماء والسياحة</span><span class="en">Sky &amp; travel news</span></h3>
-      <div class="grid" id="newsList"></div>
+  </div>
+</section>
+
+<!-- ===== المعرض ===== -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker"><span class="ar">من دفتر الرسم</span><span class="en">From the sketchbook</span></span>
+      <h2><span class="ar">الباحة بالألوان المائية</span><span class="en">Al-Baha in watercolour</span></h2>
+    </div>
+    <div class="post">
+      <figure class="pc rv"><img src="assets/art/sunrays-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: أشعة الشمس تخرج من خلف سحاب كثيف فوق مدينة فيها مئذنة"><figcaption><span class="ar">شمس خلف السحاب فوق المدينة</span><span class="en">Sun behind the clouds over town</span></figcaption></figure>
+      <figure class="pc rv"><img src="assets/art/hazna-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: جبل صخري تعلوه قلعة حجرية والضباب يتصاعد من تهامة"><figcaption><span class="ar">جبل حزنة يعانق ضباب تهامة</span><span class="en">Mount Hazna in the Tihama mist</span></figcaption></figure>
+      <figure class="pc rv"><img src="assets/art/night-peak-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: جبل بنفسجي فوق بيوت القرية في ليلة مرصعة بالنجوم"><figcaption><span class="ar">الجبل تحت نجوم الليل</span><span class="en">The mountain under night stars</span></figcaption></figure>
+      <figure class="pc rv"><img src="assets/art/stonehouse-800.jpg" width="800" height="447" loading="lazy" alt="رسم بالحبر والألوان المائية: جدار حجري قديم وجذع خشبي وشجرة خضراء"><figcaption><span class="ar">بيت حجري قديم</span><span class="en">An old stone house</span></figcaption></figure>
+      <figure class="pc rv"><img src="assets/art/sunset-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: غروب الشمس فوق بيوت الباحة وتلالها"><figcaption><span class="ar">غروب على أطراف المدينة</span><span class="en">Sunset at the edge of town</span></figcaption></figure>
+      <figure class="pc rv"><img src="assets/art/peak-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: جبل مخروطي وسط سهل وبيوت تحت سماء غائمة"><figcaption><span class="ar">جبل وسط السهل تحت الغيم</span><span class="en">A lone peak under the clouds</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="ribbon" aria-hidden="true"></div>
+
+<!-- ===== أغورا ===== -->
+<section class="chapter" id="agora" style="--c:var(--juniper);--w:var(--juniper-w)">
+  <div class="wrap">
+    <div class="agora-banner rv">
+      <img src="assets/art/stories-1600.jpg" srcset="assets/art/stories-800.jpg 800w, assets/art/stories-1600.jpg 1600w" sizes="(min-width:900px) 50vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: قرية حجرية تراثية على سفح جبل تحيط بها الأشجار والنخيل">
+      <div class="tx">
+        <svg class="laurel" viewBox="0 0 64 40" aria-hidden="true"><g fill="#4F7F5C"><ellipse cx="14" cy="26" rx="3" ry="6" transform="rotate(-50 14 26)"/><ellipse cx="10" cy="18" rx="3" ry="6" transform="rotate(-25 10 18)"/><ellipse cx="11" cy="9" rx="2.6" ry="5" transform="rotate(5 11 9)"/><ellipse cx="50" cy="26" rx="3" ry="6" transform="rotate(50 50 26)"/><ellipse cx="54" cy="18" rx="3" ry="6" transform="rotate(25 54 18)"/><ellipse cx="53" cy="9" rx="2.6" ry="5" transform="rotate(-5 53 9)"/></g><circle cx="32" cy="20" r="4" fill="#E2B443"/></svg>
+        <span class="kicker"><span class="ar">الكتابة</span><span class="en">Writing</span></span>
+        <h2><span class="ar">أغورا</span><span class="en">Agora</span></h2>
+        <p><span class="ar">مجلة تُقلَّب صفحاتها، تجمع مقالاتي وأقلام القرّاء.</span><span class="en">A page-turning magazine of my articles and readers' pieces (in Arabic).</span></p>
+        <div class="topics"><span><span class="ar">وجدانيات</span><span class="en">Reflections</span></span><span><span class="ar">تاريخ</span><span class="en">History</span></span><span><span class="ar">فكر</span><span class="en">Thought</span></span><span><span class="ar">أدب</span><span class="en">Literature</span></span><span><span class="ar">فلك</span><span class="en">Astronomy</span></span><span><span class="ar">سياحة</span><span class="en">Travel</span></span><span><span class="ar">تربية</span><span class="en">Education</span></span><span><span class="ar">مجتمع</span><span class="en">Society</span></span></div>
+        <div class="ctas" style="margin-top:12px"><a class="btn tone" href="agora/"><span class="ar">افتح المجلة</span><span class="en">Open the magazine</span></a></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Agora ===== -->
-<section class="chapter flip" id="agora" style="--c:var(--sage);--wash:var(--sage-wash)">
-    <div class="wrap">
-    <div class="ch-head">
-      <figure class="paint"><img src="assets/art/stories-1600.jpg" srcset="assets/art/stories-800.jpg 800w, assets/art/stories-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: قرية حجرية تراثية على سفح جبل تحيط بها الأشجار والنخيل"></figure>
-      <div class="ch-text">
-        <span class="kicker"><span class="ar">الكتابة</span><span class="en">Writing</span></span>
-        <h2><span class="ar">أغورا</span><span class="en">Agora</span></h2>
-        <p><span class="ar">مجلة تُقلَّب صفحاتها لمقالاتي وأقلام القرّاء.</span><span class="en">A page-turning magazine of my articles and readers' pieces (in Arabic).</span></p>
-        <div class="ctas">
-          <a class="btn" href="agora/"><span class="ar">افتح المجلة</span><span class="en">Open the magazine</span></a>
+<!-- ===== الخدمات ===== -->
+<section class="chapter tint" id="services" style="--c:var(--turq);--w:var(--turq-w)">
+  <span id="writing"></span><span id="schools"></span>
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker"><span class="ar">خدمات بمقابل</span><span class="en">Paid services</span></span>
+      <h2><span class="ar">خدمات الكتابة والتعليم</span><span class="en">Writing &amp; teaching services</span></h2>
+      <p><span class="ar">بمقابل يُتفق عليه قبل البدء.</span><span class="en">For a fee agreed before we start.</span></p>
+    </div>
+    <div class="svcs">
+      <article class="card svc rv" style="--c:var(--turq)">
+        <div class="pic"><img src="assets/art/window-800.jpg" width="800" height="447" loading="lazy" alt=""></div>
+        <div class="body">
+          <span class="who"><span class="ar">للكتّاب وأصحاب الأفكار</span><span class="en">For writers and idea owners</span></span>
+          <h3><span class="ar">التحرير والصياغة الأدبية</span><span class="en">Editing &amp; literary writing</span></h3>
+          <p><span class="ar">عندك نص يحتاج إلى يد كاتب؟ أخبرني عنه، وأعطيك تصوراً للعمل والسعر.</span><span class="en">Have a text that needs a writer's touch? Tell me about it, and I will outline the work and the price.</span></p>
+          <ul>
+            <li><span class="ar">التحرير اللغوي: أصحح لغة نصك وأحسّن سبكه ووضوحه مع الحفاظ على صوتك.</span><span class="en">Language editing: I correct and polish your text while keeping your voice.</span></li>
+            <li><span class="ar">الصياغة الأدبية: أحوّل أفكارك وملاحظاتك إلى نص أدبي متماسك.</span><span class="en">Literary writing: I turn your ideas and notes into a coherent literary text.</span></li>
+          </ul>
+          <a class="btn wa order" data-p="التحرير والصياغة الأدبية | Editing and literary writing" href="#"><span class="ar">اطلب الخدمة</span><span class="en">Request the service</span></a>
+        </div>
+      </article>
+      <article class="card svc rv" style="--c:var(--ochre)">
+        <div class="pic"><img src="assets/art/places-800.jpg" width="800" height="447" loading="lazy" alt=""></div>
+        <div class="body">
+          <span class="who"><span class="ar">للمعلمين والمدارس</span><span class="en">For teachers and schools</span></span>
+          <h3><span class="ar">توظيف التقنية في التعليم</span><span class="en">Technology in teaching</span></h3>
+          <p><span class="ar">أصمم لك مشروعاً تعليمياً تقنياً يناسب فصلك ومدرستك.</span><span class="en">I design a technology-based learning project that fits your class and school.</span></p>
+          <ul>
+            <li><span class="ar">مشروع بيان: برنامج تقني لتقوية القراءة والإملاء.</span><span class="en">Bayan Project: a tech-based reading and spelling programme.</span></li>
+            <li><span class="ar">سنابل القراءة: مبادرة لتنمية القراءة لدى طلابك.</span><span class="en">Sonbol Reading: an initiative to grow your students' reading.</span></li>
+            <li><span class="ar">نادي اللغة الإنجليزية: نادٍ يُبنى حول اهتمامات طلابك.</span><span class="en">English Language Club: a club built around your students' interests.</span></li>
+          </ul>
+          <a class="btn wa order" data-p="مشروع تقني تعليمي | Ed-tech project" href="#"><span class="ar">اطلب مشروعاً</span><span class="en">Request a project</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== مواقعي ===== -->
+<section class="chapter" id="sites">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="kicker" style="--c:var(--ochre)"><span class="ar">كل ما أبنيه</span><span class="en">Everything I build</span></span>
+      <h2><span class="ar">مواقعي</span><span class="en">My sites</span></h2>
+      <p><span class="ar">لكل موقع غرضه وعنوانه، وكلها من بيت واحد.</span><span class="en">Each site has its own purpose and address, all from one home.</span></p>
+    </div>
+    <div class="sgroups">
+      <div class="sgroup" style="--c:var(--turq)">
+        <h3><span class="ar">التعليم</span><span class="en">Learning</span></h3>
+        <div class="grid">
+          <a class="card site rv" href="https://step.ahmedchoices.com/" style="--c:#3A6E96;--w:#E8F0F7"><span class="gl"><svg><use href="#i-chart"/></svg></span><span><b><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></b><small><span class="ar">اختبار وتدريب</span><span class="en">Test &amp; practice</span></small><span class="dom">step.ahmedchoices.com</span></span></a>
+          <a class="card site rv" href="https://rihla.ahmedchoices.com/" style="--c:var(--juniper);--w:var(--juniper-w)"><span class="gl"><svg><use href="#i-path"/></svg></span><span><b><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></b><small><span class="ar">خطتك خطوة بخطوة</span><span class="en">Step by step</span></small><span class="dom">rihla.ahmedchoices.com</span></span></a>
+          <a class="card site rv" href="https://arabic.ahmedchoices.com/" style="--c:#A65A3A;--w:#F6EBE2"><span class="gl"><svg><use href="#i-ship"/></svg></span><span><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><small><span class="ar">العربية لغير الناطقين بها</span><span class="en">Arabic for non-native speakers</span></small><span class="dom">arabic.ahmedchoices.com</span></span></a>
+          <a class="card site rv" href="vark.html" style="--c:var(--turq);--w:var(--turq-w)"><span class="gl"><svg><use href="#i-bulb"/></svg></span><span><b><span class="ar">اختبار فارك</span><span class="en">VARK test</span></b><small><span class="ar">اكتشف أسلوبك في التعلم</span><span class="en">Find your learning style (Arabic)</span></small><span class="dom">ahmedchoices.com/vark</span></span></a>
+        </div>
+      </div>
+      <div class="sgroup" style="--c:var(--juniper)">
+        <h3><span class="ar">الكتابة والسياحة</span><span class="en">Writing &amp; travel</span></h3>
+        <div class="grid">
+          <a class="card site rv" href="agora/" style="--c:var(--juniper);--w:var(--juniper-w)"><span class="gl"><svg><use href="#i-book"/></svg></span><span><b><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></b><small><span class="ar">مقالاتي وأقلام القرّاء</span><span class="en">My articles and readers' pieces</span></small><span class="dom">ahmedchoices.com/agora</span></span></a>
+          <a class="card site rv" href="https://x.com/gmdi22" target="_blank" rel="noopener" style="--c:var(--ink);--w:var(--paper2)"><span class="gl"><svg><use href="#i-x"/></svg></span><span><b><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></b><small><span class="ar">كتابات قصيرة ومتجددة</span><span class="en">Short, regular pieces</span></small><span class="dom">x.com/gmdi22</span></span></a>
+          <a class="card site rv" href="tours.html" style="--c:var(--ochre);--w:var(--ochre-w)"><span class="gl"><svg><use href="#i-map"/></svg></span><span><b><span class="ar">تجارب الجولات</span><span class="en">Guided experiences</span></b><small><span class="ar">جولات بصحبة مرشد</span><span class="en">Tours with a guide</span></small><span class="dom">ahmedchoices.com/tours</span></span></a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Gallery ===== -->
-<section class="gallery" id="gallery">
+<!-- ===== عني وتواصل ===== -->
+<section class="chapter flip tint" id="contact" style="--c:var(--juniper);--w:var(--juniper-w)">
   <div class="wrap">
-    <span class="kicker" style="--c:var(--teal)"><span class="ar">من دفتر الرسم</span><span class="en">From the sketchbook</span></span>
-    <h2><span class="ar">الباحة بالألوان المائية</span><span class="en">Al-Baha in watercolour</span></h2>
-    <div class="gstrip">
-      <figure class="gitem"><img src="assets/art/sunrays-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: أشعة الشمس تخرج من خلف سحاب كثيف فوق مدينة فيها مئذنة"><figcaption><span class="ar">شمس خلف السحاب فوق المدينة</span><span class="en">Sun behind the clouds over town</span></figcaption></figure>
-      <figure class="gitem"><img src="assets/art/peak-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: جبل مخروطي وسط سهل وبيوت تحت سماء غائمة"><figcaption><span class="ar">جبل وسط السهل تحت الغيم</span><span class="en">A lone peak under the clouds</span></figcaption></figure>
-      <figure class="gitem"><img src="assets/art/night-peak-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: جبل بنفسجي فوق بيوت القرية في ليلة مرصعة بالنجوم"><figcaption><span class="ar">الجبل تحت نجوم الليل</span><span class="en">The mountain under night stars</span></figcaption></figure>
-      <figure class="gitem"><img src="assets/art/stonehouse-800.jpg" width="800" height="447" loading="lazy" alt="رسم بالحبر والألوان المائية: جدار حجري قديم وجذع خشبي وشجرة خضراء"><figcaption><span class="ar">بيت حجري قديم</span><span class="en">An old stone house</span></figcaption></figure>
-      <figure class="gitem"><img src="assets/art/sunset-800.jpg" width="800" height="447" loading="lazy" alt="لوحة مائية: غروب الشمس فوق بيوت الباحة وتلالها"><figcaption><span class="ar">غروب على أطراف المدينة</span><span class="en">Sunset at the edge of town</span></figcaption></figure>
-      <figure class="gitem"><img src="assets/art/tihama-800.jpg" srcset="assets/art/tihama-800.jpg 800w, assets/art/tihama-1600.jpg 1600w" sizes="(min-width:900px) 40vw, 80vw" width="800" height="447" loading="lazy" alt="لوحة مائية: كرسي خيش ملون على حافة صخرية تطل على أودية وجبال تهامة تحت سحاب كثيف"><figcaption><span class="ar">إطلالة بمحاذاة السحاب على أودية وجبال تهامة</span><span class="en">A view level with the clouds over the valleys and mountains of Tihama</span></figcaption></figure>
-      <figure class="gitem"><img src="assets/art/hazna-800.jpg" srcset="assets/art/hazna-800.jpg 800w, assets/art/hazna-1600.jpg 1600w" sizes="(min-width:900px) 40vw, 80vw" width="800" height="447" loading="lazy" alt="لوحة مائية: جبل صخري تعلوه قلعة حجرية، والضباب يتصاعد من وديان تهامة تحت السحاب"><figcaption><span class="ar">جبل حزنة يعانق الضباب المتصاعد من تهامة</span><span class="en">Mount Hazna embracing the mist rising from Tihama</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Services ===== -->
-<section class="chapter" id="services" style="--c:var(--teal);--wash:var(--teal-wash)">
-  <span id="writing"></span><span id="schools"></span>
-  <div class="wrap">
-    <div class="ch-head">
-      <figure class="paint"><img src="assets/art/window-1600.jpg" srcset="assets/art/window-800.jpg 800w, assets/art/window-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: نافذة خشبية سروية فيروزية منقوشة بزخارف صفراء، مفتوحة على حديقة وجبل"></figure>
-      <div class="ch-text">
-        <span class="kicker"><span class="ar">خدمات بمقابل</span><span class="en">Paid services</span></span>
-        <h2><span class="ar">خدمات الكتابة والتعليم</span><span class="en">Writing &amp; teaching services</span></h2>
-        <p><span class="ar">خدمتان أقدّمهما بمقابل يُتفق عليه قبل البدء: نصٌّ يحتاج إلى يد كاتب، ومشروع تعليمي تقني يحتاجه معلّم.</span><span class="en">Two services for a fee agreed before we start: a text that needs a writer's hand, and a tech-based learning project a teacher needs.</span></p>
-      </div>
-    </div>
-    <div class="dual">
-      <article class="card svc2" style="--c:var(--teal)">
-        <span class="who"><span class="ar">للكتّاب وأصحاب الأفكار</span><span class="en">For writers and idea owners</span></span>
-        <h3><span class="ar">التحرير والصياغة الأدبية</span><span class="en">Editing &amp; literary writing</span></h3>
-        <p><span class="ar">عندك نص يحتاج إلى يد كاتب؟ أخبرني عنه، وأعطيك تصوراً للعمل والسعر.</span><span class="en">Have a text that needs a writer's touch? Tell me about it, and I will outline the work and the price.</span></p>
-        <ul>
-          <li><span class="ar">التحرير اللغوي: أصحح لغة نصك وأحسّن سبكه ووضوحه مع الحفاظ على صوتك.</span><span class="en">Language editing: I correct and polish your text while keeping your voice.</span></li>
-          <li><span class="ar">الصياغة الأدبية: أحوّل أفكارك وملاحظاتك إلى نص أدبي متماسك.</span><span class="en">Literary writing: I turn your ideas and notes into a coherent literary text.</span></li>
-        </ul>
-        <a class="btn wa order" data-p="التحرير والصياغة الأدبية | Editing and literary writing" href="#"><span class="ar">اطلب الخدمة</span><span class="en">Request the service</span></a>
-      </article>
-      <article class="card svc2" style="--c:var(--sky)">
-        <span class="who"><span class="ar">للمعلمين والمدارس</span><span class="en">For teachers and schools</span></span>
-        <h3><span class="ar">توظيف التقنية في التعليم</span><span class="en">Technology in teaching</span></h3>
-        <p><span class="ar">أصمم لك مشروعاً تعليمياً تقنياً يناسب فصلك ومدرستك.</span><span class="en">I design a technology-based learning project that fits your class and school.</span></p>
-        <ul>
-          <li><span class="ar">مشروع بيان: برنامج تقني لتقوية القراءة والإملاء.</span><span class="en">Bayan Project: a tech-based reading and spelling programme.</span></li>
-          <li><span class="ar">سنابل القراءة: مبادرة لتنمية القراءة لدى طلابك.</span><span class="en">Sonbol Reading: an initiative to grow your students' reading.</span></li>
-          <li><span class="ar">نادي اللغة الإنجليزية: نادٍ يُبنى حول اهتمامات طلابك.</span><span class="en">English Language Club: a club built around your students' interests.</span></li>
-        </ul>
-        <a class="btn wa order" data-p="مشروع تقني تعليمي | Ed-tech project" href="#"><span class="ar">اطلب مشروعاً</span><span class="en">Request a project</span></a>
-      </article>
-    </div>
-      </div>
-</section>
-
-<!-- ===== My sites hub ===== -->
-<section class="sites" id="sites">
-  <div class="wrap">
-    <span class="kicker" style="--c:var(--teal)"><span class="ar">كل ما أبنيه</span><span class="en">Everything I build</span></span>
-    <h2><span class="ar">مواقعي</span><span class="en">My sites</span></h2>
-    <p class="lead2"><span class="ar">لكل موقع غرضه وعنوانه، وكلها تحمل هوية واحدة وتعمل باستقلال عن الصفحة الرئيسية.</span><span class="en">Each site has its own purpose and address. All share one identity and run independently of this home page.</span></p>
-
-    <div class="sgroup" style="--c:var(--sage)">
-      <h3><span class="ar">الكتابة</span><span class="en">Writing</span></h3>
-      <div class="grid">
-        <a class="card site" href="agora/" style="--c:var(--sage)"><b><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></b><small><span class="ar">مقالاتي وأقلام القرّاء</span><span class="en">My articles and readers' pieces</span></small><span class="dom">ahmedchoices.com/agora</span></a>
-        <a class="card site" href="https://x.com/gmdi22" target="_blank" rel="noopener" style="--c:var(--sage)"><b><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></b><small><span class="ar">كتابات قصيرة ومتجددة</span><span class="en">Short, regular pieces</span></small><span class="dom">x.com/gmdi22</span></a>
-      </div>
-    </div>
-
-    <div class="sgroup" style="--c:var(--teal)">
-      <h3><span class="ar">التعليم</span><span class="en">Learning</span></h3>
-      <div class="grid">
-        <a class="card site" href="https://step.ahmedchoices.com/" style="--c:var(--teal)"><b><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></b><small><span class="ar">اختبار وتدريب</span><span class="en">Test &amp; practice</span></small><span class="dom">step.ahmedchoices.com</span></a>
-        <a class="card site" href="https://rihla.ahmedchoices.com/" style="--c:var(--teal)"><b><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></b><small><span class="ar">خطتك خطوة بخطوة</span><span class="en">Step by step</span></small><span class="dom">rihla.ahmedchoices.com</span></a>
-        <a class="card site" href="https://arabic.ahmedchoices.com/" style="--c:var(--teal)"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><small><span class="ar">تعلّم العربية لغير الناطقين بها</span><span class="en">Arabic for non-native speakers</span></small><span class="dom">arabic.ahmedchoices.com</span></a>
-        <a class="card site" href="vark.html" style="--c:var(--teal)"><b><span class="ar">اختبار فارك</span><span class="en">VARK test</span></b><small><span class="ar">اكتشف أسلوبك في التعلم</span><span class="en">Find your learning style (Arabic)</span></small><span class="dom">ahmedchoices.com/vark</span></a>
-      </div>
-    </div>
-
-    <div class="sgroup" style="--c:var(--sand)">
-      <h3><span class="ar">من هذه الصفحة</span><span class="en">On this site</span></h3>
-      <div class="grid">
-        <a class="card site" href="tours.html" style="--c:var(--sand)"><b><span class="ar">تجارب الجولات</span><span class="en">Guided experiences</span></b><small><span class="ar">جولات بصحبة مرشد</span><span class="en">Tours with a guide</span></small><span class="dom">ahmedchoices.com/tours</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== About & contact ===== -->
-<section class="chapter flip" id="contact" style="--c:var(--sage);--wash:var(--sage-wash)">
-  <div class="wrap">
-    <div class="ch-head">
-      <figure class="paint"><img src="assets/art/about-1600.jpg" srcset="assets/art/about-800.jpg 800w, assets/art/about-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: شجرة عرعر بجانب غدير ماء وأعشاب ذهبية"></figure>
-      <div class="ch-text">
+    <div class="chead">
+      <div class="tx rv">
         <span class="kicker"><span class="ar">عنّي</span><span class="en">About me</span></span>
         <h2><span class="ar">تواصل معي</span><span class="en">Get in touch</span></h2>
         <p><span class="ar">للحجز والطلبات والأسئلة، راسلني عبر واتساب، وأرد عليك في أقرب وقت.</span><span class="en">For bookings, orders and questions, message me on WhatsApp and I will reply as soon as I can.</span></p>
       </div>
+      <figure class="feather rv"><img src="assets/art/about-1600.jpg" srcset="assets/art/about-800.jpg 800w, assets/art/about-1600.jpg 1600w" sizes="(min-width:920px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: شجرة عرعر بجانب غدير ماء وأعشاب ذهبية"></figure>
     </div>
     <div class="contact">
-      <div class="card about">
+      <div class="card about rv">
+        <span class="kicker"><span class="ar">بقلمه وخطاه</span><span class="en">In his words</span></span>
         <h3><span class="ar">أحمد بن سالم</span><span class="en">Ahmed Ben Salim</span></h3>
-        <p><span class="ar">أحمد بن سالم، معلّم لغة إنجليزية ومرشد سياحي من الباحة. قادني التعليم إلى موريشيوس وسريلانكا لأدرّب معلمي العربية على طرائق تدريس اللغة الثانية، وعلّمتني الجبال والسماء الصافية ما أحب أن أشاركه معكم: ليالي رصد للأفلاك، وأماكن ومآكل جرّبتها بنفسي ثم أوصي بها.</span><span class="en">Ahmed Ben Salim is an English teacher and tour guide from Al-Baha. Teaching took me to Mauritius and Sri Lanka to train Arabic teachers in second-language methods, and the mountains and clear skies of home taught me what I love to share: nights of sky observing, and places and meals I have tried myself before I recommend them.</span></p>
+        <p><span class="ar">معلّم لغة إنجليزية ومرشد سياحي من الباحة. قادني التعليم إلى موريشيوس وسريلانكا لأدرّب معلمي العربية على طرائق تدريس اللغة الثانية، وعلّمتني الجبال والسماء الصافية ما أحب أن أشاركه معكم: ليالي رصد للأفلاك، وأماكن ومآكل جرّبتها بنفسي ثم أوصي بها.</span><span class="en">An English teacher and tour guide from Al-Baha. Teaching took me to Mauritius and Sri Lanka to train Arabic teachers in second-language methods, and the mountains and clear skies of home taught me what I love to share: nights of sky observing, and places and meals I have tried myself before I recommend them.</span></p>
         <div class="roles">
-          <span><span class="ar">معلّم</span><span class="en">Teacher</span></span>
-          <span><span class="ar">مرشد سياحي</span><span class="en">Tour guide</span></span>
-          <span><span class="ar">راصد للأفلاك</span><span class="en">Sky observer</span></span>
-          <span><span class="ar">دليل أماكن ومآكل</span><span class="en">Places &amp; food guide</span></span>
-          <span><span class="ar">كاتب</span><span class="en">Writer</span></span>
+          <span style="--c:var(--turq);--w:var(--turq-w)"><span class="ar">معلّم</span><span class="en">Teacher</span></span>
+          <span style="--c:var(--ochre);--w:var(--ochre-w)"><span class="ar">مرشد سياحي</span><span class="en">Tour guide</span></span>
+          <span style="--c:var(--dusk);--w:var(--dusk-w)"><span class="ar">راصد للأفلاك</span><span class="en">Sky observer</span></span>
+          <span style="--c:#8F6B12;--w:var(--gold-w)"><span class="ar">دليل أماكن ومآكل</span><span class="en">Places &amp; food guide</span></span>
+          <span style="--c:var(--juniper);--w:var(--juniper-w)"><span class="ar">كاتب</span><span class="en">Writer</span></span>
         </div>
       </div>
-      <form class="card" id="cform">
+      <form class="card rv" id="cform">
         <h3><span class="ar">أرسل لي رسالة</span><span class="en">Send me a message</span></h3>
         <label for="fname"><span><span class="ar">اسمك</span><span class="en">Your name</span></span></label>
         <input id="fname" required autocomplete="name">
@@ -638,18 +586,17 @@ footer{background:var(--teal-wash)}
   </div>
 </section>
 
-<figure class="closing" aria-hidden="false"><img src="assets/art/camels-1600.jpg" srcset="assets/art/camels-800.jpg 800w, assets/art/camels-1600.jpg 1600w" sizes="100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: جملان عند غدير ماء بين الأشجار"></figure>
-<div class="ribbon" aria-hidden="true"></div>
-
+<figure class="closing"><img src="assets/art/camels-1600.jpg" srcset="assets/art/camels-800.jpg 800w, assets/art/camels-1600.jpg 1600w" sizes="(min-width:900px) 900px, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: جملان عند غدير ماء بين الأشجار"></figure>
 </main>
 
+<div class="ribbon" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
     <div class="fcols">
       <div class="fb">
-        <h4><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></h4>
+        <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></a>
         <p><span class="ar">الباحة بعين مرشدها: جولات، ونجوم، وكلمات.</span><span class="en">Al-Baha through a guide's eyes: tours, stars and words.</span></p>
-        <p style="margin-top:12px"><a class="btn wa order small" data-p="استفسار عام | General question" href="#" style="display:inline-flex;color:#fff"><span class="ar">راسلني عبر واتساب</span><span class="en">Message me on WhatsApp</span></a></p>
+        <p style="margin-top:14px"><a class="btn wa order small" data-p="استفسار عام | General question" href="#"><span class="ar">راسلني عبر واتساب</span><span class="en">Message me on WhatsApp</span></a></p>
       </div>
       <div>
         <h4><span class="ar">الأقسام</span><span class="en">Sections</span></h4>
@@ -660,7 +607,6 @@ footer{background:var(--teal-wash)}
       </div>
       <div>
         <h4><span class="ar">مواقعي</span><span class="en">My sites</span></h4>
-        <a href="agora/"><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></a>
         <a href="https://step.ahmedchoices.com/"><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></a>
         <a href="https://rihla.ahmedchoices.com/"><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></a>
         <a href="https://arabic.ahmedchoices.com/"><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></a>
@@ -668,12 +614,13 @@ footer{background:var(--teal-wash)}
       </div>
       <div>
         <h4><span class="ar">تابعني</span><span class="en">Follow</span></h4>
+        <a href="agora/"><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></a>
         <a href="https://x.com/gmdi22" target="_blank" rel="noopener"><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></a>
         <a href="#contact"><span class="ar">عنّي وتواصل</span><span class="en">About &amp; contact</span></a>
       </div>
     </div>
     <div class="copy">
-      <span><b><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></b> · ahmedchoices.com</span>
+      <span><b><span class="ar">أحمد بن سالم</span><span class="en">Ahmed Ben Salim</span></b> · ahmedchoices.com</span>
       <span><span class="ar">الباحة، المملكة العربية السعودية</span><span class="en">Al-Baha, Saudi Arabia</span></span>
     </div>
   </div>
@@ -717,7 +664,7 @@ var EVENTS = [
   var waIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>';
   function wa(text){return 'https://wa.me/'+WHATSAPP+(text?'?text='+encodeURIComponent(text):'');}
 
-  var fab=document.querySelector('.wafab');if(fab)fab.innerHTML=waIcon;
+  var fab=document.querySelector('.wafab');if(fab)fab.innerHTML=waIcon.replace('aria-hidden','style="width:28px;height:28px;fill:#fff" aria-hidden');
   document.querySelectorAll('.btn.wa').forEach(function(a){
     if(a.tagName==='A'){a.target='_blank';a.rel='noopener';}
     a.insertAdjacentHTML('afterbegin',waIcon);
@@ -772,7 +719,7 @@ var EVENTS = [
     document.querySelectorAll('#ftopic option, #stopic option').forEach(function(o){o.textContent=o.dataset[L];});
     document.getElementById('fname').placeholder=L==='ar'?'مثال: محمد':'e.g. Sarah';
     document.getElementById('fmsg').placeholder=L==='ar'?'اكتب ما تريد السؤال عنه أو طلبه':'What would you like to ask or book?';
-    refreshLinks(); moon(); events(); news();
+    refreshLinks(); moon(); events();
     try{localStorage.setItem('lang',L)}catch(e){}
   }
   document.getElementById('lang').addEventListener('click',function(){L=L==='ar'?'en':'ar';apply();});
@@ -811,8 +758,16 @@ var EVENTS = [
     Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
   }
 
+  /* reveal on scroll */
+  var rvs=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+    rvs.forEach(function(el){ro.observe(el)});
+  } else rvs.forEach(function(el){el.classList.add('in')});
+
   apply();
 })();
 </script>
+
 </body>
 </html>
