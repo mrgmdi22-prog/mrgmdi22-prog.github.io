@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أغورا — مجلة أحمد بن سالم</title>
+<script>
+/* اللغة: ?lang=en|ar ثم المفتاح المشترك مع الصفحة الرئيسية (localStorage 'lang') */
+var EN=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return q==='en';return localStorage.getItem('lang')==='en'}catch(e){return false}})();
+if(EN){var d=document.documentElement;d.lang='en';d.dir='ltr';document.title='Agora — Ahmed Ben Salim’s Magazine';
+ var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap';document.head.appendChild(lk);
+ document.write('<script src="articles-en.js"><\/script>')}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +102,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  <div id="lres"></div>
 </div></div>
 <div id="toast"></div>
-<div class="fz"><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button></div>
+<div class="fz"><button id="lg" class="lg" type="button"></button><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button></div>
 <div class="bar">
   <button id="prev">→ السابق</button>
   <a class="home" data-go="0" role="button" tabindex="0" style="cursor:pointer" title="الصفحة الأولى">🏠<span class="t"> الرئيسية</span></a>
@@ -107,7 +114,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </div>
 
 <style>
-.pg{width:100%;height:100%;position:relative;display:flex;flex-direction:column;padding:40px 46px 46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 20% 0%,#FFFDF6,#F8F0DF 70%,#F1E6CF);font-family:var(--read);color:var(--ink);overflow:hidden;text-align:right}
+.pg{width:100%;height:100%;position:relative;display:flex;flex-direction:column;padding:40px 46px 46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 20% 0%,#FFFDF6,#F8F0DF 70%,#F1E6CF);font-family:var(--read);color:var(--ink);overflow:hidden;text-align:start}
 .mea{height:14px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cpath d='M0 14H24M20 14V2H4V10H14V6H10' fill='none' stroke='%23C9B67E' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center;background-size:auto 14px}
 .kick{font-family:var(--ui);font-size:17px;font-weight:700;color:var(--aeg);display:flex;gap:10px;align-items:center;margin-bottom:8px;flex:none}
 .kick .bd{font-size:13px;font-weight:700;padding:0 10px;border-radius:99px;background:#F3EAD6;color:#8A6D2F}
@@ -116,7 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .by{font-family:var(--ui);font-size:17px;color:var(--muted);margin-bottom:14px;flex:none}.by b{color:#46423A}
 .fit{flex:1;min-height:0;overflow:hidden;font-size:24px;line-height:1.95}
 .fit p{margin:0 0 .85em}
-.pq{margin:10px 0 0;padding:14px 20px;border-right:4px solid var(--gold);background:#F5EFDD;border-radius:6px 0 0 6px;font-family:var(--ui);font-weight:700;font-size:.88em;line-height:1.9;color:#3F4A47}
+.pq{margin:10px 0 0;padding:14px 20px;border-inline-start:4px solid var(--gold);background:#F5EFDD;border-start-start-radius:0;border-end-start-radius:0;border-start-end-radius:6px;border-end-end-radius:6px;font-family:var(--ui);font-weight:700;font-size:.88em;line-height:1.9;color:#3F4A47}
 .folio{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:var(--ui);font-size:15px;color:#776B4E;letter-spacing:1px}
 .ornm{text-align:center;color:var(--gold);font-size:22px;margin:4px 0;flex:none}
 .band{flex:none;width:100%;height:64px;margin-top:8px;opacity:.85}
@@ -189,10 +196,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </div></div>
 
+<style>
+.fz button.lg{width:auto;padding:0 14px;font-size:16px}
+/* ===== النسخة الإنجليزية: اتجاه يسار-يمين، وكتاب معكوس الاتجاه ===== */
+html[dir=ltr]{--ui:'Lora',Georgia,serif;--read:'Lora',Georgia,serif;--disp:'Playfair Display',Georgia,serif}
+html[dir=ltr] .vp{transform:scaleX(-1)}
+html[dir=ltr] .pg{transform:scaleX(-1)}
+html[dir=ltr] .fit{line-height:1.7}
+html[dir=ltr] .pg h2,html[dir=ltr] .pg h3,html[dir=ltr] .cover h1,html[dir=ltr] .about .big,html[dir=ltr] #listP h3,html[dir=ltr] .fit .sh{font-family:var(--disp)}
+html[dir=ltr] .pg h2{font-size:36px;line-height:1.25}
+html[dir=ltr] .secop h2{font-size:60px!important;line-height:1.2}
+html[dir=ltr] .secop .lb{font-size:17px;letter-spacing:6px;text-transform:uppercase}
+html[dir=ltr] .back-c h2{font-size:56px}
+html[dir=ltr] .about .big{font-size:50px}
+html[dir=ltr] .cover .sb{font-size:23px}
+html[dir=ltr] .cover .iss{font-size:20px}
+html[dir=ltr] .vr,html[dir=ltr] .pq{font-style:italic}
+html[dir=ltr] .toc a{font-size:.74em}
+html[dir=ltr] #listP .in{box-shadow:10px 0 30px rgba(0,0,0,.15)}
+html[dir=ltr] .book.m .pg h2{font-size:30px}
+html[dir=ltr] .book.m .cover h1{font-size:72px}
+@media(max-width:899px){.fz button.lg{height:34px;font-size:15px}}
+</style>
 <script src="articles.js"></script>
 <script>
 /* ===== إعدادات المجلة ===== */
-const CONFIG={name:'أغورا',sub:'مقالات متفرقة في الأدب والفكر والحياة'};
+const tr=(a,e)=>EN?e:a;
+const CONFIG=EN?{name:'Agora',sub:'Essays on Literature, Thought and Life'}:{name:'أغورا',sub:'مقالات متفرقة في الأدب والفكر والحياة'};
 const SECTIONS=[
  {id:'wijdan',desc:'مشاعر وخواطر تلامس القلب',img:'c5',foot:'a4',pos:'center 40%',name:'وجدانيات',icon:'🕊️',band:['pom','laurel','olive','pom']},
  {id:'tarikh',desc:'حكايات الأمس ودروسه',img:'d1',foot:'b1',pos:'center 40%',name:'تاريخ',icon:'🏛️',band:['col','laurel','ticon','laurel','col']},
@@ -203,17 +233,21 @@ const SECTIONS=[
  {id:'tarbiya',desc:'البيت والمدرسة وبناء الإنسان',img:'b3',foot:'d4',pos:'center 40%',name:'تربية',icon:'🌱',band:['ivy','laurel','pom','olive']},
  {id:'mujtama',desc:'قضايا الناس وحياتهم',img:'a5',foot:'d6',pos:'center 40%',name:'مجتمع',icon:'🤝',band:['grapes','olive','pom','fig']}
 ];
+const SEC_EN={wijdan:['Of the Heart','Feelings and musings that touch the soul'],tarikh:['History','Tales of yesterday and its lessons'],fikr:['Thought','Questions, reflections and visions'],adab:['Literature','Texts in the beauty of language'],falak:['The Heavens','Sky, stars and stargazing'],siyaha:['Travel','Places, experiences and journeys'],tarbiya:['Upbringing','Home, school and the shaping of the human being'],mujtama:['Society','The concerns and lives of people']};
+if(EN)SECTIONS.forEach(x=>{x.name=SEC_EN[x.id][0];x.desc=SEC_EN[x.id][1]});
 /* ===== أدوات ===== */
 const $=s=>document.querySelector(s);
 const secOf=id=>SECTIONS.find(s=>s.id===id);
 const paras=t=>t.trim().split(/\n\s*\n/);
-const mins=a=>Math.max(1,Math.round(a.body.split(/\s+/).length/150));
-const fmtDate=d=>new Date(d).toLocaleDateString('ar-SA-u-nu-arab',{day:'numeric',month:'long',year:'numeric'});
-const cnt=n=>n===1?'مقال واحد':n===2?'مقالان':n<=10?`${ar(n)} مقالات`:`${ar(n)} مقالاً`;
-const ar=n=>Number(n).toLocaleString('ar-EG');
+const mins=a=>Math.max(1,Math.round(a.body.split(/\s+/).length/(EN?200:150)));
+const fmtDate=d=>EN?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):new Date(d).toLocaleDateString('ar-SA-u-nu-arab',{day:'numeric',month:'long',year:'numeric'});
+const cnt=n=>EN?(n===1?'1 essay':`${n} essays`):n===1?'مقال واحد':n===2?'مقالان':n<=10?`${ar(n)} مقالات`:`${ar(n)} مقالاً`;
+const ar=n=>EN?String(n):Number(n).toLocaleString('ar-EG');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const firstSent=t=>(t.split(/(?<=[.؟!؛:])\s+/)[0]||t).replace(/[؛:]$/,'');
-let SORTED=[...ARTICLES].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
+const firstSent=t=>(t.split(/(?<=[.؟!؛:?;])\s+/)[0]||t).replace(/[؛:;]$/,'');
+/* النسخة الإنجليزية: المقالات المترجمة فقط (الترجمات في articles-en.js) */
+const ART=EN?(typeof ARTICLES_EN!=='undefined'?ARTICLES.filter(a=>ARTICLES_EN[a.id]).map(a=>Object.assign({},a,ARTICLES_EN[a.id],{by:a.author==='ahmed'?'Ahmed Ben Salim':a.by})):[]):ARTICLES;
+let SORTED=[...ART].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
 let GROUPS=[],READERS_P=0,WRITE_P=0;
 
 function band(kinds){
@@ -223,7 +257,7 @@ function band(kinds){
  return `<svg class="band" viewBox="0 0 ${w} 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${wave}" stroke="#B9C9A0" stroke-width="2.5" fill="none"/>${uses}</svg>`;
 }
 const wc=(img,pos,c='')=>`<div class="wc ${c}" style="background-image:url(img/${img.includes('.')?img:img+'.jpg'});background-position:${pos}"></div>`;
-function badges(a){return (a.author==='reader'?'<span class="bd r">قلم قارئ</span>':'')+(a.sample?'<span class="bd">نموذج</span>':'')}
+function badges(a){return (a.author==='reader'?`<span class="bd r">${tr('قلم قارئ','Reader’s pen')}</span>`:'')+(a.sample?`<span class="bd">${tr('نموذج','Sample')}</span>`:'')}
 
 /* ===== الصفحات ===== */
 function temple(){
@@ -235,39 +269,39 @@ function cover(){
  return `<div class="pg cover"><div class="veil"></div>
  <div class="gk" style="margin-top:14px">ΑΓΟΡΑ</div><h1>${esc(CONFIG.name)}</h1><p class="sb">${esc(CONFIG.sub)}</p>
  <div class="sp"></div>
- <div class="iss">مقالات أحمد بن سالم وأقلام القرّاء</div>
- <div class="au">أحمد بن سالم</div><div class="mea" style="margin-bottom:10px"></div></div>`;
+ <div class="iss">${tr('مقالات أحمد بن سالم وأقلام القرّاء','Essays by Ahmed Ben Salim &amp; readers’ pens')}</div>
+ <div class="au">${tr('أحمد بن سالم','Ahmed Ben Salim')}</div><div class="mea" style="margin-bottom:10px"></div></div>`;
 }
 function about(){
  return `<div class="pg about">${wc('back','20% 45%','sm')}
- <div class="gr">ΑΓΟΡΑ</div><div class="big" style="margin-top:0">أغورا</div>
- <p class="small" style="text-align:center;margin:0 0 4px">ساحة المدينة ومجمع أهلها</p>
- <div class="fit"><p class="dc">في المدن اليونانية القديمة كانت الأغورا قلب الحياة؛ سوقٌ تُباع فيه الثمار، ومجلسٌ تُعرض فيه الآراء، وساحةٌ يلتقي فيها الجار بجاره بين الأعمدة وظلال الأشجار.</p><p>ومن هذه الساحة جاء اسم مجلتنا: مكانٌ تجتمع فيه كتابات أحمد بن سالم وأقلام القرّاء، لتتجاور الحكاية مع السؤال، والذكرى مع الفكرة.</p></div>
+ <div class="gr">ΑΓΟΡΑ</div><div class="big" style="margin-top:0">${esc(CONFIG.name)}</div>
+ <p class="small" style="text-align:center;margin:0 0 4px">${tr('ساحة المدينة ومجمع أهلها','The city’s square, where its people gather')}</p>
+ <div class="fit">${EN?`<p class="dc">In the cities of ancient Greece, the agora was the beating heart of life: a market where fruit was sold, a council where opinions were aired, and a square where neighbour met neighbour among the columns and the shade of trees.</p><p>From that square our magazine takes its name: a place where the writings of Ahmed Ben Salim and the pens of our readers gather, so that story may sit beside question, and memory beside idea.</p>`:`<p class="dc">في المدن اليونانية القديمة كانت الأغورا قلب الحياة؛ سوقٌ تُباع فيه الثمار، ومجلسٌ تُعرض فيه الآراء، وساحةٌ يلتقي فيها الجار بجاره بين الأعمدة وظلال الأشجار.</p><p>ومن هذه الساحة جاء اسم مجلتنا: مكانٌ تجتمع فيه كتابات أحمد بن سالم وأقلام القرّاء، لتتجاور الحكاية مع السؤال، والذكرى مع الفكرة.</p>`}</div>
  <div class="ft" style="background-image:url(img/b4.jpg)"></div><div class="folio"><span>${ar(1)}</span></div></div>`;
 }
 function editor(){
- return `<div class="pg"><div class="kick"><span>✒️ مقدمة</span><span class="bd">نموذج</span></div><div class="mea"></div>
- <h2>أهلاً بكم في الساحة</h2><div class="by">بقلم <b>أحمد بن سالم</b></div>
- <div class="fit"><p>هنا مقالاتٌ متفرقة، كتبها أحمد بن سالم وكتبها قرّاءٌ فتحوا لنا قلوبهم، وجمعناها في ثمانية أبواب: وجدانيات، وتاريخ، وفكر، وأدب، وفلك، وسياحة، وتربية، ومجتمع.</p><p>كلّ مقالٍ هنا يشبه فنجاناً دافئاً في صباحٍ بارد: لا يحتاج إلا إلى لحظة هدوء.</p><p>اقلبوا الصفحات على مهل، فالقراءة الهادئة أجمل ما في المجلات.</p></div>
+ return `<div class="pg"><div class="kick"><span>✒️ ${tr('مقدمة','Foreword')}</span><span class="bd">${tr('نموذج','Sample')}</span></div><div class="mea"></div>
+ <h2>${tr('أهلاً بكم في الساحة','Welcome to the Square')}</h2><div class="by">${tr('بقلم','By')} <b>${tr('أحمد بن سالم','Ahmed Ben Salim')}</b></div>
+ <div class="fit">${EN?`<p>Here are essays gathered from many corners, written by Ahmed Ben Salim and by readers who opened their hearts to us, and arranged in eight sections: ${SECTIONS.map(x=>x.name).slice(0,-1).join(', ')} and ${SECTIONS[SECTIONS.length-1].name}.</p><p>Each essay here is like a warm cup on a cold morning: it asks only for a moment of quiet.</p><p>Turn the pages slowly; unhurried reading is the finest thing about magazines.</p>`:`<p>هنا مقالاتٌ متفرقة، كتبها أحمد بن سالم وكتبها قرّاءٌ فتحوا لنا قلوبهم، وجمعناها في ثمانية أبواب: وجدانيات، وتاريخ، وفكر، وأدب، وفلك، وسياحة، وتربية، ومجتمع.</p><p>كلّ مقالٍ هنا يشبه فنجاناً دافئاً في صباحٍ بارد: لا يحتاج إلا إلى لحظة هدوء.</p><p>اقلبوا الصفحات على مهل، فالقراءة الهادئة أجمل ما في المجلات.</p>`}</div>
  <div class="ft sm" style="background-image:url(img/b6.jpg)"></div><div class="folio"><span>${ar(2)}</span></div></div>`;
 }
 function toc(){
  const rows=GROUPS.map(g=>`<a data-go="${g.at}"><span>${g.s.icon}</span><b>${g.s.name}</b><em>${cnt(g.arts.length)}</em><span class="ld"></span><span class="pn">${ar(g.at)}</span></a>`).join('');
- return `<div class="pg"><div class="kick"><span>📜 الفهرس</span></div><div class="mea"></div><h2 style="font-size:40px">أبواب المجلة</h2>
- <div class="fit toc" style="line-height:1.9">${rows}<a data-go="${READERS_P}"><span>✍️</span><b>أقلام القرّاء واكتب معنا</b><span class="ld"></span><span class="pn">${ar(READERS_P)}</span></a></div>
+ return `<div class="pg"><div class="kick"><span>📜 ${tr('الفهرس','Contents')}</span></div><div class="mea"></div><h2 style="font-size:40px">${tr('أبواب المجلة','The Magazine’s Sections')}</h2>
+ <div class="fit toc" style="line-height:1.9">${rows}<a data-go="${READERS_P}"><span>✍️</span><b>${tr('أقلام القرّاء واكتب معنا','Readers’ Pens &amp; Write With Us')}</b><span class="ld"></span><span class="pn">${ar(READERS_P)}</span></a></div>
  <div class="folio">${ar(3)}</div></div>`;
 }
 function secRight(g){const s=g.s;
- return `<div class="pg secop" style="background-image:url(img/${s.img}.jpg)"><div class="veil"></div><div class="ic2">${s.icon}</div><div class="lb">بابُ</div><h2>${s.name}</h2><div class="ds">${s.desc}</div><div class="folio"><span>${ar(g.at)}</span></div></div>`;
+ return `<div class="pg secop" style="background-image:url(img/${s.img}.jpg)"><div class="veil"></div><div class="ic2">${s.icon}</div><div class="lb">${tr('بابُ','Section')}</div><h2>${s.name}</h2><div class="ds">${s.desc}</div><div class="folio"><span>${ar(g.at)}</span></div></div>`;
 }
 function secLeft(g){const s=g.s;
- return `<div class="pg"><div class="kick"><span>${s.icon} بابُ ${s.name}</span></div><div class="mea"></div><h2 style="font-size:36px">في هذا الباب</h2>
- <div class="fit sl">${g.arts.map(a=>`<a data-go="${a._p}"><b>${esc(a.title)}</b><em>${esc(a.by)} · صفحة ${ar(a._p)}</em></a>`).join('')}<div class="ornm" style="margin-top:14px">❖</div></div>
+ return `<div class="pg"><div class="kick"><span>${s.icon} ${tr('بابُ','Section:')} ${s.name}</span></div><div class="mea"></div><h2 style="font-size:36px">${tr('في هذا الباب','In This Section')}</h2>
+ <div class="fit sl">${g.arts.map(a=>`<a data-go="${a._p}"><b>${esc(a.title)}</b><em>${esc(a.by)} · ${tr('صفحة','page')} ${ar(a._p)}</em></a>`).join('')}<div class="ornm" style="margin-top:14px">❖</div></div>
  <div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>${ar(g.at+1)}</span></div></div>`;
 }
 function author(){
- return `<div class="pg">${wc('b2','center 45%','sm')}<div class="kick"><span>🖋️ عن الكاتب</span></div><div class="mea"></div><h2>أحمد بن سالم</h2><div class="by">كاتب محتوى أدبي وفكري</div>
- <div class="fit"><p class="dc">معلّمٌ ومرشدٌ سياحي وراصدٌ للأفلاك، يكتب في الوجدانيات والتاريخ والفكر والأدب والفلك والسياحة والتربية والمجتمع.</p><p>يؤمن أن الكلمة الهادئة تصل أبعد من الصوت العالي، وأن القارئ شريكٌ في المقال لا متفرّج عليه.</p></div>
+ return `<div class="pg">${wc('b2','center 45%','sm')}<div class="kick"><span>🖋️ ${tr('عن الكاتب','About the Author')}</span></div><div class="mea"></div><h2>${tr('أحمد بن سالم','Ahmed Ben Salim')}</h2><div class="by">${tr('كاتب محتوى أدبي وفكري','Writer of literary and intellectual content')}</div>
+ <div class="fit">${EN?`<p class="dc">A teacher, a tour guide and a stargazer, he writes on matters of the heart, history, thought, literature, astronomy, travel, upbringing and society.</p><p>He believes that a quiet word travels farther than a loud voice, and that the reader is a partner in the essay, not a spectator.</p>`:`<p class="dc">معلّمٌ ومرشدٌ سياحي وراصدٌ للأفلاك، يكتب في الوجدانيات والتاريخ والفكر والأدب والفلك والسياحة والتربية والمجتمع.</p><p>يؤمن أن الكلمة الهادئة تصل أبعد من الصوت العالي، وأن القارئ شريكٌ في المقال لا متفرّج عليه.</p>`}</div>
  <div class="ft sm" style="background-image:url(img/d5.jpg)"></div><div class="folio"><span>${ar(4)}</span></div></div>`;
 }
 /* ===== تقسيم المقال على الصفحات تلقائياً ===== */
@@ -275,13 +309,13 @@ let MEAS=null;
 function meas(html){if(!MEAS){MEAS=document.createElement('div');MEAS.className='book d';MEAS.style.cssText=`position:fixed;left:0;top:0;z-index:-5;width:${DW}px;height:${DH}px;visibility:hidden;pointer-events:none`;document.body.appendChild(MEAS)}
  MEAS.innerHTML=html;const f=MEAS.querySelector('.fit');f.style.fontSize=baseFs+'px';return f}
 const over=f=>f.scrollHeight>f.clientHeight+1;
-function itemHTML(it){return it.t==='p'?`<p>${esc(it.x).replace(/\n/g,'<br>')}</p>`:it.t==='h'?`<h4 class="sh">${esc(it.x)}</h4>`:it.t==='v'?`<p class="vr">${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">«${esc(it.x)}»</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>عن الكاتب:</b> ${esc(it.x)}</div>`}
+function itemHTML(it){return it.t==='p'?`<p>${esc(it.x).replace(/\n/g,'<br>')}</p>`:it.t==='h'?`<h4 class="sh">${esc(it.x)}</h4>`:it.t==='v'?`<p class="vr">${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">${EN?'“':'«'}${esc(it.x)}${EN?'”':'»'}</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>${tr('عن الكاتب:','About the author:')}</b> ${esc(it.x)}</div>`}
 function fill(tpl,items){
  const f=meas(tpl('')),done=[];let rest=items.slice();
  while(rest.length){const it=rest[0];f.insertAdjacentHTML('beforeend',itemHTML(it));
   if(!over(f)){done.push(it);rest.shift();continue}
   f.lastChild.remove();
-  if(it.t==='p'){const w=it.x.split(/\s+/);let lo=0,hi=w.length;
+  if(it.t==='p'){const w=it.x.split(/[ \t]+/);let lo=0,hi=w.length;
    while(lo<hi){const m=Math.ceil((lo+hi)/2);f.insertAdjacentHTML('beforeend',`<p>${esc(w.slice(0,m).join(' '))}</p>`);const o=over(f);f.lastChild.remove();o?hi=m-1:lo=m}
    if(lo>=4&&w.length-lo>=2){done.push({t:'p',x:w.slice(0,lo).join(' ')});rest[0]={t:'p',x:w.slice(lo).join(' ')}}
    else if(!done.length){done.push(it);rest.shift()}
@@ -292,10 +326,10 @@ function fill(tpl,items){
 function paginate(a){
  const s=secOf(a.sec),P=paras(a.body);
  const first=x=>`<div class="pg">${wc(a.img||s.img,a.img?'center 35%':s.pos)}<div class="kick"><span>${s.icon} ${s.name}</span>${badges(a)}</div><div class="mea"></div>
- <h2>${esc(a.title)}</h2>${a.sub?`<div class="by" style="margin:-4px 0 4px;font-size:18px">${esc(a.sub)}</div>`:''}<div class="by">بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة</div><div class="fit">${x}</div><div class="folio">%%F%%</div></div>`;
+ <h2${EN?` style="font-size:${a.title.length>62?27:a.title.length>40?31:35}px;line-height:1.25"`:''}>${esc(a.title)}</h2>${a.sub?`<div class="by" style="margin:-4px 0 4px;font-size:18px">${esc(a.sub)}</div>`:''}<div class="by">${EN?`By <b>${esc(a.by)}</b> · ${fmtDate(a.date)} · ${mins(a)} min read`:`بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة`}</div><div class="fit">${x}</div><div class="folio">%%F%%</div></div>`;
  const mid=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="folio"><span>%%F%%</span></div></div>`;
  const last=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>%%F%%</span></div></div>`;
- const body=P.map(x=>x.startsWith('## ')?{t:'h',x:x.slice(3)}:x.startsWith('﴿')?{t:'v',x}:{t:'p',x});
+ const body=P.map(x=>x.startsWith('## ')?{t:'h',x:x.slice(3)}:x.startsWith('﴿')?{t:'v',x}:x.startsWith('>> ')?{t:'v',x:x.slice(3)}:{t:'p',x});
  const pi=body.findIndex(b=>b.t==='p'),qi=body.findIndex((b,i)=>i>pi&&b.t==='p');
  if(qi>0)body.splice(Math.min(qi+2,body.length),0,{t:'q',x:(w=>w.length>22?w.slice(0,22).join(' ')+'…':w.join(' '))(firstSent(body[qi].x).split(/\s+/))});
  const tail=[{t:'o'}].concat(a.bio?[{t:'b',x:a.bio}]:[]);
@@ -309,29 +343,29 @@ function paginate(a){
 function readersPage(){
  const R=SORTED.filter(a=>a.author==='reader');
  const sq=READERS_P;
- return `<div class="pg">${wc('d2','center 40%','sm')}<div class="kick"><span>✍️ أقلام القرّاء</span></div><div class="mea"></div><h2>كلماتٌ من الساحة</h2>
- <div class="fit"><p style="margin:0 0 8px">${R.length?'مقالاتٌ كتبها قرّاؤنا، نُشرت بعد قراءتها ومراجعتها:':'لم تُنشر مقالات للقرّاء بعد؛ ننتظر مقالك في الصفحة التالية.'}</p>${R.map(a=>`<div class="rl" data-go="${a._p}"><span>${secOf(a.sec).icon}</span><b>${esc(a.title)}</b><em>${esc(a.by)}</em></div>`).join('')}</div>
+ return `<div class="pg">${wc('d2','center 40%','sm')}<div class="kick"><span>✍️ ${tr('أقلام القرّاء','Readers’ Pens')}</span></div><div class="mea"></div><h2>${tr('كلماتٌ من الساحة','Words from the Square')}</h2>
+ <div class="fit"><p style="margin:0 0 8px">${R.length?tr('مقالاتٌ كتبها قرّاؤنا، نُشرت بعد قراءتها ومراجعتها:','Essays written by our readers, published after review:'):tr('لم تُنشر مقالات للقرّاء بعد؛ ننتظر مقالك في الصفحة التالية.','Our readers’ essays appear in the Arabic edition, and we await yours on the next page.')}</p>${R.map(a=>`<div class="rl" data-go="${a._p}"><span>${secOf(a.sec).icon}</span><b>${esc(a.title)}</b><em>${esc(a.by)}</em></div>`).join('')}</div>
  <div class="ft" style="background-image:url(img/c3.jpg)"></div><div class="folio"><span>${ar(sq)}</span></div></div>`;
 }
 function writePage(){
  const sq=WRITE_P;
- return `<div class="pg"><div class="kick"><span>🖋️ اكتب معنا</span></div><div class="mea"></div><h2 style="font-size:38px">شاركنا مقالك</h2>
- <form class="wf" id="wf"><div class="r2"><div><label for="wn">اسمك</label><input id="wn" required></div><div><label for="ws">الباب</label><select id="ws">${SECTIONS.map(s=>`<option>${s.name}</option>`).join('')}</select></div></div>
- <div><label for="wt">عنوان المقال</label><input id="wt" required></div>
- <div><label for="wb">نص المقال</label><textarea id="wb" required></textarea></div>
- <button class="btnm" type="submit">جهّز المقال للإرسال</button></form>
- <div class="wo" id="wo" hidden><p style="margin:0 0 8px">انسخ النص وأرسله إلى المجلة:</p><textarea id="wot" readonly></textarea><div style="margin-top:10px;display:flex;gap:8px"><button class="btnm" data-act="copy" type="button">نسخ</button><button class="btnm gh" data-act="edit" type="button">تعديل</button></div><div class="small" id="wm" style="margin-top:6px"></div></div>
+ return `<div class="pg"><div class="kick"><span>🖋️ ${tr('اكتب معنا','Write With Us')}</span></div><div class="mea"></div><h2 style="font-size:38px">${tr('شاركنا مقالك','Share Your Essay')}</h2>
+ <form class="wf" id="wf"><div class="r2"><div><label for="wn">${tr('اسمك','Your name')}</label><input id="wn" required></div><div><label for="ws">${tr('الباب','Section')}</label><select id="ws">${SECTIONS.map(s=>`<option>${s.name}</option>`).join('')}</select></div></div>
+ <div><label for="wt">${tr('عنوان المقال','Essay title')}</label><input id="wt" required></div>
+ <div><label for="wb">${tr('نص المقال','Essay text')}</label><textarea id="wb" required></textarea></div>
+ <button class="btnm" type="submit">${tr('جهّز المقال للإرسال','Prepare Essay for Sending')}</button></form>
+ <div class="wo" id="wo" hidden><p style="margin:0 0 8px">${tr('انسخ النص وأرسله إلى المجلة:','Copy the text and send it to the magazine:')}</p><textarea id="wot" readonly></textarea><div style="margin-top:10px;display:flex;gap:8px"><button class="btnm" data-act="copy" type="button">${tr('نسخ','Copy')}</button><button class="btnm gh" data-act="edit" type="button">${tr('تعديل','Edit')}</button></div><div class="small" id="wm" style="margin-top:6px"></div></div>
  <div class="folio">${ar(sq)}</div></div>`;
 }
 function backCover(){
  return `<div class="pg back-c"><div class="veil"></div>
  <div class="gk" style="font:800 22px var(--ui);letter-spacing:12px;color:#6B5218;margin-top:14px;text-shadow:0 0 6px rgba(255,252,242,1),0 0 12px rgba(255,252,242,.95),0 0 22px rgba(255,250,236,.9),0 1px 0 #fff">ΑΓΟΡΑ</div><h2>${esc(CONFIG.name)}</h2><p class="small" style="color:#2B2820;font-size:19px;font-weight:800">${esc(CONFIG.sub)}</p>
  <div class="sp" style="flex:1"></div>
- <p style="font-weight:800;color:#1F4A64;font-size:26px">أحمد بن سالم</p><p>كاتب محتوى أدبي وفكري</p><p class="small">وجدانيات · تاريخ · فكر · أدب · فلك · سياحة · تربية · مجتمع</p><p class="small" style="margin-bottom:14px">ahmedchoices.com</p></div>`;
+ <p style="font-weight:800;color:#1F4A64;font-size:26px">${tr('أحمد بن سالم','Ahmed Ben Salim')}</p><p>${tr('كاتب محتوى أدبي وفكري','Writer of literary and intellectual content')}</p><p class="small">${EN?SECTIONS.map(x=>x.name).join(' · '):'وجدانيات · تاريخ · فكر · أدب · فلك · سياحة · تربية · مجتمع'}</p><p class="small" style="margin-bottom:14px">ahmedchoices.com</p></div>`;
 }
 let SEQ=[],PAGE_ART=[];const SITE='https://ahmedchoices.com/agora/';
 function makeSeq(){
- SORTED=[...ARTICLES].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
+ SORTED=[...ART].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
  GROUPS=SECTIONS.map(s=>({s,arts:SORTED.filter(a=>a.sec===s.id)})).filter(g=>g.arts.length);
  SORTED.forEach(paginate);
  let p=5;GROUPS.forEach(g=>{g.at=p;p+=2;g.arts.forEach(a=>{a._p=p;p+=a._n})});READERS_P=p;WRITE_P=p+1;
@@ -344,7 +378,7 @@ function makeSeq(){
 
 /* ===== محرّك تقليب الصفحات ===== */
 const book=$('#book'),scaler=$('#scaler'),DW=560,DH=720;let N=0,L=0;
-let mode='',cur=0,leaves=[],baseFs=24;
+let mode='',cur=0,leaves=[],baseFs=EN?22:24;
 const cap=(n,max)=>Math.max(0,Math.min(max,n));
 
 function layout(){
@@ -382,7 +416,7 @@ function go(t){
 function goSeq(s){go(mode==='d'?Math.ceil(s/2):s)}
 function ui(){
  const max=mode==='d'?L:N-1;$('#prev').disabled=cur===0;$('#next').disabled=cur===max;
- let t;if(mode==='d'){t=cur===0?'الغلاف':cur===L?'الغلاف الخلفي':`${ar(2*cur-1)} – ${ar(2*cur)}`}else t=cur===0?'الغلاف':cur===N-1?'الغلاف الخلفي':`صفحة ${ar(cur)}`;
+ let t;if(mode==='d'){t=cur===0?tr('الغلاف','Cover'):cur===L?tr('الغلاف الخلفي','Back cover'):`${ar(2*cur-1)} – ${ar(2*cur)}`}else t=cur===0?tr('الغلاف','Cover'):cur===N-1?tr('الغلاف الخلفي','Back cover'):`${tr('صفحة','Page')} ${ar(cur)}`;
  $('#lbl').textContent=t;syncHash()}
 function fit(){
  document.querySelectorAll('.fit').forEach(el=>{let s=baseFs;el.style.fontSize=s+'px';
@@ -396,17 +430,17 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){goSeq(+g.dataset.go);return}
  const a=e.target.closest('[data-act]');if(!a)return;
  if(a.dataset.act==='edit'){$('#wo').hidden=true;$('#wf').style.display='grid'}
- if(a.dataset.act==='copy'){const t=$('#wot');navigator.clipboard.writeText(t.value).then(()=>{$('#wm').textContent='تم النسخ ✓'}).catch(()=>{t.select();$('#wm').textContent='حدّد النص وانسخه يدوياً.'})}
+ if(a.dataset.act==='copy'){const t=$('#wot');navigator.clipboard.writeText(t.value).then(()=>{$('#wm').textContent=tr('تم النسخ ✓','Copied ✓')}).catch(()=>{t.select();$('#wm').textContent=tr('حدّد النص وانسخه يدوياً.','Select the text and copy it manually.')})}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='wf')return;e.preventDefault();
- $('#wot').value=`مقال من قارئ\nالاسم: ${$('#wn').value}\nالباب: ${$('#ws').value}\nالعنوان: ${$('#wt').value}\n\n${$('#wb').value}`;
+ $('#wot').value=EN?`Reader essay\nName: ${$('#wn').value}\nSection: ${$('#ws').value}\nTitle: ${$('#wt').value}\n\n${$('#wb').value}`:`مقال من قارئ\nالاسم: ${$('#wn').value}\nالباب: ${$('#ws').value}\nالعنوان: ${$('#wt').value}\n\n${$('#wb').value}`;
  $('#wf').style.display='none';$('#wo').hidden=false;$('#wm').textContent=''});
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
- if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1);if(e.key==='Home')go(0)});
+ if(e.key===(EN?'ArrowRight':'ArrowLeft'))go(cur+1);if(e.key===(EN?'ArrowLeft':'ArrowRight'))go(cur-1);if(e.key==='Home')go(0)});
 let sx=0,sy=0,sd=false;
 $('#stage').addEventListener('pointerdown',e=>{sd=!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName);sx=e.clientX;sy=e.clientY});
 $('#stage').addEventListener('pointerup',e=>{if(!sd)return;sd=false;const dx=e.clientX-sx,dy=e.clientY-sy;
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx>0?cur+1:cur-1)});
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)go((EN?dx<0:dx>0)?cur+1:cur-1)});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const nm=layout();
  if(N&&nm!==mode){const ca=curArt();mode=nm;makeSeq();cur=cap(nm==='m'?(cur===0?0:2*cur-1):Math.ceil(cur/2),nm==='d'?L:N-1);build();if(ca&&ca._p)goSeq(ca._p)}},120)});
 
@@ -414,16 +448,16 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const 
 /* ===== أدوات القارئ: الروابط والمشاركة والتنقل ===== */
 function curArt(){if(mode==='d')return PAGE_ART[2*cur]||PAGE_ART[2*cur-1]||null;return PAGE_ART[cur]||null}
 function syncHash(){if(!window.H0Done&&typeof H0!=='undefined'&&H0&&!curArt())return;window.H0Done=true;const a=curArt();try{history.replaceState(null,'',a?'#a-'+a.id:location.pathname+location.search)}catch(e){}}
-function fromHash(){const m=location.hash.match(/^#a-(\d+)$/);if(!m)return;const a=ARTICLES.find(x=>x.id===+m[1]);if(a&&a._p)goSeq(a._p)}
+function fromHash(){const m=location.hash.match(/^#a-(\d+)$/);if(!m)return;const a=ART.find(x=>x.id===+m[1]);if(a&&a._p)goSeq(a._p)}
 addEventListener('hashchange',fromHash);
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-$('#share').onclick=async()=>{const a=curArt(),url=SITE+(a?'#a-'+a.id:''),title=a?a.title+' — أغورا':'مجلة أغورا';
+$('#share').onclick=async()=>{const a=curArt(),url=SITE+'?lang='+(EN?'en':'ar')+(a?'#a-'+a.id:''),title=a?a.title+' — '+CONFIG.name:tr('مجلة أغورا','Agora Magazine');
  if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);toast(a?'نُسخ رابط المقال ✓':'نُسخ رابط المجلة ✓')}catch(e){prompt0(url)}};
-function prompt0(url){toast('الرابط: '+url)}
+ try{await navigator.clipboard.writeText(url);toast(a?tr('نُسخ رابط المقال ✓','Essay link copied ✓'):tr('نُسخ رابط المجلة ✓','Magazine link copied ✓'))}catch(e){prompt0(url)}};
+function prompt0(url){toast(tr('الرابط: ','Link: ')+url)}
 function renderList(){const q=$('#lq').value.trim();
  $('#lres').innerHTML=GROUPS.map(g=>{const L=g.arts.filter(a=>!q||(a.title+a.body+a.by+(a.sub||'')).includes(q));
-  return L.length?`<div class="sh">${g.s.icon} ${g.s.name}</div>`+L.map(a=>`<a data-go="${a._p}"><b>${esc(a.title)}</b><small>${esc(a.by)} · صفحة ${ar(a._p)}</small></a>`).join(''):''}).join('')||'<p>لا توجد نتائج.</p>'}
+  return L.length?`<div class="sh">${g.s.icon} ${g.s.name}</div>`+L.map(a=>`<a data-go="${a._p}"><b>${esc(a.title)}</b><small>${esc(a.by)} · ${tr('صفحة','page')} ${ar(a._p)}</small></a>`).join(''):''}).join('')||`<p>${tr('لا توجد نتائج.','No results.')}</p>`}
 $('#toList').onclick=()=>{renderList();$('#listP').hidden=false;setTimeout(()=>$('#lq').focus(),50)};
 $('#listX').onclick=()=>$('#listP').hidden=true;
 $('#listP').addEventListener('click',e=>{if(e.target.id==='listP'||e.target.closest('[data-go]'))setTimeout(()=>$('#listP').hidden=true,0)});
@@ -432,11 +466,25 @@ $('#lpWrite').onclick=()=>{$('#listP').hidden=true;goSeq(WRITE_P)};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#listP').hidden=true});
 /* حماية النص من النسخ */
 const editable=t=>t&&t.closest&&t.closest('input,textarea,select');
-['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!editable(e.target)){e.preventDefault();if(ev==='copy')toast('النص محفوظ الحقوق لكاتبه')}}));
+['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!editable(e.target)){e.preventDefault();if(ev==='copy')toast(tr('النص محفوظ الحقوق لكاتبه','The text is protected by its author’s copyright'))}}));
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[acpsu]$/i.test(e.key)&&!editable(e.target)){e.preventDefault()}});
 
+function i18n(){
+ const lg=$('#lg');lg.textContent=EN?'عربي':'EN';lg.setAttribute('aria-label',EN?'التبديل إلى العربية':'Switch to English');
+ lg.onclick=()=>{try{localStorage.setItem('lang',EN?'ar':'en')}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',EN?'ar':'en');location.href=u.href};
+ if(!EN)return;
+ $('#listP h3').firstChild.textContent='All Essays ';$('#listX').setAttribute('aria-label','Close');
+ const nv=document.querySelectorAll('#listP .nav a');nv[0].textContent='🏠 Home (Cover)';nv[1].textContent='Contents';nv[2].textContent='Write With Us';nv[3].textContent='ahmedchoices.com';
+ $('#lq').placeholder='Search titles and texts…';
+ $('#fm').textContent='A−';$('#fm').setAttribute('aria-label','Smaller text');$('#fp').textContent='A+';$('#fp').setAttribute('aria-label','Larger text');
+ $('#prev').textContent='← Previous';$('#next').textContent='Next →';$('#toWrite').textContent='Write With Us';
+ const h=$('.bar .home');h.innerHTML='🏠<span class="t"> Home</span>';h.title='First page';
+ $('#toList').innerHTML='📑<span class="t"> Essays</span>';$('#toList').title='All essays';
+ $('#share').innerHTML='🔗<span class="t"> Share</span>';$('#share').title='Share link';
+}
+i18n();
 const H0=location.hash;mode=layout();makeSeq();build();if(H0){try{history.replaceState(null,'',H0)}catch(e){}fromHash()}
-if(document.fonts){Promise.all([document.fonts.load("700 20px 'El Messiri'"),document.fonts.load("20px 'Amiri'")]).then(()=>repag()).catch(()=>{})}
+if(document.fonts){Promise.all(EN?[document.fonts.load("700 20px 'Playfair Display'"),document.fonts.load("20px 'Lora'"),document.fonts.load("italic 20px 'Lora'")]:[document.fonts.load("700 20px 'El Messiri'"),document.fonts.load("20px 'Amiri'")]).then(()=>repag()).catch(()=>{})}
 </script>
 </body>
 </html>

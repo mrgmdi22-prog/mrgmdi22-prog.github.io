@@ -1,0 +1,561 @@
+/* ============================================================
+   English edition of Agora — translations of Ahmed Ben Salim's essays
+   ------------------------------------------------------------
+   Kept in a separate file so that the Arabic edit panel (edit.html)
+   never overwrites it. Each key is the article id in articles.js.
+   Format of the body: blank line between paragraphs;
+   "## " opens an inner heading; ">> " opens a centred verse/quotation.
+   Essays without an entry here simply do not appear in the English edition.
+   ============================================================ */
+const ARTICLES_EN={
+
+1:{title:`The Sun and the Zodiac in the Qur’an: In Which Sign Will the Day of Resurrection Fall?`,sub:`(Knowledge to Be Guarded from Those Unworthy of It)`,body:`## Time and Divine Decree
+
+Among the ideas that have occupied humankind since the dawn of civilization is the notion of time as a closed circle that repeats without end. The sun rises and sets, the seasons follow one another, sowing and harvest return, births and deaths alternate, and existence seems an eternal motion with neither beginning nor end. In this vision, some nations took the sun as a god and a symbol of immortality, struck by the regularity of its course and its ceaseless return.
+
+Against this view, the Qur’an presents the cosmos and time as a creation governed by decree, with a limit at which it ends:
+
+>> “And the sun runs to a resting place appointed for it. That is the decree of the Almighty, the All-Knowing.” (Ya-Sin 36:38)
+
+Decree, at its root, means setting a measure and a bound, and a resting place is the end that a thing reaches and where it halts. The sun’s course, then, is not open-ended and boundless; it moves toward a known measure. In the reading on which this essay rests, that measure is bound up with the Promised Day, when the term of this cosmic order expires and the scene of reckoning begins. What runs by decree has its measure and its limit, and what has a resting place is not left to an everlasting extension.
+
+The meaning grows clearer when the verse is set beside another:
+
+>> “Then He completed them as seven heavens in two days, and revealed to each heaven its command. And We adorned the lowest heaven with lamps, and as a protection. That is the decree of the Almighty, the All-Knowing.” (Fussilat 41:12)
+
+Decree is present both in the building of the heavens and in the course of the sun: an order with its bounds and its term, not a motion independent of the will of its Creator.
+
+## The Question of the Zodiac
+
+If the sky has its zodiac signs, and the sun runs toward a known measure, in which sign will the Day of Resurrection fall?
+
+At first glance the answer seems an astronomical matter, but scientific scrutiny reveals an important paradox. In the tropical system, the zodiac circle is divided into twelve fixed sections tied to the seasons and to the equinox and solstice points, while the star constellations that bear the names of these signs shift in their apparent positions relative to those divisions. The cause is the “precession of the equinoxes”: a slow change in the direction of the Earth’s axis, like the wobble of a spinning top, whose cycle takes some 25,770 years. It means that the relation between the tropical divisions and the positions of the stars keeps changing across the ages.
+
+But the deeper question goes beyond this astronomical drift: is the Day of Resurrection merely another station within this cycle, or the day on which the whole system comes to its end?
+
+## The Sky of the Zodiac and the Promised Day
+
+Surat al-Buruj opens with an oath by the sky of the zodiac signs, then turns at once to the Promised Day and joins to it the witness and the witnessed:
+
+>> “By the heaven of the zodiac signs, and by the Promised Day, and by the witness and the witnessed.” (Al-Buruj 85:1–3)
+
+This juxtaposition moves our gaze from the vastness of the ordered cosmos to the human being and their destiny. The sky, with its signs, its order and its motion, is not the end of the scene. The Promised Day is mentioned, and after it the witness and the witnessed, so that the picture passes from celestial bodies in their orbits to the human being and their deeds, from the order of the visible universe to the scene of testimony and reckoning, where all creatures stand as witness or as those testified against.
+
+And when that Day comes, the balance of the whole cosmos is overturned. The zodiac signs no longer keep their order, nor the orbits their paths, nor the suns their courses, nor the stars and planets their places. God Almighty says:
+
+>> “When the sun is folded up, and when the stars scatter and fall.” (At-Takwir 81:1–2)
+
+And He, glory be to Him, says:
+
+>> “When the sky is split apart, and when the planets are scattered.” (Al-Infitar 82:1–2)
+
+It is a disruption that embraces the entire universe, with its signs, its orbits, its suns and its bodies. The order that humankind knew no longer stands as it was; the sky is no longer a frame for cycles that repeat. The folding away of that scene becomes the herald of the Promised Day.
+
+Here the paradox shines out. The sun, which humans in some civilizations took as a deity and a symbol of eternity, the Qur’an tells us runs to a resting place of its own. And the sky, by whose motion they measured time and by whose signs they traced the seasons, will one day have its familiar form folded away. Then the human being becomes the subject of the witnesses’ testimony, and of the reckoning.
+
+## Between Two Visions
+
+In the eternalist conception, the motion of the cosmos appears as proof that time is everlasting:
+
+>> “And they say: There is nothing but our life in this world; we die and we live, and nothing destroys us but time.” (Al-Jathiya 45:24)
+
+The Qur’anic vision does not deny the order of the cosmos or the succession of its cycles. It places that motion within the frame of a limited term. Order is not proof of eternity, and the repetition of phenomena does not mean that life will go on turning forever.
+
+From this follows the essential difference in how we look at the sky. Astronomy observes the motion of celestial bodies, calculates their cycles and uncovers their change. But to turn the positions of the stars into a tool for learning one’s fortune, or for deriving the date of the Last Hour, is to step out of scientific observation into a claim of the unseen, which no human possesses; for knowledge of the Hour is with God alone:
+
+>> “They ask you about the Hour: when will it come to port? Say: Knowledge of it is only with my Lord. None will reveal it at its proper time except Him.” (Al-A’raf 7:187)
+
+## Conclusion
+
+Returning to the opening question, in which sign will the Day of Resurrection fall? It becomes clear that the question seeks its answer from within the very cycle of time from whose captivity the Qur’an came to free the human being. The Promised Day is not a sign awaiting its completion along the sun’s path, nor another station in an astronomical cycle. It is the term at which the sky of the zodiac is folded away, the sun is wound up, the stars scatter, the heavens split, the planets are strewn, and the scene of reckoning begins.
+
+Then the important question is no longer when the Resurrection will come, but what a person has prepared for that Promised Day.`},
+
+2:{title:`In the Beginning Was the Word`,sub:`Reclaiming the Mind from the Captivity of the Quick Flash`,body:`Our problem today is no longer a scarcity of information, but our inability to pause over it, to scrutinize it, to criticize it, and to build upon it.
+
+At the press of a button, scenes, opinions and every manner of content jostle before us, much of it engineered with precision to seize our attention for a few seconds before nudging us on to the next stimulus. We see a great deal and move on quickly, yet we rarely stay with a single idea long enough for it to ripen in our minds.
+
+Here the importance of reading emerges: not merely as a means of reaching information, but as a mental act in its own right.
+
+Reading asks a person to be present before the words, and to give them enough attention to understand, examine and engage with them. In this act the reader ceases to be a consumer of what is handed over and becomes a partner in the making of meaning. They pause, reflect, question and criticize, and then add from their own experience and knowledge what makes the idea wider than it was at the moment it entered their mind.
+
+In fast clips, image, sound and effects take charge of construction and steer the emotions. There is nothing wrong with the image itself; an image can speak more eloquently than words. The trouble lies in the relentless rhythm that puts us in the position of receiving rather than taking part, and carries us off to another scene before we have had a real chance to question.
+
+The written text, by contrast, does not present the scene complete; it summons the reader as a partner in producing meaning. It imposes no single speed and never closes the door to pausing. It leaves room for the reader to engage with the idea at their own pace, through three complementary mental practices:
+
+## Pausing and Scrutinizing
+
+The reader is master of their own tempo. They are free to linger over a line, to take an argument apart, to tell opinion from fact. Attention then shifts from an automatic response to stimuli into a deliberate act, led by the mind.
+
+## Critique and Questioning
+
+A good text opens a living dialogue. It lets you test an idea, debate it and review its argument, instead of swallowing it whole or dismissing it with a flick of the finger.
+
+You may agree with the writer or disagree, but you first grant the idea its right to be understood before it is put on trial.
+
+## Building and Generating
+
+Reading does not end where the line ends. The new idea meets the reader’s experiences, knowledge and stock of language, and fresh connections and meanings spring up between it and what they already hold.
+
+A single phrase may give a precise name to a feeling that was hazy within you, or open an angle you had never seen.
+
+Here the reader is no longer a consumer of meaning, but a partner in building it.
+
+This active engagement has effects that reach beyond theoretical knowledge to the refinement of character and conduct.
+
+Reading restores to a person something of their sovereignty over their own attention in an age of distraction. It widens the horizon of thought through a richer language and more exact vocabulary. And it trains patience before opposing ideas, in place of rushing into hasty, harsh judgments; for not everyone who disagrees is wrong, nor everyone who agrees right.
+
+And because this patience does not stay confined to the page, its influence may extend into life itself:
+
+to understand before we judge, to reflect before we react, to give a complicated situation a chance before reducing it to a quick verdict.
+
+One who trains in conversing with ideas may grow better at conversing with people, and one who learns to slow down before a text may learn to slow down before life.
+
+We do not need to abandon screens or withdraw from our age; visual media are expressive and cognitive tools of great power.
+
+But we do need to ensure that the rapid hop from one stimulus to the next does not become the only mode of awareness we know.
+
+We need a quiet space in which to recover our mental agency: a space where we read a text, even a short one, and give it enough of our attention to understand it, scrutinize it, converse with it and build upon it.
+
+What matters is not the length of the text, but the presence of the mind before it.
+
+And in a world that asks you always to move on to the next thing, the simple act of reading may be a way of reclaiming freedom:
+
+to stop before an idea, give it time, and let it work in your mind before it hardens into a position, a judgment or a behavior.
+
+The quick flash feeds the senses for a moment, then pushes you on to another. But the written line says to you:
+
+Stop. Think. Question. Then build your judgment yourself.`},
+
+3:{title:`May God Never Reveal How Dear You Are`,sub:`Reflections on the Eloquence of Love and the Hidden Depths of Human Attachment`,body:`Within popular folk speech lies one of the deepest paradoxes of the heart, tucked into a single phrase: “Allah la yibayyin ghalak”, “May God never reveal how dear you are.” On the surface it is a prayer for concealment; at its core it is a confession of a place in the heart whose true measure its owner dreads to test. How can the unveiling of one’s dearness be something we do not wish for, when human beings by nature long to have their worth known, and to hear others declare the place they hold?
+
+Perhaps this phrase holds more than one meaning, and draws its singularity from the many readings it can bear:
+
+## 1. A Love That Needs No Loss to Prove Itself
+
+It is not in the nature of sincere love to hide on purpose. Yet once it settles and matures, it dissolves into the details of daily life and veils itself in the cloak of habit. A person leans, by nature, toward security; and when they feel safe that the one they love will remain, love turns from a visible, ever-renewed emotion into a settled calm that need not prove its existence each day. But this familiarity may sometimes hide from us the size of the void that the loved one’s absence could leave.
+
+## 2. The Treasure We Dread to Have Stolen
+
+Hidden love is like a precious treasure kept in the deepest corner of the soul. We need not announce that we possess it in order to enjoy its worth; but when loss strikes, the wall of silence collapses. Like someone devastated by the theft of their most prized belongings, who rushes to describe them and declare their value, we find that loss does not create love; it reveals its measure through deprivation. It is as though the phrase were a prayer that we may never be forced to expose what lies hidden in our hearts under the weight of bereavement.
+
+## 3. Knowledge Bought at a Dear Price
+
+Human experience holds kinds of knowledge we would rather not reach, because the road to them is painful. A person may never grasp how deeply they are attached to someone until they face the possibility of losing them. Perhaps the lover who says “May God not reveal how dear you are” hopes to be spared this knowledge. They do not want to pay for the discovery of a truth with their peace of mind, nor to learn a lesson that comes only through pain.
+
+## 4. The Fear of Emotional Exposure
+
+Deep love gives the other a standing that lets them touch our inner stability. A person accustomed to composure may find in the intensity of their attachment something that exposes their human fragility. The phrase becomes a prayer that hardship may never uncover our points of weakness, nor place us where we see for ourselves how much the other could undo us from within.
+
+## 5. Gratitude for Presence Before It Becomes a Memory
+
+We often postpone expressing gratitude, assuming our loved ones’ presence is guaranteed; yet absence can turn small details into great memories. Here the phrase goes beyond the fear of loss to a wider moral meaning: do not wait for calamity to learn a person’s worth. Tell those you love that they are dear to you while you still have the chance to reach them.
+
+And perhaps the loveliest thing in “May God not reveal how dear you are” is that it does not wish for ignorance of love, but for deliverance from its harshest examination. Some dearness we would never want to be ignorant of; we only hope not to be forced to discover its depth through the loss of the one we hold dear. We want to know the worth of those we love while they are still among us, not to learn it after they have gone.`},
+
+4:{title:`Guarding the Method of Doubt from the Vices of the Doubters`,sub:`The Ethics of Thinking and the Ailments of the Knowing Self`,body:`Not everyone who doubts is a thinker, nor everyone who denies a critic; and a multitude of questions does not necessarily bring us closer to the truth. Doubt is a method of reason, with its own principles and conditions. Doubt-mongering, by contrast, can harden into a mental habit whose aim is to overturn what has settled, to stir suspicion about what has been established, and to persuade its owner that they are more enlightened than those who trust knowledge and its evidence.
+
+At its finest, doubt was a means of freeing the mind from the tyranny of tradition when tradition cannot make its case, and from the sway of impression when proof contradicts it. Its purpose is not to leave a person suspended in the void of perplexity, but to urge them toward verification, and toward telling apart what strong evidence supports from what still lies within the realm of possibility. Its worth lies not in demolishing certainty but in testing it: correcting what deserves correction, and keeping what withstands honest critique.
+
+Yet this noble method can be corrupted by ailments of the psyche and the intellect. It turns from an instrument of inquiry into an identity its owner flaunts, from a way of examining ideas into a prejudgment against every idea. Then the question is no longer a quest for an answer but a way to embarrass an opponent, and objection no longer answers a flaw in the evidence but becomes an end in itself, as though the mind’s freedom were incomplete unless it rejected what others accept.
+
+Among the vices of the doubters is confusing intellectual courage with mere opposition to the prevailing view. One comes to think an idea grows truer the stranger it is, and that an opinion earns its value from the shock it causes. One may reject a firmly established truth not for any weakness in its proofs, but because accepting it would deprive them of the pleasure of standing alone and apart. Thus shallow rebellion replaces the exercise of thought, and opposition to the many, which may be a possible outcome of intellectual independence, becomes a false measure of it.
+
+Another of their ailments is the epistemic arrogance that equates ignorance of a thing with its impossibility, and inability to grasp a proof with its invalidity. So one swaps the intricacy of scientific phenomena for a simplistic explanation that suits one’s intuition, then sees in it the unmasking of a hidden conspiracy woven by institutions. What escapes them is that the limits of their perception are no verdict on the limits of reality, and that what their narrow horizon rules out may be supported by evidence and measurements whose mechanisms they do not command.
+
+No less dangerous is selectivity. The doubter hunts for what supports their suspicions and turns a blind eye to what refutes them, demanding of opponents conclusive proofs they never demand of their own assumptions. If a piece of circumstantial evidence suits them, they deem it decisive; if an argument confronts and refutes them, they cast it aside with insinuation and suspicion. Thus doubt turns from a road to truth into a shield that shelters a preconceived position from correction.
+
+The fair-minded mind asks not only, “What supports my idea?” but has the courage of the opposite question: “What could prove me wrong?” It stands ready to revise its position before stronger evidence, and sees no shame in retreating before proof, but rather the fruit of honest thinking. Whoever accepts no evidence that would refute their denial, and can imagine no event that would oblige them to revisit their position, has turned doubt into a closed creed, and made of denial a dogmatic certainty no less bigoted than the blind certainty they accuse others of.
+
+Here we must distinguish between legitimate doubt about a specific claim and sweeping suspicion that undermines the very foundation of knowledge and the possibility of reaching it.
+
+We are not asked to accept everything that is said, nor to grant scholars and institutions an infallibility no human possesses, nor to suspend the right to hold them to account. But objective criticism requires that objection be proportionate to the evidence, and that we distinguish between error in practice and the invalidity of an entire field of knowledge. The mistakes of practitioners do not make medicine an illusion, and the refinement of physical and astronomical theories does not turn the laws of the cosmos into idle opinions that may be dismissed by conjecture and impression.
+
+Safeguarding the method of doubt is not achieved by fighting it or by frightening minds away from questioning, but by protecting it from arrogance, selectivity, the craving to be noticed, and a rebellion unleashed from the bonds of proof. Doubt stripped of standards of proof can slide into believing superstition merely because it clashes with what sensible people have settled on; and doubt unable to review itself turns into intellectual tyranny in the robes of rationalism. Methodical doubt, by contrast, rests on epistemic humility. It recognizes the limits of its tools, and distinguishes what has been established by evidence, what has been made probable by indications, and what still lies in the realm of the unknown.
+
+Here the noble verse comes to mind: “Surely conjecture is of no avail against the truth” (An-Najm 53:28). It is a reminder of the difference between truth and conjecture unsupported by proof; the desire to explain the phenomena of existence does not grant our notions the standing of knowledge or certainty. In this there is no confiscation of the freedom of inquiry, but a warning against dressing whims and passing thoughts in the garb of science.
+
+The free mind is not the one that practices suspicion of everything, but the one that yields to no claim without proof, and denies no truth whose proof is established merely because it opposes its desire.
+
+Doubt is a virtue if it leads you to the truth, but a vice if it makes you relish being lost. An abundance of objection is no evidence of awareness, just as a question is no proof. The safeguarding of doubt begins by freeing it from arrogance, which is what happens when a person objects to everything and cannot review themselves.`},
+
+5:{title:`Beyond the Table`,sub:`On the Philosophy of Food and the Gratitude of Being`,body:`The table does not begin the moment a dish is set down, nor end when we have finished eating. What reaches us in its final form carries behind it a long journey of transformations: from a seed settled in the soil to a sprout forcing its way toward the light; from a fruit ripening unhurriedly to a grain of wheat that someone ground, kneaded and baked; from a living creature that grew upon the earth to energy coursing through the body of another. Between beginning and end, sun, water, earth and the patience of time conspire to shape the fabric of life in a quiet daily current we seldom notice.
+
+We eat every day, and perhaps this very routine is what veils wonder from us. The senses grow so accustomed to the details of living that their meanings slip from our awareness; the loaf becomes a mere given that makes us forget the ear of grain that came before it, and we savor a flavor without a thought for the long path that made it possible.
+
+It is enough to pause for a moment before a single morsel for our vision to widen.
+
+The story of our plates begins with sunlight. Green leaves capture its energy and combine it with water and the minerals of the earth to weave living cells, fruits and seeds. This vitality then passes through the links of the food chain and becomes, in our bodies, health, thought and motion. When it is said that we feed on embodied light, this is no stray metaphor but a scientific truth that condenses the depth of the bond between the far and the near: the sun at the height of the sky and the bread on the table are two ends of one material rope that ties us to the ceaseless movement of this world.
+
+The seed is an eloquent example of this ordering. It looks still in the palm of the hand, yet it holds the possibility of an entire tree, awaiting its appointment with water and the warmth of the soil. Then it falls to the human being to carry matter into a new stage of formation. In milling, the form of the first grain vanishes; in kneading, its elements unite; in fermenting, time works within it, until fire ripens it and gives it a substance fit for another life.
+
+Nor does it stop at plants. In milk lies a trace of instinctive care between a mother and her young; in honey, the tireless toil of bees among thousands of blossoms; in meat, a being that preceded us and reached its fullness in its homeland before it came to us. Each food has its own way of arriving, but all meet in one truth: our survival rests on the life and resources that our surroundings give.
+
+Here time is present as a silent ingredient, no less important than the tangible ones: a slow time gathered in the growth of a branch, hours that passed in the working of dough, and the patience that completed the ripening of cheese and the maturing of honey. Time is not an empty gap between start and finish; it is a true maker of qualities and taste. In a single bite we taste the yield of months, perhaps years, of unhurried reactions, as though the table were a condensed summary of distant times, spread before us in a single moment.
+
+The gratitude this contemplation stirs does not rest on a feeling of superiority, or on the illusion that nature was made subject to serve our excess. It springs from an honest awareness that we are a connected part of this living fabric, feeding on its gifts in order to continue, and living by laws we did not devise.
+
+Hence gratitude becomes a kind of pure presence: a gentle wakefulness that strips away the numbness of habit and mechanical consumption, without burdening the table with guilt or stern reckoning. It is simply a mindful tasting, a brief pause of silence, an appreciation of the source of what we eat. And so the ordinary mouthful turns from a mere quelling of hunger into a moment of clarity, in which we sense the beauty of our connection with this existence and its generosity.`},
+
+6:{title:`The Firmament of Truth and the Sanctuary of the Soul: A Reading of Vincent van Gogh’s Sky`,sub:`The Code of Forgiveness in The Starry Night`,body:`At dawn on the twenty-first of June, 1889, Vincent van Gogh stood behind the bars of his window in the Saint-Rémy asylum, watching the eastern sky before the light broke open. That blue dome was no free-roaming fancy; modern astronomical reconstruction confirms that he rendered a real scene with remarkable precision: the crescent moon in its phase, Venus blazing at the height of her brilliance, the stars arrayed along their plain dawn paths. But the genius of the painting lay not in matching the sky to reality. It lay in the moment he decided to pour into it the essence of his tragedy, and to conclude, above the orbits of the heavens, a final peace with his life.
+
+At the foot of the scene, Vincent summoned the church of his Dutch village and planted it in the Provençal countryside of France, to whose style it does not belong. It was a conjuring of the shadow of his stern father, the pastor, of the authority of duty, and of a chronic sense of guilt. The church appears cold and isolated at the valley’s floor, a sign of how his institutional faith could not contain his blazing soul. That was the soul the temple cast out when he descended into the depths of the earth to share the misery of the miners of the Borinage, so that they called him “the Christ of the mines.” There the church rejected Vincent because his love overflowed the walls of the temple, and his prayer remained free, pulsing in open space and not beneath an ancient wooden roof.
+
+Near the silence of the village, the planet Venus glows with its pure light, calling to memory the ancient symbol of this planet as the sign of the flesh and of temptation. It is the image of the woman long tied to the bitterness of his days in The Hague, Sien Hoornik, and to his feverish struggle between purity and sin, up to the night of the severed ear. Yet Venus in the dawn of the painting is cleansed of earth’s condemnation and the weight of sin. She has become a “morning star,” a reconciled light that regains its cosmic innocence and proclaims pardon for every human stumble now past.
+
+From this charged soil rises the towering cypress, like a dark flame piercing space to touch the constellation Aries, his birth sign and the point of his first emergence. In the custom of cemeteries and of European culture, the cypress is a witness to perishing; but here it turns into a great link between dust and sky. Vincent lived pursued by the specter of his elder brother, who was born dead before him. Vincent was born on the same day a year later and bore the same name, so that from his tender years he saw his own name carved in advance upon a gravestone. As the cypress stretches toward Aries, the gravestone of death meets the horoscope of birth, and the circle closes in a final revelation: that birth and perishing are two faces of a single coin.
+
+Thus astronomical precision became a sanctuary, where the exhausted man emptied his burdens into a majestic firmament and proclaimed the great rites of his forgiveness. What had been torment and guilt on earth became, at last, stillness and peace among the stars.`},
+
+7:{title:`Eclipses… When the Sky Reminds Us How Blessings Can Vanish`,body:`It is related of Umar ibn al-Khattab, may God be pleased with him, that he said: “The bonds of Islam will be undone one by one, when there grows up in Islam someone who never knew the Jahiliyya, the age of ignorance.”
+
+That is why the Companions held most firmly, and most zealously and lovingly, to the guidance of the Prophet, peace and blessings be upon him. They knew the Jahiliyya and idolatry and what they led to, and then came to know the well-being of Islam; so they knew the measure of what they had gained through Islam, and the measure of the injustice and error they had been in. [Ibn al-Qayyim]
+
+It is well known that the Arabs in their pre-Islamic age worshipped the sun, the moon, the planets, the stars and stones: a blind faith in the forces of nature, and a delusion that these could govern people’s fates and provisions. They devised rituals and acts of worship for this, and followed a mistaken method in knowledge and logic, inventing “the science of the zodiac,” certain that the sun, moon and stars knew their destinies and their share of the world. In this they were influenced by the peoples around them, such as the Romans, Greeks, Persians and Egyptians.
+
+So they built temples for idols, and visited them to be told of the unseen and of what the decrees held in store for them.
+
+They worshipped the moon, thinking it the god of fortune and fate, and made idols for it on earth, over which they raised temples, such as the temples of Dhu al-Khalasa that spread across the Arabian Peninsula along the ancient trade route. They carved the idols of Dhu al-Khalasa from white quartz, as intensely white as the moon on the night of the full moon.
+
+For them the moon was akin to qadar, fate. If it was not itself the god of fate, it still stood for the measures and fortunes of people in this life.
+
+Some people’s share of the world is like the little water at the bottom of a well: the hilal, the crescent. Others’ share is full, like a round platter brimming: the badr, the full moon.
+
+Some have the blessing blighted from their fortune: the muhaq, the moon waning into darkness. And some are of great fortune, like Qarun, and God causes the earth to swallow him and his house: the khusuf, the eclipse.
+
+These linguistic “fossils,” or “linguistic petrifactions” [Prof. Ahmad Qashshash], connected with the moon, are remnants of pre-Islamic ideas that survive in the language to this day, though their meanings have changed; just as the fossilized shells and bones of creatures remain preserved in rock for thousands of years.
+
+A glance at some dictionaries, such as Lisan al-Arab and Maqayis al-Lugha, shows that the word hilal is tied to the small illuminated part of the moon, and also to the little water left at the bottom of a vessel; and today we call small units of currency “hallalat,” small change.
+
+The word badr, by contrast, is tied to the full illumination of the moon, and also to a round dish filled with good things, and to a young person brimming with youth and perfect in form.
+
+Likewise ten thousand dirhams is called a badra, for it is the completion of the number and its limit. [Maqayis al-Lugha]
+
+And when the moon wanes until its light is gone at the end of the month, it is called muhaq; and mahq is perishing, the departure of blessing and share.
+
+The full moon, in its perfect illumination, when it enters the Earth’s shadow and loses all or part of its light, is called khusuf. It is like Qarun, of whom people said that he was truly a man of “great fortune,” and then God Almighty said: “So We caused the earth to swallow him and his dwelling.” (Al-Qasas 28:81)
+
+And those who had longed for his place the day before began to say: “Ah! It is God who extends provision to whom He wills among His servants, and restricts it.” (Al-Qasas 28:82)
+
+“Were it not that God favored us with faith and mercy, and protected us from what Qarun was in of transgression and arrogance, He would have caused the earth to swallow us.” [Ibn Ashur]
+
+This is what the full moon reminds us of when it is eclipsed:
+
+It reminds us of the danger of blessings lost…
+
+a danger the wise must fear, and from which they must seek refuge in God.
+
+Among the most eloquent of the transmitted supplications:
+
+“O God, I seek refuge in You from the loss of Your blessing, the turning of Your well-being, the suddenness of Your vengeance, and all Your displeasure.”
+
+Islam abolished the worship of the moon, and annulled many of the fears of the Jahiliyya, fears of the unknown and of illusions. It brought people out into the light of guidance by God, and warned them of the consequence of straying from the straight path and turning aside from the road of justice and truth.
+
+And it made the lunar eclipse a sign among the signs of God: a reminder that the end of injustice, transgression, arrogance, pride, indecency and wrongdoing is sudden and abrupt, like the eclipse of the moon, a diminishing and loss of blessing that arrives at an hour no one expects.
+
+At the very time when blessing is whole and complete, it goes, fades, diminishes and turns, as the full moon wanes on the night of its fullness, and as its whiteness turns to black.
+
+Eclipses have no connection with destinies, as the believers in the zodiac and the idolatrous people of the Jahiliyya imagined, nor with the death or the life of anyone great. They are a reminder to tend our blessings and to give up arrogance.
+
+If you are in a blessing, tend it; for sins remove blessings.
+
+>> “The sun and the moon are among the signs of God. They are not eclipsed for the death of anyone, nor for his life. So when you see them, proclaim God’s greatness, call upon God, pray, and give in charity.” [Al-Bukhari]`},
+
+8:{title:`The Clay of Man… The Earth We Carry Within Us`,body:`When God willed that Adam be created, He commanded that a handful of the earth’s soil be taken. That gathering was no mere forming of a body; it was the lodging of this world’s secret in a single human mold.
+
+In his clay were joined the soil of the plains, the dust of the deserts, the hardness of mountains and the fertility of valleys, until the human makeup became a miniature of the earth in all its diversity and contradiction, carrying in the soul as much of its temperaments as the body carries of its elements.
+
+Unlike many creatures bound to their habitats and instincts, the human being was granted a unique capacity to adapt and to change.
+
+Like potter’s clay, they are endlessly formable: ideas shape them, values refine them, will directs them, and they build civilizations or tear them down.
+
+While all other beings remain within the bounds of what they were made to be, the human is the living creature able to surpass what they are used to, and to reshape both self and surroundings, rising from silent clay to a civilization that touches the sky, or sinking into a fragility shattered by vanity.
+
+Perhaps this is one of the secrets of stewardship. God made the human being His steward on earth and entrusted it to them, as though their own body were the first earth they were charged to cultivate before being charged with cultivating the greater earth.
+
+This body is not the absolute possession of its owner, but a trust deposited by God in their hands, to see how they safeguard it, protect it from corruption and ruin, and give it its due of care and moderation.
+
+The body is the first earth whose keys to soundness or ruin we hold, and from it the soul learns the meaning of responsibility before it extends to the wider world.
+
+Yet the trust does not end at the body’s bounds. It extends to all that issues from this clay: to the offspring who carry the same continuation, and to the souls that grow up in a person’s care.
+
+Here the deeper question arises:
+
+Has the human being fulfilled the trust in themselves, and then in their children?
+
+Have they safeguarded their children’s minds and spirits as they were commanded to safeguard their own body, or left them prey to ignorance, whim and loss?
+
+Stewardship is not merely the management of the earth; it is a cultivation that begins with the human being themselves.
+
+Whoever fails to tend their inner earth will find it hard to tend the earth they walk upon.
+
+And whoever corrupts their clay with whim, or neglects their body, or squanders those God placed in their care, has fallen short in part of the trust they were made to bear.
+
+Between the first handful of the earth’s soil and the breath that made that clay an accountable human being, the journey of all humanity unfolds: a journey in which will is tested, matter and spirit contend, and the human remains a witness to the greatness of stewardship, answerable for fulfilling the trust in themselves, in their offspring, and in the earth over which they were made steward.`},
+
+9:{title:`Bowed, Yet Bitter`,sub:`On Worship That Grows No Peace`,body:`The transactional believer stands midway between the terror of nothingness and the greed of possession, trying to tame the Absolute with the tools of earthly trade. At the deeper psychological level, their excessive ritualism arises not from an overflow of love or a desire for spiritual ascent, but from existential anxiety and an inability to face the fluidity and mystery of life.
+
+They fashion in their mind an image of a god cut to the measure of their fears: an authority to be placated and appeased, to ward off its wrath and draw down its gifts. Worship becomes a mechanism for controlling the unknown, an account awaiting its immediate worldly return. And when their expectations are dashed, and life does not come tailored to their desires, that stifled congestion bursts out as perpetual complaint and dark resentment, poured upon the details of their day, upon those closest to them, indeed upon existence as a whole.
+
+This is not merely a moral contradiction but a deep spiritual poverty. They expend vast energy in practicing “outward piety” without gaining a grain of its fruits: inner peace, lightness of spirit, and the ability to bear life’s vicissitudes with nobility. Their prayer niche becomes an operating room for bartering with fate, and their seat in life a platform for putting the world on trial.
+
+The problem is not in supplication and hope, for they are the essence of human need. The catastrophe comes when worship is used against life: when prayer is expected to grant control, and piety to grant a license to despise others.
+
+Hence salvation begins by freeing worship from the “logic of the bargain.” Prayer should be a stripping away of selfishness, not its reinforcement; and one should remember that true worship is not what stays confined in the prayer niche, but what overflows from it as mercy, forgiveness, and a calm that everyone who passes by us in this world can feel.`},
+
+10:{title:`The Human Being Is the Root of Accountability, Not the Servant of Tools`,body:`This is the school of the human being, where the voice is the timekeeper and the eye is the scale.
+
+When prayer was made obligatory, no bell was brought in from the churches of Byzantium to call to it, no horn from the synagogues of the Jews, no drum from the drums of the pagans. Rather, the adhan rose from the heart of the city in a human voice.
+
+The Prophet, peace be upon him, said: “It is indeed a true vision,” and commanded Bilal to raise the call.
+
+The adhan was not the echo of a machine, nor the product of a device. It was living testimony, with which a human being steps out of silence to proclaim: God is the Greatest.
+
+The voice belongs to the human being, the word belongs to the human being, and the hour of gathering is proclaimed by a human being.
+
+This same spirit shows itself in the watching for the crescent of Ramadan each year.
+
+Ever since the Bedouin came to the Prophet, peace be upon him, and said, “I have seen the crescent,” he did not ask him about his instruments, nor his calculations, nor his numerical observation. He returned the matter to its moral center with a single question:
+
+“Do you bear witness that there is no god but God?
+Do you bear witness that Muhammad is the Messenger of God?”
+
+When the man said, “Yes,” his testimony was accepted, and the fast was announced.
+
+There is no naivety before astronomy in this, nor disregard for the laws of the cosmos, but an ordering of ranks:
+
+Astronomy is calculated, but the human being is entrusted.
+
+The stars run by measure, and the sun and the moon by reckoning, yes; but the Law addresses the living conscience.
+
+Islam is not hostile to science, but it does not hand science alone the keys to the meaning of worship.
+
+When the adhan became a human voice, the meaning was clear: connection with God passes through the accountable being, through the living soul, not through metal and mute matter.
+
+And when the Bedouin’s testimony on sighting the crescent was accepted, the prophetic declaration was that accountability is built on possible human perception, not on abstract mathematical calculation.
+
+In this vision, human error remains possible; but it is error within the realm of legitimate reasoned effort, not within the realm of blind servitude to the machine.
+
+The eye of the observer may err, but its error lies within the scope of what is asked of us, within the bounds of His words:
+
+“So fear God as much as you are able.” (At-Taghabun 64:16)
+
+But to abolish the human presence merely because calculation is more precise is to shift the center of gravity from the heart to the observatory, from the witness to the screen.
+
+The aim is not to exclude astronomy, nor to deny its precision, but to grasp its place within God’s laws and the purposes of the Law.
+
+It is an aid, not a founder.
+A witness, not an arbiter of worship.
+
+Just as the bell was never the measure of the time of prayer, but the adhan was a call issuing from a believer’s chest to reach the hearts of believers, so too astronomical calculation was never what established the month as an act of worship. It was a person’s sighting, testifying to what they saw, and the people fasted on the strength of that testimony.
+
+It is a profound philosophy:
+
+Worship is not a dry cosmic discipline, but a meeting between the order of the cosmos and the pulse of the accountable human being.
+
+People look for the crescent, their eyes differ, they strive, they err, then they come together.
+
+In this coming together there is meaning, and in this striving there is life.
+
+The school of Islam does not sanctify matter, nor reduce the human being to a thing, but restores them to their original station:
+
+a beating heart,
+a speaking witness,
+a calling voice,
+and an eye that watches the sky to tell the people: “Fast.”
+
+How beautiful that a month should begin with a human voice, and be welcomed with a crescent that a human eye testified to.
+
+For religion in its essence did not come merely to track orbits, but to awaken in the human being their living conscience.
+
+Because the human being is the root of accountability,
+and not the servant of tools.`},
+
+11:{title:`When God Made Bashut Beautiful`,sub:`On the Origin of the Name and the Memory of Place in the Heights of Sarat Shamran`,body:`The land of Bashut sits high in the Sarat of Shamran, on a level expanse in a spacious spot of the Sarat massif, one of the loveliest corners of the Kingdom’s southwest. Farming terraces spread through its reaches, banks of mist drape it, and springs gush from its mountain ravines to water the heads of the valleys.
+
+Despite its ancient geographical and historical presence, some fall into the trap of “folk etymology,” attributing the name to the imported Ottoman word “pasha” or “pashas.” It is a claim that history refutes, that the geography of the place contradicts, and that the authenticity of its people’s tongues, rooted deep in the Arabian Peninsula, rejects. Those tongues precede that passing Ottoman presence by many centuries, a presence that came in the wake of the fall of Diriyah and the retreat of the Saudi state from the Sarat mountains.
+
+## The Linguistic Root and the Meaning of Beauty
+
+The name “Bashut” goes back, in its roots, to the depths of the Arabic lexicon and the heritage of southern Arabia.
+
+Ibn Manzur, for example, records in Lisan al-Arab: “Bayyasha Allahu wajhahu,” meaning “God made his face beautiful.” It is a meaning in perfect harmony with the nature of the place, the beauty of its vegetation, the freshness of its farms and the mildness of its climate.
+
+The link between name and place is exquisitely meaningful. It is as though this were a land that God “bayyashaha,” that is, beautified and adorned, so that its terraces turned green, its waters overflowed and its ravines were dressed in finery.
+
+## From “Bayshut” to “Bashut”
+
+Historical and geographical accounts, as relayed by historians and attended to by the chroniclers, among them Ibn al-Jalal, indicate that the upper reaches of Wadi Bisha were known as “Bayshut.” Then, as the ages passed, the letter ya became an alif on people’s tongues, so that the name became “Bashut,” in a phonetic shift well known to local dialects through the centuries.
+
+As for the ending “-ut,” it is an ancient Semitic feature that appears in a number of place-names in southern Arabia, such as Habrut, Balhut, Barhut, Dha’balut, Rukhayut, Dalkut and others. This suffix was historically tied to the names of valleys, hills, water sources and wells, where a place-name is formed by adding “-ut” to the geographical or botanical description of the spot.
+
+Thus the name “Bayshut” carries the meaning of the fertile valley, or the radiant and beautiful spring-head.
+
+## Bisha and Bashut
+
+The naming cannot be separated from the geography of the place. The valley of Bashut is one of the headwaters of the waters that descend from the heights of the Sarat, eastward and northeastward, toward the basin of the great Wadi Bisha. The two names share the root b-y-sh, so that the flow of water here did not only draw the contours of the land, but preserved something of the memory of its names, making the link between place, water and name all the clearer.
+
+## Historical and Geographical Evidence
+
+Among the strongest evidence for the antiquity and stability of the name is what we find in the biographical dictionaries. In the ninth century AH (the fifteenth century CE), there was known the scholar and poet Ibn Layla al-Bashuti, a nisba that points plainly to Bashut, confirming that the name of the place was settled and well known many centuries before the Ottoman era.
+
+To try to explain the name of so ancient a place as Bashut by stripping it of its Arab identity, ignoring the depth of the place and the authenticity of its people’s tongue, is a naive attempt that overlooks a long and venerable history, and forgets a memory too deep to be reduced to a passing Ottoman word. Bashut is not “pashas,” nor the trace of any imported title. It is the green “Bayshut,” which God made beautiful with the loveliness of nature, enriched with water and trees, and in whose very name He placed a witness to its splendor.
+
+And when God made Bashut beautiful, He did not only beautify its land; He left in its name a trace that points to its beauty.`},
+
+12:{title:`The Mirror of Likeness: Why Did God Make the Ape Resemble the Human?`,body:`When a person contemplates nature, no creature stirs in them such unease and wonder as the ape. This striking similarity in form, features and bodily structure poses a question that goes beyond anatomy to the heart of existence: why does this likeness stand before us as a mirror, reminding us of ourselves?
+
+In the body and its vital drives, the human being meets their likeness on a single plane: the pursuit of food, the preservation of survival, reproduction, fear, pain, attachment. These are not purely human traits, and humans cannot claim a monopoly on them merely because they possess a more complex mind. The ape reminds the human being that their instincts are rooted in a biological origin they share with all other beings.
+
+Here the value of the mirror of likeness begins: if body, intelligence and instinct are not enough to define the human being, what makes a human a human?
+
+The answer begins with the human capacity to see one’s drives rather than be held captive by them. We do not merely rush forward; we can ask: Why do I desire? What am I afraid of? What will my act do if I let my anger lead me?
+
+This capacity to pause before responding grants choice and responsibility. One can refuse to yield to an urgent craving, refuse to turn anger into harm, and hold power and then ask whether one has the right to use it.
+
+Hence the human being has been able to refine their drives and direct them toward a higher meaning: desire became love, fear became courage, energy became creativity, and power became care. From this very refinement arose ethics, law, art and civilization. The human being did not become humane by abolishing instinct, but by giving its vital energies an end and a worth beyond the present moment.
+
+Therefore consciousness is not a license by which the human being claims superiority, but a trust. The mind that builds and creates also has the power to destroy and to crush; so a person’s worth lies not in the breadth of what they can do, but in the courage of what they choose to refrain from.
+
+The likeness does not stand before the human being to say, “Look how different I am from you,” but to say, “Look how close you are to me, and then ask yourself: what have you done with the consciousness by which you were favored over me?”
+
+To be human means to know that you are capable of harm and yet choose mercy; that you can possess and yet prefer to give; that you hold the means of power and yet make of them protection and guardianship of the life around you.
+
+The ape thus stands as a silent mirror, posing the decisive question: Is it enough to be born human in form in order to be humane in deed?
+
+A person begins biologically with their birth, but their humanity is completed only in the distance they create between instinct and choice, between capacity and responsibility.
+
+There, when the human being rises from reaction to awareness, from desire to meaning, from power to trust, true humanity begins.`},
+
+13:{title:`A Moon Like Blood… and a Valley That Closed upon Its Foes`,sub:`The Poet Muhammad ibn Thamira’s Moon, Eclipsed by the Horror of War!`,body:`6 October 1903 CE | 15 Rajab 1321 AH
+6:17 in the evening, Tuesday (local time in the Sarat mountains): a partial lunar eclipse veiled the moon just after sunset, observed by people from East Africa and Europe and Asia to the Arabian Peninsula.
+
+That night, the moon was no guiding light but a disc crowned with a thick shadow, turning by degrees to a blood-like red, as though the sky had spilled its warning across the face of the night. And in the Sarat mountains, between the lands of Ghamid and Zahran, the sight was no stranger to what had flared on earth.
+
+It began with a disordered withdrawal by the Turkish army from the outskirts of al-Rahwa, then, as darkness fell, turned into a relentless pursuit, in which the reinforcements were lured deep into Wadi Qub near Raghdan.
+There, by the planning of Sheikh Muhammad ibn Said al-Ghamidi and the move of Sheikh Rashid ibn Ruqqush, the mountain trap closed and every path of escape was cut:
+Ghamid pressing from the south, Zahran lying in wait from the north.
+And in the middle, the force that had come to support was besieged, and became the quarry.
+
+The battle was not long, but it was decisive. The Ottoman ranks collapsed, senior commanders and officers fell, entire columns were annihilated, and all that had been brought to break the will of the mountains became spoils in the hands of its people.
+
+And when the Earth’s shadow cleared from the moon’s face, and its light returned to the middle of the sky… the blood had not yet cleared from the valley’s flats. So the poet Muhammad ibn Thamira immortalized that cosmic moment in the memory of the Sarat, as witness and chronicler:
+
+Even the moon was eclipsed..
+For the slaughter of the battalion, and Ahmad Pasha;
+The very trees cried out “God is One, God is Greatest,”
+And the sky grew darker than our dawn.
+
+~ The poet: Muhammad ibn Thamira`},
+
+14:{title:`The Friendship of Gilgamesh and Enkidu…`,sub:`When the Sky Was a Tale Told Each Year`,body:`The fullness of the spring moon in Mesopotamia was no passing sight, but a moment when the motion of the heavens coincided with human destiny. The Epic of Gilgamesh is not merely a heroic biography; it is a living cosmic calendar whose twelve tablets move with the course of the two luminaries and the seasons of the sky across the year.
+
+The tale begins with the time of the first crescent, when Enkidu is born in the wilderness, virgin as the untouched earth, embodying the faintness of light and the first energy of nature, while Gilgamesh stands in Uruk as a symbol of the solar order and human might. Through Shamhat, who represents Venus, drifting between light and darkness near the sun, Enkidu emerges from his seclusion and enters the orbit of consciousness and the city.
+
+At the moon’s fullness, when the full moon reaches perfection facing the sun, the two heroes meet in a struggle that ends not with the victory of one but with mutual acknowledgment and perfect parity. Thereafter begins their famous friendship, a beautiful astronomical embodiment of the moon appearing by day in the company of the sun in the second half of the lunar month, when they travel together in one expanse of sky, and set out on the summer journey of glory toward the cedar forest to break the powers of the shadows.
+
+But the peak of bounty bears the seed of its own breaking. As summer’s heat intensifies, Ishtar’s wrath sends the Bull of Heaven, a symbol of the scorching drought that strikes the land and threatens the crops. By slaying it, the two friends break nature’s balance, heralding the heavens’ descent toward autumn and the entry into the path of decline. Enkidu falls ill and wastes gradually, like the waning moon night after night, until he gives up his spirit with the disappearance of the last thread of light in the phase of the total new moon.
+
+With the death of his companion, the epic turns into an existential quest to pursue the secret of survival. Gilgamesh sets out, crossing the darkness of Mount Mashu and the seas of death, heading due south, just as the sun descends toward its farthest winter orbit. When fatigue overtakes him and he falls into sleep for days on end, unable to overcome drowsiness, he embodies the great hibernation of nature at the winter solstice, when the sun rests at its southernmost point and its energy seems dead before it resumes its course.
+
+The serpent snatches the plant of youth and at once sloughs its ancient skin. The serpent here is no passing creature but Time itself: the eternal enemy of the body’s immortality, the being that holds the secret of constant renewal and rebirth, leaving to the human being the heedlessness of the moment, the regret of awareness, and the limits of a lifespan.
+
+Gilgamesh awakens from his winter slumber disappointed in the immortality of the body, but begins the journey back north toward Uruk with the awareness of wisdom and transformation: that true immortality does not dwell in resisting the law of the heavens, but shows itself in the immortality of legacy, in the sturdiness of impregnable walls, and in words inscribed on clay tablets for generations to read.
+
+And so the cosmic circle closes only to open anew. As the sun rises from its winter standstill, and the crescent is born after every waning dark, spring returns, and the tale is retold with every spring full moon.`},
+
+15:{title:`The Village of Dhi Ayn…`,sub:`The Tale of the Four Eyes…!`,body:`From the lofty peaks of the Sarat, where mist thickens in the passes of the green Wadi Fayq, the tale began.
+
+Fayq, this ancient valley, overlooking the edge of the western rift, where the mountain breaks away to let the eye witness the setting sun beyond the Red Sea, was an underground reservoir that hoarded the rain of the clouds to pour it down into the lowlands of Tihama, and a route for caravans and riding beasts. It is like a living echo of the name “Afiq,” rooted in the memory of the ancient Semitic languages, with its sense of ascending passes, mountain outlets, and streams and valleys where waters flow…
+
+Through it ran the “Road of the Yemeni Pilgrim,” the ancient track taken by those making for the Sacred House from the south of the Peninsula.
+
+Among its travelers was a Yemeni pilgrim who carried a staff of wood, which he had hollowed out from within and in whose hollow he had hidden gold dinars. When he reached Wadi Fayq, thirst gripped him, and he went down to a well to drink; the staff slipped from his hand and sank into the water.
+
+The pilgrim dove after it, and saw in the depths of the well the water seeping through the cracks of the earth and passing along hidden veins beneath the rock. He was, as the tale tells, an expert in the secrets of the earth and the courses of water, so he followed its underground path until the journey wore him out. Then he climbed out and began reading the terrain of the mountains, the slope of the runnels and the fissures in the rocks, inferring the hidden from the visible.
+
+He kept tracing the veins of water until he reached a plateau of white rock, at the spot where the village of “Dhi Ayn” would rise (ayn means both “spring” and “eye”).
+
+The place was then a pasture for a people of herdsmen, who had no water except what they fetched from afar.
+
+The pilgrim greeted them and said:
+
+— What will you give me if I bring the water out for you from beneath this rock?
+
+They said:
+
+— You shall have whatever you wish of our livestock and our wealth.
+
+He said:
+
+— I will bring out the water for you on condition that the first thing that emerges with it is mine.
+
+They agreed, and he pointed to a place in the rock and said:
+
+— Dig here.
+
+The men took their tent pegs and began to dig. Half the day passed and no water appeared, until despair crept into them, and some said: How could a passing stranger know of water inside this rock?
+
+The pilgrim said:
+
+— Step aside.
+
+He came forward, took an iron peg, and struck the rock with the blow of an expert, and the rock was pierced.
+
+At that very instant, the staff that the well of Wadi Fayq had swallowed shot out, borne on the surge of water gushing from the depths, and was hurled at the pilgrim’s face, striking him in the eye and putting it out.
+
+The pilgrim cried out…
+
+And at his cry, the water burst from the heart of the white rock, sweet and abundant, as though the mountain had split open an artery of water.
+
+The herdsmen were amazed, then rejoiced and danced; for they realized that life would put down its roots in their barren land.
+
+And after their joy had calmed, they returned to the pilgrim as he tended his wound and said:
+
+— What do you ask in return for what you have given us to drink?
+
+He said:
+
+— I want nothing but the staff that came out with the water.
+
+They said:
+
+— That is little compared with what you have given us. Take from our wealth, our camels and our sheep whatever you wish.
+
+He refused, grasped his staff and went on his way.
+
+But souls are not always content with what they receive.
+
+Some began to wonder: could it be that he gave them this great good, lost his eye for it, and asked for nothing but a worn-out crutch?
+
+They watched him until the secret was uncovered: the staff concealed gold dinars.
+
+Then everything changed. In the eye of greed, the pilgrim was no longer a man of grace, but a treasure walking on the earth.
+
+One of the envious followed the pilgrim in secret, then struck him a treacherous blow that left him dead, and seized the gold.
+
+The tale tells that the earth, when watered with the blood of a man murdered by treachery, rejected the abomination. The water sank at the place of his killing and its flow receded, as though the spring refused to overflow with its full bounty upon a land defiled by the lust of greed, so that the water became a witness to the crime as it had been a witness to the miracle.
+
+As the days went by, enough of the spring remained for life. The hillock turned green, people settled, and built their village atop the white plateau, with dark local stone and roofs of sidr and juniper, its houses tiering down the slope, overlooking gardens of banana and kadi, while the spring continued to flow beneath it, supplying the place with water and survival.
+
+And since that time the tale has dwelled in memory, passed from tongue to tongue, generation after generation, so that Dhi Ayn remains more than a spring: a tale that holds four eyes that shaped the fate of the place:
+
+The eye of gold, hidden in the hollow of the staff.
+
+The eye of the careful pilgrim, which the staff struck out as it hit it.
+
+The eye of the envious one, which saw nothing in kindness but greed and aggression.
+
+And the eye of water, which split the rock and gave the place its life.
+
+So we cannot tell: was the name given for the eye of the spring, or the eye of the gold, or the pilgrim’s put-out eye, or the eye of envy that held back the river?
+
+Perhaps the name was only the name of the spring that the people of the place knew, around which memory then wove this tale.
+
+But the account holds enough to bring the four eyes together in one destiny:
+
+The eye of gold put out the eye of the careful man, and the eye of the envier stopped the tide of the eye of water.
+
+And but for that treachery, the spring in Tihama would have run like a river!`}
+
+};
