@@ -259,9 +259,7 @@ textarea{min-height:120px;resize:vertical}
 .fr b{font-size:1.08rem}
 .fr small{color:var(--ink-soft);font-size:.92rem}
 footer{margin-top:34px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:22px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));color:var(--ink-soft);font-size:.92rem}
 footer b{color:var(--ink);font-family:var(--display)}
-footer a{color:var(--teal);font-weight:600}
 
 @media (max-width:620px){
   html{font-size:18px}
@@ -269,6 +267,67 @@ footer a{color:var(--teal);font-weight:600}
   .ctas .btn{flex:1 1 auto}
   .ev{grid-template-columns:74px 1fr}
 }
+
+/* ===== v2: hub structure ===== */
+.links a.on{background:var(--teal-wash);color:var(--ink)}
+.worlds{padding:34px 0 8px}
+.worlds .wh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.worlds .wh h2{font-size:clamp(1.5rem,4.5vw,2rem)}
+.worlds .wh p{color:var(--ink-soft)}
+.wgrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.tile{position:relative;padding:20px 20px 18px;border-radius:22px;background:var(--wash);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-2px);border-color:var(--c)}
+.tile .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.tile h3{font-size:1.3rem}
+.tile p{color:var(--ink-soft);font-size:.95rem;line-height:1.65}
+.tile .go{margin-top:auto;font-weight:600;color:var(--c);font-size:.95rem}
+@media (max-width:620px){.tile{padding:16px;min-height:140px}.tile h3{font-size:1.12rem}.tile p{font-size:.88rem}}
+
+.story.feature{background:var(--sage-wash);border-color:#CFE0CC}
+.story.feature h3{font-size:1.7rem}
+@media (min-width:900px){.story.feature{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:26px 30px}.story.feature .fx{flex:1}.story.feature .go{margin:0;padding:0}}
+.sub-label{font-family:var(--hand);font-size:1.3rem;color:var(--sand);margin:30px 0 12px}
+
+.dual{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.dual{grid-template-columns:1fr 1fr}}
+.svc2{padding:26px;display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--c)}
+.svc2 .who{font-family:var(--hand);font-size:1.2rem;color:var(--c)}
+.svc2 h3{font-size:1.45rem}
+.svc2 > p{color:var(--ink-soft)}
+.svc2 ul{list-style:none;display:grid;gap:8px;margin:4px 0 6px}
+.svc2 li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.svc2 li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);margin-top:.65em;flex-shrink:0}
+.svc2 .btn{margin-top:auto;align-self:flex-start}
+
+.sites{padding:56px 0 20px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--paper),var(--teal-wash) 120%)}
+.sites h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-top:2px}
+.sites .lead2{color:var(--ink-soft);max-width:52ch;margin-top:6px}
+.sgroup{margin-top:26px}
+.sgroup h3{font-family:var(--display);font-size:1.15rem;color:var(--ink-soft);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sgroup h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.site{padding:16px 20px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,transform .2s}
+.site:hover{border-color:var(--c);transform:translateY(-2px)}
+.site b{font-size:1.18rem}
+.site small{color:var(--ink-soft);font-size:.95rem}
+.site .dom{direction:ltr;text-align:start;font-size:.85rem;color:var(--c);font-weight:600;margin-top:6px}
+body.l-en .site .dom{text-align:start}
+
+.wafab{position:fixed;inset-inline-end:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;width:52px;height:52px;opacity:.95;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(30,158,85,.35)}
+.wafab svg{width:28px;height:28px;fill:#fff}
+body{padding-bottom:0}
+footer .copy{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+
+footer{background:var(--sand-wash);border-top:1px solid var(--line)}
+footer .fcols{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:30px}
+@media (min-width:900px){footer .fcols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+footer h4{font-family:var(--display);font-size:1.05rem;margin-bottom:8px}
+footer .fcols a{display:block;padding:4px 0;color:var(--ink-soft);font-weight:500}
+footer .fcols a:hover{color:var(--teal)}
+footer .fb{grid-column:1/-1}
+@media (min-width:900px){footer .fb{grid-column:auto}}
+footer .fb p{color:var(--ink-soft);font-size:.95rem;margin-top:6px;max-width:34ch}
+footer .copy{border-top:1px solid #E6D8C3;margin-top:24px;padding:16px 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body class="l-ar">
@@ -279,12 +338,11 @@ footer a{color:var(--teal);font-weight:600}
     <a class="brand" href="#top"><i aria-hidden="true"></i><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></a>
     <nav class="links" aria-label="الأقسام">
       <a href="#routes"><span class="ar">السياحة</span><span class="en">Travel</span></a>
-      <a href="tours.html"><span class="ar">التجارب</span><span class="en">Experiences</span></a>
       <a href="#sky"><span class="ar">النجوم</span><span class="en">Stars</span></a>
       <a href="#products"><span class="ar">المتجر</span><span class="en">Store</span></a>
-      <a href="#stories"><span class="ar">القصص</span><span class="en">Stories</span></a>
-      <a href="agora/" style="white-space:nowrap"><span class="ar">المجلة</span><span class="en">Magazine</span></a>
-      <a href="#writing"><span class="ar">التحرير</span><span class="en">Writing</span></a>
+      <a href="#agora"><span class="ar">أغورا</span><span class="en">Agora</span></a>
+      <a href="#services"><span class="ar">خدمات</span><span class="en">Services</span></a>
+      <a href="#sites"><span class="ar">مواقعي</span><span class="en">My sites</span></a>
       <a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a>
     </nav>
     <div class="top-end">
@@ -298,17 +356,21 @@ footer a{color:var(--teal);font-weight:600}
   <button class="close" id="closebtn" aria-label="إغلاق / Close">×</button>
   <nav>
     <a href="#routes" style="--c:var(--sand)"><i></i><span class="ar">السياحة ومسارات الباحة</span><span class="en">Travel &amp; routes</span></a>
-    <a href="tours.html" style="--c:var(--sand)"><i></i><span class="ar">تجارب سياحية بصحبة مرشد</span><span class="en">Guided experiences</span></a>
-    <a href="baha-map.html" style="--c:var(--sand)"><i></i><span class="ar">الخارطة التفاعلية</span><span class="en">Interactive map</span></a>
     <a href="#sky" style="--c:var(--sky)"><i></i><span class="ar">النجوم وسماء الليلة</span><span class="en">Stars &amp; tonight's sky</span></a>
     <a href="#products" style="--c:var(--blossom)"><i></i><span class="ar">المتجر</span><span class="en">Store</span></a>
-    <a href="#stories" style="--c:var(--sand)"><i></i><span class="ar">قصص سياحية وتاريخية</span><span class="en">Travel &amp; history stories</span></a>
-    <a href="agora/" style="--c:var(--sage)"><i></i><span class="ar">مجلة أغورا: مقالاتي وأقلام القرّاء</span><span class="en">Agora magazine</span></a>
-    <a href="#writing" style="--c:var(--teal)"><i></i><span class="ar">التحرير والصياغة الأدبية</span><span class="en">Editing &amp; literary writing</span></a>
-    <a href="#schools" style="--c:var(--sky)"><i></i><span class="ar">التقنية في التعليم</span><span class="en">Technology in teaching</span></a>
+    <a href="#agora" style="--c:var(--sage)"><i></i><span class="ar">مجلة أغورا والقصص</span><span class="en">Agora magazine &amp; stories</span></a>
+    <a href="#services" style="--c:var(--teal)"><i></i><span class="ar">خدمات: التحرير والتقنية في التعليم</span><span class="en">Services: writing &amp; ed-tech</span></a>
+    <a href="#sites" style="--c:var(--sky)"><i></i><span class="ar">مواقعي</span><span class="en">My sites</span></a>
     <a href="#contact" style="--c:var(--sage)"><i></i><span class="ar">عنّي وتواصل معي</span><span class="en">About &amp; contact</span></a>
   </nav>
-  <h4><span class="ar">مواقع صديقة</span><span class="en">Friendly sites</span></h4>
+  <h4><span class="ar">اختصارات</span><span class="en">Shortcuts</span></h4>
+  <div class="fr-mini">
+    <a href="tours.html"><span class="ar">تجارب سياحية بصحبة مرشد</span><span class="en">Guided experiences</span></a>
+    <a href="baha-map.html"><span class="ar">الخارطة التفاعلية</span><span class="en">Interactive map</span></a>
+    <a href="store.html"><span class="ar">صفحة المتجر</span><span class="en">Store page</span></a>
+    <a href="agora/"><span class="ar">افتح مجلة أغورا</span><span class="en">Open Agora</span></a>
+  </div>
+  <h4><span class="ar">مواقع تعليمية</span><span class="en">Learning sites</span></h4>
   <div class="fr-mini">
     <a href="https://step.ahmedchoices.com/"><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></a>
     <a href="https://rihla.ahmedchoices.com/"><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></a>
@@ -341,14 +403,32 @@ footer a{color:var(--teal);font-weight:600}
         <a href="#routes" style="--c:var(--sand)"><i></i><span class="ar">السياحة</span><span class="en">Travel</span></a>
         <a href="#sky" style="--c:var(--sky)"><i></i><span class="ar">النجوم</span><span class="en">Stars</span></a>
         <a href="#products" style="--c:var(--blossom)"><i></i><span class="ar">المتجر</span><span class="en">Store</span></a>
-        <a href="#stories" style="--c:var(--sand)"><i></i><span class="ar">القصص</span><span class="en">Stories</span></a>
-        <a href="#writing" style="--c:var(--teal)"><i></i><span class="ar">التحرير</span><span class="en">Writing</span></a>
-        <a href="#contact" style="--c:var(--sage)"><i></i><span class="ar">تواصل</span><span class="en">Contact</span></a>
+        <a href="#agora" style="--c:var(--sage)"><i></i><span class="ar">أغورا</span><span class="en">Agora</span></a>
+        <a href="#services" style="--c:var(--teal)"><i></i><span class="ar">خدمات</span><span class="en">Services</span></a>
+        <a href="#sites" style="--c:var(--sky)"><i></i><span class="ar">مواقعي</span><span class="en">My sites</span></a>
       </nav>
     </div>
   </div>
 </section>
 <div class="ribbon" aria-hidden="true"></div>
+
+<!-- ===== Site map: what you will find here ===== -->
+<section class="worlds" id="worlds">
+  <div class="wrap">
+    <div class="wh">
+      <h2><span class="ar">ماذا تجد هنا؟</span><span class="en">What you will find here</span></h2>
+      <p><span class="ar">ستة أبواب، اختر ما يهمّك.</span><span class="en">Six doors. Pick what interests you.</span></p>
+    </div>
+    <div class="wgrid">
+      <a class="tile" href="#routes" style="--c:var(--sand);--wash:var(--sand-wash)"><span class="dot"></span><h3><span class="ar">السياحة</span><span class="en">Travel</span></h3><p><span class="ar">مسارات الباحة، وتجارب الجولات، والخارطة التفاعلية.</span><span class="en">Al-Baha routes, guided experiences and the interactive map.</span></p><span class="go"><span class="ar">ادخل ›</span><span class="en">Enter ›</span></span></a>
+      <a class="tile" href="#sky" style="--c:var(--sky);--wash:var(--sky-wash)"><span class="dot"></span><h3><span class="ar">النجوم</span><span class="en">Stars</span></h3><p><span class="ar">ليالي رصد، وسماء الليلة، ومواعيد السماء القادمة.</span><span class="en">Stargazing nights, tonight's sky and what is coming up.</span></p><span class="go"><span class="ar">ادخل ›</span><span class="en">Enter ›</span></span></a>
+      <a class="tile" href="#products" style="--c:var(--blossom);--wash:var(--blossom-wash)"><span class="dot"></span><h3><span class="ar">المتجر</span><span class="en">Store</span></h3><p><span class="ar">خيرات الباحة، وخرائط المسارات، وملزمة رحلة التعلّم الذاتي.</span><span class="en">Al-Baha produce, route maps and the Self-Learning Journey booklet.</span></p><span class="go"><span class="ar">ادخل ›</span><span class="en">Enter ›</span></span></a>
+      <a class="tile" href="#agora" style="--c:var(--sage);--wash:var(--sage-wash)"><span class="dot"></span><h3><span class="ar">أغورا</span><span class="en">Agora</span></h3><p><span class="ar">مجلة مقالاتي وأقلام القرّاء، وقصص من الرحلات.</span><span class="en">A magazine of my articles and readers' pieces, plus travel stories.</span></p><span class="go"><span class="ar">ادخل ›</span><span class="en">Enter ›</span></span></a>
+      <a class="tile" href="#services" style="--c:var(--teal);--wash:var(--teal-wash)"><span class="dot"></span><h3><span class="ar">خدمات</span><span class="en">Services</span></h3><p><span class="ar">التحرير والصياغة الأدبية، ومشاريع التقنية للمعلمين.</span><span class="en">Editing and literary writing, and ed-tech projects for teachers.</span></p><span class="go"><span class="ar">ادخل ›</span><span class="en">Enter ›</span></span></a>
+      <a class="tile" href="#sites" style="--c:var(--sky);--wash:var(--sky-wash)"><span class="dot"></span><h3><span class="ar">مواقعي</span><span class="en">My sites</span></h3><p><span class="ar">المواقع التعليمية، ومجلتي، ومقالاتي على X في مكان واحد.</span><span class="en">My learning sites, magazine and X articles in one place.</span></p><span class="go"><span class="ar">ادخل ›</span><span class="en">Enter ›</span></span></a>
+    </div>
+  </div>
+</section>
 
 <!-- ===== Travel ===== -->
 <section class="chapter" id="routes" style="--c:var(--sand);--wash:var(--sand-wash)">
@@ -468,19 +548,27 @@ footer a{color:var(--teal);font-weight:600}
   </div>
 </section>
 
-<!-- ===== Stories ===== -->
-<section class="chapter flip" id="stories" style="--c:var(--sand);--wash:var(--sand-wash)">
+<!-- ===== Agora & stories ===== -->
+<section class="chapter flip" id="agora" style="--c:var(--sage);--wash:var(--sage-wash)">
+  <span id="stories"></span>
   <div class="wrap">
     <div class="ch-head">
       <figure class="paint"><img src="assets/art/stories-1600.jpg" srcset="assets/art/stories-800.jpg 800w, assets/art/stories-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: قرية حجرية تراثية على سفح جبل تحيط بها الأشجار والنخيل"></figure>
       <div class="ch-text">
-        <span class="kicker"><span class="ar">القصص</span><span class="en">Stories</span></span>
-        <h2><span class="ar">قصص سياحية وتاريخية</span><span class="en">Travel &amp; history stories</span></h2>
-        <p><span class="ar">حكايات ومشاهدات من رحلاتي، بقلم أحمد بن سالم.</span><span class="en">Tales and observations from my journeys, by Ahmed Ben Salim (in Arabic).</span></p>
+        <span class="kicker"><span class="ar">الكتابة</span><span class="en">Writing</span></span>
+        <h2><span class="ar">أغورا والقصص</span><span class="en">Agora &amp; stories</span></h2>
+        <p><span class="ar">مجلة تُقلَّب صفحاتها لمقالاتي وأقلام القرّاء، وإلى جانبها حكايات ومشاهدات من رحلاتي.</span><span class="en">A page-turning magazine of my articles and readers' pieces, and beside it tales and notes from my journeys (in Arabic).</span></p>
+        <div class="ctas">
+          <a class="btn" href="agora/"><span class="ar">افتح المجلة</span><span class="en">Open the magazine</span></a>
+          <a class="btn" href="https://x.com/gmdi22" target="_blank" rel="noopener"><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></a>
+        </div>
       </div>
     </div>
     <div class="grid">
-      <a class="card story" href="agora/"><span class="stag"><span class="ar">مجلة</span><span class="en">Magazine</span></span><h3><span class="ar">أغورا</span><span class="en">Agora</span></h3><p><span class="ar">مجلة تُقلَّب صفحاتها، تجمع مقالاتي وأقلام القرّاء في الوجدانيات والتاريخ والفكر والأدب والفلك والسياحة والتربية والمجتمع.</span><span class="en">A page-turning magazine of my articles and readers' pieces (in Arabic).</span></p><span class="go"><span class="ar">افتح المجلة</span><span class="en">Open the magazine</span></span></a>
+      <a class="card story feature" href="agora/"><div class="fx"><span class="stag"><span class="ar">مجلة</span><span class="en">Magazine</span></span><h3><span class="ar">أغورا</span><span class="en">Agora</span></h3><p><span class="ar">تجمع مقالاتي وأقلام القرّاء في الوجدانيات والتاريخ والفكر والأدب والفلك والسياحة والتربية والمجتمع.</span><span class="en">My articles and readers' pieces on emotions, history, thought, literature, astronomy, travel, education and society (in Arabic).</span></p></div><span class="go"><span class="ar">افتح المجلة ›</span><span class="en">Open the magazine ›</span></span></a>
+    </div>
+    <h3 class="sub-label"><span class="ar">من دفتر الرحلات</span><span class="en">From the travel notebook</span></h3>
+    <div class="grid">
       <a class="card story" href="pieter-both.html"><span class="stag"><span class="ar">حكاية من موريشيوس</span><span class="en">A tale from Mauritius</span></span><h3><span class="ar">الرجل الذي صار جبلاً</span><span class="en">The man who became a mountain</span></h3><p><span class="ar">على قمة «بيتر بوث» صخرة كأنها رأس رجل يرقب البحر، ولأهل الجزيرة معها حكاية.</span><span class="en">On the Pieter Both peak a rock looks like a man's head watching the sea, and the islanders have a tale about it.</span></p><span class="go"><span class="ar">اقرأ الحكاية</span><span class="en">Read the tale</span></span></a>
       <a class="card story" href="right-of-way.html"><span class="stag"><span class="ar">مشاهدات من سريلانكا</span><span class="en">Notes from Sri Lanka</span></span><h3><span class="ar">حقُّ الطريق: الفيل والشجرة</span><span class="en">Right of way: the elephant and the tree</span></h3><p><span class="ar">بلد يترك الطريق للفيل، ويترك البيت للشجرة.</span><span class="en">A country that leaves the road to the elephant and the house to the tree.</span></p><span class="go"><span class="ar">اقرأ المشاهدة</span><span class="en">Read the piece</span></span></a>
       <a class="card story" href="coconut.html"><span class="stag"><span class="ar">مشاهدات من سريلانكا</span><span class="en">Notes from Sri Lanka</span></span><h3><span class="ar">جاني جوز الهند</span><span class="en">The coconut picker</span></h3><p><span class="ar">مهنة بأجرة ثمرة، وجوال في جيب من يصعد النخلة.</span><span class="en">A job paid in a single coconut, and a phone in the pocket of the man who climbs the palm.</span></p><span class="go"><span class="ar">اقرأ المشاهدة</span><span class="en">Read the piece</span></span></a>
@@ -505,70 +593,80 @@ footer a{color:var(--teal);font-weight:600}
   </div>
 </section>
 
-<!-- ===== Writing ===== -->
-<section class="chapter" id="writing" style="--c:var(--teal);--wash:var(--teal-wash)">
+<!-- ===== Services ===== -->
+<section class="chapter" id="services" style="--c:var(--teal);--wash:var(--teal-wash)">
+  <span id="writing"></span><span id="schools"></span>
   <div class="wrap">
     <div class="ch-head">
       <figure class="paint"><img src="assets/art/window-1600.jpg" srcset="assets/art/window-800.jpg 800w, assets/art/window-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: نافذة خشبية سروية فيروزية منقوشة بزخارف صفراء، مفتوحة على حديقة وجبل"></figure>
       <div class="ch-text">
-        <span class="kicker"><span class="ar">خدمة بمقابل</span><span class="en">A paid service</span></span>
-        <h2><span class="ar">التحرير والصياغة الأدبية</span><span class="en">Editing &amp; literary writing</span></h2>
-        <p><span class="ar">عندك نص يحتاج إلى يد كاتب؟ أخبرني عنه، وأعطيك تصوراً للعمل والسعر.</span><span class="en">Have a text that needs a writer's touch? Tell me about it, and I will outline the work and the price.</span></p>
-        <div class="ctas">
-          <a class="btn wa order" data-p="التحرير والصياغة الأدبية | Editing and literary writing" href="#"><span class="ar">اطلب الخدمة</span><span class="en">Request the service</span></a>
-        </div>
+        <span class="kicker"><span class="ar">خدمات بمقابل</span><span class="en">Paid services</span></span>
+        <h2><span class="ar">خدمات الكتابة والتعليم</span><span class="en">Writing &amp; teaching services</span></h2>
+        <p><span class="ar">خدمتان أقدّمهما بمقابل يُتفق عليه قبل البدء: نصٌّ يحتاج إلى يد كاتب، ومشروع تعليمي تقني يحتاجه معلّم.</span><span class="en">Two services for a fee agreed before we start: a text that needs a writer's hand, and a tech-based learning project a teacher needs.</span></p>
       </div>
     </div>
-    <div class="grid">
-      <div class="card svc"><h3><span class="ar">التحرير اللغوي</span><span class="en">Language editing</span></h3><p><span class="ar">أراجع نصك وأصحح لغته وأحسّن سبكه ووضوحه، مع الحفاظ على صوتك وفكرتك.</span><span class="en">I review your text, correct its language and improve its flow and clarity, while keeping your voice and idea.</span></p></div>
-      <div class="card svc"><h3><span class="ar">الصياغة الأدبية</span><span class="en">Literary writing</span></h3><p><span class="ar">أحوّل أفكارك وملاحظاتك إلى نص أدبي متماسك، بأسلوب يليق بموضوعه وقارئه.</span><span class="en">I turn your ideas and notes into a coherent literary text, in a style that suits its subject and reader.</span></p></div>
+    <div class="dual">
+      <article class="card svc2" style="--c:var(--teal)">
+        <span class="who"><span class="ar">للكتّاب وأصحاب الأفكار</span><span class="en">For writers and idea owners</span></span>
+        <h3><span class="ar">التحرير والصياغة الأدبية</span><span class="en">Editing &amp; literary writing</span></h3>
+        <p><span class="ar">عندك نص يحتاج إلى يد كاتب؟ أخبرني عنه، وأعطيك تصوراً للعمل والسعر.</span><span class="en">Have a text that needs a writer's touch? Tell me about it, and I will outline the work and the price.</span></p>
+        <ul>
+          <li><span class="ar">التحرير اللغوي: أصحح لغة نصك وأحسّن سبكه ووضوحه مع الحفاظ على صوتك.</span><span class="en">Language editing: I correct and polish your text while keeping your voice.</span></li>
+          <li><span class="ar">الصياغة الأدبية: أحوّل أفكارك وملاحظاتك إلى نص أدبي متماسك.</span><span class="en">Literary writing: I turn your ideas and notes into a coherent literary text.</span></li>
+        </ul>
+        <a class="btn wa order" data-p="التحرير والصياغة الأدبية | Editing and literary writing" href="#"><span class="ar">اطلب الخدمة</span><span class="en">Request the service</span></a>
+      </article>
+      <article class="card svc2" style="--c:var(--sky)">
+        <span class="who"><span class="ar">للمعلمين والمدارس</span><span class="en">For teachers and schools</span></span>
+        <h3><span class="ar">توظيف التقنية في التعليم</span><span class="en">Technology in teaching</span></h3>
+        <p><span class="ar">أصمم لك مشروعاً تعليمياً تقنياً يناسب فصلك ومدرستك.</span><span class="en">I design a technology-based learning project that fits your class and school.</span></p>
+        <ul>
+          <li><span class="ar">مشروع بيان: برنامج تقني لتقوية القراءة والإملاء.</span><span class="en">Bayan Project: a tech-based reading and spelling programme.</span></li>
+          <li><span class="ar">سنابل القراءة: مبادرة لتنمية القراءة لدى طلابك.</span><span class="en">Sonbol Reading: an initiative to grow your students' reading.</span></li>
+          <li><span class="ar">نادي اللغة الإنجليزية: نادٍ يُبنى حول اهتمامات طلابك.</span><span class="en">English Language Club: a club built around your students' interests.</span></li>
+        </ul>
+        <a class="btn wa order" data-p="مشروع تقني تعليمي | Ed-tech project" href="#"><span class="ar">اطلب مشروعاً</span><span class="en">Request a project</span></a>
+      </article>
     </div>
     <ol class="steps">
       <li class="card"><b>١</b><span><span class="ar">أرسل نصك أو فكرتك عبر واتساب.</span><span class="en">Send your text or idea on WhatsApp.</span></span></li>
       <li class="card"><b>٢</b><span><span class="ar">نتفق على المطلوب والسعر والموعد.</span><span class="en">We agree on the scope, price and deadline.</span></span></li>
-      <li class="card"><b>٣</b><span><span class="ar">تستلم نصك جاهزاً.</span><span class="en">You receive your finished text.</span></span></li>
+      <li class="card"><b>٣</b><span><span class="ar">تستلم عملك جاهزاً.</span><span class="en">You receive your finished work.</span></span></li>
     </ol>
   </div>
 </section>
 
-<!-- ===== Technology in schools ===== -->
-<section class="chapter" id="schools" style="--c:var(--sky);--wash:var(--sky-wash)">
+<!-- ===== My sites hub ===== -->
+<section class="sites" id="sites">
   <div class="wrap">
-    <div class="ch-head">
-      <figure class="paint"><img src="assets/art/places-1600.jpg" srcset="assets/art/places-800.jpg 800w, assets/art/places-1600.jpg 1600w" sizes="(min-width:900px) 52vw, 100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: شجرة وسط جبال وتلال خضراء"></figure>
-      <div class="ch-text">
-        <span class="kicker"><span class="ar">للمدارس والمعلمين</span><span class="en">For schools and teachers</span></span>
-        <h2><span class="ar">توظيف التقنية في التعليم</span><span class="en">Technology in teaching</span></h2>
-        <p><span class="ar">أصمم للمعلمين مشاريع تعليمية تقنية تناسب فصولهم ومدارسهم، بمقابل يُتفق عليه قبل البدء.</span><span class="en">I design technology-based learning projects for teachers' classes and schools, for a fee agreed before we start.</span></p>
+    <span class="kicker" style="--c:var(--teal)"><span class="ar">كل ما أبنيه</span><span class="en">Everything I build</span></span>
+    <h2><span class="ar">مواقعي</span><span class="en">My sites</span></h2>
+    <p class="lead2"><span class="ar">لكل موقع غرضه وعنوانه، وكلها تحمل هوية واحدة وتعمل باستقلال عن الصفحة الرئيسية.</span><span class="en">Each site has its own purpose and address. All share one identity and run independently of this home page.</span></p>
+
+    <div class="sgroup" style="--c:var(--sage)">
+      <h3><span class="ar">الكتابة</span><span class="en">Writing</span></h3>
+      <div class="grid">
+        <a class="card site" href="agora/" style="--c:var(--sage)"><b><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></b><small><span class="ar">مقالاتي وأقلام القرّاء</span><span class="en">My articles and readers' pieces</span></small><span class="dom">ahmedchoices.com/agora</span></a>
+        <a class="card site" href="https://x.com/gmdi22" target="_blank" rel="noopener" style="--c:var(--sage)"><b><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></b><small><span class="ar">كتابات قصيرة ومتجددة</span><span class="en">Short, regular pieces</span></small><span class="dom">x.com/gmdi22</span></a>
       </div>
     </div>
-    <div class="contact">
-      <div class="card projbox">
-        <h3><span class="ar">مشاريع أعمل عليها</span><span class="en">Projects I work on</span></h3>
-        <div class="grid" style="margin-top:12px">
-          <div class="card svc"><h3><span class="ar">مشروع بيان</span><span class="en">Bayan Project</span></h3><p><span class="ar">مشروع تعليمي تقني، أكيّفه لاحتياج مدرستك.</span><span class="en">A technology-based learning project, adapted to your school's needs.</span></p></div>
-          <div class="card svc"><h3><span class="ar">سنابل القراءة</span><span class="en">Sonbol Reading</span></h3><p><span class="ar">مشروع لتنمية القراءة، أكيّفه لفصلك ومرحلتك.</span><span class="en">A reading-development project, adapted to your class and stage.</span></p></div>
-          <div class="card svc"><h3><span class="ar">نادي اللغة الإنجليزية</span><span class="en">English Language Club</span></h3><p><span class="ar">نادٍ تعليمي للغة الإنجليزية، يُبنى حول اهتمامات طلابك.</span><span class="en">An English club built around your students' interests.</span></p></div>
-        </div>
+
+    <div class="sgroup" style="--c:var(--teal)">
+      <h3><span class="ar">التعليم</span><span class="en">Learning</span></h3>
+      <div class="grid">
+        <a class="card site" href="https://step.ahmedchoices.com/" style="--c:var(--teal)"><b><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></b><small><span class="ar">اختبار وتدريب</span><span class="en">Test &amp; practice</span></small><span class="dom">step.ahmedchoices.com</span></a>
+        <a class="card site" href="https://rihla.ahmedchoices.com/" style="--c:var(--teal)"><b><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></b><small><span class="ar">خطتك خطوة بخطوة</span><span class="en">Step by step</span></small><span class="dom">rihla.ahmedchoices.com</span></a>
+        <a class="card site" href="https://arabic.ahmedchoices.com/" style="--c:var(--teal)"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><small><span class="ar">تعلّم العربية لغير الناطقين بها</span><span class="en">Arabic for non-native speakers</span></small><span class="dom">arabic.ahmedchoices.com</span></a>
       </div>
-      <form class="card" id="sform">
-        <h3><span class="ar">أخبرني عن فصلك أو مدرستك</span><span class="en">Tell me about your class or school</span></h3>
-        <label for="sname"><span><span class="ar">اسمك</span><span class="en">Your name</span></span></label>
-        <input id="sname" required autocomplete="name">
-        <label for="sschool"><span><span class="ar">مدرستك</span><span class="en">Your school</span></span></label>
-        <input id="sschool" required>
-        <label for="stopic"><span><span class="ar">المشروع المهتم به</span><span class="en">The project you are interested in</span></span></label>
-        <select id="stopic">
-          <option data-ar="مشروع بيان" data-en="Bayan Project"></option>
-          <option data-ar="سنابل القراءة" data-en="Sonbol Reading"></option>
-          <option data-ar="نادي اللغة الإنجليزية" data-en="English Language Club"></option>
-          <option data-ar="مشروع آخر" data-en="Another project"></option>
-        </select>
-        <label for="smsg"><span><span class="ar">تفاصيل الاحتياج</span><span class="en">Details of your need</span></span></label>
-        <textarea id="smsg"></textarea>
-        <button class="btn wa" type="submit"><span class="ar">أرسل عبر واتساب</span><span class="en">Send via WhatsApp</span></button>
-        <p class="fnote"><span class="ar">تُفتح رسالتك في واتساب جاهزة للإرسال.</span><span class="en">Your message opens in WhatsApp, ready to send.</span></p>
-      </form>
+    </div>
+
+    <div class="sgroup" style="--c:var(--sand)">
+      <h3><span class="ar">من هذه الصفحة</span><span class="en">On this site</span></h3>
+      <div class="grid">
+        <a class="card site" href="tours.html" style="--c:var(--sand)"><b><span class="ar">تجارب الجولات</span><span class="en">Guided experiences</span></b><small><span class="ar">جولات بصحبة مرشد</span><span class="en">Tours with a guide</span></small><span class="dom">ahmedchoices.com/tours</span></a>
+        <a class="card site" href="store.html" style="--c:var(--blossom)"><b><span class="ar">المتجر</span><span class="en">Store</span></b><small><span class="ar">منتجات الباحة والخرائط</span><span class="en">Produce and maps</span></small><span class="dom">ahmedchoices.com/store</span></a>
+        <a class="card site" href="baha-map.html" style="--c:var(--sky)"><b><span class="ar">الخارطة التفاعلية</span><span class="en">Interactive map</span></b><small><span class="ar">الباحة على الخريطة</span><span class="en">Al-Baha on the map</span></small><span class="dom">ahmedchoices.com/baha-map</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -607,6 +705,7 @@ footer a{color:var(--teal);font-weight:600}
           <option data-ar="منتج من المتجر" data-en="A product from the store"></option>
           <option data-ar="خريطة مسار" data-en="A route map"></option>
           <option data-ar="تحرير وصياغة أدبية" data-en="Editing &amp; literary writing"></option>
+          <option data-ar="مشروع تقني تعليمي" data-en="An ed-tech project"></option>
           <option data-ar="أخرى" data-en="Other"></option>
         </select>
         <label for="fmsg"><span><span class="ar">رسالتك</span><span class="en">Your message</span></span></label>
@@ -621,29 +720,45 @@ footer a{color:var(--teal);font-weight:600}
 <figure class="closing" aria-hidden="false"><img src="assets/art/camels-1600.jpg" srcset="assets/art/camels-800.jpg 800w, assets/art/camels-1600.jpg 1600w" sizes="100vw" width="1600" height="893" loading="lazy" alt="لوحة مائية: جملان عند غدير ماء بين الأشجار"></figure>
 <div class="ribbon" aria-hidden="true"></div>
 
-<!-- ===== Friendly sites ===== -->
-<section class="friends">
-  <div class="wrap">
-    <h2><span class="ar">مواقع صديقة</span><span class="en">Friendly sites</span></h2>
-    <p><span class="ar">مواقع تعليمية أعددتُها، وهي تعمل باستقلال عن هذا الموقع.</span><span class="en">Learning sites I built. They run independently of this one.</span></p>
-    <div class="grid" style="margin-top:16px">
-      <a class="card fr" href="https://step.ahmedchoices.com/"><b><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></b><small><span class="ar">اختبار وتدريب</span><span class="en">Test &amp; practice</span></small></a>
-      <a class="card fr" href="https://rihla.ahmedchoices.com/"><b><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></b><small><span class="ar">خطتك خطوة بخطوة</span><span class="en">Step by step</span></small></a>
-      <a class="card fr" href="https://arabic.ahmedchoices.com/"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><small><span class="ar">تعلّم العربية</span><span class="en">Learn Arabic</span></small></a>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span><b><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></b> · ahmedchoices.com</span>
-    <span><span class="ar">الباحة، المملكة العربية السعودية</span><span class="en">Al-Baha, Saudi Arabia</span></span>
-    <a href="agora/"><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></a>
-    <a href="https://x.com/gmdi22" target="_blank" rel="noopener"><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></a>
+    <div class="fcols">
+      <div class="fb">
+        <h4><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></h4>
+        <p><span class="ar">الباحة بعين مرشدها: مسارات، ونجوم، وخيرات، وكلمات.</span><span class="en">Al-Baha through a guide's eyes: routes, stars, produce and words.</span></p>
+        <p style="margin-top:12px"><a class="btn wa order small" data-p="استفسار عام | General question" href="#" style="display:inline-flex;color:#fff"><span class="ar">راسلني عبر واتساب</span><span class="en">Message me on WhatsApp</span></a></p>
+      </div>
+      <div>
+        <h4><span class="ar">الأقسام</span><span class="en">Sections</span></h4>
+        <a href="#routes"><span class="ar">السياحة</span><span class="en">Travel</span></a>
+        <a href="#sky"><span class="ar">النجوم</span><span class="en">Stars</span></a>
+        <a href="#products"><span class="ar">المتجر</span><span class="en">Store</span></a>
+        <a href="#agora"><span class="ar">أغورا والقصص</span><span class="en">Agora &amp; stories</span></a>
+        <a href="#services"><span class="ar">خدمات</span><span class="en">Services</span></a>
+      </div>
+      <div>
+        <h4><span class="ar">مواقعي</span><span class="en">My sites</span></h4>
+        <a href="agora/"><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></a>
+        <a href="https://step.ahmedchoices.com/"><span class="ar">منصة ستيب</span><span class="en">STEP Platform</span></a>
+        <a href="https://rihla.ahmedchoices.com/"><span class="ar">رحلة التعلّم الذاتي</span><span class="en">Self-Learning Journey</span></a>
+        <a href="https://arabic.ahmedchoices.com/"><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></a>
+      </div>
+      <div>
+        <h4><span class="ar">تابعني</span><span class="en">Follow</span></h4>
+        <a href="https://x.com/gmdi22" target="_blank" rel="noopener"><span class="ar">مقالاتي على X</span><span class="en">My articles on X</span></a>
+        <a href="#contact"><span class="ar">عنّي وتواصل</span><span class="en">About &amp; contact</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><b><span class="ar">اختيارات أحمد</span><span class="en">Ahmed Choices</span></b> · ahmedchoices.com</span>
+      <span><span class="ar">الباحة، المملكة العربية السعودية</span><span class="en">Al-Baha, Saudi Arabia</span></span>
+    </div>
   </div>
 </footer>
 
+<a class="wafab order" data-p="استفسار عام | General question" href="#" aria-label="واتساب / WhatsApp"></a>
 
 <script>
 /* ================== الإعدادات: عدّل هنا فقط ================== */
@@ -681,6 +796,7 @@ var EVENTS = [
   var waIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>';
   function wa(text){return 'https://wa.me/'+WHATSAPP+(text?'?text='+encodeURIComponent(text):'');}
 
+  var fab=document.querySelector('.wafab');if(fab)fab.innerHTML=waIcon;
   document.querySelectorAll('.btn.wa').forEach(function(a){
     if(a.tagName==='A'){a.target='_blank';a.rel='noopener';}
     a.insertAdjacentHTML('afterbegin',waIcon);
@@ -767,14 +883,12 @@ var EVENTS = [
     var a=document.createElement('a');a.href=wa(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   });
 
-  /* schools form → WhatsApp */
-  document.getElementById('sform').addEventListener('submit',function(e){
-    e.preventDefault();
-    var n=document.getElementById('sname').value.trim(), sc=document.getElementById('sschool').value.trim(), t=document.getElementById('stopic'), m=document.getElementById('smsg').value.trim();
-    var topic=t.options[t.selectedIndex].textContent;
-    var text=L==='ar'?('السلام عليكم، أنا '+n+' من '+sc+'.\nمهتم بـ: '+topic+'\n'+m):('Hello, I am '+n+' from '+sc+'.\nInterested in: '+topic+'\n'+m);
-    var a=document.createElement('a');a.href=wa(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  });
+  /* scroll-spy for the top links */
+  if('IntersectionObserver' in window){
+    var links={};document.querySelectorAll('.links a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===e.target.id)});}});},{rootMargin:'-35% 0px -55% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+  }
 
   apply();
 })();
