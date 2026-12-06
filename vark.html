@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>اختبار فارك: كيف تتعلم؟ | اختيارات أحمد</title>
+<meta name="description" content="اختبار قصير بالعربية يكشف أسلوبك في التعلم (بصري، سمعي، قرائي، حركي) ويقترح عليك طرائق لتعلّم اللغة الإنجليزية تناسبك.">
+<meta property="og:title" content="اختبار فارك: كيف تتعلم؟">
+<meta property="og:description" content="اثنتا عشرة مسألة قصيرة، ونتيجة تدلّك على أنسب طرائق التعلم لك.">
+<meta name="theme-color" content="#FDFCF9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+:root{--paper:#FDFCF9;--card:#fff;--ink:#24343A;--soft:#52656B;--line:#E7E9E4;--teal:#1F7A74;--wash:#EAF4F2;--wa:#1E9E55;
+ --v:#3F729B;--vw:#E5F0F8;--a:#A9733F;--aw:#F7ECDD;--r:#4F7F5C;--rw:#E6F0E4;--k:#B45F79;--kw:#FBEDF0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:20px}
+@media (max-width:620px){html{font-size:19px}}
+body{font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'El Messiri','IBM Plex Sans Arabic',sans-serif;line-height:1.4}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:12px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.hero{padding:40px 0 10px}
+.kicker{color:var(--teal);font-weight:600;font-size:1rem}
+.hero h1{font-size:clamp(2rem,6.5vw,3rem);margin-top:2px}
+.hero p{color:var(--soft);margin-top:10px;max-width:44ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{padding:5px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:1.05rem;padding:13px 26px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);transition:border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.quiz{padding:24px 22px;margin:26px 0 40px}
+.prog{display:flex;align-items:center;gap:12px;color:var(--soft);font-weight:600;font-size:.95rem}
+.bar{flex:1;height:10px;border-radius:999px;background:var(--wash);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .3s}
+.q{font-size:1.4rem;margin:18px 0 6px}
+.hint{color:var(--soft);font-size:.95rem;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);font-size:1.02rem;line-height:1.7;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--teal)}
+.opt .box{flex:0 0 26px;width:26px;height:26px;border:2px solid #B9C4C2;border-radius:8px;margin-top:3px;display:grid;place-items:center;background:#fff;color:#fff;font-weight:700;font-size:1rem}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--wash)}
+.opt[aria-pressed=true] .box{background:var(--teal);border-color:var(--teal)}
+.opt[aria-pressed=true] .box::after{content:"✓"}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.res h2{font-size:1.9rem;margin:6px 0 4px}
+.res .lead{color:var(--soft)}
+.meters{display:grid;gap:14px;margin:22px 0}
+.m{display:grid;grid-template-columns:110px 1fr 54px;gap:12px;align-items:center;font-weight:600}
+.m .t{height:16px;border-radius:999px;background:var(--wash);overflow:hidden}
+.m .t i{display:block;height:100%;border-radius:999px;width:0;transition:width .6s}
+.m span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.tips{display:grid;gap:14px;margin:18px 0}
+.tip{padding:18px 20px;border-radius:18px}
+.tip h3{font-size:1.25rem;margin-bottom:4px}
+.tip ul{margin:6px 0 0;padding-inline-start:1.2rem;color:var(--ink)}
+.tip li{margin:3px 0}
+.note{font-size:.92rem;color:var(--soft);margin-top:18px}
+.sr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="sb"><div class="sb-in"><a class="sb-brand" href="/"><i aria-hidden="true"></i>اختيارات أحمد</a><div class="sb-links" role="navigation" aria-label="الأقسام"><a href="/#routes">السياحة</a><a href="/#sky">النجوم</a><a href="/#agora">أغورا</a><a href="/#services">خدمات</a><a href="/#contact">تواصل</a></div></div></header>
+
+<main class="wrap">
+  <section class="hero" id="intro">
+    <span class="kicker">اختبار قصير · دقيقتان</span>
+    <h1>اختبار فارك: كيف تتعلم؟</h1>
+    <p>اثنتا عشرة مسألة من الحياة اليومية، وبعدها تعرف أيّ الأساليب تناسبك أكثر: البصري أم السمعي أم القرائي أم الحركي، وكيف توظّفه في تعلّم اللغة الإنجليزية.</p>
+    <div class="chips">
+      <span class="chip" style="background:var(--vw);color:var(--v)">بصري</span>
+      <span class="chip" style="background:var(--aw);color:var(--a)">سمعي</span>
+      <span class="chip" style="background:var(--rw);color:var(--r)">قرائي</span>
+      <span class="chip" style="background:var(--kw);color:var(--k)">حركي</span>
+    </div>
+    <div class="row"><button class="btn main" id="start">ابدأ الاختبار</button></div>
+    <p class="note">لا نحفظ إجاباتك ولا نطلب بياناتك، فكل شيء يجري في متصفحك فقط.</p>
+  </section>
+
+  <section class="card quiz" id="quiz" hidden aria-live="polite">
+    <div class="prog"><span id="count">١ / ١٢</span><div class="bar"><i id="fill"></i></div></div>
+    <h2 class="q" id="qtext"></h2>
+    <p class="hint">اختر ما ينطبق عليك، ويمكنك اختيار أكثر من إجابة.</p>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn" id="prev">السابق</button>
+      <button class="btn main" id="next" disabled>التالي</button>
+    </div>
+  </section>
+
+  <section class="card quiz res" id="result" hidden>
+    <span class="kicker">نتيجتك</span>
+    <h2 id="rtitle"></h2>
+    <p class="lead" id="rlead"></p>
+    <div class="meters" id="meters"></div>
+    <h3>كيف تتعلم الإنجليزية بأسلوبك؟</h3>
+    <div class="tips" id="tips"></div>
+    <div class="row">
+      <button class="btn wa" id="share">شارك نتيجتك</button>
+      <button class="btn" id="copy">انسخ النتيجة</button>
+      <button class="btn" id="again">أعد الاختبار</button>
+    </div>
+    <p class="note">هذا اختبار إرشادي يساعدك على التجريب، وليس تشخيصاً. أسئلته من وضعي على نموذج فارك الشهير (بصري، سمعي، قرائي، حركي)، وليست النسخة الرسمية. ومعظم المتعلمين يجمعون أكثر من أسلوب، فجرّب ما يناسبك ثم أبقِ على ما ينفعك.</p>
+  </section>
+</main>
+
+<footer class="sf"><div class="sf-in"><span><b>اختيارات أحمد</b> · <span class="sf-ltr">ahmedchoices.com</span></span><span><a href="/">الرئيسية</a><a href="/agora/">أغورا</a><a href="https://x.com/gmdi22" target="_blank" rel="noopener">X</a></span></div></footer>
+
+<script>
+(function(){
+  /* V بصري · A سمعي · R قرائي · K حركي */
+  var Q=[
+    {q:"تريد تعلّم لعبة جديدة مع أصدقائك. كيف تبدأ؟",o:[["V","أنظر إلى رسم أو صورة توضح طريقة اللعب"],["A","أطلب من أحدهم أن يشرحها لي بالكلام"],["R","أقرأ التعليمات المكتوبة بتأنٍّ"],["K","أبدأ اللعب مباشرة وأتعلم من التجربة"]]},
+    {q:"وصلت إلى مدينة جديدة وتريد الوصول إلى مكان معيّن. ماذا تفعل؟",o:[["V","أفتح الخريطة وأنظر إلى الطريق عليها"],["A","أسأل أحد المارّة ليصف لي الطريق"],["R","أقرأ وصف الطريق وأسماء الشوارع مكتوبة"],["K","أمشي في الاتجاه الذي أظنه صحيحاً وأصحح أثناء السير"]]},
+    {q:"عندك معلومة مهمة تريد حفظها. ما الذي يساعدك أكثر؟",o:[["V","أتخيلها في صورة أو رسم أو مخطط"],["A","أكررها بصوت مسموع أو أسمعها مسجّلة"],["R","أكتبها وأعيد قراءتها أكثر من مرة"],["K","أراجعها وأنا أتحرك أو أمشي، أو أربطها بموقف عشته"]]},
+    {q:"في الدرس أو المحاضرة، أستفيد أكثر عندما:",o:[["V","يعرض المعلم صوراً ومخططات وألواناً"],["A","يشرح بالكلام ويفتح باب النقاش"],["R","يوزّع ملخصاً مكتوباً أو نقاطاً أقرؤها"],["K","يتيح لنا تجربة أو تطبيقاً بأيدينا"]]},
+    {q:"تفكر في شراء جهاز جديد. كيف تقرر؟",o:[["V","أنظر إلى صوره وأقارن بين أشكال الأجهزة"],["A","أسمع آراء من جرّبوه وأسألهم"],["R","أقرأ المواصفات والتقييمات المكتوبة"],["K","أجرّبه بنفسي في المعرض قبل الشراء"]]},
+    {q:"تريد أن تشرح لصديق طريقة إعداد وصفة طعام. ماذا تفعل؟",o:[["V","أرسم له الخطوات أو أريه صوراً"],["A","أشرحها له بصوتي خطوة خطوة"],["R","أكتبها له في رسالة مرتبة"],["K","أحضّرها أمامه وهو يشاهد، أو نحضّرها معاً"]]},
+    {q:"كيف تتذكر شخصاً قابلته مرة واحدة؟",o:[["V","أتذكر شكل وجهه وملامحه"],["A","أتذكر صوته وكيف نُطق اسمه"],["R","أتذكر اسمه إذا رأيته مكتوباً"],["K","أتذكر ما فعلناه معاً أو كيف سلّمنا"]]},
+    {q:"عندما أذاكر لاختبار، أفضّل:",o:[["V","الألوان والخرائط الذهنية والرسوم"],["A","المناقشة مع زميل أو التسجيل الصوتي"],["R","الملخصات والقوائم المكتوبة"],["K","حلّ التمارين والأمثلة التطبيقية"]]},
+    {q:"تريد تعلّم برنامج جديد على الحاسوب. ما الأنسب لك؟",o:[["V","دليل مصوّر بالأسهم والشاشات"],["A","شخص يشرحه لي ونتحدث أثناء ذلك"],["R","دليل مكتوب بخطوات مرقّمة"],["K","أجرّب الأزرار بنفسي وأكتشف"]]},
+    {q:"عندما تحتار في قرار مهم:",o:[["V","أتخيل النتائج المحتملة كأنها مشاهد أمامي"],["A","أتحدث عنه بصوت عالٍ مع شخص أثق به"],["R","أكتب الإيجابيات والسلبيات في ورقة"],["K","أجرّب الخيار على نحو مصغّر، أو أمشي لأفكر"]]},
+    {q:"في الاختبار، كيف تتذكر الإجابة؟",o:[["V","أستحضر صورة الصفحة أو الرسم الذي رأيته"],["A","أتذكر كلام المعلم أو شرحي لنفسي"],["R","أتذكر النص الذي كتبته أثناء المذاكرة"],["K","أتذكر الحركة أو التجربة التي ارتبطت بالمعلومة"]]},
+    {q:"أحب أن أتعلم من:",o:[["V","الرسوم والإنفوجرافيك ومقاطع الفيديو"],["A","البودكاست والمحاضرات الصوتية"],["R","الكتب والمقالات"],["K","ورش العمل والمحاكاة والرحلات الميدانية"]]}
+  ];
+  var NAMES={V:"بصري",A:"سمعي",R:"قرائي",K:"حركي"};
+  var COL={V:["var(--v)","var(--vw)"],A:["var(--a)","var(--aw)"],R:["var(--r)","var(--rw)"],K:["var(--k)","var(--kw)"]};
+  var TIPS={
+    V:["شاهد أفلاماً وبرامج بالإنجليزية مع الترجمة ثم بدونها","اربط كل كلمة جديدة بصورة، واستعمل بطاقات مصوّرة","ارسم خرائط ذهنية للمفردات ولوّن القواعد بألوان مختلفة","ضع ملصقات بالإنجليزية على أشياء بيتك"],
+    A:["استمع إلى بودكاست وأغانٍ بالإنجليزية وردّد معها","كرّر الجمل بصوت عالٍ ثم سجّل صوتك وقارنه بالأصل","تحدث مع صديق بالإنجليزية ولو لعشر دقائق يومياً","اطلب من أحدهم أن يقرأ لك المفردات ثم كرّرها"],
+    R:["احتفظ بدفتر مفردات وراجعه كل يوم","اقرأ قصصاً مبسّطة ومقالات قصيرة بمستواك","لخّص ما تعلمته بجمل مكتوبة بأسلوبك","اكتب يومياتك بالإنجليزية ولو ثلاث جمل"],
+    K:["تعلّم بالتطبيق: تمثيل مواقف الشراء والمطعم والمطار","استعمل بطاقات تحرّكها وترتّبها لتكوين الجمل","اربط الكلمة بحركة أو بشيء تلمسه","ذاكر واقفاً أو ماشياً، وتعلّم في فترات قصيرة تتخللها استراحات"]
+  };
+  var $=function(i){return document.getElementById(i)};
+  var cur=0, ans=[]; for(var i=0;i<Q.length;i++) ans.push([]);
+  var AR='٠١٢٣٤٥٦٧٨٩'; function n(x){return String(x).replace(/\d/g,function(d){return AR[d]})}
+
+  function show(id){["intro","quiz","result"].forEach(function(k){$(k).hidden=(k!==id)}); window.scrollTo({top:0,behavior:'smooth'});}
+  function render(){
+    var q=Q[cur]; $("qtext").textContent=q.q;
+    $("count").textContent=n(cur+1)+" / "+n(Q.length);
+    $("fill").style.width=((cur)/Q.length*100)+"%";
+    var box=$("opts"); box.innerHTML="";
+    q.o.forEach(function(o,i){
+      var b=document.createElement("button"); b.type="button"; b.className="opt";
+      b.setAttribute("aria-pressed",ans[cur].indexOf(i)>-1);
+      b.innerHTML='<span class="box" aria-hidden="true"></span><span></span>'; b.lastChild.textContent=o[1];
+      b.onclick=function(){var k=ans[cur].indexOf(i); if(k>-1)ans[cur].splice(k,1); else ans[cur].push(i); b.setAttribute("aria-pressed",k===-1); $("next").disabled=!ans[cur].length;};
+      box.appendChild(b);
+    });
+    $("next").disabled=!ans[cur].length;
+    $("prev").style.visibility=cur?"visible":"hidden";
+    $("next").textContent=(cur===Q.length-1)?"اعرض النتيجة":"التالي";
+  }
+  var last=null;
+  function finish(){
+    var sc={V:0,A:0,R:0,K:0},tot=0;
+    ans.forEach(function(a,qi){a.forEach(function(i){sc[Q[qi].o[i][0]]++;tot++;});});
+    var pct={}; Object.keys(sc).forEach(function(k){pct[k]=Math.round(sc[k]/tot*100)});
+    var ord=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]});
+    var top=sc[ord[0]], lead=ord.filter(function(k){return sc[k]>=top-1 && sc[k]/tot>=0.2});
+    var multi=lead.length>=3;
+    var title=multi?"أنت متعدد الأساليب":("أسلوبك الأبرز: "+lead.map(function(k){return NAMES[k]}).join(" + "));
+    var text=multi?"تجمع بين عدة أساليب بدرجات متقاربة، وهذه ميزة: غيّر طريقتك بين وقت وآخر حسب المهمة."
+      :(lead.length===2?"يغلب عليك أسلوبان متقاربان، فادمج بينهما في المذاكرة.":"يغلب عليك هذا الأسلوب، فاجعله أساس طريقتك في التعلم.");
+    $("rtitle").textContent=title; $("rlead").textContent=text;
+    var m=$("meters"); m.innerHTML="";
+    ord.forEach(function(k){
+      var d=document.createElement("div"); d.className="m";
+      d.innerHTML='<span></span><span class="t"><i></i></span><span></span>';
+      d.children[0].textContent=NAMES[k]; d.children[2].textContent=n(pct[k])+"٪";
+      var f=d.querySelector("i"); f.style.background=COL[k][0]; m.appendChild(d);
+      setTimeout(function(){f.style.width=pct[k]+"%"},60);
+    });
+    var tips=$("tips"); tips.innerHTML="";
+    (multi?ord.slice(0,2):lead).forEach(function(k){
+      var t=document.createElement("div"); t.className="tip"; t.style.background=COL[k][1];
+      var h=document.createElement("h3"); h.style.color=COL[k][0]; h.textContent="الأسلوب "+NAMES[k];
+      var ul=document.createElement("ul"); TIPS[k].forEach(function(x){var li=document.createElement("li"); li.textContent=x; ul.appendChild(li)});
+      t.appendChild(h); t.appendChild(ul); tips.appendChild(t);
+    });
+    last="نتيجة اختبار فارك: "+title+"\n"+ord.map(function(k){return NAMES[k]+" "+n(pct[k])+"٪"}).join(" · ")+"\nجرّب الاختبار: https://ahmedchoices.com/vark.html";
+    show("result");
+  }
+  $("start").onclick=function(){cur=0;render();show("quiz");};
+  $("prev").onclick=function(){if(cur>0){cur--;render();}};
+  $("next").onclick=function(){if(cur<Q.length-1){cur++;render();}else{finish();}};
+  $("again").onclick=function(){ans=Q.map(function(){return []});cur=0;render();show("quiz");};
+  $("share").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(last),"_blank","noopener");};
+  $("copy").onclick=function(){var b=this;try{navigator.clipboard.writeText(last).then(function(){b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent="انسخ النتيجة"},1800)})}catch(e){}};
+})();
+</script>
+</body>
+</html>
