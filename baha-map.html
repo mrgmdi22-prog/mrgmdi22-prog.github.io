@@ -46,8 +46,12 @@ svg{width:100%;height:auto;display:block;border-radius:24px;background:#F6EBC8;b
  --edu:#1F7A74;--edu-bg:#EAF4F2;--tour:#1F7A74;--tour-bg:#EAF4F2;--map:#1F7A74;--map-bg:#EAF4F2}
 body{background:var(--paper,#FDFCF9)}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<header class="sb"><div class="sb-in"><a class="sb-brand" href="/"><i aria-hidden="true"></i>اختيارات أحمد</a><div class="sb-links" role="navigation" aria-label="الأقسام"><a href="/#routes">السياحة</a><a href="/#sky">النجوم</a><a href="/#products">المتجر</a><a href="/#agora">أغورا</a><a href="/#services">خدمات</a><a href="/#contact">تواصل</a></div></div></header>
+
 <header>
 <a class="back" href="./#routes">‹ العودة إلى الصفحة الرئيسية</a>
 <h1>خارطة الباحة السياحية</h1>
@@ -117,5 +121,6 @@ function show(r,i){var s=r.stops[i],tg=document.getElementById('sTag');tg.textCo
 sheet.querySelector('.x').onclick=function(){sheet.classList.remove('on')};
 document.addEventListener('keydown',function(e){if(e.key=='Escape')sheet.classList.remove('on')});
 </script>
+<footer class="sf"><div class="sf-in"><span><b>اختيارات أحمد</b> · <span class="sf-ltr">ahmedchoices.com</span></span><span><a href="/">الرئيسية</a><a href="/agora/">أغورا</a><a href="https://x.com/gmdi22" target="_blank" rel="noopener">X</a></span></div></footer>
 </body>
 </html>
