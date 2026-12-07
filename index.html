@@ -43,7 +43,7 @@ html[lang="ar"] .en, html[lang="en"] .ar{display:none}
   background:linear-gradient(to bottom,rgba(251,248,241,.55) 0,rgba(251,248,241,0) 22%,rgba(251,248,241,0) 45%,rgba(251,248,241,.78) 78%,var(--paper) 100%)}
 .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.9);opacity:0;animation:tw 4.5s ease-in-out infinite;z-index:-1}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.95;transform:scale(1)}}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0;max-width:1180px;margin:0 auto}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:flex-start;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0;max-width:1180px;margin:0 auto}
 .glass{background:rgba(255,254,251,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:999px;box-shadow:0 4px 16px rgba(40,52,58,.10)}
 .lang{font-weight:600;font-size:16px;padding:8px 18px}
 .mono{font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.3px;padding:8px 14px;color:var(--soft)}
@@ -238,7 +238,6 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
   <span class="spark" style="top:31%;right:9%;animation-delay:3.7s;width:4px;height:4px"></span>
   <div class="top">
     <button class="lang glass" id="lang" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
-    <span class="mono glass">ahmedchoices.com</span>
   </div>
   <div class="brand">
     <div class="roles">
@@ -253,7 +252,7 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
 </section>
 
 <main>
-  <h2 class="ask"><span class="ar">إلى أين تريد أن تذهب؟</span><span class="en">Where would you like to go?</span></h2>
+  <h2 class="ask"><span class="ar">اختر وجهتك</span><span class="en">Choose your destination</span></h2>
   <nav class="list">
   <div class="row c1">
     <button class="head" type="button" aria-expanded="false">
