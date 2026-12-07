@@ -556,6 +556,56 @@ But the account holds enough to bring the four eyes together in one destiny:
 
 The eye of gold put out the eye of the careful man, and the eye of the envier stopped the tide of the eye of water.
 
-And but for that treachery, the spring in Tihama would have run like a river!`}
+And but for that treachery, the spring in Tihama would have run like a river!`},
+
+17:{title:`Fossils of the Rain`,sub:`Ba‘li and ‘Aththari in the Memory of the Arabian Peninsula`,body:`When rain falls on the slopes of the Sarawat, or pours across the open wastes of Najd, it does not water the earth alone. It also stirs awake on the tongue old words that the memory of the people has long held close, as though the sky, each time it rains, were opening a door onto a time older than our everyday tales.
+
+For languages, like the earth, keep their fossils in their deepest strata. Linguistic fossils are words that have passed through the turning of creeds, of states and of generations, withstood the changing of the ages, and remained alive on people’s lips long after their first setting was forgotten or its echoes had faded.
+
+Of all the fossils the Arabic language preserves, the words of water and tillage remain the most faithful and the most deeply rooted, for humanity’s bond with rain and fertility is older than every classification and every legend it has built around them.
+
+Through this window, the Arabian Peninsula appears to me otherwise than many are used to seeing it: not a desert margin isolated on the fringes of civilizations, but a heart beating within their web; a storehouse that keeps of their memory and heritage what was lost or altered elsewhere; a link whose ties to what surrounds it, north and south and across the seas, were never severed.
+
+The farmers’ vocabulary offers a close and tangible witness to this wider picture. Crops that live on rain and floodwater, needing no irrigation from wells or draw-wheels, the people of Najd call ba‘li, and their land is known as al-bu‘ūl; while the people of the Hijaz, the Sarawat and Tihama call them ‘aththari. Two words in the memory of rain, meeting in the description of a single way of farming that depends on the water of the sky, yet behind each of them lies a long road of history and usage.
+
+The two words were never strangers to one another, nor kept apart in the linguistic world that cradled them. In the noble hadith we read: “On what is watered by the sky and by springs, or is ‘aththari, a tenth; and on what is watered by drawing, half a tenth” (narrated by al-Bukhari). And a version recorded by Abu Dawud and al-Nasa’i reads: “or is ba‘l.”
+
+That the two words alternate across the narrations reveals how close they stand in describing a way of farming that relies on neither drawn water nor artificial irrigation. Here the farmers’ everyday vocabulary meets what the Prophetic tradition preserved of the names of crops and the ways of watering them, as if we were looking at one meaning from two complementary angles.
+
+## Ba‘l: Between the Field and the Temple
+
+In Lisan al-‘Arab, ba‘l is the husband, and the master; it is also a term for a kind of crop and palm that can dispense with artificial watering, either because its roots reach down to water hidden in the ground, or because it is content with what the sky pours upon it. In contemporary Najdi usage, the word has come to refer above all to crops that depend on rain and the waters of nature.
+
+In the ancient religions of the Levant, the name was bound to the deity Baal, god of storms and rain, whom the Holy Qur’an recalls in the story of Elijah, peace be upon him:
+
+>> “Do you call upon Baal and forsake the Best of Creators?” (al-Saffat 37:125)
+
+Strikingly, Mishnaic Hebrew also used a closely related agricultural term, calling land that relies on rain beit ha-ba‘al (בֵּית הַבַּעַל) and distinguishing it from beit ha-shelaḥin (בֵּית הַשְּׁלָחִין), land that needs irrigation. This pairing reveals the presence of the agricultural meaning in the Semitic lexicon, alongside the religious meaning for which the name became famous in the history of the Levant.
+
+And so the word seems to have lived two lives: one in the temple, and one in the field. Both names go back to a single Semitic root denoting the owner and the master, and some scholars hold that rain-fed land was so called because it was left to its ba‘l, its own master, needing no help from human hands to water it.
+
+Creeds changed; the ancient temples were emptied of Baal; yet the Najdi farmer still says al-bu‘ūl whenever the season of rain arrives, carrying in his word a trace of a fathomless linguistic memory, emptied of the temple, until nothing is left but the field, repeating the name.
+
+## ‘Aththari: A Channel, or a Star?
+
+As for ‘aththari, the lexicographers say it comes from ‘āthūr, the runnel or channel dug to lead floodwater to the crops. Yet the name holds another echo, one that invites reflection and patience: ‘Athtar, the deity well known from the inscriptions of ancient Yemen, linked in some studies to the morning star and to fertility.
+
+Some scholars have glimpsed a possible connection between ‘aththari and ‘Athtar, going so far as to suggest that the word may be an attribution to the deity known in the south of the Peninsula. The closeness of ‘aththari and ba‘l has also been discussed, with the former possibly a synonym of the latter, or a kind of it. These are historical hypotheses worth pondering, though they do not settle the question of derivation.
+
+In the north of the Peninsula, the tribes of Qedar were known in the Assyrian records for their worship of Atarsamain, a name most often interpreted as “‘Athtar of the Heavens.” Scholars have likewise compared ‘Athtar with Ishtar in Mesopotamia and with ‘Astar in the Kingdom of Aksum in the Horn of Africa, within a wide sphere of exchange. This may not mean an exact correspondence or a fixed path along which names travelled, but it is a resemblance that cannot fail to astonish.
+
+Before this interweaving, the question rises: is ‘aththari a channel the farmer digs to guide the flood, or the memory of a star from which the ancestors hoped for rain? Perhaps this question opens a door onto an ancient memory in which the names of earth and sky were intertwined.
+
+## The Arteries of the Heart
+
+But why did ba‘li prevail in Najd, and ‘aththari in the Hijaz, the Sarawat and Tihama?
+
+When I contemplate the map of the Arabian Peninsula, I imagine it as a heart from which arteries run in every direction: one artery setting out from its centre with the caravans toward the Levant and Mesopotamia, another descending from its west and south toward Yemen, the Red Sea and what lies beyond. Perhaps words flowed through these arteries as blood flows through a living body, and in each region settled what prevailed on its tongue and suited its land.
+
+The difference between the two words is not a division that severs the limbs of geography, but a rich diversity within a single storehouse. The Arabic lexicon gathers them together, bearing witness that the edges of the Peninsula were never isolated from what surrounded them; indeed, perhaps what surrounded them were the edges of a single heart, brimming with pulse and life.
+
+Thus the farming words of our dialects become an open historical record, not passing vocabulary. Each time the Najdi farmer utters al-bu‘ūl, or the farmer of the Sarawat calls his land ‘aththari, he summons, knowingly or not, ancient linguistic strata that bear witness that the Arabian Peninsula was, and remains, the heart of a living web of civilization and the storehouse of its memory; and that the words bound to water and wheat are better able to endure than the myths born in their shade.
+
+And so long as the rain falls, these words will keep springing up anew.`}
 
 };
