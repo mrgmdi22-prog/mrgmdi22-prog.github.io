@@ -7,9 +7,10 @@
 <script>
 /* اللغة: ?lang=en|ar ثم المفتاح المشترك مع الصفحة الرئيسية (localStorage 'lang') */
 var EN=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return q==='en';return localStorage.getItem('lang')==='en'}catch(e){return false}})();
+var AV=(function(){try{return sessionStorage.getItem('agoraFresh')||''}catch(e){return ''}})(),AVQ=AV?'?v='+AV:'';
 if(EN){var d=document.documentElement;d.lang='en';d.dir='ltr';document.title='Agora — Ahmed Ben Salim’s Magazine';
  var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,700;1,400&display=swap';document.head.appendChild(lk);
- document.write('<script src="articles-en.js"><\/script>')}
+ document.write('<script src="articles-en.js'+AVQ+'"><\/script>')}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -71,6 +72,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bar button span.t,.bar .home span.t{white-space:nowrap}
 .bar #lbl{min-width:120px;text-align:center;font-weight:700;color:#46423A;font-size:17px}
 .fz{position:fixed;top:10px;right:12px;z-index:50;display:flex;gap:6px}
+.site{position:fixed;top:10px;left:12px;z-index:50;display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border:1.5px solid #DCD2B6;background:rgba(255,253,248,.95);border-radius:99px;font-weight:700;font-size:17px;color:#2F5F7A;text-decoration:none;white-space:nowrap}
+.site:hover{background:#E6F0EE}
 .fz button{border:1.5px solid #DCD2B6;background:rgba(255,253,248,.92);border-radius:99px;width:44px;height:40px;font-weight:700;font-size:18px;cursor:pointer;color:#2F5F7A}
 @media(max-width:640px){.bar{gap:6px}.bar button,.bar .home{padding:8px 12px;font-size:16px}.bar #lbl{min-width:70px;font-size:15px}.bar .opt{display:none}}
 @media(max-width:640px){.bar .t{display:none}}
@@ -97,15 +100,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <div id="listP" hidden><div class="in">
  <h3>كل المقالات <button id="listX" aria-label="إغلاق">×</button></h3>
- <div class="nav"><a data-go="0">🏠 الرئيسية (الغلاف)</a><a data-go="3">الفهرس</a><a id="lpWrite">اكتب معنا</a><a href="https://ahmedchoices.com/">موقع ahmedchoices.com</a></div>
+ <div class="nav"><a data-go="0">🏠 الغلاف</a><a data-go="3">الفهرس</a><a id="lpWrite">اكتب معنا</a><a href="https://ahmedchoices.com/">↩ الموقع الرئيسي ahmedchoices.com</a></div>
  <input id="lq" type="search" placeholder="ابحث في العناوين والنصوص…">
  <div id="lres"></div>
 </div></div>
 <div id="toast"></div>
-<div class="fz"><button id="lg" class="lg" type="button"></button><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button></div>
+<a class="site" id="site" href="https://ahmedchoices.com/" title="العودة إلى الموقع الرئيسي">↩ <span>ahmedchoices<span class="x">.com</span></span></a>
+<div class="fz"><button id="rf" type="button" title="تحديث الصفحة" aria-label="تحديث الصفحة">⟳</button><button id="lg" class="lg" type="button"></button><button id="fm" aria-label="تصغير الخط">أ−</button><button id="fp" aria-label="تكبير الخط">أ+</button></div>
 <div class="bar">
   <button id="prev">→ السابق</button>
-  <a class="home" data-go="0" role="button" tabindex="0" style="cursor:pointer" title="الصفحة الأولى">🏠<span class="t"> الرئيسية</span></a>
+  <a class="home" data-go="0" role="button" tabindex="0" style="cursor:pointer" title="غلاف المجلة">🏠<span class="t"> الغلاف</span></a>
   <button id="toList" title="كل المقالات">📑<span class="t"> المقالات</span></button>
   <button id="share" title="مشاركة الرابط">🔗<span class="t"> مشاركة</span></button>
   <span id="lbl"></span>
@@ -174,7 +178,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .back-c>*{position:relative}
 .back-c h2{font-size:64px;margin:6px 0 0;color:#1F4A64;text-shadow:0 0 6px rgba(255,252,242,1),0 0 12px rgba(255,252,242,.95),0 0 22px rgba(255,250,236,.9),0 1px 0 #fff}.back-c p{font-family:var(--ui);margin:4px 0;font-size:21px;font-weight:800;color:#2B2820;text-shadow:0 0 6px rgba(255,252,242,1),0 0 12px rgba(255,252,242,.95),0 0 22px rgba(255,250,236,.9),0 1px 0 #fff}
 .book.m .pg{padding:54px 24px 64px;overflow-y:auto}
-@media(max-width:899px){.fz{right:auto;left:10px;top:8px}.fz button{width:38px;height:34px;font-size:16px}}
+@media(max-width:899px){.fz{right:auto;left:10px;top:8px}.fz button{width:38px;height:34px;font-size:16px}.site{left:auto;right:10px;top:8px;height:34px;padding:0 12px;font-size:15px}}
+@media(max-width:420px){.site .x{display:none}}
 .book.m .fit{flex:none;overflow:visible}
 .book.m .folio{position:static;margin-top:16px}
 .kick span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -218,7 +223,7 @@ html[dir=ltr] .book.m .pg h2{font-size:30px}
 html[dir=ltr] .book.m .cover h1{font-size:72px}
 @media(max-width:899px){.fz button.lg{height:34px;font-size:15px}}
 </style>
-<script src="articles.js"></script>
+<script>document.write('<script src="articles.js'+AVQ+'"><\/script>')</script>
 <script>
 /* ===== إعدادات المجلة ===== */
 const tr=(a,e)=>EN?e:a;
@@ -393,7 +398,7 @@ function build(){
  book.innerHTML='';book.className='book '+mode+' noanim';leaves=[];
  if(mode==='d'){for(let i=0;i<L;i++){const lf=document.createElement('div');lf.className='leaf';lf.innerHTML=`<div class="face front">${SEQ[2*i]}</div><div class="face back">${SEQ[2*i+1]}</div>`;book.appendChild(lf);leaves.push(lf)}}
  else{for(let i=0;i<N;i++){const lf=document.createElement('div');lf.className='leaf';lf.innerHTML=`<div class="face front">${SEQ[i]}</div>`;book.appendChild(lf);leaves.push(lf)}}
- applyAll();fit();void book.offsetWidth;book.classList.remove('noanim');ui();
+ applyAll();fit();void book.offsetWidth;book.classList.remove('noanim');ui('none');
 }
 function shift(){book.style.transform=mode==='d'?`translateX(${cur===0?DW/2:cur===L?-DW/2:0}px)`:'none'}
 function vis(){leaves.forEach((lf,i)=>{const f=lf.querySelector('.front'),b=lf.querySelector('.back');
@@ -402,7 +407,8 @@ function applyAll(){leaves.forEach((lf,i)=>{
  if(mode==='d'){const fl=i<cur;lf.classList.toggle('flipped',fl);lf.style.zIndex=fl?i:L-i}
  else{lf.classList.toggle('gone',i<cur);lf.style.zIndex=N-i}
  lf.classList.toggle('hid',mode==='d'?!(i===cur||i===cur-1):i!==cur)});vis();shift()}
-function go(t){
+/* hm: 'push' = قفزة تُحفظ في سجل المتصفح (زر الرجوع يعيدك)، 'replace' = تقليب عادي، 'none' = بلا تغيير للرابط */
+function go(t,hm='replace'){
  const max=mode==='d'?L:N-1;t=cap(t,max);if(t===cur)return;const from=cur;cur=t;
  if(mode==='d')leaves.forEach(lf=>lf.classList.remove('hid'));else{leaves[from].classList.remove('hid');leaves[t].classList.remove('hid')}
  if(mode==='d'){const fwd=t>from,idx=[];
@@ -410,24 +416,26 @@ function go(t){
   const gap=Math.min(150,800/idx.length);
   idx.forEach((i,k)=>setTimeout(()=>{const lf=leaves[i];lf.style.zIndex=1000+(fwd?i:L-i);lf.classList.add('turning');lf.classList.toggle('flipped',fwd);setTimeout(()=>lf.classList.remove('turning'),1000)},k*gap));
   setTimeout(applyAll,idx.length*gap+1050);vis();shift();
- }else{leaves.forEach((lf,i)=>lf.classList.toggle('gone',i<cur));vis();clearTimeout(go.mt);go.mt=setTimeout(applyAll,600)}
- ui();
+ }else{const pg=leaves[t].querySelector('.pg');if(pg&&hm!=='none')pg.scrollTop=0;leaves.forEach((lf,i)=>lf.classList.toggle('gone',i<cur));vis();clearTimeout(go.mt);go.mt=setTimeout(applyAll,600)}
+ ui(hm);
 }
-function goSeq(s){go(mode==='d'?Math.ceil(s/2):s)}
-function ui(){
+function goSeq(s,hm){go(mode==='d'?Math.ceil(s/2):s,hm)}
+/* انتقال فوري بلا حركة (عند فتح الرابط أو التحديث) */
+function jump(s){const t=cap(mode==='d'?Math.ceil(s/2):s,mode==='d'?L:N-1);book.classList.add('noanim');cur=t;applyAll();void book.offsetWidth;book.classList.remove('noanim');ui('none')}
+function ui(hm){
  const max=mode==='d'?L:N-1;$('#prev').disabled=cur===0;$('#next').disabled=cur===max;
  let t;if(mode==='d'){t=cur===0?tr('الغلاف','Cover'):cur===L?tr('الغلاف الخلفي','Back cover'):`${ar(2*cur-1)} – ${ar(2*cur)}`}else t=cur===0?tr('الغلاف','Cover'):cur===N-1?tr('الغلاف الخلفي','Back cover'):`${tr('صفحة','Page')} ${ar(cur)}`;
- $('#lbl').textContent=t;syncHash()}
+ $('#lbl').textContent=t;syncHash(hm)}
 function fit(){
  document.querySelectorAll('.fit').forEach(el=>{let s=baseFs;el.style.fontSize=s+'px';
   if(mode!=='d')return;let g=50;while(el.scrollHeight>el.clientHeight+1&&s>15&&g--){s-=.5;el.style.fontSize=s+'px'}})}
 
 /* ===== الأحداث ===== */
 $('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
-function repag(){const a=curArt(),old=cur;makeSeq();cur=cap(old,mode==='d'?L:N-1);build();if(a&&a._p)goSeq(a._p)}
+function repag(){const a=curArt(),s=seqNow(),p=curPg(),y=p?p.scrollTop:0;makeSeq();cur=0;build();jump(a&&a._p?a._p:s);const q=curPg();if(q&&y)q.scrollTop=y}
 $('#fp').onclick=()=>{baseFs=Math.min(30,baseFs+2);repag()};$('#fm').onclick=()=>{baseFs=Math.max(20,baseFs-2);repag()};
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){goSeq(+g.dataset.go);return}
+ const g=e.target.closest('[data-go]');if(g){goSeq(+g.dataset.go,'push');return}
  const a=e.target.closest('[data-act]');if(!a)return;
  if(a.dataset.act==='edit'){$('#wo').hidden=true;$('#wf').style.display='grid'}
  if(a.dataset.act==='copy'){const t=$('#wot');navigator.clipboard.writeText(t.value).then(()=>{$('#wm').textContent=tr('تم النسخ ✓','Copied ✓')}).catch(()=>{t.select();$('#wm').textContent=tr('حدّد النص وانسخه يدوياً.','Select the text and copy it manually.')})}
@@ -436,20 +444,32 @@ document.addEventListener('submit',e=>{if(e.target.id!=='wf')return;e.preventDef
  $('#wot').value=EN?`Reader essay\nName: ${$('#wn').value}\nSection: ${$('#ws').value}\nTitle: ${$('#wt').value}\n\n${$('#wb').value}`:`مقال من قارئ\nالاسم: ${$('#wn').value}\nالباب: ${$('#ws').value}\nالعنوان: ${$('#wt').value}\n\n${$('#wb').value}`;
  $('#wf').style.display='none';$('#wo').hidden=false;$('#wm').textContent=''});
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
- if(e.key===(EN?'ArrowRight':'ArrowLeft'))go(cur+1);if(e.key===(EN?'ArrowLeft':'ArrowRight'))go(cur-1);if(e.key==='Home')go(0)});
+ if(e.key===(EN?'ArrowRight':'ArrowLeft'))go(cur+1);if(e.key===(EN?'ArrowLeft':'ArrowRight'))go(cur-1);if(e.key==='Home')go(0,'push')});
 let sx=0,sy=0,sd=false;
 $('#stage').addEventListener('pointerdown',e=>{sd=!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName);sx=e.clientX;sy=e.clientY});
 $('#stage').addEventListener('pointerup',e=>{if(!sd)return;sd=false;const dx=e.clientX-sx,dy=e.clientY-sy;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3)go((EN?dx<0:dx>0)?cur+1:cur-1)});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const nm=layout();
- if(N&&nm!==mode){const ca=curArt();mode=nm;makeSeq();cur=cap(nm==='m'?(cur===0?0:2*cur-1):Math.ceil(cur/2),nm==='d'?L:N-1);build();if(ca&&ca._p)goSeq(ca._p)}},120)});
+ if(N&&nm!==mode){const ca=curArt(),s=seqNow();mode=nm;makeSeq();cur=0;build();jump(ca&&ca._p?ca._p:s)}},120)});
 
 /* ===== البدء ===== */
 /* ===== أدوات القارئ: الروابط والمشاركة والتنقل ===== */
 function curArt(){if(mode==='d')return PAGE_ART[2*cur]||PAGE_ART[2*cur-1]||null;return PAGE_ART[cur]||null}
-function syncHash(){if(!window.H0Done&&typeof H0!=='undefined'&&H0&&!curArt())return;window.H0Done=true;const a=curArt();try{history.replaceState(null,'',a?'#a-'+a.id:location.pathname+location.search)}catch(e){}}
-function fromHash(){const m=location.hash.match(/^#a-(\d+)$/);if(!m)return;const a=ART.find(x=>x.id===+m[1]);if(a&&a._p)goSeq(a._p)}
-addEventListener('hashchange',fromHash);
+/* الرابط يحفظ موضعك: #a-رقم للمقال، #p-رقم لبقية الصفحات، فيبقى القارئ مكانه عند التحديث */
+function seqNow(){return mode==='d'?(cur===0?0:2*cur-1):cur}
+function curPg(){if(mode!=='m')return null;const lf=leaves[cur];return lf&&lf.querySelector('.pg')}
+function hashFor(){const a=curArt();if(a)return '#a-'+a.id;const s=seqNow();return s?'#p-'+s:''}
+function syncHash(hm){if(!hm||hm==='none'||!N)return;const base=location.pathname+location.search,u=base+hashFor(),ov=history.state&&history.state.ov;
+ if(!ov&&u===base+location.hash)return;
+ try{if(hm==='push'&&!ov)history.pushState({pg:1},'',u);else history.replaceState({pg:1},'',u)}catch(e){}}
+function seqFromHash(h){let m=(h||'').match(/^#a-(\d+)$/);if(m){const a=ART.find(x=>x.id===+m[1]);return a&&a._p?a._p:null}m=(h||'').match(/^#p-(\d+)$/);if(m)return Math.min(+m[1],N-1);return h?null:0}
+/* زر الرجوع في المتصفح/الجوال: يغلق القائمة أولاً، ثم يعود إلى الصفحة السابقة داخل المجلة */
+addEventListener('popstate',()=>{if(!$('#listP').hidden)$('#listP').hidden=true;const s=seqFromHash(location.hash);if(s!=null)goSeq(s,'none')});
+/* حفظ موضع القراءة داخل المقال على الجوال */
+const YK='agoraY';function saveY(){if(mode!=='m')return;const p=curPg();try{sessionStorage.setItem(YK,JSON.stringify({h:location.hash,y:p?p.scrollTop:0}))}catch(e){}}
+function restoreY(){if(mode!=='m')return;try{const o=JSON.parse(sessionStorage.getItem(YK)||'null');if(o&&o.h===location.hash&&o.y){const p=curPg();if(p)p.scrollTop=o.y}}catch(e){}}
+let yt;book.addEventListener('scroll',()=>{clearTimeout(yt);yt=setTimeout(saveY,250)},true);addEventListener('pagehide',saveY);
+$('#rf').onclick=()=>{saveY();try{sessionStorage.setItem('agoraFresh',String(Date.now()))}catch(e){}location.reload()};
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 $('#share').onclick=async()=>{const a=curArt(),url=SITE+'?lang='+(EN?'en':'ar')+(a?'#a-'+a.id:''),title=a?a.title+' — '+CONFIG.name:tr('مجلة أغورا','Agora Magazine');
  if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
@@ -458,12 +478,14 @@ function prompt0(url){toast(tr('الرابط: ','Link: ')+url)}
 function renderList(){const q=$('#lq').value.trim();
  $('#lres').innerHTML=GROUPS.map(g=>{const L=g.arts.filter(a=>!q||(a.title+a.body+a.by+(a.sub||'')).includes(q));
   return L.length?`<div class="sh">${g.s.icon} ${g.s.name}</div>`+L.map(a=>`<a data-go="${a._p}"><b>${esc(a.title)}</b><small>${esc(a.by)} · ${tr('صفحة','page')} ${ar(a._p)}</small></a>`).join(''):''}).join('')||`<p>${tr('لا توجد نتائج.','No results.')}</p>`}
-$('#toList').onclick=()=>{renderList();$('#listP').hidden=false;setTimeout(()=>$('#lq').focus(),50)};
-$('#listX').onclick=()=>$('#listP').hidden=true;
-$('#listP').addEventListener('click',e=>{if(e.target.id==='listP'||e.target.closest('[data-go]'))setTimeout(()=>$('#listP').hidden=true,0)});
+const dropOv=()=>{if(history.state&&history.state.ov)try{history.replaceState({pg:1},'',location.href)}catch(e){}};
+function closeList(){if($('#listP').hidden)return;if(history.state&&history.state.ov)history.back();else $('#listP').hidden=true}
+$('#toList').onclick=()=>{renderList();$('#listP').hidden=false;try{history.pushState({ov:1},'',location.href)}catch(e){}if(innerWidth>=900)setTimeout(()=>$('#lq').focus(),50)};
+$('#listX').onclick=closeList;
+$('#listP').addEventListener('click',e=>{if(e.target.id==='listP'){closeList();return}if(e.target.closest('[data-go]'))setTimeout(()=>{$('#listP').hidden=true;dropOv()},0)});
 $('#lq').oninput=renderList;
-$('#lpWrite').onclick=()=>{$('#listP').hidden=true;goSeq(WRITE_P)};
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#listP').hidden=true});
+$('#lpWrite').onclick=()=>{$('#listP').hidden=true;goSeq(WRITE_P,'push');dropOv()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeList()});
 /* حماية النص من النسخ */
 const editable=t=>t&&t.closest&&t.closest('input,textarea,select');
 ['copy','cut','contextmenu','selectstart','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!editable(e.target)){e.preventDefault();if(ev==='copy')toast(tr('النص محفوظ الحقوق لكاتبه','The text is protected by its author’s copyright'))}}));
@@ -474,16 +496,19 @@ function i18n(){
  lg.onclick=()=>{try{localStorage.setItem('lang',EN?'ar':'en')}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',EN?'ar':'en');location.href=u.href};
  if(!EN)return;
  $('#listP h3').firstChild.textContent='All Essays ';$('#listX').setAttribute('aria-label','Close');
- const nv=document.querySelectorAll('#listP .nav a');nv[0].textContent='🏠 Home (Cover)';nv[1].textContent='Contents';nv[2].textContent='Write With Us';nv[3].textContent='ahmedchoices.com';
+ const nv=document.querySelectorAll('#listP .nav a');nv[0].textContent='🏠 Cover';nv[1].textContent='Contents';nv[2].textContent='Write With Us';nv[3].textContent='↩ Main site ahmedchoices.com';
+ $('#site').title='Back to the main site';$('#rf').title='Refresh page';$('#rf').setAttribute('aria-label','Refresh page');
  $('#lq').placeholder='Search titles and texts…';
  $('#fm').textContent='A−';$('#fm').setAttribute('aria-label','Smaller text');$('#fp').textContent='A+';$('#fp').setAttribute('aria-label','Larger text');
  $('#prev').textContent='← Previous';$('#next').textContent='Next →';$('#toWrite').textContent='Write With Us';
- const h=$('.bar .home');h.innerHTML='🏠<span class="t"> Home</span>';h.title='First page';
+ const h=$('.bar .home');h.innerHTML='🏠<span class="t"> Cover</span>';h.title='Magazine cover';
  $('#toList').innerHTML='📑<span class="t"> Essays</span>';$('#toList').title='All essays';
  $('#share').innerHTML='🔗<span class="t"> Share</span>';$('#share').title='Share link';
 }
 i18n();
-const H0=location.hash;mode=layout();makeSeq();build();if(H0){try{history.replaceState(null,'',H0)}catch(e){}fromHash()}
+mode=layout();makeSeq();build();
+(function(){const s=seqFromHash(location.hash);if(s)jump(s);else if(s===null)try{history.replaceState({pg:1},'',location.pathname+location.search)}catch(e){}
+ try{history.replaceState({pg:1},'',location.href)}catch(e){}restoreY();try{sessionStorage.removeItem('agoraFresh')}catch(e){}})();
 if(document.fonts){Promise.all(EN?[document.fonts.load("700 20px 'Playfair Display'"),document.fonts.load("20px 'Lora'"),document.fonts.load("italic 20px 'Lora'")]:[document.fonts.load("700 20px 'El Messiri'"),document.fonts.load("20px 'Amiri'")]).then(()=>repag()).catch(()=>{})}
 </script>
 </body>
