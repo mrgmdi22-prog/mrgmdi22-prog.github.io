@@ -4,175 +4,212 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>اختيارات أحمد | Ahmed's Choices</title>
-<meta name="description" content="أحمد بن سالم: السياحة في الباحة والفلك، مجلة أغورا، الصياغة والتحرير، مرافئ العربية، والاختبارات.">
+<meta name="description" content="أحمد بن سالم: السياحة في الباحة والفلك، مجلة أغورا، الصياغة والتحرير، مرافئ العربية، نادي اللغة الإنجليزية، والاختبارات.">
 <meta name="theme-color" content="#FBF8F1">
+<meta property="og:title" content="اختيارات أحمد">
+<meta property="og:image" content="https://ahmedchoices.com/assets/art/peak-1600.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/art/peak-800.jpg" media="(max-width:759px)">
+<link rel="preload" as="image" href="assets/art/peak-1600.jpg" media="(min-width:760px)">
 <style>
 :root{
-  --paper:#FBF8F1; --card:#FFFEFB; --ink:#2A3438; --soft:#5E6A6C; --line:#E9E2D3;
-  --accent:#23827C; --accent-w:#E1F1EE; --wa:#1E9E55;
+  --paper:#FBF8F1; --card:#FFFEFB; --ink:#28343A; --soft:#5F6B6E; --line:#ECE5D6;
+  --wa:#1E9E55;
   --display:"El Messiri",serif; --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:18px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
 html[lang="ar"] .en, html[lang="en"] .ar{display:none}
-html[lang="en"] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
 
-/* الشريط العلوي */
-.top{display:flex;justify-content:flex-end;padding:14px 18px 0;max-width:1100px;width:100%;margin:0 auto}
-.lang{font-weight:600;font-size:16px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;background:var(--card)}
+/* ألوان الأقسام */
+.c1{--c:#23827C;--w:#E3F2EF}
+.c2{--c:#A9693A;--w:#F8ECDD}
+.c3{--c:#5A609C;--w:#EDECF7}
+.c4{--c:#3A6E96;--w:#E7F0F7}
+.c5{--c:#4F7F5C;--w:#E7F1E3}
+.c6{--c:#B4852A;--w:#FBF2DA}
 
-/* الترويسة */
-header{text-align:center;padding:22px 20px 26px;max-width:700px;margin:0 auto}
-.mark{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--accent-w);display:grid;place-items:center}
-.mark svg{width:34px;height:34px;stroke:var(--accent)}
-h1{font-family:var(--display);font-size:34px;line-height:1.3;font-weight:700}
-.name{font-size:19px;color:var(--soft);margin-top:4px}
-.ask{font-size:20px;font-weight:500;margin-top:18px}
+/* ===== الغلاف ===== */
+.hero{position:relative;height:64vh;min-height:430px;max-height:620px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:-4%;background:url("assets/art/peak-800.jpg") center 42%/cover no-repeat;animation:drift 26s ease-in-out infinite alternate;z-index:-2}
+@keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.5%,1%,0)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to bottom,rgba(251,248,241,.55) 0,rgba(251,248,241,0) 22%,rgba(251,248,241,0) 45%,rgba(251,248,241,.78) 78%,var(--paper) 100%)}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.9);opacity:0;animation:tw 4.5s ease-in-out infinite;z-index:-1}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.95;transform:scale(1)}}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0;max-width:1180px;margin:0 auto}
+.glass{background:rgba(255,254,251,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.8);border-radius:999px;box-shadow:0 4px 16px rgba(40,52,58,.10)}
+.lang{font-weight:600;font-size:16px;padding:8px 18px}
+.mono{font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.3px;padding:8px 14px;color:var(--soft)}
+.brand{position:absolute;bottom:34px;left:0;right:0;text-align:center;padding:0 20px;animation:rise .9s .1s both}
+.roles{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;font-size:15px;font-weight:500;color:var(--soft);margin-bottom:8px}
+.roles i{font-style:normal;color:#C9A55A}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.2;letter-spacing:0;color:var(--ink);text-shadow:0 2px 18px rgba(251,248,241,.9)}
+.name{font-family:var(--display);font-weight:500;font-size:20px;color:var(--soft);margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* البطاقات */
-main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:0 16px 30px}
-.tiles{display:grid;gap:14px;grid-template-columns:1fr}
-.tile{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;min-height:96px;transition:transform .15s,border-color .15s,box-shadow .15s}
-.tile:active{transform:scale(.98)}
-.tile:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(35,130,124,.10)}
-.ico{flex:none;width:64px;height:64px;border-radius:18px;background:var(--accent-w);display:grid;place-items:center}
-.ico svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.txt{flex:1;min-width:0}
-.txt b{display:block;font-family:var(--display);font-size:22px;line-height:1.35;font-weight:700}
-.txt>span{display:block;color:var(--soft);font-size:17px;line-height:1.5}
-.arrow{flex:none;width:26px;height:26px;stroke:var(--soft);fill:none;stroke-width:2}
-html[lang="en"] .arrow{transform:scaleX(-1)}
+/* ===== العنوان ===== */
+main{position:relative;max-width:1180px;margin:0 auto;padding:4px 16px 34px}
+.ask{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--display);font-weight:600;font-size:23px;margin:2px 0 18px;animation:rise .8s .25s both}
+.ask::before,.ask::after{content:"";height:1.5px;width:42px;background:linear-gradient(to left,transparent,#D8C9A6)}
+.ask::after{transform:scaleX(-1)}
 
-/* الحاسوب */
+/* ===== البطاقات ===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{position:relative;display:flex;flex-direction:column;text-align:center;width:100%;background:var(--card);border-radius:24px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(40,52,58,.04),0 10px 26px -10px color-mix(in srgb,var(--c) 38%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 14%,var(--line));
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;animation:rise .7s both}
+.card:nth-child(1){animation-delay:.30s}.card:nth-child(2){animation-delay:.38s}.card:nth-child(3){animation-delay:.46s}
+.card:nth-child(4){animation-delay:.54s}.card:nth-child(5){animation-delay:.62s}.card:nth-child(6){animation-delay:.70s}
+.card:active{transform:scale(.97)}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,var(--card),transparent)}
+.chip{position:relative;z-index:1;width:56px;height:56px;margin:-34px auto 0;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));
+  box-shadow:0 8px 18px -4px color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.chip svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 10px 16px;background:linear-gradient(to bottom,var(--card),var(--w))}
+.body b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.35}
+.body span{display:block;color:var(--soft);font-size:15.5px;line-height:1.45;margin-top:3px}
+.body b span{display:inline;color:inherit;font-size:inherit;margin:0}
+
+
+/* ===== القائمة المتمددة ===== */
+.list{display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto}
+.row{position:relative;background:var(--card);border-radius:24px;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--c) 16%,var(--line));
+  box-shadow:0 8px 22px -12px color-mix(in srgb,var(--c) 45%,transparent);
+  transition:box-shadow .35s,transform .2s;animation:rise .7s both}
+.row:nth-child(1){animation-delay:.30s}.row:nth-child(2){animation-delay:.37s}.row:nth-child(3){animation-delay:.44s}
+.row:nth-child(4){animation-delay:.51s}.row:nth-child(5){animation-delay:.58s}.row:nth-child(6){animation-delay:.65s}
+.row.open{box-shadow:0 22px 44px -16px color-mix(in srgb,var(--c) 55%,transparent)}
+.head{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:14px 16px;text-align:start;isolation:isolate;
+  background:linear-gradient(to left,var(--w),var(--card) 62%)}
+html[lang="en"] .head{background:linear-gradient(to right,var(--w),var(--card) 62%)}
+.head:active{transform:scale(.99)}
+.strip{position:absolute;top:0;bottom:0;left:0;width:46%;z-index:-1;background-size:cover;background-position:center;opacity:.9;transition:opacity .35s;
+  -webkit-mask-image:linear-gradient(to right,#000 25%,transparent);mask-image:linear-gradient(to right,#000 25%,transparent)}
+html[lang="en"] .strip{left:auto;right:0;-webkit-mask-image:linear-gradient(to left,#000 25%,transparent);mask-image:linear-gradient(to left,#000 25%,transparent)}
+.row.open .strip{opacity:0}
+.head .chip{margin:0;flex:none;width:58px;height:58px;border-radius:18px}
+.head .chip svg{width:31px;height:31px}
+.ht{flex:1;min-width:0}
+.ht b{display:block;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.35}
+.ht b span{display:inline}
+.ht>span{display:block;color:var(--soft);font-size:16px;line-height:1.45}
+.plus{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,254,251,.85);box-shadow:0 2px 8px rgba(40,52,58,.12);transition:transform .35s,background .35s}
+.plus svg{width:18px;height:18px;stroke:var(--c);fill:none;stroke-width:2.4;stroke-linecap:round}
+.row.open .plus{transform:rotate(45deg);background:var(--c)}
+.row.open .plus svg{stroke:#fff}
+
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.row.open .panel{grid-template-rows:1fr}
+.inner{overflow:hidden;min-height:0}
+.pad{padding:0 14px 16px}
+.art{position:relative;display:block;aspect-ratio:1/1;border-radius:20px;overflow:hidden;transform:scale(.94);opacity:0;transition:transform .5s .05s cubic-bezier(.2,.8,.2,1),opacity .4s .05s}
+.row.open .art{transform:none;opacity:1}
+.art img{width:100%;height:100%;object-fit:cover}
+.art::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(to top,rgba(30,38,42,.55),transparent)}
+.cap{position:absolute;z-index:1;bottom:16px;right:16px;left:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
+.cap b{font-family:var(--display);font-size:24px;line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cap i{font-style:normal;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.cap i svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html[lang="en"] .cap i svg{transform:scaleX(-1)}
+.art.static .cap{justify-content:flex-start}
+.more{margin-top:14px}
+.more p{color:var(--soft);margin-bottom:12px}
+.more ul{list-style:none;margin-bottom:14px;background:var(--w);border-radius:18px;padding:4px 16px}
+.more li{padding:11px 0;border-top:1px solid color-mix(in srgb,var(--c) 15%,transparent)}
+.more li:first-child{border-top:0}
+.more li b{display:block;color:var(--c)}
+.more .choice:last-child{margin-bottom:0}
+.more .choice .chip{width:54px;height:54px;border-radius:16px}.more .choice .chip svg{width:28px;height:28px}.more .choice b{font-size:19px}
+@media (hover:hover){.head:hover .plus{transform:scale(1.08)}.row.open .head:hover .plus{transform:rotate(45deg) scale(1.08)}.art:hover img{transform:scale(1.04)}.art img{transition:transform .6s}}
 @media (min-width:760px){
-  header{padding-top:30px}
-  h1{font-size:44px}
-  .tiles{grid-template-columns:repeat(6,1fr);gap:20px}
-  .tile{grid-column:span 2;flex-direction:column;text-align:center;padding:30px 20px;min-height:250px;justify-content:center}
-  .tile:hover{transform:translateY(-3px)}
-  .ico{width:84px;height:84px;border-radius:24px}
-  .ico svg{width:44px;height:44px}
-  .txt b{font-size:27px;margin-bottom:4px}
-  .arrow{display:none}
+  .list{gap:16px}
+  .head{min-height:110px;padding:18px 22px}
+  .head .chip{width:66px;height:66px}
+  .ht b{font-size:26px}.ht>span{font-size:17px}
+  .art{aspect-ratio:16/10}
+  .pad{padding:0 20px 22px}
 }
 
-/* النافذة السفلية */
-.scrim{position:fixed;inset:0;background:rgba(42,52,56,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;z-index:21;max-width:620px;margin:0 auto;max-height:88vh;overflow:auto;visibility:hidden}
+/* ===== التذييل ===== */
+footer{text-align:center;padding:6px 16px 0;position:relative}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:500;box-shadow:0 3px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.pill svg{width:19px;height:19px;fill:var(--ink)}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.wa-main{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:13px 28px;border-radius:999px;background:linear-gradient(to bottom,#27B063,var(--wa));color:#fff;font-weight:600;font-size:18px;box-shadow:0 4px 0 #157a40,0 10px 20px -6px rgba(30,158,85,.45);transition:transform .1s,box-shadow .1s}
+.wa-main svg{width:22px;height:22px;fill:#fff}
+.wa-main:active{transform:translateY(3px);box-shadow:0 1px 0 #157a40}
+.sig{color:var(--soft);font-size:15px;margin-top:16px}
+.foot-art{height:200px;background:url("assets/art/hazna-800.jpg") center 72%/cover no-repeat;opacity:.85;
+  -webkit-mask-image:linear-gradient(to top,#000 40%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent)}
+
+/* ===== النوافذ ===== */
+.scrim{position:fixed;inset:0;background:rgba(40,52,58,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21;max-width:600px;margin:0 auto;max-height:88vh;overflow:auto;visibility:hidden;box-shadow:0 -10px 40px rgba(40,52,58,.15)}
 .open .scrim{opacity:1;pointer-events:auto}
-.open .sheet{transform:none}
+.open .sheet.on{transform:none}
 .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 14px}
-.sheet h2{font-family:var(--display);font-size:27px;line-height:1.35;margin-bottom:6px}
-.sheet p{color:var(--soft);margin-bottom:16px}
-.sheet ul{list-style:none;margin-bottom:18px}
-.sheet li{padding:10px 0;border-top:1px solid var(--line)}
+.shead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.shead .chip{margin:0;flex:none;width:52px;height:52px;border-radius:16px}
+.shead .chip svg{width:28px;height:28px}
+.sheet h2{font-family:var(--display);font-size:26px;line-height:1.3}
+.sheet p{color:var(--soft);margin-bottom:14px}
+.sheet ul{list-style:none;margin-bottom:16px;background:var(--w);border-radius:18px;padding:4px 16px}
+.sheet li{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--c) 15%,transparent)}
 .sheet li:first-child{border-top:0}
-.sheet li b{display:block}
-.choice{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
-.choice:hover{border-color:var(--accent)}
-.choice .ico{width:52px;height:52px;border-radius:14px}
-.choice .ico svg{width:28px;height:28px}
-.choice b{display:block;font-size:20px}
+.sheet li b{display:block;color:var(--c)}
+.choice{display:flex;align-items:center;gap:14px;border-radius:20px;padding:12px;margin-bottom:12px;background:linear-gradient(to left,var(--w),var(--card) 70%);border:1px solid color-mix(in srgb,var(--c) 20%,var(--line));transition:transform .15s}
+html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card) 70%)}
+.choice:active{transform:scale(.98)}
+.choice img{width:84px;height:68px;object-fit:cover;border-radius:14px;flex:none}
+.choice b{display:block;font-size:19px;font-family:var(--display)}
 .choice b span{display:inline}
-.choice>span:last-child>span{display:block;color:var(--soft);font-size:16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:16px;font-weight:600;font-size:19px}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.wa svg{width:24px;height:24px;fill:#fff}
-.btn.close{margin-top:10px;color:var(--soft)}
+.choice .t>span{display:block;color:var(--soft);font-size:15.5px;line-height:1.45}
+.choice .chip{margin:0;flex:none;width:68px;height:68px;border-radius:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:16px;font-weight:600;font-size:18px}
+.btn.wa{background:linear-gradient(to bottom,#27B063,var(--wa));color:#fff;box-shadow:0 4px 0 #157a40}
+.btn.wa svg{width:22px;height:22px;fill:#fff}
+.btn.wa:active{transform:translateY(3px);box-shadow:0 1px 0 #157a40}
+.btn.close{margin-top:8px;color:var(--soft)}
 
-footer{text-align:center;color:var(--soft);font-size:16px;padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
-footer a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px}
-footer svg{width:18px;height:18px;fill:var(--soft)}
-
-/* ألوان البطاقات */
-.c1{--c:#23827C;--w:#E1F1EE}
-.c2{--c:#B0703A;--w:#F7EBDB}
-.c3{--c:#5A609C;--w:#ECEBF6}
-.c4{--c:#3A6E96;--w:#E8F0F7}
-.c5{--c:#4F7F5C;--w:#E6F0E2}
-.c6{--c:#B8892A;--w:#FBF2D9}
-.tile{border-color:color-mix(in srgb,var(--c) 22%,var(--line));background:linear-gradient(to left,var(--w) 0,var(--card) 55%)}
-html[lang="en"] .tile{background:linear-gradient(to right,var(--w) 0,var(--card) 55%)}
-.tile .ico{background:var(--card);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 30%,transparent)}
-.tile .ico svg,.choice .ico svg{stroke:var(--c)}
-.tile:hover{border-color:var(--c);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 16%,transparent)}
-.go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--c);color:#fff;border-radius:999px;width:40px;height:40px;font-weight:600;font-size:17px}
-.go svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.go .lbl{display:none}
-html[lang="en"] .go svg{transform:scaleX(-1)}
-.choice{background:linear-gradient(to left,var(--w),var(--card) 60%);border-color:color-mix(in srgb,var(--c) 25%,var(--line))}
-.choice .ico{background:var(--card)}
-.sheet .bar{height:6px;border-radius:6px;background:var(--c);width:56px;margin:0 0 12px}
-
-/* الرسوم المائية */
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:300px;background:url("assets/art/peak-800.jpg") center 35%/cover no-repeat;opacity:.85;
-  -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,transparent 100%)}
-.hero>*{position:relative}
-.hero header{padding-top:150px}
-.hero h1{text-shadow:0 2px 14px rgba(251,248,241,.95),0 0 4px rgba(251,248,241,.9)}
-.hero .name{text-shadow:0 0 10px rgba(251,248,241,1)}
-.lang{box-shadow:0 2px 10px rgba(42,52,56,.08)}
-.foot-art{height:190px;background:url("assets/art/hazna-800.jpg") center 70%/cover no-repeat;opacity:.8;
-  -webkit-mask-image:linear-gradient(to top,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 35%,transparent 100%)}
-footer a{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--ink)}
-footer a svg{fill:var(--ink)}
-footer a.wa-link{background:var(--wa);border-color:var(--wa);color:#fff}
-footer a.wa-link svg{fill:#fff}
-footer{padding-bottom:6px}
-.sig{text-align:center;color:var(--soft);font-size:15px;padding:8px 0 0;position:relative}
-@media (min-width:760px){
-  .hero::before{height:460px;background-image:url("assets/art/peak-1600.jpg");background-position:center 62%}
-  .hero header{padding-top:200px}
-  .foot-art{height:280px;background-image:url("assets/art/hazna-1600.jpg")}
-  .tile,html[lang="en"] .tile{background:linear-gradient(to bottom,var(--w) 0,var(--card) 60%)}
-  .go{width:auto;height:auto;padding:9px 22px;margin-top:14px}
-  .go .lbl{display:inline}
+/* ===== الحاسوب ===== */
+@media (hover:hover){
+  .card:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(40,52,58,.04),0 22px 40px -14px color-mix(in srgb,var(--c) 50%,transparent)}
+  .card:hover .pic img{transform:scale(1.07)}
+  .pill:hover{border-color:#D8C9A6}
 }
-
-/* ===== التحديث: صورة واضحة وأزرار بارزة ===== */
-.hero::before{display:none}
-.hero{padding:12px 12px 0;max-width:1100px;margin:0 auto;width:100%}
-.cover{position:relative;border-radius:26px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;
-  background:url("assets/art/peak-800.jpg") center 40%/cover no-repeat;box-shadow:0 10px 30px rgba(42,52,56,.14)}
-.cover::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(251,248,241,.92),rgba(251,248,241,0))}
-.cover>*{position:relative;z-index:1}
-.cover .top{padding:14px 14px 0}
-.cover header{padding:0 18px 22px}
-.cover h1{font-size:38px}
-.hero .ask{margin:22px 0 4px;text-align:center}
-.tile{box-shadow:0 4px 14px rgba(42,52,56,.06);padding:16px}
-.tile .ico{background:var(--w);box-shadow:none;width:66px;height:66px}
-.tile .ico svg{width:36px;height:36px;stroke-width:1.8}
-.go{width:auto;height:auto;padding:10px 16px 10px 14px;border-radius:14px;font-size:17px;
-  background:linear-gradient(to bottom,color-mix(in srgb,var(--c) 82%,#fff),var(--c));
-  box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000),0 8px 14px color-mix(in srgb,var(--c) 30%,transparent);
-  transition:transform .1s,box-shadow .1s}
-.go .lbl{display:inline}
-.tile:active .go{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 70%,#000),0 3px 6px color-mix(in srgb,var(--c) 25%,transparent)}
-.tile:active{transform:none}
-.btn.wa,footer a.wa-link{box-shadow:0 4px 0 #157a40,0 8px 14px rgba(30,158,85,.25)}
-.btn.wa:active,footer a.wa-link:active{transform:translateY(3px);box-shadow:0 1px 0 #157a40}
-footer a{box-shadow:0 3px 0 var(--line)}
-.lang{box-shadow:0 3px 0 rgba(42,52,56,.12)}
-@media (max-width:759px){.go svg{display:none}.go{padding:10px 18px}.tile{gap:12px;padding:14px}.tile .ico{width:58px;height:58px}.tile .ico svg{width:32px;height:32px}.txt>span{font-size:16px}}
-@media (max-width:400px){.txt b{font-size:21px}}
 @media (min-width:760px){
-  .hero{padding:18px 20px 0}
-  .cover{min-height:440px;background-image:url("assets/art/peak-1600.jpg");background-position:center 55%}
-  .cover h1{font-size:50px}
-  .tile{background:linear-gradient(to bottom,var(--w) 0,var(--card) 60%)}
-  .tile .ico{width:88px;height:88px;background:var(--card);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 18%,transparent)}
-  .tile .ico svg{width:46px;height:46px}
-  .go{padding:11px 28px;margin-top:16px}
+  .hero{height:72vh;max-height:660px}
+  .hero .bg{background-image:url("assets/art/peak-1600.jpg");background-position:center 58%}
+  .top{padding:20px 28px 0}
+  .brand{bottom:60px}
+  h1{font-size:64px}
+  .name{font-size:24px}
+  .roles{font-size:17px}
+  main{padding:0 28px 48px}
+  .ask{font-size:28px;margin-bottom:28px}
+  .ask::before,.ask::after{width:80px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:26px}
+  .chip{width:66px;height:66px;margin-top:-40px;border-radius:20px}
+  .chip svg{width:34px;height:34px}
+  .body{padding:12px 16px 24px}
+  .body b{font-size:25px}
+  .body span{font-size:17px}
+  .foot-art{height:300px;background-image:url("assets/art/hazna-1600.jpg")}
 }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -182,139 +219,151 @@ footer a{box-shadow:0 3px 0 var(--line)}
   <symbol id="i-agora" viewBox="0 0 24 24"><path d="M3 8.5L12 4l9 4.5z"/><path d="M4 8.5h16M5.5 10.5v7M9.8 10.5v7M14.2 10.5v7M18.5 10.5v7M3.5 19.5h17M3 21.5h18"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L16.5 4.1a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.5 6l3.5 3.5M4 20h7"/></symbol>
   <symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 3v12M12 4c3.5 2 5 5 5.5 9H12M12 6c-2.5 1.8-3.6 4.2-4 7h4"/><path d="M3.5 15.5h17l-2.5 3.5H6z"/><path d="M2.5 21.5c1.5 0 1.5-.8 3-.8s1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8 1.5-.8 3-.8 1.5.8 3 .8"/></symbol>
+  <symbol id="i-en" viewBox="0 0 24 24"><path d="M4 5.5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5v-3.5H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/><path d="M16 9.5h4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-.5V21l-3.5-2.5h-3"/><path d="M6 8.5h3M6 10.5h2.5M6 12.5h3M6 8.5v4M10.5 12.5v-4l3 4v-4"/></symbol>
   <symbol id="i-test" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="18" rx="2.5"/><path d="M9 3.5h6v2.5H9zM8.5 11l1.5 1.5 2.5-2.5M8.5 16.5l1.5 1.5 2.5-2.5M14.5 11.5h1.5M14.5 17h1.5"/></symbol>
   <symbol id="i-brain" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
   <symbol id="i-step" viewBox="0 0 24 24"><path d="M4 19h4v-4h4v-4h4V7h4"/><path d="M4 21h16"/></symbol>
-  <symbol id="i-en" viewBox="0 0 24 24"><path d="M4 5.5h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5v-3.5H4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z"/><path d="M16 9.5h4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-.5V21l-3.5-2.5h-3"/><path d="M6 8.5h3M6 10.5h2.5M6 12.5h3M6 8.5v4M10.5 12.5v-4l3 4v-4"/></symbol>
   <symbol id="i-cub" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6.5"/><circle cx="6.5" cy="6.5" r="2.2"/><circle cx="17.5" cy="6.5" r="2.2"/><path d="M9.5 12h.01M14.5 12h.01M10.5 15.5c.8.7 2.2.7 3 0"/></symbol>
   <symbol id="i-club" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3V10M21 8v5"/></symbol>
-  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.2z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></symbol>
 </svg>
 
-<div class="hero">
-<div class="cover">
-<div class="top">
-  <button class="lang" id="lang" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
-</div>
-
-<header>
-  <h1><span class="ar">اختيارات أحمد</span><span class="en">Ahmed's Choices</span></h1>
-  <div class="name"><span class="ar">أحمد بن سالم</span><span class="en">Ahmed bin Salim</span></div>
-</header>
-</div>
-<p class="ask"><span class="ar">إلى أين تريد أن تذهب؟</span><span class="en">Where would you like to go?</span></p>
-</div>
+<section class="hero">
+  <div class="bg" role="img" aria-label="لوحة مائية لجبل في الباحة"></div>
+  <span class="spark" style="top:14%;right:22%;animation-delay:.2s"></span>
+  <span class="spark" style="top:24%;left:18%;animation-delay:1.6s"></span>
+  <span class="spark" style="top:9%;left:42%;animation-delay:2.9s;width:4px;height:4px"></span>
+  <span class="spark" style="top:31%;right:9%;animation-delay:3.7s;width:4px;height:4px"></span>
+  <div class="top">
+    <button class="lang glass" id="lang" type="button"><span class="ar">English</span><span class="en">العربية</span></button>
+    <span class="mono glass">ahmedchoices.com</span>
+  </div>
+  <div class="brand">
+    <div class="roles">
+      <span class="ar">معلّم</span><span class="en">Teacher</span><i>✦</i>
+      <span class="ar">مرشد سياحي</span><span class="en">Tour guide</span><i>✦</i>
+      <span class="ar">راصد للأفلاك</span><span class="en">Sky watcher</span><i>✦</i>
+      <span class="ar">كاتب</span><span class="en">Writer</span>
+    </div>
+    <h1><span class="ar">اختيارات أحمد</span><span class="en">Ahmed's Choices</span></h1>
+    <div class="name"><span class="ar">أحمد بن سالم</span><span class="en">Ahmed bin Salim</span></div>
+  </div>
+</section>
 
 <main>
-  <nav class="tiles">
-    <a class="tile c1" href="baha.html">
-      <span class="ico"><svg><use href="#i-tour"/></svg></span>
-      <span class="txt"><b><span class="ar">السياحة والفلك</span><span class="en">Tourism &amp; Stars</span></b>
-        <span><span class="ar">جولات الباحة وسماؤها</span><span class="en">Al-Baha tours and its night sky</span></span></span>
-      
-    </a>
-    <a class="tile c2" href="agora/">
-      <span class="ico"><svg><use href="#i-agora"/></svg></span>
-      <span class="txt"><b><span class="ar">المقالات</span><span class="en">Articles</span></b>
-        <span><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></span></span>
-      
-    </a>
-    <button class="tile c3" type="button" data-sheet="writing">
-      <span class="ico"><svg><use href="#i-pen"/></svg></span>
-      <span class="txt"><b><span class="ar">الصياغة والتحرير</span><span class="en">Writing &amp; Editing</span></b>
-        <span><span class="ar">نصك بيد كاتب</span><span class="en">Your text, in a writer's hands</span></span></span>
-      
+  <h2 class="ask"><span class="ar">إلى أين تريد أن تذهب؟</span><span class="en">Where would you like to go?</span></h2>
+  <nav class="list">
+  <div class="row c1">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="strip" style="background-image:url('assets/art/stories-800.jpg')"></span>
+      <span class="chip"><svg><use href="#i-tour"/></svg></span>
+      <span class="ht"><b><span class="ar">السياحة والفلك</span><span class="en">Tourism &amp; Stars</span></b><span><span class="ar">جولات الباحة وسماؤها</span><span class="en">Al-Baha tours and sky</span></span></span>
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
     </button>
-    <a class="tile c4" href="https://arabic.ahmedchoices.com/">
-      <span class="ico"><svg><use href="#i-ship"/></svg></span>
-      <span class="txt"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b>
-        <span><span class="ar">العربية لغير الناطقين بها</span><span class="en">Learn Arabic as a new language</span></span></span>
-      
-    </a>
-    <button class="tile c5" type="button" data-sheet="english">
-      <span class="ico"><svg><use href="#i-en"/></svg></span>
-      <span class="txt"><b><span class="ar">نادي اللغة الإنجليزية</span><span class="en">English Club</span></b>
-        <span><span class="ar">للكبار والصغار</span><span class="en">For all ages, kids too</span></span></span>
-      
+    <div class="panel"><div class="inner"><div class="pad">
+      <a class="art" href="baha.html"><img src="assets/art/stories-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">السياحة والفلك</span><span class="en">Tourism &amp; Stars</span></b><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i></span></a>
+    </div></div></div>
+  </div>
+  <div class="row c2">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="strip" style="background-image:url('assets/art/agora-800.jpg')"></span>
+      <span class="chip"><svg><use href="#i-agora"/></svg></span>
+      <span class="ht"><b><span class="ar">المقالات</span><span class="en">Articles</span></b><span><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></span></span>
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
     </button>
-    <button class="tile c6" type="button" data-sheet="tests">
-      <span class="ico"><svg><use href="#i-test"/></svg></span>
-      <span class="txt"><b><span class="ar">الاختبارات</span><span class="en">Tests</span></b>
-        <span><span class="ar">أسلوب التعلم وستيب</span><span class="en">Learning style and STEP</span></span></span>
-      
+    <div class="panel"><div class="inner"><div class="pad">
+      <a class="art" href="agora/"><img src="assets/art/agora-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">مجلة أغورا</span><span class="en">Agora magazine</span></b><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i></span></a>
+    </div></div></div>
+  </div>
+  <div class="row c3">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="strip" style="background-image:url('assets/art/window-800.jpg')"></span>
+      <span class="chip"><svg><use href="#i-pen"/></svg></span>
+      <span class="ht"><b><span class="ar">الصياغة والتحرير</span><span class="en">Writing &amp; Editing</span></b><span><span class="ar">نصك بيد كاتب</span><span class="en">Your text, in a writer's hands</span></span></span>
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
     </button>
-  </nav>
-</main>
-
-<footer>
-  <a href="https://www.tiktok.com/@ahmedchoices" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg>@ahmedchoices</a>
-  <a href="https://x.com/gmdi22" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>@gmdi22</a>
-  <a href="#" class="wa-link" data-p="استفسار عام | General question"><svg><use href="#i-wa"/></svg><span class="ar">تواصل معي</span><span class="en">Contact me</span></a>
-</footer>
-<div class="sig"><span class="ar">© أحمد بن سالم</span><span class="en">© Ahmed bin Salim</span></div>
-<div class="foot-art" aria-hidden="true"></div>
-
-<div class="scrim" id="scrim"></div>
-
-<!-- نافذة الصياغة -->
-<div class="sheet c3" id="writing" role="dialog" aria-modal="true">
-  <div class="grab"></div>
-  <div class="bar"></div>
-  <h2><span class="ar">الصياغة والتحرير</span><span class="en">Writing &amp; Editing</span></h2>
-  <p><span class="ar">عندك نص يحتاج إلى يد كاتب؟ أخبرني عنه، وأعطيك تصوراً للعمل والسعر قبل البدء.</span><span class="en">Have a text that needs a writer's touch? Tell me about it, and I will outline the work and the price before we start.</span></p>
+    <div class="panel"><div class="inner"><div class="pad">
+      <div class="art static"><img src="assets/art/window-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">الصياغة والتحرير</span><span class="en">Writing &amp; Editing</span></b></span></div>
+      <div class="more"><p><span class="ar">عندك نص يحتاج إلى يد كاتب؟ أخبرني عنه، وأعطيك تصوراً للعمل والسعر قبل البدء.</span><span class="en">Have a text that needs a writer's touch? Tell me about it, and I will outline the work and the price before we start.</span></p>
   <ul>
     <li><b><span class="ar">التحرير اللغوي</span><span class="en">Language editing</span></b><span class="ar">أصحح لغة نصك وأحسّن سبكه ووضوحه مع الحفاظ على صوتك.</span><span class="en">I correct and polish your text while keeping your voice.</span></li>
     <li><b><span class="ar">الصياغة الأدبية</span><span class="en">Literary writing</span></b><span class="ar">أحوّل أفكارك وملاحظاتك إلى نص أدبي متماسك.</span><span class="en">I turn your ideas and notes into a coherent literary text.</span></li>
   </ul>
-  <a class="btn wa wa-link" href="#" data-p="التحرير والصياغة الأدبية | Editing and literary writing"><svg><use href="#i-wa"/></svg><span class="ar">اطلب الخدمة عبر واتساب</span><span class="en">Request via WhatsApp</span></a>
-  <button class="btn close" type="button"><span class="ar">رجوع</span><span class="en">Back</span></button>
-</div>
-
-<!-- نافذة نادي الإنجليزية -->
-<div class="sheet c5" id="english" role="dialog" aria-modal="true">
-  <div class="grab"></div>
-  <div class="bar"></div>
-  <h2><span class="ar">نادي اللغة الإنجليزية</span><span class="en">English Club</span></h2>
-  <p><span class="ar">اختر ناديك:</span><span class="en">Choose your club:</span></p>
-  <a class="choice" href="https://ahmedchoices.com/English/">
-    <span class="ico"><svg><use href="#i-club"/></svg></span>
-    <span><b><span class="ar">نادي اللغة الإنجليزية</span><span class="en">English Club</span></b>
-      <span><span class="ar">مفردات وقصص ومحادثات وتحديات</span><span class="en">Words, stories, conversations and challenges</span></span></span>
+  <a class="btn wa wa-link" href="#" data-p="التحرير والصياغة الأدبية | Editing and literary writing"><svg><use href="#i-wa"/></svg><span class="ar">اطلب الخدمة عبر واتساب</span><span class="en">Request via WhatsApp</span></a></div>
+    </div></div></div>
+  </div>
+  <div class="row c4">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="strip" style="background-image:url('assets/art/camels-800.jpg')"></span>
+      <span class="chip"><svg><use href="#i-ship"/></svg></span>
+      <span class="ht"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><span><span class="ar">العربية لغير الناطقين بها</span><span class="en">Arabic for new learners</span></span></span>
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="panel"><div class="inner"><div class="pad">
+      <a class="art" href="https://arabic.ahmedchoices.com/"><img src="assets/art/camels-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i></span></a>
+    </div></div></div>
+  </div>
+  <div class="row c5">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="strip" style="background-image:url('assets/art/places-800.jpg')"></span>
+      <span class="chip"><svg><use href="#i-en"/></svg></span>
+      <span class="ht"><b><span class="ar">نادي اللغة الإنجليزية</span><span class="en">English Club</span></b><span><span class="ar">للكبار والصغار</span><span class="en">For all ages</span></span></span>
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="panel"><div class="inner"><div class="pad">
+      <div class="art static"><img src="assets/art/places-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">اختر ناديك</span><span class="en">Choose your club</span></b></span></div>
+      <div class="more">
+  <a class="choice c5" href="https://ahmedchoices.com/English/">
+    <div class="chip"><svg><use href="#i-club"/></svg></div>
+    <div class="t"><b><span class="ar">نادي اللغة الإنجليزية</span><span class="en">English Club</span></b>
+      <span><span class="ar">مفردات وقصص ومحادثات وتحديات</span><span class="en">Words, stories, conversations and challenges</span></span></div>
   </a>
   <a class="choice c6" href="https://ahmedchoices.com/English/kids/">
-    <span class="ico"><svg><use href="#i-cub"/></svg></span>
-    <span><b><span class="ar">نادي البراعم</span><span class="en">Kids Club</span></b>
-      <span><span class="ar">الإنجليزية للصغار بالقصص والألعاب</span><span class="en">English for children through stories and games</span></span></span>
-  </a>
-  <button class="btn close" type="button"><span class="ar">رجوع</span><span class="en">Back</span></button>
-</div>
-
-<!-- نافذة الاختبارات -->
-<div class="sheet c6" id="tests" role="dialog" aria-modal="true">
-  <div class="grab"></div>
-  <div class="bar"></div>
-  <h2><span class="ar">الاختبارات</span><span class="en">Tests</span></h2>
-  <p><span class="ar">اختر الاختبار الذي تريده:</span><span class="en">Choose a test:</span></p>
-  <a class="choice" href="vark.html">
-    <span class="ico"><svg><use href="#i-brain"/></svg></span>
-    <span><b><span class="ar">اختبار أسلوب التعلم</span><span class="en">Learning-style test</span></b>
-      <span><span class="ar">اعرف كيف تتعلم بأفضل طريقة</span><span class="en">Find out how you learn best</span></span></span>
+    <div class="chip"><svg><use href="#i-cub"/></svg></div>
+    <div class="t"><b><span class="ar">نادي البراعم</span><span class="en">Kids Club</span></b>
+      <span><span class="ar">الإنجليزية للصغار بالقصص والألعاب</span><span class="en">English for children through stories and games</span></span></div>
+  </a></div>
+    </div></div></div>
+  </div>
+  <div class="row c6">
+    <button class="head" type="button" aria-expanded="false">
+      <span class="strip" style="background-image:url('assets/art/sunrays-800.jpg')"></span>
+      <span class="chip"><svg><use href="#i-test"/></svg></span>
+      <span class="ht"><b><span class="ar">الاختبارات</span><span class="en">Tests</span></b><span><span class="ar">أسلوب التعلم وستيب</span><span class="en">Learning style &amp; STEP</span></span></span>
+      <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="panel"><div class="inner"><div class="pad">
+      <div class="art static"><img src="assets/art/sunrays-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">اختر اختبارك</span><span class="en">Choose a test</span></b></span></div>
+      <div class="more">
+  <a class="choice c6" href="vark.html">
+    <div class="chip"><svg><use href="#i-brain"/></svg></div>
+    <div class="t"><b><span class="ar">اختبار أسلوب التعلم</span><span class="en">Learning-style test</span></b>
+      <span><span class="ar">اعرف كيف تتعلم بأفضل طريقة</span><span class="en">Find out how you learn best</span></span></div>
   </a>
   <a class="choice c4" href="https://step.ahmedchoices.com/">
-    <span class="ico"><svg><use href="#i-step"/></svg></span>
-    <span><b><span class="ar">ستيب STEP</span><span class="en">STEP</span></b>
-      <span><span class="ar">تدرّب على اختبار اللغة الإنجليزية</span><span class="en">Practise for the English test</span></span></span>
-  </a>
-  <button class="btn close" type="button"><span class="ar">رجوع</span><span class="en">Back</span></button>
-</div>
+    <div class="chip"><svg><use href="#i-step"/></svg></div>
+    <div class="t"><b><span class="ar">ستيب STEP</span><span class="en">STEP</span></b>
+      <span><span class="ar">تدرّب على اختبار اللغة الإنجليزية</span><span class="en">Practise for the English test</span></span></div>
+  </a></div>
+    </div></div></div>
+  </div>
+  </nav>
+</main>
+
+<footer>
+  <div class="links">
+    <a class="pill" href="https://www.tiktok.com/@ahmedchoices" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg>@ahmedchoices</a>
+    <a class="pill" href="https://x.com/gmdi22" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>@gmdi22</a>
+  </div>
+  <a class="wa-main wa-link" href="#" data-p="استفسار عام | General question"><svg><use href="#i-wa"/></svg><span class="ar">تواصل معي</span><span class="en">Contact me</span></a>
+  <div class="sig"><span class="ar">© أحمد بن سالم</span><span class="en">© Ahmed bin Salim</span></div>
+</footer>
+<div class="foot-art" aria-hidden="true"></div>
 
 <script>
-/* ===== الإعدادات ===== */
 var WHATSAPP = "966504611134";
-
 (function(){
   var root=document.documentElement, L='ar';
   try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')L=q;else{var s=localStorage.getItem('lang');if(s==='en'||s==='ar')L=s;}}catch(e){}
@@ -327,13 +376,16 @@ var WHATSAPP = "966504611134";
     a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('السلام عليكم، '+(a.dataset.p||''));
   });
 
-  function hide(){document.body.classList.remove('open');}
-  document.querySelectorAll('[data-sheet]').forEach(function(b){b.onclick=function(){
-    document.querySelectorAll('.sheet').forEach(function(s){s.style.visibility='hidden';});
-    var s=document.getElementById(b.dataset.sheet);s.style.visibility='visible';document.body.classList.add('open');};});
-  document.querySelectorAll('.close').forEach(function(b){b.onclick=hide;});
-  document.getElementById('scrim').onclick=hide;
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  var rows=document.querySelectorAll('.row');
+  rows.forEach(function(r){
+    var h=r.querySelector('.head');
+    h.onclick=function(){
+      var was=r.classList.contains('open');
+      rows.forEach(function(o){o.classList.remove('open');o.querySelector('.head').setAttribute('aria-expanded','false');});
+      if(!was){r.classList.add('open');h.setAttribute('aria-expanded','true');
+        setTimeout(function(){var y=r.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:y,behavior:'smooth'});},260);}
+    };
+  });
 })();
 </script>
 </body>
