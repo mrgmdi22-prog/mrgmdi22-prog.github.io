@@ -145,6 +145,23 @@ h3.blk{margin-top:26px;font-size:1.3rem}
 .more summary small{color:var(--soft);font-weight:500}
 .more[open]{padding-bottom:16px}
 .res .row{margin-top:10px}
+/* ألوان الأقسام المائية */
+.t-an{--tc:#3F7FA6;--tw:#E8F2F8;--tb:#C9DFEC}
+.t-co{--tc:#5B8A63;--tw:#EBF3EC;--tb:#CFE2D2}
+.t-er{--tc:#B9734A;--tw:#FBEFE6;--tb:#F0D6C4}
+.t-rd{--tc:#7A68A8;--tw:#F1EEF8;--tb:#DAD3EC}
+.type[class*="t-"]{background:linear-gradient(160deg,var(--tw),#fff 75%);border-color:var(--tb)}
+.type[class*="t-"]:hover{border-color:var(--tc)}
+.type[class*="t-"] .h i{background:var(--tc);color:#fff}
+.type[class*="t-"] .h b,.type[class*="t-"] .h em{color:var(--tc)}
+.type[class*="t-"] .bar{background:#fff;border:1px solid var(--tb)}
+.type[class*="t-"] .bar i{background:var(--tc)}
+.quiz[class*="t-"]{border-top:6px solid var(--tc)}
+.quiz[class*="t-"] .sec{background:var(--tw);color:var(--tc)}
+.quiz[class*="t-"] .bar{background:var(--tw)}
+.quiz[class*="t-"] .bar i{background:var(--tc)}
+.quiz[class*="t-"] .hint{background:var(--tw);padding:8px 12px;border-radius:12px;color:var(--ink)}
+.quiz[class*="t-"] .q.an{background:var(--tw);color:var(--tc)}
 </style>
 </head>
 <body>
@@ -267,7 +284,7 @@ h3.blk{margin-top:26px;font-size:1.3rem}
     $("lead").textContent="📚 في البنك "+ar(ALL.length)+" سؤالاً مشروحاً، ويُضاف إليه المزيد.";
     $("setsN").textContent="("+ar(setN)+" مجموعة)";
     $("types").innerHTML=ORDER.map(function(t,i){var r=d["t-"+t], c=cnt[t]||0, v=Math.min(sn[t]||0,c);
-      return '<button class="type" data-t="'+t+'"><div class="h"><i>'+ar(i+1)+'</i><b>'+SEC[t]+'</b><em>ابدأ ←</em></div><p>'+DEF[t][0]+'</p><p class="ex">'+DEF[t][1]+'</p>'+
+      return '<button class="type t-'+t+'" data-t="'+t+'"><div class="h"><i>'+ar(i+1)+'</i><b>'+SEC[t]+'</b><em>ابدأ ←</em></div><p>'+DEF[t][0]+'</p><p class="ex">'+DEF[t][1]+'</p>'+
         '<div class="pr"><span>حللت '+ar(v)+' من '+ar(c)+'</span><div class="bar"><i style="width:'+(c?v/c*100:0)+'%"></i></div>'+(r!=null?'<span>آخر نتيجة '+ar(r)+'٪</span>':'')+'</div></button>'}).join("");
     var keys=Object.keys(SETS); $("morebox").hidden=(setLimit>=keys.length);
     $("sets").innerHTML=keys.slice(0,setLimit).map(function(s){var n=ALL.filter(function(q){return q.s==s}).length, r=d["s-"+s];
@@ -310,6 +327,7 @@ h3.blk{margin-top:26px;font-size:1.3rem}
   function render(){
     var q=Q[cur], locked=(mode==="train" && ans[cur]>-1);
     $("sec").textContent=mode==="sim"?SEC[q.t]:title;
+    var qz=$("quiz"); ORDER.forEach(function(k){qz.classList.toggle("t-"+k,k===q.t)});
     $("count").textContent="السؤال "+ar(cur+1)+" من "+ar(N);
     $("fill").style.width=((cur+1)/N*100)+"%";
     if(q.p){$("passage").hidden=false; $("passage").innerHTML=esc(P[q.p]);} else $("passage").hidden=true;
