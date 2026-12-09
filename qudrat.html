@@ -120,6 +120,31 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .sets .c.done{color:var(--ok)}
 h3.blk{margin-top:26px;font-size:1.3rem}
 .back{margin-top:14px}
+.about{margin-top:16px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px}
+.about p{font-size:1.02rem}
+.about b{color:var(--teal)}
+.about .count{color:var(--soft);font-size:.92rem;font-weight:600}
+.steps{list-style:none;display:grid;gap:8px;margin-top:10px}
+.steps li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--wash)}
+.steps li>span{flex:0 0 34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.tip{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--goldw);font-size:.98rem}
+.sub{color:var(--soft);font-size:.95rem;margin-top:2px}
+.types{display:grid;gap:12px;margin-top:12px}
+.type{display:block;width:100%;text-align:start;padding:16px 18px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .2s}
+.type:hover{border-color:var(--teal)}
+.type .h{display:flex;align-items:center;gap:10px}
+.type .h i{font-style:normal;flex:0 0 34px;height:34px;border-radius:50%;background:var(--wash);color:var(--teal);display:grid;place-items:center;font-weight:700}
+.type .h b{font-family:'El Messiri',sans-serif;font-size:1.3rem}
+.type .h em{font-style:normal;margin-inline-start:auto;color:var(--teal);font-weight:700;font-size:.95rem;white-space:nowrap}
+.type p{color:var(--ink);font-size:.98rem;margin-top:6px}
+.type .ex{color:var(--soft);font-size:.9rem;margin-top:2px}
+.type .pr{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.85rem;color:var(--soft);font-weight:600}
+.type .pr .bar{height:7px}
+.more{margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:4px 16px}
+.more summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:1.05rem}
+.more summary small{color:var(--soft);font-weight:500}
+.more[open]{padding-bottom:16px}
+.res .row{margin-top:10px}
 </style>
 </head>
 <body>
@@ -129,20 +154,40 @@ h3.blk{margin-top:26px;font-size:1.3rem}
 <main class="wrap">
   <section class="hero" id="intro">
     <span class="kicker">اختبار القدرات العامة · القسم اللفظي</span>
-    <h1>القدرات اللفظي</h1>
-    <p id="lead"></p>
+    <h1>تدريب القدرات اللفظي</h1>
 
-    <h3 class="blk">تدرّب حسب القسم</h3>
-    <div class="pick" id="types"></div>
-
-    <h3 class="blk">تدرّب حسب المجموعة</h3>
-    <div class="sets" id="sets"></div>
-
-    <h3 class="blk">اختبار محاكٍ</h3>
-    <div class="modes">
-      <button class="mode" id="mSim"><b>⏱️ ٣٥ سؤالاً في ٣٥ دقيقة</b><span>أسئلة مختارة عشوائياً من البنك كله بنسب الاختبار الحقيقي، وترى الشرح كاملاً بعد التسليم.</span></button>
+    <div class="about">
+      <p><b>ما هذه الصفحة؟</b> مكان تتدرّب فيه على أسئلة القسم اللفظي في اختبار القدرات، وهي الأسئلة التي تقيس فهمك للكلمات والجمل والنصوص.</p>
+      <p><b>ما الذي يميّزها؟</b> بعد كل إجابة يظهر لك الشرح فوراً: لماذا كانت الإجابة الصحيحة صحيحة، ولماذا كانت الخيارات الأخرى خاطئة. فأنت تتعلّم من كل سؤال، لا تحلّ فقط.</p>
+      <p class="count" id="lead"></p>
     </div>
-    <p class="note">لا نطلب بياناتك؛ كل شيء يجري في متصفحك، ويتذكر جهازك ما أنجزته من المجموعات. الأسئلة مختارة من التجميعات المتداولة لاختبار القدرات، والشرح من إعدادي، ويُضاف إلى البنك أسئلة جديدة تباعاً.</p>
+
+    <h3 class="blk">كيف تبدأ؟</h3>
+    <ol class="steps">
+      <li><span>١</span><div><b>اختر قسماً</b> من الأقسام الأربعة في الأسفل.</div></li>
+      <li><span>٢</span><div><b>أجب عن ١٠ أسئلة</b>، سؤالاً بعد سؤال.</div></li>
+      <li><span>٣</span><div><b>اقرأ الشرح</b> بعد كل سؤال، ثم انتقل إلى التالي.</div></li>
+    </ol>
+    <p class="tip">💡 أول مرة؟ ابدأ بـ<b>التناظر اللفظي</b>، ثم انتقل إلى بقية الأقسام بالترتيب.</p>
+
+    <h3 class="blk">الخطوة الأولى: تدرّب على الأقسام</h3>
+    <p class="sub">كل قسم يعطيك ١٠ أسئلة جديدة في كل مرة، مع الشرح.</p>
+    <div class="types" id="types"></div>
+
+    <h3 class="blk">الخطوة الثانية: اختبر نفسك</h3>
+    <p class="sub">بعد أن تتدرّب على الأقسام، جرّب اختباراً يشبه الاختبار الحقيقي.</p>
+    <div class="modes">
+      <button class="mode" id="mSim"><b>⏱️ اختبار محاكٍ: ٣٥ سؤالاً في ٣٥ دقيقة</b><span>أسئلة من الأقسام الأربعة معاً، بوقت محدد مثل الاختبار الحقيقي. لا يظهر الشرح أثناء الحل، بل تراه كاملاً بعد التسليم.</span></button>
+    </div>
+
+    <details class="more">
+      <summary>للمتقدمين: التدريب بمجموعات الكتاب <small id="setsN"></small></summary>
+      <p class="sub">هذه هي مجموعات الأسئلة كما وردت في الكتاب، وكل مجموعة فيها أسئلة من أقسام مختلفة. اختر رقم المجموعة.</p>
+      <div class="sets" id="sets"></div>
+      <div class="row" id="morebox"><button class="btn" id="moreSets">عرض مجموعات أكثر</button></div>
+    </details>
+
+    <p class="note">لا نطلب بياناتك؛ كل شيء يجري في متصفحك، ويتذكر جهازك ما أنجزته. الأسئلة مختارة من التجميعات المتداولة لاختبار القدرات، والشرح من إعدادي، ويُضاف إلى البنك أسئلة جديدة تباعاً.</p>
   </section>
 
   <section class="card quiz" id="quiz" hidden>
@@ -162,7 +207,7 @@ h3.blk{margin-top:26px;font-size:1.3rem}
       <div class="grid" id="grid"></div>
       <div class="row"><button class="btn main" id="finish2">إنهاء</button></div>
     </div>
-    <button class="btn back" id="quit">↩ العودة إلى القائمة</button>
+    <button class="btn back" id="quit">↩ العودة إلى الأقسام</button>
   </section>
 
   <section class="card quiz res" id="result" hidden>
@@ -170,7 +215,8 @@ h3.blk{margin-top:26px;font-size:1.3rem}
     <div class="score"><div class="ring" id="ring"></div><div><h2 id="rtitle"></h2><p class="note" id="rlead" style="margin:0"></p></div></div>
     <div class="meters" id="meters"></div>
     <div class="row">
-      <button class="btn main" id="again">العودة إلى القائمة</button>
+      <button class="btn main" id="round" hidden>١٠ أسئلة جديدة في القسم نفسه</button>
+      <button class="btn" id="again">العودة إلى القائمة</button>
       <button class="btn wa" id="share">شارك نتيجتك</button>
     </div>
     <h3 style="margin-top:26px">مراجعة الأسئلة مع الشرح</h3>
@@ -190,6 +236,21 @@ h3.blk{margin-top:26px;font-size:1.3rem}
 (function(){
   var ALL=QB.Q, P=QB.P, SETS=QB.SETS;
   var SEC={an:"التناظر اللفظي",co:"إكمال الجمل",er:"الخطأ السياقي",rd:"استيعاب المقروء"};
+  var DEF={an:["تُعطى كلمتين بينهما علاقة، وتبحث عن زوج آخر بينهما العلاقة نفسها.","مثال: قلم : كتابة ← العلاقة: أداة وما تُستعمل له."],
+    co:["جملة فيها فراغ أو فراغان، وتختار الكلمة التي تكمل المعنى.","انتبه لأدوات الربط مثل: لكنّ، لأنّ، رغم."],
+    er:["جملة فيها كلمة واحدة لا تناسب المعنى، ومهمتك أن تكتشفها.","اقرأ الجملة كاملة، واسأل: أي كلمة تُفسد المعنى؟"],
+    rd:["نص قصير تقرؤه، ثم تجيب عن أسئلة تقيس فهمك له.","الإجابة موجودة في النص دائماً، فارجع إليه."]};
+  var ROUND=10, SETSHOW=12, setLimit=SETSHOW;
+  ALL.forEach(function(q,i){q.id=i});
+  function seen(){try{return JSON.parse(localStorage.getItem("qudrat-seen")||"{}")}catch(e){return {}}}
+  function markSeen(list){try{var d=seen(); list.forEach(function(q){d[q.id]=1}); localStorage.setItem("qudrat-seen",JSON.stringify(d))}catch(e){}}
+  function round(t){
+    var d=seen(), pool=ALL.filter(function(q){return q.t===t}), fresh=pool.filter(function(q){return !d[q.id]});
+    if(fresh.length<ROUND){ fresh=pool; }
+    if(t!=="rd") return shuffle(fresh.slice()).slice(0,ROUND);
+    var by={}, keys=[]; fresh.forEach(function(q){ if(!by[q.p]){by[q.p]=[]; keys.push(q.p);} by[q.p].push(q); });
+    var out=[]; shuffle(keys).forEach(function(k){ if(out.length<ROUND) out=out.concat(by[k]); }); return out;
+  }
   var HINT={an:"اختر الزوج الذي تربط بين كلمتيه علاقة مماثلة لعلاقة الزوج في رأس السؤال.",co:"اختر الكلمتين اللتين تكملان الفراغين فيستقيم المعنى.",er:"في الجملة كلمة لا يستقيم بها المعنى. اختر الكلمة الخطأ.",rd:"اقرأ النص ثم أجب."};
   var L=["أ","ب","ج","د"], ORDER=["an","co","er","rd"], MIX={an:10,co:6,er:7,rd:12};
   var Q=[], N=0, mode="train", key="", title="", cur=0, ans=[], flags=[], left=0, tick=null, done=false;
@@ -201,21 +262,26 @@ h3.blk{margin-top:26px;font-size:1.3rem}
   function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 
   function menu(){
-    var cnt={}; ALL.forEach(function(q){cnt[q.t]=(cnt[q.t]||0)+1});
+    var cnt={}, sn={}, sd=seen(); ALL.forEach(function(q){cnt[q.t]=(cnt[q.t]||0)+1; if(sd[q.id]) sn[q.t]=(sn[q.t]||0)+1;});
     var setN=Object.keys(SETS).length, d=load();
-    $("lead").textContent=ar(ALL.length)+" سؤالاً في "+ar(setN)+" مجموعة، ولكل خيار شرح: لماذا الصحيح صحيح، ولماذا الخطأ خطأ.";
-    $("types").innerHTML=ORDER.map(function(t){var r=d["t-"+t];
-      return '<button data-t="'+t+'">'+SEC[t]+'<small>'+ar(cnt[t]||0)+' سؤالاً'+(r!=null?' · آخر نتيجة '+ar(r)+'٪':'')+'</small></button>'}).join("");
-    $("sets").innerHTML=Object.keys(SETS).map(function(s){var n=ALL.filter(function(q){return q.s==s}).length, r=d["s-"+s];
+    $("lead").textContent="📚 في البنك "+ar(ALL.length)+" سؤالاً مشروحاً، ويُضاف إليه المزيد.";
+    $("setsN").textContent="("+ar(setN)+" مجموعة)";
+    $("types").innerHTML=ORDER.map(function(t,i){var r=d["t-"+t], c=cnt[t]||0, v=Math.min(sn[t]||0,c);
+      return '<button class="type" data-t="'+t+'"><div class="h"><i>'+ar(i+1)+'</i><b>'+SEC[t]+'</b><em>ابدأ ←</em></div><p>'+DEF[t][0]+'</p><p class="ex">'+DEF[t][1]+'</p>'+
+        '<div class="pr"><span>حللت '+ar(v)+' من '+ar(c)+'</span><div class="bar"><i style="width:'+(c?v/c*100:0)+'%"></i></div>'+(r!=null?'<span>آخر نتيجة '+ar(r)+'٪</span>':'')+'</div></button>'}).join("");
+    var keys=Object.keys(SETS); $("morebox").hidden=(setLimit>=keys.length);
+    $("sets").innerHTML=keys.slice(0,setLimit).map(function(s){var n=ALL.filter(function(q){return q.s==s}).length, r=d["s-"+s];
       return '<button data-s="'+s+'"><span class="n">'+ar(s)+'</span><span>'+SETS[s]+'</span><span class="c'+(r!=null?' done':'')+'">'+(r!=null?'✓ '+ar(r)+'٪':ar(n)+(n>10?' سؤالاً':' أسئلة'))+'</span></button>'}).join("");
   }
+  var lastT=null;
+  $("moreSets").onclick=function(){ setLimit+=24; menu(); };
   $("types").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; var t=b.dataset.t;
-    start("train",ALL.filter(function(q){return q.t===t}),"t-"+t,SEC[t]);});
+    lastT=t; start("train",round(t),"t-"+t,SEC[t]);});
   $("sets").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; var s=b.dataset.s;
-    start("train",ALL.filter(function(q){return q.s==s}),"s-"+s,"المجموعة "+ar(s)+": "+SETS[s]);});
+    lastT=null; start("train",ALL.filter(function(q){return q.s==s}),"s-"+s,"المجموعة "+ar(s)+": "+SETS[s]);});
   $("mSim").onclick=function(){
     var pick=[]; ORDER.forEach(function(t){pick=pick.concat(shuffle(ALL.filter(function(q){return q.t===t})).slice(0,MIX[t]))});
-    start("sim",pick,"sim","الاختبار المحاكي");
+    lastT=null; start("sim",pick,"sim","الاختبار المحاكي");
   };
 
   function start(m,list,k,ttl){
@@ -285,6 +351,8 @@ h3.blk{margin-top:26px;font-size:1.3rem}
     $("quiz").hidden=true; $("result").hidden=false;
     var right=0, by={}; Q.forEach(function(q,i){ if(!by[q.t]) by[q.t]=[0,0]; by[q.t][1]++; if(ans[i]===q.a){right++; by[q.t][0]++;}});
     var pct=Math.round(right/N*100); lastScore=pct; if(key!=="sim") save(key,pct);
+    markSeen(Q.filter(function(q,i){return ans[i]>-1}));
+    $("round").hidden=!lastT; $("again").textContent=lastT?"اختر قسماً آخر":"العودة إلى القائمة";
     var col=pct>=85?"var(--ok)":pct>=65?"var(--teal)":pct>=45?"var(--gold)":"var(--bad)";
     $("ring").style.background="conic-gradient("+col+" "+pct+"%, var(--wash) 0)";
     $("ring").innerHTML='<span style="background:#fff;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:'+col+'">'+ar(pct)+'٪</span>';
@@ -313,6 +381,7 @@ h3.blk{margin-top:26px;font-size:1.3rem}
     $("rev").innerHTML=h||'<p class="note">لا توجد أسئلة هنا. 🎉</p>';
   }
   $("filters").addEventListener("click",function(e){var b=e.target.closest("button"); if(b) setFilter(b.dataset.f);});
+  $("round").onclick=function(){ if(lastT) start("train",round(lastT),"t-"+lastT,SEC[lastT]); };
   $("again").onclick=function(){ $("result").hidden=true; $("intro").hidden=false; menu(); window.scrollTo({top:0}); };
   $("share").onclick=function(){
     var t="حصلت على "+ar(lastScore)+"٪ في القدرات اللفظي ("+title+") 📘 جرّبه: https://ahmedchoices.com/qudrat.html";
