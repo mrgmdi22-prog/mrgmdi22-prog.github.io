@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اختبار «ارجع إلى كتابك» — Mega Goal 2 — الوحدتان 4 و5</title>
@@ -255,19 +257,28 @@ function makeAttempt(){
 }
 
 // ---------- start ----------
+function recoverOld(n,s){
+  if(PREVIEW||!CONFIG.SHEET_URL)return;
+  const k=sKey(n,s),r=load(k);let ch=false;
+  (r.attempts||[]).forEach((a,i)=>{if(a.sent)return;
+    const payload={name:n.trim(),section:String(s).trim(),attempt:i+1,model:a.code,score:a.score,answers:'',location:'',skipped:'',minutes:'',tabs:'',paste:'',bigInserts:'',
+      flags:'مسترجعة من محاولة سُلّمت قبل ربط النتائج (بلا تفاصيل)',essayTopic:'',essayWords:'',essayTypingMin:'',essayText:'',details:'مسترجعة — سُلّمت '+new Date(a.ts).toLocaleString('ar-SA-u-nu-latn',{timeZone:'Asia/Riyadh'}),vcode:a.vcode,data:JSON.stringify({items:[]})};
+    try{fetch(CONFIG.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});a.sent=true;ch=true;}catch(e){}});
+  if(ch){try{localStorage.setItem(k,JSON.stringify(r));}catch(e){}}
+}
 $('btnStart').onclick=()=>{
   const n=$('inName').value.trim(), s=$('inSec').value.trim();
   if(n.split(/\s+/).length<3){toast('اكتب اسمك الثلاثي');return;}
   if(!s){toast('اختر الشعبة');return;}
   if(winState()!=='open'){toast(winState()==='before'?'لم يبدأ الاختبار بعد':'انتهت مدة الاختبار');return;}
-  STU={name:n,section:s,key:sKey(n,s)};REC=load(STU.key);
+  recoverOld(n,s);STU={name:n,section:s,key:sKey(n,s)};REC=load(STU.key);
   if(REC.current&&!REC.current.submitted){A=REC.current;toast('أكملنا محاولتك السابقة من حيث توقفت');}
   else{A=makeAttempt();REC.current=A;save();}
   startExam();
 };
 ['inName','inSec'].forEach(id=>$(id).addEventListener('change',()=>{
   const n=$('inName').value.trim(),s=$('inSec').value.trim();if(!n||!s){$('prevInfo').textContent='';return;}
-  const r=load(sKey(n,s));if(r.attempts.length){const best=Math.max(...r.attempts.map(a=>a.score));$('prevInfo').innerHTML='محاولاتك السابقة: <b>'+r.attempts.length+'</b> — أعلى درجة: <b>'+best+'</b> من 100';}else $('prevInfo').textContent='';
+  recoverOld(n,s);const r=load(sKey(n,s));if(r.attempts.length){const best=Math.max(...r.attempts.map(a=>a.score));$('prevInfo').innerHTML='محاولاتك السابقة: <b>'+r.attempts.length+'</b> — أعلى درجة: <b>'+best+'</b> من 100';}else $('prevInfo').textContent='';
 }));
 
 function show(id){['scrIntro','scrExam','scrReview','scrResult'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
@@ -437,7 +448,7 @@ function submit(){
   const secs=A.items.reduce((s,x)=>s+x.t,0);
   A.submitted=true;A.result={total,ansT:Math.round(ansT*10)/10,locT,skipped,rows,essayInfo,secs,ts:Date.now()};
   const vcode=hash(STU.name+'|'+STU.section+'|'+total+'|'+A.code+'|'+A.result.ts);A.result.vcode=vcode;
-  REC.attempts.push({score:total,code:A.code,ts:A.result.ts,vcode});
+  REC.attempts.push({score:total,code:A.code,ts:A.result.ts,vcode,sent:!PREVIEW&&!!CONFIG.SHEET_URL});
   REC.seen=Array.from(new Set((REC.seen||[]).concat(A.items.map(x=>x.id))));
   REC.current=null;save();
   send();renderResult();
