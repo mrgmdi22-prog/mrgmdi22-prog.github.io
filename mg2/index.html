@@ -136,7 +136,7 @@ th{color:#1f5f93;background:var(--pri-soft)}
       <li>لا يوجد وقت محدد، وتستطيع التوقف ثم الإكمال لاحقاً من الجهاز نفسه.</li>
       <li>إذا صعب عليك سؤال تستطيع تخطيه، وتحصل فيه على صفر.</li>
       <li>تستطيع إعادة الاختبار أكثر من مرة حتى آخر موعد، وتُحتسب أفضل محاولة لك.</li>
-      <li><b>لن تُعتمد درجتك</b> حتى تُعرض عليك إجاباتك يوم الأربعاء أو الخميس، وتُسأل عنها: كيف وصلت إلى الإجابة؟</li>
+      <li><b>لن تُعتمد درجتك إلا بعد المراجعة في الفصل:</b> من الثلاثاء إلى الخميس يختار المعلم أسماء الطلاب عشوائياً، ويعرض على الطالب أحد أسئلته وإجابته عنه، ويسأله: كيف وصلت إلى الإجابة؟ وأين وجدتها في كتابك؟ ومن لم يستطع الإجابة فدرجته <b>صفر من 10</b>.</li>
     </ul>
   </div>
 
@@ -463,7 +463,8 @@ function send(){
   const st=A.items[9];
   const payload={name:STU.name,section:STU.section,attempt:REC.attempts.length,model:A.code,score:R.total,answers:R.ansT,location:R.locT,skipped:R.skipped,
     minutes:Math.round(R.secs/60),tabs:A.tabs,paste:A.paste,bigInserts:A.big,flags:flags().join('، '),
-    essayTopic:(DATA.writing.find(x=>x.id===st.choice)||{}).title||'',essayWords:e.wc||0,essayTypingMin:Math.round((e.typingSec||0)/60),essayText:st.skip?'':(st.text||''),details:det,vcode:R.vcode};
+    essayTopic:(DATA.writing.find(x=>x.id===st.choice)||{}).title||'',essayWords:e.wc||0,essayTypingMin:Math.round((e.typingSec||0)/60),essayText:st.skip?'':(st.text||''),details:det,vcode:R.vcode,
+    data:JSON.stringify({items:A.items.map((s,i)=>{const r=R.rows[i];return {id:s.id,ans:s.ans,loc:s.loc,skip:s.skip,a:r.a,l:r.l,choice:s.choice||undefined,text:s.id==='essay'?(s.text||''):undefined};})})};
   try{fetch(CONFIG.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});}catch(err){}
 }
 function renderResult(){
@@ -477,7 +478,7 @@ function renderResult(){
    '<div style="margin-top:6px">أعلى درجة لك حتى الآن: <b>'+best+'</b> — عدد محاولاتك: <b>'+REC.attempts.length+'</b></div>'+
    '<div style="margin-top:12px">رمز التحقق: <span class="code">'+R.vcode+'</span></div>'+
    (CONFIG.SHEET_URL&&!PREVIEW?'<div class="muted" style="margin-top:8px;font-size:.9rem">أُرسلت نتيجتك إلى المعلم.</div>':'<div class="muted" style="margin-top:8px;font-size:.9rem">'+(PREVIEW?'وضع المعاينة — لم تُرسل النتيجة.':'صوّر هذه الشاشة وأرسلها لمعلمك.')+'</div>')+
-   '<div class="note" style="margin-top:14px;text-align:right">لن تُعتمد هذه الدرجة حتى تُعرض عليك إجاباتك يوم الأربعاء أو الخميس، وتُسأل عنها: كيف وصلت إلى الإجابة؟</div></div>';
+   '<div class="note" style="margin-top:14px;text-align:right">لن تُعتمد هذه الدرجة إلا بعد المراجعة في الفصل: من الثلاثاء إلى الخميس قد يقع عليك الاختيار العشوائي، فيعرض عليك المعلم أحد أسئلتك وإجابتك عنه ويسألك: كيف وصلت إليها؟ وأين وجدتها في كتابك؟ ومن لم يستطع الإجابة فدرجته صفر من 10، فاحرص أن تفهم كل إجابة تكتبها.</div></div>';
   h+='<div class="card"><h2>تفاصيل الأسئلة</h2><p class="muted" style="margin-top:0">لا تظهر الإجابات الصحيحة، حتى تعود إلى كتابك وتراجع ما أخطأت فيه.</p><table><tr><th>#</th><th>النوع</th><th>الإجابة</th><th>مكانها في الكتاب</th></tr>';
   R.rows.forEach(r=>{const nm=r.id==='essay'?'التعبير':POOL_AR[BYID[r.id].pool];
     if(r.skip){h+='<tr><td>'+(r.i+1)+'</td><td>'+nm+'</td><td colspan="2" class="st-skip">متخطى</td></tr>';return;}
