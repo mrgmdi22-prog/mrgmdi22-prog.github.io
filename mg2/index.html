@@ -136,6 +136,7 @@ th{color:#1f5f93;background:var(--pri-soft)}
       <li>لا يوجد وقت محدد، وتستطيع التوقف ثم الإكمال لاحقاً من الجهاز نفسه.</li>
       <li>إذا صعب عليك سؤال تستطيع تخطيه، وتحصل فيه على صفر.</li>
       <li>تستطيع إعادة الاختبار أكثر من مرة حتى آخر موعد، وتُحتسب أفضل محاولة لك.</li>
+      <li><b>لن تُعتمد درجتك</b> حتى تُعرض عليك إجاباتك يوم الأربعاء أو الخميس، وتُسأل عنها: كيف وصلت إلى الإجابة؟</li>
     </ul>
   </div>
 
@@ -455,7 +456,10 @@ function flags(){
 function send(){
   if(PREVIEW||!CONFIG.SHEET_URL)return;
   const R=A.result,e=R.essayInfo||{};
-  const det=R.rows.map(r=>(r.i+1)+':'+r.id+(r.skip?'=تخطى':'='+r.a+'/6+'+r.l+'/4')).join(' | ');
+  const det=R.rows.map(r=>{const s=A.items[r.i];if(r.skip)return (r.i+1)+') '+r.id+' = تخطى';
+    const L=s.loc;const bk=L.b==='SB'?'كتاب الطالب':'كتاب التمارين';
+    let ans='';if(s.id==='essay')ans='تعبير';else{const it=BYID[s.id];ans=it.parts.map((p,i)=>{const v=s.ans[i];return Array.isArray(v)?v.join('/'):(v||'');}).join(' ؛ ');}
+    return (r.i+1)+') '+s.id+' ['+r.a+'/6 + '+r.l+'/4] إجابته: '+ans+' — الموقع: '+bk+'، و'+L.u+'، د'+L.l+'، ص'+L.p;}).join('\n');
   const st=A.items[9];
   const payload={name:STU.name,section:STU.section,attempt:REC.attempts.length,model:A.code,score:R.total,answers:R.ansT,location:R.locT,skipped:R.skipped,
     minutes:Math.round(R.secs/60),tabs:A.tabs,paste:A.paste,bigInserts:A.big,flags:flags().join('، '),
@@ -473,7 +477,7 @@ function renderResult(){
    '<div style="margin-top:6px">أعلى درجة لك حتى الآن: <b>'+best+'</b> — عدد محاولاتك: <b>'+REC.attempts.length+'</b></div>'+
    '<div style="margin-top:12px">رمز التحقق: <span class="code">'+R.vcode+'</span></div>'+
    (CONFIG.SHEET_URL&&!PREVIEW?'<div class="muted" style="margin-top:8px;font-size:.9rem">أُرسلت نتيجتك إلى المعلم.</div>':'<div class="muted" style="margin-top:8px;font-size:.9rem">'+(PREVIEW?'وضع المعاينة — لم تُرسل النتيجة.':'صوّر هذه الشاشة وأرسلها لمعلمك.')+'</div>')+
-   '</div>';
+   '<div class="note" style="margin-top:14px;text-align:right">لن تُعتمد هذه الدرجة حتى تُعرض عليك إجاباتك يوم الأربعاء أو الخميس، وتُسأل عنها: كيف وصلت إلى الإجابة؟</div></div>';
   h+='<div class="card"><h2>تفاصيل الأسئلة</h2><p class="muted" style="margin-top:0">لا تظهر الإجابات الصحيحة، حتى تعود إلى كتابك وتراجع ما أخطأت فيه.</p><table><tr><th>#</th><th>النوع</th><th>الإجابة</th><th>مكانها في الكتاب</th></tr>';
   R.rows.forEach(r=>{const nm=r.id==='essay'?'التعبير':POOL_AR[BYID[r.id].pool];
     if(r.skip){h+='<tr><td>'+(r.i+1)+'</td><td>'+nm+'</td><td colspan="2" class="st-skip">متخطى</td></tr>';return;}
