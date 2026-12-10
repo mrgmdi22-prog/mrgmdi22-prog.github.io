@@ -134,7 +134,7 @@ th{color:#1f5f93;background:var(--pri-soft)}
     <ul class="steps">
       <li>مع كل إجابة اكتب: <b>الكتاب، ورقم الوحدة، ورقم الدرس، ورقم الصفحة</b>. في كتاب الطالب رقم الدرس هو الرقم بجانب عنوان الفقرة (مثل <span class="en" style="display:inline">3 Grammar</span>)، وفي كتاب التمارين اكتب حرف التمرين (مثل <span class="en" style="display:inline">C</span>).</li>
       <li>لا يوجد وقت محدد، وتستطيع التوقف ثم الإكمال لاحقاً من الجهاز نفسه.</li>
-      <li>إذا صعب عليك سؤال تستطيع تخطيه.</li>
+      <li>إذا صعب عليك سؤال تستطيع تخطيه، وتحصل فيه على صفر.</li>
       <li>تستطيع إعادة الاختبار أكثر من مرة حتى آخر موعد، وتُحتسب أفضل محاولة لك.</li>
     </ul>
   </div>
@@ -320,7 +320,7 @@ function renderQ(){
     h+='</div>';
   }
   h+=locHTML(st);
-  h+='<div class="skiprow"><span class="muted" style="font-size:.9rem">'+(st.skip?'تخطيت هذا السؤال.':'سؤال صعب؟ تستطيع تخطيه.')+'</span><button class="btn soft" id="btnSkip">'+(st.skip?'تراجع عن التخطي':'تخطَّ هذا السؤال')+'</button></div></div>';
+  h+='<div class="skiprow"><span class="muted" style="font-size:.9rem">'+(st.skip?'تخطيت هذا السؤال، ودرجتك فيه صفر.':'سؤال صعب؟ تستطيع تخطيه وتحصل فيه على صفر.')+'</span><button class="btn soft" id="btnSkip">'+(st.skip?'تراجع عن التخطي':'تخطَّ هذا السؤال')+'</button></div></div>';
   $('qWrap').innerHTML=h;
   bindQ(st);renderDots();
   $('btnPrev').disabled=cur===0;$('btnNext').textContent=cur===9?'مراجعة وتسليم':'التالي';
@@ -370,7 +370,7 @@ function renderReview(){
   show('scrReview');
   let all=true;
   $('rvList').innerHTML=A.items.map((st,i)=>{const s=status(i);let t,c;
-    if(s==='done'){t='مكتمل ✓';c='st-ok';}else if(s==='skip'){t='متخطى';c='st-skip';}
+    if(s==='done'){t='مكتمل ✓';c='st-ok';}else if(s==='skip'){t='متخطى (صفر)';c='st-skip';}
     else{all=false;const a=answered(st),l=located(st);t=!a&&!l?'لم تُجب بعد':(!a?'الإجابة ناقصة':'حدّد مكان الإجابة في الكتاب');c='st-bad';}
     const nm=st.id==='essay'?'التعبير الكتابي':POOL_AR[BYID[st.id].pool];
     return '<div class="rv" data-i="'+i+'"><span><b>'+(i+1)+'.</b> '+nm+'</span><span class="'+c+'">'+t+'</span></div>';}).join('');
