@@ -139,7 +139,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .folio{z-index:3}.folio span{background:rgba(251,247,236,.88);padding:1px 12px;border-radius:99px}
 .book.m .wc{margin:-54px -24px 14px;height:170px}
 .fit .sh{font:700 1.08em/1.6 var(--ui);color:#2F5F7A;margin:.5em 0 .35em}
-.fit .vr{text-align:center;color:#3F5F55;font-size:1.04em;margin:.1em 0 .9em}
+.fit .vr{text-align:center;white-space:pre-line;color:#3F5F55;font-size:1.04em;margin:.1em 0 .9em}
 .bio{font-size:.78em;line-height:1.8;color:#46423A;border-top:1px solid #DCCFA8;padding-top:8px;margin-top:4px}.bio b{color:#2F5F7A}
 .pg h3{font:700 30px/1.5 var(--ui);color:#2F5F7A;margin:10px 0 8px;flex:none}
 .small{font-family:var(--ui);font-size:15px;color:var(--muted)}
@@ -251,7 +251,7 @@ const ar=n=>EN?String(n):Number(n).toLocaleString('ar-EG');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const firstSent=t=>(t.split(/(?<=[.؟!؛:?;])\s+/)[0]||t).replace(/[؛:;]$/,'');
 /* النسخة الإنجليزية: المقالات المترجمة فقط (الترجمات في articles-en.js) */
-const ART=EN?(typeof ARTICLES_EN!=='undefined'?ARTICLES.filter(a=>ARTICLES_EN[a.id]).map(a=>Object.assign({},a,ARTICLES_EN[a.id],{by:a.author==='ahmed'?'Ahmed Ben Salim':a.by})):[]):ARTICLES;
+const ART=EN?(typeof ARTICLES_EN!=='undefined'?ARTICLES.filter(a=>ARTICLES_EN[a.id]).map(a=>Object.assign({},a,ARTICLES_EN[a.id],{by:a.author==='ahmed'?'Ahmed Ben Salim':(ARTICLES_EN[a.id].by||a.by)})):[]):ARTICLES;
 let SORTED=[...ART].sort((a,b)=>SECTIONS.findIndex(s=>s.id===a.sec)-SECTIONS.findIndex(s=>s.id===b.sec)||b.date.localeCompare(a.date));
 let GROUPS=[],READERS_P=0,WRITE_P=0;
 

@@ -606,6 +606,75 @@ The difference between the two words is not a division that severs the limbs of 
 
 Thus the farming words of our dialects become an open historical record, not passing vocabulary. Each time the Najdi farmer utters al-bu‘ūl, or the farmer of the Sarawat calls his land ‘aththari, he summons, knowingly or not, ancient linguistic strata that bear witness that the Arabian Peninsula was, and remains, the heart of a living web of civilization and the storehouse of its memory; and that the words bound to water and wheat are better able to endure than the myths born in their shade.
 
-And so long as the rain falls, these words will keep springing up anew.`}
+And so long as the rain falls, these words will keep springing up anew.`},
+
+18:{title:`Adam in His Image`,sub:`The Predicament of the Captured Image: Between the Lens and the Mirrors of Others, the Self and Time`,by:`A Reader`,body:`A person grows used to his face in the mirror. He sees it reversed, just as he has always known it, yet he sees it alive and in motion. He can smile, show surprise, turn his head, raise his eyebrows or knit them, and try out one expression after another, watching his face answer his movements and feelings from one moment to the next. Nor is it only his features that he grows used to; the familiarity extends to an appearance he himself helps to fashion. He chooses his angle, adjusts his stance, smiles or frowns, and sees the effect at once.
+
+A photograph does something altogether different. It wrests a single expression from a running sequence of expressions, imprisons it in a fixed frame, and then presents it to its owner as his face. The shot may have been taken between two smiles, in the middle of a turn of the head, or at a moment when he was not ready to be photographed. When he looks at it, he does not see his face as it engages with life; he sees a likeness whose moment has passed and whose trace remains.
+
+The unease deepens because an image that has not been flipped shows the face differently from the way he is used to seeing it in the mirror. The natural asymmetries between the two sides of the face come to light, and angles, shadows and details he never noticed stand out. The distance of the camera, the angle of the shot and the perspective also alter the apparent proportions of the features, so that some photographs look strange even to the owners of faces they see every day.
+
+Here a paradox presents itself, one worth pausing over: a person does not always reject a photograph because it is ugly, but because it does not resemble the self he has grown used to. He is comparing a frozen frame with a familiar image formed over years of looking into the mirror, and of choosing the angles and expressions with which he feels at ease. Perhaps what troubles him is that it shows a side he never saw, an expression he never meant to reveal, or features that will not sit with the picture of himself he carries in his mind.
+
+## The Image and Time
+
+The weight of the captured image is felt most heavily in the photographs of official documents, where the harshness of the shot meets the pressure of regulation: a close lens that may unsettle the familiar proportions of the face, a direct stare that exposes a slight cast in the eye or a tension in the gaze, a ban on smiling that strips the features of their warmth, and an imposed posture that reveals details we never notice in our natural movement.
+
+It is a shot that grants its owner no chance to engage with it or amend it. The face that can smile, frown and wonder becomes a silent likeness that can do nothing but remain as the lens caught it. And strikingly, this likeness, which its owner may well dislike, becomes part of his official identity before institutions and people alike.
+
+An old photograph is not necessarily more beautiful than our present one, yet years later we sometimes see it that way. We keep a picture of ourselves at twenty, then hold our face up against it at forty or fifty, as though that former likeness were the original we ought to preserve. We may well have rejected, at the time, a picture we now return to with longing, wondering how we ever failed to see the beauty and vitality of those features.
+
+Here our judgement of a picture shifts as our place in time shifts. What was familiar and within reach yesterday has become the relic of a season now ended. Our longing is not for our features alone, but for people who were with us, for an eye that once looked upon us with love, for a life we did not know would one day become a memory. The photograph keeps a moment to which we cannot return, yet it leaves us the chance to look at it from a distance that was not ours while that moment was present.
+
+From another angle, we may look at an old photograph and recoil from it, not because it betrays a flaw in our features, but because it summons a stage of life we no longer love, or a person we once were and have no wish to recover. So a photograph does not carry its meaning in its features alone, but in the relationship that has grown between us and the time to which it belongs.
+
+## The Images We Make of Ourselves and of Others
+
+Images are not confined to what the lens captures. A person fashions mental pictures of himself, just as others fashion pictures of him out of their impressions and expectations; and these pictures can harden into moulds from which it is hard to break free.
+
+A friend sends you a song, a book or a film, confident that you will like it because he carries a preconceived notion of your taste, and is then surprised when you respond otherwise. Another reads your silence, your reserve and your independence through a ready-made frame, or goes on treating you according to an impression formed at some earlier stage, though your interests and priorities have long since changed.
+
+Yet it is not only the pictures others hold of us. We too carry a picture of ourselves that may not match what shows in our conduct or what others see in us. At times we reject an accurate description because it does not sit with the figure we like to see ourselves as, or we cling to an old picture because admitting that we have changed would oblige us to revisit many of the judgements we have passed on ourselves.
+
+Conversely, the person who chafes at having his features imprisoned in a photograph may do the very same to others: he holds on to a mental picture of a friend or a relative, and then judges him by it, even when that person’s circumstances have changed. We demand that others see us as changing, while we do not always grant them the same right.
+
+## Our Successive Images
+
+A person carries in his memory successive images of the stages of his life: the child he was, the adolescent, the young man or the young woman, and the person he has become. These stages have ended in time, yet they do not necessarily vanish from his inner makeup; something of their experiences, needs and emotions remains present in the person he is today.
+
+The metaphor of the “inner child” captures the way the experiences and needs of childhood persist in the life of the adult. But why speak only of the inner child? Is there not in each of us something, too, of the young man he once was, of the young woman she once was, of the adolescent who carried dreams and visions he may later have abandoned?
+
+We summon the child when we seek safety and acceptance, the youth when we remember ambition, ardour and great hopes, and other stages when we meet situations that bring old feelings back to us. These are not independent selves living within us, but the traces of successive stages gathered into the person we have become.
+
+Yet do we remember those stages as we actually lived them? Perhaps the picture of the child we carry in our minds has been reshaped by the awareness of the adult, and perhaps we lend the dreams of our younger self meanings he did not see at the time. Memory is no neutral recording of the past; it rebuilds the past from where we stand now, choosing from its events and details whatever it endows with a particular meaning.
+
+Even what surfaces in some experiences of age regression under hypnosis is no literal return to the state of childhood, nor conclusive historical testimony about the past; recollection remains subject to suggestion, to memory, and to reshaping in the light of the present.
+
+And here a question worth contemplating arises: do we long for the time that has passed, or for the self we once were and can never be again?
+
+## The Illusion of Permanence
+
+Literature and poetry reveal two opposing faces of our relationship with our image and with change: while some of us chase the illusion of remaining untouched by time, others grow attached to whatever stays with them, even in the features of change and fading.
+
+In Oscar Wilde’s The Picture of Dorian Gray, the outward appearance remains young while the portrait bears the marks of moral decline, a metaphor for the severing of the façade from what lies within, and for the illusion of escaping the traces of experience. The novel sets before us the question of how what people see relates to what a person hides from them, and whether an image might stay beautiful while the truth behind it is transformed.
+
+Al-Mutanabbi, by contrast, gives voice to how deeply attachment takes root, even to the conditions that cling to a man and of which he may complain:
+
+>> I was made a creature of attachment: were I to journey back to youth,
+I would part from my grey hairs with an aching heart, in tears.
+
+So the two stand apart: Dorian Gray dreads that time may touch his outward face, while al-Mutanabbi finds in his grey hairs something he has grown attached to, so that parting from them would bring him pain. For it is not the beauty of features alone that we grow attached to; we grow attached to the form that has kept us company for a long while, even if we complain of it or wish it otherwise.
+
+## The Three Mirrors
+
+Throughout the whole course of his life, a person is pulled between three imperfect mirrors: a lens that freezes the moment, a memory that reinterprets the past, and the eyes of others, which fashion images of him from their impressions and judgements. Through these mirrors, three levels of seeing a person come into view: his image in the eyes of others, governed by impressions and interpretations; his image in his own awareness, composed of memory, imagination, the stages of his life and his experiences; and his truth in the knowledge of God, who encompasses both the manifest and the hidden. As the Almighty says:
+
+>> “He knows the stealthy glance of the eyes and all that the breasts conceal.” (Ghafir 40:19)
+
+The eyes of others see only what appears to them; they may misread it and confine it to a passing impression, or see in it what the person does not see in himself. The person himself does not grasp all that is within him, and may misread his own motives and memories. But the knowledge of God encompasses his truth: all that is manifest in him, and all that lies hidden from him and from others.
+
+Perhaps reconciliation with our image begins when we recognise the limits of what we see: when we do not make the gaze of others a final verdict upon us, nor judge our present by the measures of our former selves, nor demand that our pictures represent all that we are, nor imprison others in our notions of them.
+
+For a human being is wider than a face that appears in a photograph, richer than a stage his memory preserves, and more intricate than an impression that settles in another’s mind. And perhaps the gravest wrong a person can suffer is to remain captive to an image he loved in the past, or an image he loathes in the present, while life carries him on toward a likeness he has not yet seen.`},
 
 };
