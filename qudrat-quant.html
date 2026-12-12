@@ -7,14 +7,14 @@
 <meta name="description" content="بنك أسئلة القسم الكمّي في اختبار القدرات العامة مع الرسومات الهندسية، وشرح مبسط لكل خيار: لماذا الصحيح صحيح ولماذا الخطأ خطأ.">
 <meta property="og:title" content="محاكي القدرات: القسم الكمّي">
 <meta property="og:description" content="أسئلة القدرات الكمّي مع الرسومات وشرح كل خيار.">
-<meta name="theme-color" content="#F7F9FC">
+<meta name="theme-color" content="#FBF8F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-:root{--bg:#F7F9FC;--card:#fff;--ink:#22323A;--soft:#5A6B73;--line:#E3E8EE;--acc:#2F6F9F;--accw:#EAF2F9;--accb:#C8DCEC;
- --ok:#2E7D4F;--okw:#E7F5EC;--okb:#BFE3CC;--bad:#B4483C;--badw:#FCEDEA;--badb:#F2C9C2;--gold:#A9733F;--goldw:#FBF1E4}
+:root{--bg:#FBF8F1;--card:#fff;--ink:#24343A;--soft:#52656B;--line:#E7E9E4;--acc:#1F7A74;--accw:#EAF4F2;--accb:#C5E0DC;
+ --ok:#2E7D4F;--okw:#E7F5EC;--okb:#BFE3CC;--bad:#B4483C;--badw:#FCEDEA;--badb:#F2C9C2;--gold:#A9733F;--goldw:#F7ECDD}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:20px;-webkit-text-size-adjust:100%}
 @media (max-width:620px){html{font-size:19px}}
@@ -54,8 +54,8 @@ sup{font-size:.68em;line-height:0}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .qbtn{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:2px;padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
 .qbtn span{font-weight:500;color:var(--soft);font-size:.82rem}
-.qbtn.main{background:var(--acc);border-color:var(--acc);color:#fff}
-.qbtn.main span{color:#DCEAF5}
+.qbtn.main{background:var(--accw);border-color:var(--accb);color:var(--acc)}
+.qbtn.main span{color:var(--soft)}
 .qbtn[disabled]{opacity:.45;cursor:not-allowed}
 .cont{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin-top:12px;padding:13px 16px;border-radius:16px;background:var(--goldw);border:1.5px solid #EED9BD;font-weight:700}
 .cont span{display:block;font-weight:500;font-size:.85rem;color:var(--soft)}
@@ -69,18 +69,18 @@ h2.blk{font-size:1.35rem;margin:24px 0 2px}
 .set .t{flex:1;min-width:0}
 .set .t b{display:block;font-family:'El Messiri',sans-serif;font-size:1.12rem;line-height:1.45}
 .set .t small{color:var(--soft);font-weight:600;font-size:.82rem}
-.set .t .bar{height:6px;margin-top:6px;background:#EEF1F4}
+.set .t .bar{height:6px;margin-top:6px;background:#F1EFEA}
 .set .t .bar i{background:var(--sc)}
 .set .ch{color:var(--soft);transition:transform .2s;font-size:1.2rem}
 .set.open .ch{transform:rotate(180deg)}
 .parts{display:none;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
 .set.open .parts{display:flex}
-.parts button{padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#FAFBFC;font-weight:600;font-size:.92rem}
+.parts button{padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:#FFFDF9;font-weight:600;font-size:.92rem}
 .parts button.done{border-color:var(--okb);background:var(--okw);color:var(--ok)}
 .parts button.mid{border-color:#EED9BD;background:var(--goldw);color:var(--gold)}
 .note{font-size:.88rem;color:var(--soft);margin:22px 0 40px}
 /* شاشة السؤال */
-.qtop{position:sticky;top:0;z-index:20;background:rgba(247,249,252,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0}
+.qtop{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0}
 .qtop .row1{display:flex;align-items:center;gap:8px}
 .ib{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font-size:1.1rem;flex:0 0 auto}
 .qtitle{flex:1;min-width:0;font-weight:700;font-size:.88rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -96,9 +96,9 @@ h2.blk{font-size:1.35rem;margin:24px 0 2px}
 .fig img{display:block;width:100%;max-height:52vh;object-fit:contain;height:auto}
 .fig::after{content:"⤢ تكبير";position:absolute;bottom:8px;left:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:.75rem;color:var(--soft);font-weight:600}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:56px;padding:11px 14px;border:1.5px solid var(--line);border-radius:16px;background:#FBFCFD;font-size:1.18rem;line-height:1.75;transition:border-color .15s,background .15s}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:56px;padding:11px 14px;border:1.5px solid var(--line);border-radius:16px;background:#FFFDF9;font-size:1.18rem;line-height:1.75;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--accb)}
-.opt .l{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;background:#fff;border:2px solid #C3CED6;color:var(--soft)}
+.opt .l{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1rem;background:#fff;border:2px solid #CBD3CF;color:var(--soft)}
 .opt[aria-pressed=true]{border-color:var(--acc);background:var(--accw)}
 .opt[aria-pressed=true] .l{background:var(--acc);border-color:var(--acc);color:#fff}
 .opt.ok{border-color:var(--ok);background:var(--okw)}.opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -113,13 +113,13 @@ h2.blk{font-size:1.35rem;margin:24px 0 2px}
 .exp .why{padding:12px 16px;font-size:1.06rem;border-top:1px solid var(--line)}
 .exp .why h5,.exp .wr h5{font-size:.9rem;font-weight:700;margin-bottom:4px}
 .exp .why h5{color:var(--ok)}
-.exp .wr{padding:10px 16px 14px;border-top:1px solid var(--line);background:#FCFCFD}
+.exp .wr{padding:10px 16px 14px;border-top:1px solid var(--line);background:#FFFDF9}
 .exp .wr h5{color:var(--bad)}
 .exp ul{list-style:none;display:grid;gap:8px}
 .exp li{display:flex;gap:10px;align-items:flex-start;font-size:1rem}
 .exp li .l{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--badw);color:var(--bad);margin-top:3px}
 .exp .nt{padding:10px 16px;background:var(--goldw);font-size:.95rem;border-top:1px solid #EED9BD}
-.qnav{position:sticky;bottom:0;z-index:15;background:rgba(247,249,252,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.qnav{position:sticky;bottom:0;z-index:15;background:rgba(251,248,241,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .qnav .in{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:1.02rem;padding:12px 18px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -128,7 +128,7 @@ h2.blk{font-size:1.35rem;margin:24px 0 2px}
 details.map{margin:4px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
 details.map summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;padding-bottom:12px}
-.grid button{height:42px;border-radius:12px;border:1.5px solid var(--line);background:#FAFBFC;font-weight:700;font-size:.92rem}
+.grid button{height:42px;border-radius:12px;border:1.5px solid var(--line);background:#FFFDF9;font-weight:700;font-size:.92rem}
 .grid button.done{background:var(--accw);border-color:var(--accb);color:var(--acc)}
 .grid button.y{background:var(--okw);border-color:var(--okb);color:var(--ok)}
 .grid button.n{background:var(--badw);border-color:var(--badb);color:var(--bad)}
@@ -163,13 +163,13 @@ details.map summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--so
 </style>
 </head>
 <body>
-<header class="sb"><div class="sb-in"><a class="sb-brand" href="/"><i aria-hidden="true"></i>اختيارات أحمد</a><div class="sb-links" role="navigation" aria-label="الأقسام"><a href="/">الصفحة الرئيسية</a><a href="qudrat.html">القدرات اللفظي</a><a href="qudrat-mock.html">النموذج التجريبي الكامل</a></div></div></header>
+<header class="sb"><div class="sb-in"><a class="sb-brand" href="/"><i aria-hidden="true"></i>اختيارات أحمد</a><div class="sb-links" role="navigation" aria-label="الأقسام"><a href="/">الرئيسية</a><a href="qudrat.html">القدرات اللفظي</a><a href="qudrat-quant.html" class="on" aria-current="page">القدرات الكمّي</a><a href="qudrat-mock.html">النموذج الكامل</a><a href="vark.html">أسلوب التعلم</a></div></div></header>
 
 <main>
 <section id="home" class="wrap">
   <div class="hero">
     <div class="kicker">اختبار القدرات العامة · القسم الكمّي</div>
-    <h1>بنك أسئلة كمّي مشروح</h1>
+    <h1>تدريب القدرات الكمّي</h1>
     <p>أسئلة القسم الكمّي مع رسوماتها، وبعد كل إجابة شرح مبسط: لماذا الصحيح صحيح، ولماذا كل خيار آخر خطأ.</p>
     <div class="stats" id="stats"></div>
   </div>
@@ -370,7 +370,7 @@ details.map summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--so
     $("rtitle2").textContent=title;
     $("rtitle").textContent=pct>=85?"ممتاز! 🌟":pct>=65?"جيد جداً، واصل":pct>=45?"بداية طيبة، تحتاج تدريباً":"لا بأس، راجع الشرح";
     var col=pct>=65?"var(--ok)":pct>=45?"var(--gold)":"var(--bad)";
-    $("ring").style.background="conic-gradient("+col+" "+pct+"%,#E9EEF2 0)";
+    $("ring").style.background="conic-gradient("+col+" "+pct+"%,#ECEAE4 0)";
     $("ring").innerHTML='<span style="color:'+col+'">'+ar(pct)+'٪</span>';
     $("rline").textContent="أجبت إجابة صحيحة عن "+ar(c)+" من "+ar(list.length);
     $("rsub").textContent=n||s?"راجع الشرح تحت كل سؤال، وخاصة الأخطاء.":"أحسنت! كل إجاباتك صحيحة.";
@@ -392,5 +392,6 @@ details.map summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--so
   home();
 })();
 </script>
+<script>(function(){var a=document.querySelector(".sb-links .on");if(a){var l=a.parentNode;l.scrollLeft=a.offsetLeft-(l.clientWidth-a.offsetWidth)/2}})();</script>
 </body>
 </html>
