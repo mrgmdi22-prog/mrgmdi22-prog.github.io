@@ -167,8 +167,8 @@ sup{font-size:.68em}
     <h1>النموذج التجريبي الكامل</h1>
 
     <div class="about">
-      <p><b>ما هذا؟</b> النموذج التجريبي لاختبار القدرات العامة (علمي) الذي نشرته هيئة تقويم التعليم والتدريب، بأسئلته كلها وترتيبه وزمنه، وفيه أسئلة كمّية ولفظية.</p>
-      <p><b>ما الإضافة؟</b> لكل سؤال شرح: لماذا الإجابة الصحيحة صحيحة، ولماذا كل خيار آخر خطأ. والإجابات مطابقة لمفتاح الحل الرسمي.</p>
+      <p><b>ما هذا؟</b> نموذج تجريبي كامل لاختبار القدرات العامة (علمي)، فيه أسئلة كمّية ولفظية بترتيبها وزمنها.</p>
+      <p><b>الشرح:</b> لكل سؤال شرح: لماذا الإجابة الصحيحة صحيحة، ولماذا كل خيار آخر خطأ.</p>
       <div class="facts"><div><b>٩٦</b><span>سؤالاً</span></div><div><b>٤</b><span>أقسام</span></div><div><b>٢٥</b><span>دقيقة لكل قسم</span></div></div>
     </div>
 
@@ -180,13 +180,13 @@ sup{font-size:.68em}
     <div class="secs" id="secs"></div>
 
     <h3 class="blk">أو تدرّب حسب نوع السؤال</h3>
-    <p class="sub">بلا وقت، والشرح يظهر بعد كل إجابة مباشرة. وتشمل أيضاً أسئلة إضافية من إعدادي.</p>
+    <p class="sub">بلا وقت، والشرح يظهر بعد كل إجابة مباشرة. وتشمل أيضاً أسئلة إضافية.</p>
     <p class="grp">الكمّي</p>
     <div class="types" id="tq"></div>
     <p class="grp">اللفظي</p>
     <div class="types" id="tv"></div>
 
-    <p class="note">لا نطلب بياناتك؛ كل شيء يجري في متصفحك، ويتذكر جهازك نتائجك. الأسئلة من النموذج التجريبي المنشور لهيئة تقويم التعليم والتدريب، والشرح والرسوم من إعدادي. وللتدريب على اللفظي أكثر: <a href="qudrat.html">بنك القدرات اللفظي</a>.</p>
+    <p class="note">لا نطلب بياناتك؛ كل شيء يجري في متصفحك، ويتذكر جهازك نتائجك. وللتدريب على اللفظي أكثر: <a href="qudrat.html">بنك القدرات اللفظي</a>.</p>
   </section>
 
   <section class="card quiz" id="quiz" hidden>
@@ -263,7 +263,7 @@ sup{font-size:.68em}
     function card(t){var c=ALL.filter(function(q){return q.t===t}).length, r=d["t-"+t];
       return '<button class="type t-'+t+'" data-t="'+t+'"><b>'+TN[t]+'</b><span>'+TD[t]+'</span><i>'+ar(c)+' سؤالاً'+(r!=null?'، آخر نتيجة'+ar(r)+'٪':'')+'</i></button>'}
     var xc=ALL.filter(function(q){return q.s===5}).length, xr=d["x"];
-    $("tq").innerHTML=["qm","cmp"].map(card).join("")+'<button class="type t-qm" data-x="1" style="grid-column:1/-1"><b>✨ تدريب كمّي إضافي</b><span>أسئلة جديدة من إعدادي على أنماط الاختبار: نسب، أعمار، متوسطات، هندسة، مقارنات</span><i>'+ar(xc)+' سؤالاً'+(xr!=null?'، آخر نتيجة '+ar(xr)+'٪':'')+'</i></button>';
+    $("tq").innerHTML=["qm","cmp"].map(card).join("")+'<button class="type t-qm" data-x="1" style="grid-column:1/-1"><b>✨ تدريب كمّي إضافي</b><span>أسئلة إضافية على أنماط الاختبار: نسب، أعمار، متوسطات، هندسة، مقارنات</span><i>'+ar(xc)+' سؤالاً'+(xr!=null?'، آخر نتيجة '+ar(xr)+'٪':'')+'</i></button>';
     $("tv").innerHTML=["an","co","er","rd"].map(card).join("");
   }
   $("secs").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; var s=+b.dataset.s;

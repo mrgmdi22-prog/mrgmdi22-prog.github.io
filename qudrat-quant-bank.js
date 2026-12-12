@@ -1,5 +1,4 @@
-/* بنك أسئلة القدرات الكمّي — ahmedchoices.com
-   الأسئلة من تجميعات «المفكر» للاختبار الورقي ١٤٤٦–١٤٤٧هـ؛ الشرح من إعداد أحمد بن سالم. */
+/* بنك أسئلة القدرات الكمّي */
 var QQ=(function(){
 var Q=[], CO=["القيمة الأولى أكبر","القيمة الثانية أكبر","القيمتان متساويتان","المعطيات غير كافية"];
 function d(s,n,p,ss,sn){for(var i=0;i<Q.length;i++){var o=Q[i];if(o.s===ss&&o.n===sn){Q.push({s:s,n:n,p:o.p,f:o.f,q:o.q,o:o.o,a:o.a,r:o.r,x:o.x,nt:o.nt});return}}throw "dup "+s+"-"+n}
