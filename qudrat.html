@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .prog{display:flex;align-items:center;gap:12px;color:var(--soft);font-weight:600;font-size:.92rem;margin-top:12px}
 .bar{flex:1;height:9px;border-radius:999px;background:var(--wash);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .3s}
-.passage{margin-top:14px;padding:14px 16px;border-radius:14px;background:#FAF6EC;border:1px solid #EFE6D2;font-size:1.02rem;line-height:2;max-height:46vh;overflow:auto}
+.passage{white-space:pre-line;margin-top:14px;padding:14px 16px;border-radius:14px;background:#FAF6EC;border:1px solid #EFE6D2;font-size:1.02rem;line-height:2;max-height:46vh;overflow:auto}
 .passage::before{content:"النص";display:block;font-weight:700;color:var(--gold);font-size:.88rem;margin-bottom:4px}
 .hint{color:var(--soft);font-size:.92rem;margin-top:14px}
 .q{font-size:1.35rem;margin:6px 0 14px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:1.9}
@@ -150,6 +150,7 @@ h3.blk{margin-top:26px;font-size:1.3rem}
 .t-co{--tc:#5B8A63;--tw:#EBF3EC;--tb:#CFE2D2}
 .t-er{--tc:#B9734A;--tw:#FBEFE6;--tb:#F0D6C4}
 .t-rd{--tc:#7A68A8;--tw:#F1EEF8;--tb:#DAD3EC}
+.t-od{--tc:#A0617F;--tw:#F8ECF2;--tb:#EBD2DF}
 .type[class*="t-"]{background:linear-gradient(160deg,var(--tw),#fff 75%);border-color:var(--tb)}
 .type[class*="t-"]:hover{border-color:var(--tc)}
 .type[class*="t-"] .h i{background:var(--tc);color:#fff}
@@ -190,7 +191,7 @@ h3.blk{margin-top:26px;font-size:1.3rem}
 
     <h3 class="blk">كيف تبدأ؟</h3>
     <ol class="steps">
-      <li><span>١</span><div><b>اختر قسماً</b> من الأقسام الأربعة في الأسفل.</div></li>
+      <li><span>١</span><div><b>اختر قسماً</b> من الأقسام في الأسفل.</div></li>
       <li><span>٢</span><div><b>أجب عن ١٠ أسئلة</b>، سؤالاً بعد سؤال.</div></li>
       <li><span>٣</span><div><b>اقرأ الشرح</b> بعد كل سؤال، ثم انتقل إلى التالي.</div></li>
     </ol>
@@ -261,10 +262,11 @@ h3.blk{margin-top:26px;font-size:1.3rem}
 <script>
 (function(){
   var ALL=QB.Q, P=QB.P, SETS=QB.SETS;
-  var SEC={an:"التناظر اللفظي",co:"إكمال الجمل",er:"الخطأ السياقي",rd:"استيعاب المقروء"};
+  var SEC={an:"التناظر اللفظي",co:"إكمال الجمل",er:"الخطأ السياقي",od:"المفردة الشاذة",rd:"استيعاب المقروء"};
   var DEF={an:["تُعطى كلمتين بينهما علاقة، وتبحث عن زوج آخر بينهما العلاقة نفسها.","مثال: قلم : كتابة ← العلاقة: أداة وما تُستعمل له."],
     co:["جملة فيها فراغ أو فراغان، وتختار الكلمة التي تكمل المعنى.","انتبه لأدوات الربط مثل: لكنّ، لأنّ، رغم."],
     er:["جملة فيها كلمة واحدة لا تناسب المعنى، ومهمتك أن تكتشفها.","اقرأ الجملة كاملة، واسأل: أي كلمة تُفسد المعنى؟"],
+    od:["أربع كلمات، ثلاث منها من مجموعة واحدة في المعنى، وعليك أن تجد الكلمة المختلفة.","مثال: تفاح، موز، عنب، جزر ← جزر (ليست فاكهة)."],
     rd:["نص قصير تقرؤه، ثم تجيب عن أسئلة تقيس فهمك له.","الإجابة موجودة في النص دائماً، فارجع إليه."]};
   var ROUND=10, SETSHOW=12, setLimit=SETSHOW;
   ALL.forEach(function(q,i){q.id=i});
@@ -277,8 +279,8 @@ h3.blk{margin-top:26px;font-size:1.3rem}
     var by={}, keys=[]; fresh.forEach(function(q){ if(!by[q.p]){by[q.p]=[]; keys.push(q.p);} by[q.p].push(q); });
     var out=[]; shuffle(keys).forEach(function(k){ if(out.length<ROUND) out=out.concat(by[k]); }); return out;
   }
-  var HINT={an:"اختر الزوج الذي تربط بين كلمتيه علاقة مماثلة لعلاقة الزوج في رأس السؤال.",co:"اختر الكلمتين اللتين تكملان الفراغين فيستقيم المعنى.",er:"في الجملة كلمة لا يستقيم بها المعنى. اختر الكلمة الخطأ.",rd:"اقرأ النص ثم أجب."};
-  var L=["أ","ب","ج","د"], ORDER=["an","co","er","rd"], MIX={an:10,co:6,er:7,rd:12};
+  var HINT={an:"اختر الزوج الذي تربط بين كلمتيه علاقة مماثلة لعلاقة الزوج في رأس السؤال.",co:"اختر الكلمتين اللتين تكملان الفراغين فيستقيم المعنى.",er:"في الجملة كلمة لا يستقيم بها المعنى. اختر الكلمة الخطأ.",od:"ثلاث كلمات يجمعها معنى واحد، وواحدة مختلفة عنها. اختر المختلفة.",rd:"اقرأ النص ثم أجب."};
+  var L=["أ","ب","ج","د"], ORDER=["an","co","er","od","rd"], MIX={an:10,co:6,er:7,od:0,rd:12};
   var Q=[], N=0, mode="train", key="", title="", cur=0, ans=[], flags=[], left=0, tick=null, done=false;
   var $=function(id){return document.getElementById(id)};
   function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}

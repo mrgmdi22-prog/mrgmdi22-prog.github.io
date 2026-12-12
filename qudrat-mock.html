@@ -180,7 +180,7 @@ sup{font-size:.68em}
     <div class="secs" id="secs"></div>
 
     <h3 class="blk">أو تدرّب حسب نوع السؤال</h3>
-    <p class="sub">بلا وقت، والشرح يظهر بعد كل إجابة مباشرة.</p>
+    <p class="sub">بلا وقت، والشرح يظهر بعد كل إجابة مباشرة. وتشمل أيضاً أسئلة إضافية من إعدادي.</p>
     <p class="grp">الكمّي</p>
     <div class="types" id="tq"></div>
     <p class="grp">اللفظي</p>
@@ -262,12 +262,15 @@ sup{font-size:.68em}
       return '<button data-s="'+s+'">القسم '+SN[s]+'<small class="'+(r!=null?'done':'')+'">'+(r!=null?'✓ آخر نتيجة '+ar(r)+'٪':'الأسئلة '+ar(s*24+1)+' – '+ar(s*24+24))+'</small></button>'}).join("");
     function card(t){var c=ALL.filter(function(q){return q.t===t}).length, r=d["t-"+t];
       return '<button class="type t-'+t+'" data-t="'+t+'"><b>'+TN[t]+'</b><span>'+TD[t]+'</span><i>'+ar(c)+' سؤالاً'+(r!=null?'، آخر نتيجة'+ar(r)+'٪':'')+'</i></button>'}
-    $("tq").innerHTML=["qm","cmp"].map(card).join("");
+    var xc=ALL.filter(function(q){return q.s===5}).length, xr=d["x"];
+    $("tq").innerHTML=["qm","cmp"].map(card).join("")+'<button class="type t-qm" data-x="1" style="grid-column:1/-1"><b>✨ تدريب كمّي إضافي</b><span>أسئلة جديدة من إعدادي على أنماط الاختبار: نسب، أعمار، متوسطات، هندسة، مقارنات</span><i>'+ar(xc)+' سؤالاً'+(xr!=null?'، آخر نتيجة '+ar(xr)+'٪':'')+'</i></button>';
     $("tv").innerHTML=["an","co","er","rd"].map(card).join("");
   }
   $("secs").addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; var s=+b.dataset.s;
     full=null; start("sec",ALL.filter(function(q){return q.s===s+1}),"s"+s,"القسم "+SN[s]);});
-  function typeClick(e){var b=e.target.closest("button"); if(!b) return; var t=b.dataset.t;
+  function typeClick(e){var b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.x){ full=null; start("train",ALL.filter(function(q){return q.s===5}),"x","التدريب الكمّي الإضافي"); return; }
+    var t=b.dataset.t;
     full=null; start("train",ALL.filter(function(q){return q.t===t}),"t-"+t,TN[t]);}
   $("tq").addEventListener("click",typeClick); $("tv").addEventListener("click",typeClick);
   $("mFull").onclick=function(){ full={s:0,ans:[],flags:[],used:0}; startSection(0); };
@@ -302,7 +305,7 @@ sup{font-size:.68em}
     var q=Q[cur], locked=(mode==="train" && ans[cur]>-1);
     var qz=$("quiz"); ORDER.forEach(function(k){qz.classList.toggle("t-"+k,k===q.t)});
     $("sec").textContent=mode==="train"?title:title+" · "+TN[q.t];
-    $("count").textContent="السؤال "+ar(cur+1)+" من "+ar(N)+(mode==="train"?"، ورقمه في النموذج "+ar(q.n):"");
+    $("count").textContent="السؤال "+ar(cur+1)+" من "+ar(N)+(mode==="train"?(q.s===5?"، من التدريب الإضافي":"، ورقمه في النموذج "+ar(q.n)):"");
     $("fill").style.width=((cur+1)/N*100)+"%";
     if(q.p){$("passage").hidden=false; $("passage").className="passage"+(q.t==="rd"?"":" data"); $("passage").innerHTML=passHTML(q);} else $("passage").hidden=true;
     $("hint").textContent=HINT[q.t];
@@ -384,7 +387,7 @@ sup{font-size:.68em}
     var h="", lastP=null;
     Q.forEach(function(q,i){
       var ok=ans[i]===q.a; if(f==="wrong"&&ok) return; if(f==="flag"&&!flags[i]) return;
-      h+='<div class="ri t-'+q.t+'"><div class="h"><span>السؤال '+ar(q.n)+'، '+TN[q.t]+(flags[i]?" 🔖":"")+'</span><span class="st '+(ok?"y":"n")+'">'+(ok?"صحيحة":ans[i]<0?"لم تُجب":"خطأ")+'</span></div>';
+      h+='<div class="ri t-'+q.t+'"><div class="h"><span>'+(q.s===5?"سؤال إضافي":"السؤال "+ar(q.n))+'، '+TN[q.t]+(flags[i]?" 🔖":"")+'</span><span class="st '+(ok?"y":"n")+'">'+(ok?"صحيحة":ans[i]<0?"لم تُجب":"خطأ")+'</span></div>';
       if(q.p) h+='<details><summary>'+(q.t==="rd"?"عرض النص":"عرض المعطيات")+'</summary><div class="passage">'+passHTML(q)+'</div></details>';
       h+='<div class="'+qCls(q)+'">'+fmt(q.q)+'</div>'+(q.fig?fmt(FIG[q.fig]):"")+'<div class="opts">';
       for(var k=0;k<4;k++){var c=k===q.a?"ok":(k===ans[i]?"bad":""); h+=optHTML(q,k,c,true,ans[i]);}
