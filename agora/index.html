@@ -78,6 +78,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:640px){.bar{gap:6px}.bar button,.bar .home{padding:8px 12px;font-size:16px}.bar #lbl{min-width:70px;font-size:15px}.bar .opt{display:none}}
 @media(max-width:640px){.bar .t{display:none}}
 @media(max-width:440px){.bar #lbl{display:none}}
+/* تباعد القراءة: فقرات ونقاط وعناوين أوضح */
+.fit p{margin:0 0 1.25em}
+.fit .sh{margin:1.3em 0 .55em}
+.fit .vr{margin:1.1em 0 1.4em}
+.fit .pq{margin:1.1em 0 1.3em}
+.fit p .li{display:block;margin:.6em 0 0;padding-inline-start:1.3em;text-indent:-1.3em}
+.fit p .li:first-child{margin-top:0}
 </style>
 <style>
 #listP{position:fixed;inset:0;z-index:90;background:rgba(60,55,40,.35);display:flex;justify-content:flex-start}
@@ -314,7 +321,10 @@ let MEAS=null;
 function meas(html){if(!MEAS){MEAS=document.createElement('div');MEAS.className='book d';MEAS.style.cssText=`position:fixed;left:0;top:0;z-index:-5;width:${DW}px;height:${DH}px;visibility:hidden;pointer-events:none`;document.body.appendChild(MEAS)}
  MEAS.innerHTML=html;const f=MEAS.querySelector('.fit');f.style.fontSize=baseFs+'px';return f}
 const over=f=>f.scrollHeight>f.clientHeight+1;
-function itemHTML(it){return it.t==='p'?`<p>${esc(it.x).replace(/\n/g,'<br>')}</p>`:it.t==='h'?`<h4 class="sh">${esc(it.x)}</h4>`:it.t==='v'?`<p class="vr">${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">${EN?'“':'«'}${esc(it.x)}${EN?'”':'»'}</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>${tr('عن الكاتب:','About the author:')}</b> ${esc(it.x)}</div>`}
+const LI=/^\s*(◆|•|[0-9٠-٩]+[.)-])\s*/;
+function pHTML(x){const L=x.split('\n');if(!L.some(l=>LI.test(l)))return esc(x).replace(/\n/g,'<br>');
+ let o='',prev=null;L.forEach(l=>{const li=LI.test(l);if(li)o+=`<span class="li">${esc(l.trim())}</span>`;else{if(prev===false)o+='<br>';o+=esc(l)}prev=li});return o}
+function itemHTML(it){return it.t==='p'?`<p>${pHTML(it.x)}</p>`:it.t==='h'?`<h4 class="sh">${esc(it.x)}</h4>`:it.t==='v'?`<p class="vr">${esc(it.x)}</p>`:it.t==='q'?`<blockquote class="pq">${EN?'“':'«'}${esc(it.x)}${EN?'”':'»'}</blockquote>`:it.t==='o'?'<div class="ornm">❖</div>':`<div class="bio"><b>${tr('عن الكاتب:','About the author:')}</b> ${esc(it.x)}</div>`}
 function fill(tpl,items){
  const f=meas(tpl('')),done=[];let rest=items.slice();
  while(rest.length){const it=rest[0];f.insertAdjacentHTML('beforeend',itemHTML(it));
