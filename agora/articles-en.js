@@ -678,41 +678,41 @@ Perhaps reconciliation with our image begins when we recognise the limits of wha
 For a human being is wider than a face that appears in a photograph, richer than a stage his memory preserves, and more intricate than an impression that settles in another’s mind. And perhaps the gravest wrong a person can suffer is to remain captive to an image he loved in the past, or an image he loathes in the present, while life carries him on toward a likeness he has not yet seen.`},
 19:{title:`From Nothingness to a World`,sub:`On the Art of Letting Go of the Past and Investing in the Void`,body:`When an important chapter of our lives comes to an end — through the loss of someone, the leaving of a familiar job, or the fading of a passion that walked beside us for years — we lose more than what we were used to having. We also lose part of the order that gave our days their shape and meaning. Our hours change, our roles shift, voices we were used to hearing grow quiet, and we find ourselves facing an emptiness we do not know how to meet.
 
-This emptiness resembles "the Nothing" in the film The NeverEnding Story: a force that does not merely swallow the land of Fantasia, but threatens to extinguish the very ability to imagine it. In our own lives, the Nothing may appear when we can no longer picture ourselves outside the roles and relationships that have ended. So we try to bring the past back as it was, or we rush to fill the space it left with new busyness and substitute relationships, afraid to face its silence.
+This emptiness resembles "the Nothing" in the film The NeverEnding Story: that void which does not merely swallow the land of Fantasia, but threatens to extinguish people's very ability to imagine it. In our own lives, the Nothing may appear when we can no longer picture ourselves outside the roles and relationships that have ended. So we try to bring the past back as it was, or we rush to fill the space that absence left with new busyness and substitute relationships, afraid to face its silence.
 
-Yet emptiness is not necessarily nothingness. It may be a space whose features have not yet taken shape, waiting for us to give it meaning and direction. We are not asked to erase the old world or deny its mark, but to rearrange our relationship with it: to let go of what has served its purpose, keep what enriched our experience, and discover what might grow in the space it left behind.
+Yet emptiness is not necessarily nothingness. It may be nothing more than a space whose features have not yet taken shape, waiting for us to give it meaning and direction. We are not asked to erase the old world or deny its mark, but to rearrange our relationship with it: to let go of what has served its purpose, keep what enriched our experience, and discover what might grow in the space it left behind.
 
-Such a passage does not happen all at once. It begins with small steps in which reconciliation with the past, discovery of the self, and the ability to imagine a life we have never lived all intertwine.
+This passage does not happen all at once. It begins with small steps in which reconciliation with the past intertwines with discovering ourselves, and with the ability to imagine a life we have never lived.
 
 ## First: Looking Again at the Old World
 
-Before we leave a stage of our lives, we need to see it clearly. What has ended in it? What has changed? What made us feel alive, and what was draining us without our noticing?
+Before we leave a stage of our lives, we need to see it clearly, and to ask: What has ended in it? What has changed? What in it made us feel alive, and what in it was draining us without our noticing?
 
 Write down whatever comes to mind: people, relationships, roles, habits, ambitions. Do not treat the past as a single block to be kept or thrown away whole. Some of what we lived was beautiful, some was harmful, and some simply lost its meaning because we changed.
 
 Letting go begins with this act of telling things apart — not as a denial of what was, but as an acknowledgment that some things have played their part and no longer need to continue. You might say to yourself:
 
->> "I allow this chapter to end."
+>> "I allow this chapter to come to an end."
 
-It may take time before that acknowledgment becomes a decision you can carry out. Not everything that ought to be left can be left at once, and not every ending requires a decisive break.
+You will need time before that acknowledgment becomes a decision you can carry out. Not everything you ought to leave can be left at once, and not every ending requires a decisive break.
 
 ## Second: Learning to Dwell in the Emptiness
 
 After letting go, the space once filled by what is gone comes into view. Here lies one of the hardest moments of any passage: bearing the absence of the familiar without rushing to replace it.
 
-Set aside time to walk, to read, or to sit in quiet. Do not fill every empty hour, and do not hurry to find someone to play the role another has left. Perhaps what you miss is not the person himself, but the companionship he gave you, or the listening, or the feeling that you mattered in someone's life.
+Set aside time to walk, to read, or to sit in quiet. Do not rush to fill every empty hour, and do not hurry to find someone to play the role another has left. Perhaps what you miss is not the person himself, but the companionship he gave you, or the listening, or the feeling that you mattered in someone's life.
 
 When we allow ourselves stillness, our true needs begin to surface. We may find that what we sought in a single relationship can be found in many places, and that some of what we took for necessity was only a habit we had grown used to.
 
 ## Third: Naming as an Act of Creation
 
-In the film, Bastian does not merely watch Fantasia fade away; he becomes part of its rescue when he gives the Empress a new name. The naming here is no passing detail, but an act that restores to the world the possibility of existing in the imagination.
+In the film, Bastian does not merely watch Fantasia fade away; he becomes part of its rescue when he gives the Empress a new name. The naming here is no passing detail, but an act of creation that restores to the world the possibility of existing in the imagination.
 
 We can borrow this meaning for our own lives. Often we remain captive to an experience because we cling to our old reading of it. We say, "I lost the person who gave me safety," without pausing to discover that our real need is safety, and that this person was not necessarily its only source.
 
 To rename an experience is to see it from another angle: what we called a loss may reveal a neglected need, and what we counted as an ending may open the way to a new choice.
 
-Then we give the coming stage a name that expresses what we want it to be: a stage of discovery, of reclaiming the self, of learning, or of opening to the world. But a name gains its meaning only when it becomes an action:
+Then we give the coming stage a name that expresses what we want it to be: a stage of discovery, of reclaiming the self, of learning, of writing, or of opening to the world. But a name gains its meaning only when it becomes an action:
 ◆ A stage of discovery begins with trying something new.
 ◆ Reclaiming the self begins with making time for what we neglected.
 ◆ Opening to the world begins with a step toward others.
@@ -731,7 +731,7 @@ What matters is that the change be real, not merely a trick for keeping a harmfu
 
 ## Fifth: Thirty Days to Discover the Possible
 
-These ideas can be turned into an experiment lasting thirty days — not to be treated as a rigid schedule or a test of success:
+These ideas can be turned into an experiment stretching over thirty days — not to be treated as a rigid schedule or a test of success:
 ◆ The first four days: take stock of what has ended and what deserves to be kept.
 ◆ The days that follow: try to make decisions about what has served its purpose, giving difficult endings the time they need; then set aside days for stillness, away from attempts at quick compensation.
 ◆ Toward the middle of the month: choose a name for the stage you want to build, and tie it to a simple daily action.
@@ -740,7 +740,7 @@ These ideas can be turned into an experiment lasting thirty days — not to be t
 
 You might set aside ten minutes a day to write answers to five questions:
 1. What am I still carrying from the old world?
-2. Do I want it for its own sake, or do I fear the emptiness it would leave?
+2. Do I want it for its own sake, or am I afraid of the emptiness it would leave?
 3. What need did it meet?
 4. How can I meet that need in a different way?
 5. What small step can I take now?
@@ -749,15 +749,15 @@ Do not expect a complete transformation within a month; it is enough to discover
 
 ## Sixth: From Spectator to Participant
 
-In The NeverEnding Story, Bastian begins as a reader following the tale of a world threatened with vanishing, then discovers that he is not outside the story — that the fate of that world is bound to his ability to imagine and to take part in saving it.
+In The NeverEnding Story, Bastian begins as a reader following the tale of a world threatened with vanishing, then discovers that he is not outside the story — that the fate of that whole world is bound to his ability to imagine and to take part in saving it.
 
 Perhaps this is the deepest picture of transition in our lives: at times we remain spectators of our old world, watching what has vanished and trying to recover its scenes, while a life awaits us that cannot begin as long as we insist that the story stay as it was.
 
-Letting go does not mean closing the door on the past and forgetting it, but freeing ourselves from the need to bring it back. And investing in nothingness does not mean filling the emptiness with anything at all, but discovering what deserves to grow there.
+Letting go does not merely mean closing the door on the past and forgetting it, but freeing ourselves from the need to bring it back and reproduce it. And investing in nothingness does not mean filling the emptiness with anything at all, but discovering what deserves to grow there.
 
-Do not search elsewhere for the old version of your world. Take from the past what gives you the strength to live, and leave room in the present for what you have not yet known.
+Do not search elsewhere for the old version of your world. Take from the past what gives you the strength to live, and leave room in your present for what you have not yet known.
 
->> For nothingness may not be the end of the story, but the moment we stop waiting for our old world to save us — and begin to take part in creating a new one.`},
+>> For nothingness may not be the end of the story; it may be the very moment we stop waiting for our old world to save us — and begin, then and there, to take part in creating a new one.`},
 
 
 };
