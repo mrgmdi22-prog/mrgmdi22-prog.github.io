@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أغورا — مجلة أحمد بن سالم</title>
+<meta name="description" content="مجلة أغورا: مقالات متفرقة في الأدب والفكر والحياة، بقلم أحمد بن سالم وأقلام القرّاء.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مجلة أغورا">
+<meta property="og:title" content="أغورا — مجلة أحمد بن سالم">
+<meta property="og:description" content="مقالات متفرقة في الأدب والفكر والحياة، بقلم أحمد بن سالم وأقلام القرّاء.">
+<meta property="og:url" content="https://ahmedchoices.com/agora/">
+<meta property="og:image" content="https://ahmedchoices.com/agora/a/og/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 /* اللغة: ?lang=en|ar ثم المفتاح المشترك مع الصفحة الرئيسية (localStorage 'lang') */
 var EN=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return q==='en';return localStorage.getItem('lang')==='en'}catch(e){return false}})();
@@ -482,11 +492,17 @@ function restoreY(){if(mode!=='m')return;try{const o=JSON.parse(sessionStorage.g
 let yt;book.addEventListener('scroll',()=>{clearTimeout(yt);yt=setTimeout(saveY,250)},true);addEventListener('pagehide',saveY);
 $('#rf').onclick=()=>{saveY();try{sessionStorage.setItem('agoraFresh',String(Date.now()))}catch(e){}location.reload()};
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-$('#share').onclick=async()=>{const a=curArt(),url=SITE+'?lang='+(EN?'en':'ar')+(a?'#a-'+a.id:''),title=a?a.title+' — '+CONFIG.name:tr('مجلة أغورا','Agora Magazine');
+$('#share').onclick=async()=>{const a=curArt(),url=cardURL(a),title=a?a.title+' — '+CONFIG.name:tr('مجلة أغورا','Agora Magazine');
  if(navigator.share){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast(a?tr('نُسخ رابط المقال ✓','Essay link copied ✓'):tr('نُسخ رابط المجلة ✓','Magazine link copied ✓'))}catch(e){prompt0(url)}};
-$('#wa').onclick=()=>{const a=curArt(),url=SITE+'?lang='+(EN?'en':'ar')+(a?'#a-'+a.id:''),head=a?(EN?'“':'«')+a.title+(EN?'”':'»')+' — '+CONFIG.name:tr('مجلة أغورا','Agora Magazine');
- window.open('https://wa.me/?text='+encodeURIComponent(head+'\n'+url),'_blank','noopener')};
+function cardURL(a){return a?SITE+'a/'+a.id+(EN?'-en':'')+'/':SITE+'?lang='+(EN?'en':'ar')}
+function teaser(a,n){const t=a.body.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x&&!/^(##|>>)/.test(x)).join(' ').replace(/\s+/g,' ').trim();
+ if(t.length<=n)return t;const c=t.slice(0,n),m=Math.max(...'.؟!?؛'.split('').map(x=>c.lastIndexOf(x)));
+ return m>n*.55?c.slice(0,m+1):c.slice(0,c.lastIndexOf(' ')).replace(/[،,:؛\s]+$/,'')+'…'}
+$('#wa').onclick=()=>{const a=curArt(),url=cardURL(a);let msg;
+ if(a){msg='*'+a.title+'*'+(a.sub?'\n'+a.sub.trim():'')+'\n\n'+teaser(a,230)+'\n\n'+tr('📖 اقرأ المقال كاملاً في مجلة أغورا:','📖 Read the full essay in Agora:')+'\n'+url}
+ else msg=tr('*مجلة أغورا*\nمقالات متفرقة في الأدب والفكر والحياة، بقلم أحمد بن سالم وأقلام القرّاء.','*Agora*\nEssays on literature, thought and life by Ahmed Ben Salim and readers.')+'\n\n'+url;
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
 function prompt0(url){toast(tr('الرابط: ','Link: ')+url)}
 function renderList(){const q=$('#lq').value.trim();
  $('#lres').innerHTML=GROUPS.map(g=>{const L=g.arts.filter(a=>!q||(a.title+a.body+a.by+(a.sub||'')).includes(q));
