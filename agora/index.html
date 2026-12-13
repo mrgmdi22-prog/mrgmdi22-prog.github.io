@@ -330,7 +330,7 @@ function fill(tpl,items){
  return [tpl(done.map(itemHTML).join('')),rest]}
 function paginate(a){
  const s=secOf(a.sec),P=paras(a.body);
- const first=x=>`<div class="pg">${wc(a.img||s.img,a.img?'center 35%':s.pos)}<div class="kick"><span>${s.icon} ${s.name}</span>${badges(a)}</div><div class="mea"></div>
+ const first=x=>`<div class="pg">${wc(a.img||s.img,a.img?(a.pos||'center 35%'):s.pos)}<div class="kick"><span>${s.icon} ${s.name}</span>${badges(a)}</div><div class="mea"></div>
  <h2${EN?` style="font-size:${a.title.length>62?27:a.title.length>40?31:35}px;line-height:1.25"`:''}>${esc(a.title)}</h2>${a.sub?`<div class="by" style="margin:-4px 0 4px;font-size:18px">${esc(a.sub)}</div>`:''}<div class="by">${EN?`By <b>${esc(a.by)}</b> · ${fmtDate(a.date)} · ${mins(a)} min read`:`بقلم <b>${esc(a.by)}</b> · ${fmtDate(a.date)}، ${ar(mins(a))} د قراءة`}</div><div class="fit">${x}</div><div class="folio">%%F%%</div></div>`;
  const mid=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="folio"><span>%%F%%</span></div></div>`;
  const last=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>%%F%%</span></div></div>`;

@@ -134,7 +134,7 @@ const sq=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/
 const bq=v=>'`'+String(v).replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${')+'`';
 function serialize(){
  const rows=ARTS.map(a=>{let s=`{id:${a.id},sec:'${a.sec}',author:'${a.author}',by:${sq(a.by)},date:'${a.date}',`;
-  if(a.img)s+=`img:${sq(a.img)},`;if(a.bio)s+=`bio:${sq(a.bio)},`;s+=`title:${sq(a.title)},`;if(a.sub)s+=`sub:${sq(a.sub)},`;
+  if(a.img)s+=`img:${sq(a.img)},`;if(a.pos)s+=`pos:${sq(a.pos)},`;if(a.bio)s+=`bio:${sq(a.bio)},`;s+=`title:${sq(a.title)},`;if(a.sub)s+=`sub:${sq(a.sub)},`;
   return s+`body:${bq(a.body)}},\n`});
  return HEAD+'const ARTICLES=[\n/* ↓↓↓ ضع المقال الجديد هنا ↓↓↓ */\n'+rows.join('')+'];\n'}
 
