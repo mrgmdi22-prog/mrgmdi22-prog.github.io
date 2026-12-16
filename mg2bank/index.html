@@ -52,7 +52,7 @@ label.chk input{width:20px;height:20px}
 .unit small{font-weight:600;color:var(--mute);font-size:16px;direction:ltr}
 </style>
 <header class="top"><div class="hwrap">
- <div><h1><button class="titlebtn" data-u="0" title="الصفحة الرئيسية">بنك أسئلة <span>Mega Goal 2</span></button></h1><button class="homebtn" id="homeBtn" data-u="0" hidden>🏠 الصفحة الرئيسية</button><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربي، ونطق الكلمات 🔊</p></div>
+ <div><h1><button class="titlebtn" data-go="" title="الصفحة الرئيسية">بنك أسئلة <span>Mega Goal 2</span></button></h1><button class="homebtn" id="homeBtn" data-go="" hidden>🏠 الصفحة الرئيسية</button><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربي، ونطق الكلمات 🔊</p></div>
  <div class="badge">أجبتَ صحيحاً عن<b id="score">0</b>سؤالاً</div>
 </div></header>
 
@@ -138,7 +138,7 @@ footer b{color:#12466e}
 #toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:#12466e;color:#fff;border-radius:14px;padding:10px 18px;display:none;z-index:50}
 </style>
 <footer>إعداد: <b>أحمد بن سالم</b></footer>
-<div id="toast"></div><button class="fhome" id="fHome" data-u="0" hidden>🏠 الرئيسية</button>
+<div id="toast"></div><button class="fhome" id="fHome" data-go="" hidden>🏠 الرئيسية</button>
 <div id="printArea" class="psheet" aria-hidden="true"></div>
 <style>
 #printArea{display:none}
@@ -1171,7 +1171,7 @@ const RT_EX = [
 const $=s=>document.querySelector(s);
 const UNIT_NAMES={1:'Connected by Technology',2:'Crime Doesn’t Pay',3:'Far and Away',4:'TV Around the World',5:'Working 9 to 5',6:'Going Green'};
 const TABS=[['vocab','المفردات'],['grammar','القواعد'],['reading','القراءة'],['writing','الكتابة'],['realtalk','Real Talk']];
-let tab='vocab', unit=0;
+let tab='', unit=0;
 let store={}; try{store=JSON.parse(localStorage.getItem('mg2bank')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('mg2bank',JSON.stringify(store))}catch(e){}};
 const EX={}; // id -> exercise
@@ -1372,34 +1372,54 @@ function homeHTML(){
  return `<div class="about"><div class="abt">📚 ما هذا البنك؟</div><p>هذا تدريب على تمارين كتابك <b dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mega Goal 2</b>، أي تمارين <b>كتاب الطالب</b> وتمارين <b>كتاب النشاط</b>، منقولة كما هي ومكتوب بجانب كل تمرين رقم صفحته.</p><p><b>لا يغني عن الرجوع إلى الكتاب</b>، فالكتاب هو الأساس. لكنه مساعد لك: يضع التمارين على جوالك لتتمرّن أكثر في أي وقت، وتعرف إجابتك فوراً مع الشرح.</p></div>
  <div class="howto"><h2>كيف تتدرّب؟</h2><ol>
   <li>اختر <b>الوحدة</b> من البطاقات بالأسفل.</li>
-  <li>اختر <b>المهارة</b>: المفردات، القواعد، القراءة، الكتابة، Real Talk.</li>
+  <li>اختر <b>المهارة</b>، فتنتقل إلى صفحتها مباشرة.</li>
   <li>أجب ثم اضغط <b>«تحقّق من إجاباتي»</b>، وسيظهر لك الشرح بالعربي.</li>
-  <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li></ol></div>
+  <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li><li>للرجوع اضغط زر <b>«→ رجوع»</b>، أو زر الرجوع في جوالك.</li></ol></div>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
  <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
-  return `<button class="ucard" data-u="${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`;
+  return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`;
 }
-function unitNav(){
- return `<div class="crumb"><button class="home" data-u="0">🏠 كل الوحدات</button><span class="where">الوحدة ${unit}<small>${UNIT_NAMES[unit]}</small></span></div>
- <div class="pick-title"><span class="num">2</span>اختر المهارة</div>
- <div class="sgrid">${TABS.map(([k])=>`<button class="skill" data-tab="${k}" aria-current="${tab===k}"><span class="ic">${SK[k][0]}</span>${SK[k][1]}</button>`).join('')}</div>`;
+const SKD={vocab:'معاني الكلمات وتمارينها',grammar:'شرح القاعدة ثم تمارينها',reading:'نص القراءة وأسئلته',writing:'موضوع الكتابة ونموذج له',realtalk:'التعابير العامية من المحادثات'};
+function skillCount(k,u){
+ if(k==='vocab')return (VOCAB.find(g=>g.u===u)||{ex:[]}).ex.length+' تمارين';
+ if(k==='grammar')return (GRAMMAR.find(g=>g.u===u)||{ex:[]}).ex.length+' تمارين';
+ if(k==='reading')return READING.filter(r=>r.u===u).length+' نص';
+ if(k==='writing')return WRITING.filter(w=>w.u===u).length+' موضوع';
+ return 'بطاقات وتمارين';
+}
+function skillsHTML(){
+ return `<div class="crumb"><span class="where">الوحدة ${unit}<small>${UNIT_NAMES[unit]}</small></span><button class="home" data-go="">→ رجوع</button></div>
+ <div class="pick-title"><span class="num">2</span>ماذا تريد أن تتدرّب عليه؟</div>
+ <div class="slist">${TABS.map(([k],i)=>`<button class="skill2" data-go="u${unit}/${k}"><span class="ic">${SK[k][0]}</span><span class="tx"><b>${SK[k][1]}</b><small>${SKD[k]} · ${skillCount(k,unit)}</small></span><span class="arr">←</span></button>`).join('')}</div>`;
+}
+function skillTop(){
+ return `<div class="crumb sk"><span class="where">${SK[tab][0]} ${SK[tab][1]}<small>الوحدة ${unit}</small></span><button class="home" data-go="u${unit}">→ رجوع</button><button class="home h2" data-go="" aria-label="الصفحة الرئيسية">🏠</button></div>`;
 }
 function nextBar(){
  const i=TABS.findIndex(t=>t[0]===tab);const nx=TABS[i+1];
- return `<div class="nextbar">${nx?`<button class="btn solid" data-tab="${nx[0]}">التالي: ${SK[nx[0]][1]} ←</button>`:(unit<6?`<button class="btn solid" data-u="${unit+1}">انتقل إلى الوحدة ${unit+1} ←</button>`:'')}<button class="btn ghost" data-u="0">🏠 كل الوحدات</button></div>`;
+ return `<div class="donebox"><b>أنهيت ${SK[tab][1]}؟ 👏</b><div class="nextbar">${nx?`<button class="btn solid" data-go="u${unit}/${nx[0]}">التالي: ${SK[nx[0]][1]} ←</button>`:(unit<6?`<button class="btn solid" data-go="u${unit+1}">انتقل إلى الوحدة ${unit+1} ←</button>`:'')}<button class="btn" data-go="u${unit}">→ رجوع إلى المهارات</button><button class="btn ghost" data-go="">🏠 كل الوحدات</button></div></div>`;
 }
+function go(h){if(location.hash.slice(1)===h)fromHash();else location.hash=h}
+function fromHash(){
+ const m=location.hash.slice(1).match(/^u([1-6])(?:\/(\w+))?$/);
+ unit=m?+m[1]:0;tab=m&&m[2]&&TABS.some(t=>t[0]===m[2])?m[2]:'';
+ render();scrollTo({top:0});
+}
+addEventListener('hashchange',fromHash);
 function render(){
  stopSay();
- $('#homeBtn').hidden=!unit;$('#fHome').hidden=!unit;
- if(!unit){$('#main').innerHTML=homeHTML();try{localStorage.setItem('mg2tab',tab+'|0')}catch(e){};return}
+ $('#homeBtn').hidden=!unit||!!tab;
+ const fb=$('#fHome');fb.hidden=!unit;
+ if(unit&&tab){fb.textContent='→ رجوع';fb.dataset.go='u'+unit}else{fb.textContent='🏠 الرئيسية';fb.dataset.go=''}
+ if(!unit){$('#main').innerHTML=homeHTML();return}
+ if(!tab){$('#main').innerHTML=skillsHTML();return}
  let body={vocab:vocabHTML,grammar:grammarHTML,reading:readingHTML,writing:writingHTML,realtalk:realtalkHTML}[tab]();
  body=body.replace(/<div class="unit">[\s\S]*?<\/div>/g,'');
  if(!/class="(card|passage|topic)/.test(body))body+=`<div class="card"><p style="margin:0">لا توجد تمارين في هذه المهارة لهذه الوحدة. اختر مهارة أخرى.</p></div>`;
- $('#main').innerHTML=unitNav()+'<div class="sayhint">🔊 اضغط زر السماعة بجانب أي كلمة أو جملة لتسمع نطقها.</div>'+body+nextBar();
+ $('#main').innerHTML=skillTop()+'<div class="sayhint">🔊 اضغط زر السماعة بجانب أي كلمة أو جملة لتسمع نطقها.</div>'+body+nextBar();
  // highlight expressions in RT lines
  document.querySelectorAll('.card[id^=rc]').forEach(c=>{const ex=EX[c.id];c.querySelectorAll('.qt').forEach((q,i)=>{const e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.closest('.qline').insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} = ${sayBtn(e)}</div>`)})});
  document.querySelectorAll('[id$=_essay]').forEach(wc);
- try{localStorage.setItem('mg2tab',tab+'|'+unit)}catch(e){}
 }
 function wc(t){const n=(t.value.trim().match(/\S+/g)||[]).length;const el=document.getElementById(t.id.replace('_essay','_wc'));if(el)el.textContent=`عدد الكلمات: ${n}`}
 
@@ -1450,8 +1470,7 @@ document.addEventListener('click',e=>{
  if(d.saytxt!==undefined){say(d.saytxt,b,b.classList.contains('say')&&d.saytxt.split(' ').length<4?0.75:0.85);return}
  if(d.read){const el=document.getElementById(d.read);say(el.innerText,b);return}
  if(d.stop){stopSay();return}
- if(d.tab){tab=d.tab;render();scrollTo({top:0})}
- else if(d.u!==undefined){unit=+d.u;render();scrollTo({top:0})}
+ if(d.go!==undefined){go(d.go)}
  else if(b.classList.contains('opt')){const id=d.i,ex=EX[id.replace(/_\d+$/,'')];
   if(d.p!==undefined){const st=store[id]||{v:[]};const v=Array.isArray(st.v)?st.v.slice():[];v[+d.p]=+d.k;store[id]={v};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else{store[id]={v:d.s!==undefined?d.s:+d.k};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
@@ -1483,8 +1502,7 @@ function game(b){const box=b.closest('.mgame'),g=REALTALK.find(x=>x.u===+box.dat
   const left=box.querySelectorAll('[data-e]:not(.done)').length;if(!left)$('#gres_'+g.u).textContent='أحسنت! وصّلت كل التعابير ✔'}
  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),600)}}
 
-try{const s=(localStorage.getItem('mg2tab')||'').split('|');if(s[0]&&TABS.some(t=>t[0]===s[0]))tab=s[0];if(s[1])unit=+s[1]||0}catch(e){}
-render();updScore();
+fromHash();updScore();
 }
 
 </script>
@@ -1555,5 +1573,26 @@ body{font-size:19px}
 .about{background:#fff8ec;border:1.5px solid #f0d3a8;border-radius:20px;padding:14px 20px;margin:6px 0 14px;font-size:19px;color:#4a3510}
 .about .abt{font-size:22px;font-weight:800;color:#8a4310}
 .about p{margin:6px 0}
+.slist{display:grid;gap:12px}
+.skill2{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:14px 18px;text-align:right;min-height:86px;transition:border-color .15s,transform .15s}
+.skill2:hover,.skill2:active{border-color:var(--pri);transform:translateY(-2px)}
+.skill2 .ic{font-size:38px;line-height:1;width:58px;height:58px;display:grid;place-items:center;background:var(--pri2);border-radius:16px}
+.skill2 .tx{display:grid;gap:2px}
+.skill2 b{font-size:23px;color:#12466e}
+.skill2 small{font-size:16px;color:var(--mute)}
+.skill2 .arr{font-size:26px;font-weight:800;color:var(--pri)}
+.crumb.sk{position:sticky;top:8px;z-index:30;box-shadow:0 4px 14px rgba(18,70,110,.08)}
+.crumb{justify-content:space-between}
+.donebox{background:#fff;border:2px solid #cfe5d8;border-radius:20px;padding:16px;margin:28px 0 70px;text-align:center}
+.donebox b{font-size:22px;color:#145c39}
+.donebox .nextbar{justify-content:center;margin:12px 0 0}
+#main{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:.4}to{opacity:1}}
+.crumb{flex-wrap:nowrap;gap:8px;padding:10px 12px}
+.crumb .where{flex:1;font-size:21px;line-height:1.35}
+.crumb .where small{font-size:14px}
+.crumb .home{flex:none;padding:6px 14px}
+.crumb .home.h2{padding:6px 10px;background:#fff}
+.sechead h2{display:none}
 </style></body>
 </html>
