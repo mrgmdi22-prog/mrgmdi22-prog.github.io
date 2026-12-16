@@ -9,6 +9,26 @@
    ============================================================ */
 const ARTICLES_EN={
 
+20:{title:`Our Need to Dance`,sub:`(The Story of the Human Being Who Longs to Be Seen)`,body:`Ever since human beings became aware of their own existence, they have never been content merely to live. They wanted to see the world, to give voice to what they saw, and to find themselves present in the eyes of others as well. Their needs were never limited to food, shelter and safety; another desire grew within them, urging them to draw, to sing, to move and to invent — to leave a mark that bears witness to their passing, and to find in the world some answer to their being.
+
+Consider the ancient carvings on the walls of caves and rocks. Man did not stop at chasing and hunting the animal; he drew it, and recorded scenes from his daily life. He wanted to keep what his eyes had beheld, and to grant the passing moment a life longer than its own. It is as though those lines declare: I was here; I saw this world, and I lived in it.
+
+From then on, the means of expression followed one another — from drawing, symbols and writing to music, poetry, theatre and every other art. No longer content to watch the world, man began to present his vision of it, bringing what lay in his memory and imagination out into a space he could share with others.
+
+This desire reached beyond the arts, appearing in our work, our professions and our place in society. The cook displays his skill, the architect his vision, the poet his gift for shaping meaning, the athlete his fitness and presence. Each brings forward what he has mastered, and wishes others to see in him something worthy of esteem. Even our appearance, the way we speak, and the company we keep reveal something of our wish to present ourselves to the world.
+
+Perhaps behind all of this lies a single call, whose language changes while its essence never does:
+
+>> “Look at me, hear me, share this existence with me; for I do not wish to be alive in silence, but to feel that my life has an echo in the world.”
+
+Here dance appears as one of the most direct forms of human expression. In it, feelings turn into visible motion, and the body becomes a means of showing what words are sometimes unable to carry. We clap, leap and sway when joy overflows, and the movement of a community on its occasions becomes a shared declaration of delight and belonging. It is a moment in which feeling leaves the inner self to become a scene before others — a moment in which a person announces their presence through movement, just as they announce it through word, image and deed.
+
+That is why we need to dance: because within us is a life searching for a rhythm through which to express itself. We dance with words and images, with deeds and gestures, whenever we bring something from our depths into the open and wish to share it with those around us.
+
+For the human being does not want only to live, but to see and to be seen; to contemplate the world, and to find himself in the eyes of others. He wants to leave a trace, and to hear its echo. He wants to say, in his own way:
+
+>> I am here… I see the world, and I want the world to see me.`},
+
 1:{title:`The Sun and the Zodiac in the Qur’an: In Which Sign Will the Day of Resurrection Fall?`,sub:`(Knowledge to Be Guarded from Those Unworthy of It)`,body:`## Time and Divine Decree
 
 Among the ideas that have occupied humankind since the dawn of civilization is the notion of time as a closed circle that repeats without end. The sun rises and sets, the seasons follow one another, sowing and harvest return, births and deaths alternate, and existence seems an eternal motion with neither beginning nor end. In this vision, some nations took the sun as a god and a symbol of immortality, struck by the regularity of its course and its ceaseless return.
