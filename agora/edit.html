@@ -84,6 +84,7 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--blue)}
   <form id="f" autocomplete="off">
    <div class="f"><label for="title">عنوان المقال</label><input id="title" required></div>
    <div class="f"><label for="sub">عنوان فرعي (اختياري)</label><input id="sub"></div>
+   <div class="f"><label for="quote">المقتطف البارز (اختياري): جملة قصيرة مؤثرة من المقال، تظهر في وسطه</label><input id="quote"></div>
    <div class="r3">
     <div class="f"><label for="sec">الباب</label><select id="sec"></select></div>
     <div class="f"><label for="author">الكاتب</label><select id="author"><option value="ahmed">أحمد بن سالم</option><option value="reader">قارئ</option></select></div>
@@ -134,7 +135,7 @@ const sq=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/
 const bq=v=>'`'+String(v).replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${')+'`';
 function serialize(){
  const rows=ARTS.map(a=>{let s=`{id:${a.id},sec:'${a.sec}',author:'${a.author}',by:${sq(a.by)},date:'${a.date}',`;
-  if(a.img)s+=`img:${sq(a.img)},`;if(a.pos)s+=`pos:${sq(a.pos)},`;if(a.bio)s+=`bio:${sq(a.bio)},`;s+=`title:${sq(a.title)},`;if(a.sub)s+=`sub:${sq(a.sub)},`;
+  if(a.img)s+=`img:${sq(a.img)},`;if(a.pos)s+=`pos:${sq(a.pos)},`;if(a.bio)s+=`bio:${sq(a.bio)},`;s+=`title:${sq(a.title)},`;if(a.quote)s+=`quote:${sq(a.quote)},`;if(a.sub)s+=`sub:${sq(a.sub)},`;
   return s+`body:${bq(a.body)}},\n`});
  return HEAD+'const ARTICLES=[\n/* ↓↓↓ ضع المقال الجديد هنا ↓↓↓ */\n'+rows.join('')+'];\n'}
 
@@ -162,7 +163,7 @@ function fromEdit(t){t=t.replace(/\r/g,'').trim();
   .map(p=>{const m=p.match(/^\*([^\n*]+)\*$/);return m?'## '+m[1].trim():p}).join('\n\n')}
 function setImg(v){imgVal=v||'';const p=$('#imgPrev');if(pendingImg){p.src=pendingImg.url}else if(imgVal){p.src='img/'+(imgVal.includes('.')?imgVal:imgVal+'.jpg')}else p.removeAttribute('src');
  $('#imgNote').textContent=pendingImg?'صورة جديدة ستُرفع عند الحفظ.':imgVal?'هذه صورة المقال.':'بدون صورة تظهر لوحة الباب.'}
-function fillForm(a){$('#title').value=a.title||'';$('#sub').value=a.sub||'';$('#sec').value=a.sec||'fikr';$('#author').value=a.author||'ahmed';
+function fillForm(a){$('#title').value=a.title||'';$('#sub').value=a.sub||'';$('#quote').value=a.quote||'';$('#sec').value=a.sec||'fikr';$('#author').value=a.author||'ahmed';
  $('#by').value=a.author==='reader'?a.by:'';$('#bio').value=a.bio||'';$('#date').value=a.date||new Date().toISOString().slice(0,10);
  $('#body').value=toEdit(a.body||'');pendingImg=null;$('#imgFile').value='';setImg(a.img);toggleReader();disarm();say('')}
 function openArticle(id){curId=id;fillForm(ARTS.find(a=>a.id===id));renderList();$('#delBtn').style.display='';scrollTo({top:0,behavior:'smooth'})}
@@ -188,7 +189,8 @@ $('#f').onsubmit=async e=>{e.preventDefault();const btn=$('#saveBtn');btn.disabl
   let img=imgVal;
   if(pendingImg){if(!token())throw new Error('اربط اللوحة بموقعك أولاً من «الإعداد».');const name='a'+Date.now()+'.jpg';await gh(IMGDIR+name,{method:'PUT',body:JSON.stringify({message:'Agora: image '+name,content:pendingImg.b64,branch:BRANCH})});img=name}
   const reader=$('#author').value==='reader';
-  const a={id:curId??(Math.max(0,...ARTS.map(x=>x.id))+1),sec:$('#sec').value,author:reader?'reader':'ahmed',by:reader?($('#by').value.trim()||'أحد القرّاء'):'أحمد بن سالم',date:$('#date').value||new Date().toISOString().slice(0,10),img:img||'',bio:reader?$('#bio').value.trim():'',title:$('#title').value.trim(),sub:$('#sub').value.trim(),body:fromEdit($('#body').value)};
+  const a={id:curId??(Math.max(0,...ARTS.map(x=>x.id))+1),sec:$('#sec').value,author:reader?'reader':'ahmed',by:reader?($('#by').value.trim()||'أحد القرّاء'):'أحمد بن سالم',date:$('#date').value||new Date().toISOString().slice(0,10),img:img||'',bio:reader?$('#bio').value.trim():'',title:$('#title').value.trim(),sub:$('#sub').value.trim(),quote:$('#quote').value.trim(),body:fromEdit($('#body').value)};
+  {const o=ARTS.find(x=>x.id===a.id);if(o&&o.pos&&img===o.img)a.pos=o.pos}
   if(!a.body)throw new Error('نص المقال فارغ.');
   const i=ARTS.findIndex(x=>x.id===a.id);if(i>=0)ARTS[i]=a;else ARTS.unshift(a);
   await publish((i>=0?'Agora: edit ':'Agora: add ')+a.title);

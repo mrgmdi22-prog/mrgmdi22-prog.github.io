@@ -9,7 +9,7 @@
    ============================================================ */
 const ARTICLES_EN={
 
-20:{title:`Our Need to Dance`,sub:`(The Story of the Human Being Who Longs to Be Seen)`,body:`Ever since human beings became aware of their own existence, they have never been content merely to live. They wanted to see the world, to give voice to what they saw, and to find themselves present in the eyes of others as well. Their needs were never limited to food, shelter and safety; another desire grew within them, urging them to draw, to sing, to move and to invent — to leave a mark that bears witness to their passing, and to find in the world some answer to their being.
+20:{quote:`I was here; I saw this world, and I lived in it.`,title:`Our Need to Dance`,sub:`(The Story of the Human Being Who Longs to Be Seen)`,body:`Ever since human beings became aware of their own existence, they have never been content merely to live. They wanted to see the world, to give voice to what they saw, and to find themselves present in the eyes of others as well. Their needs were never limited to food, shelter and safety; another desire grew within them, urging them to draw, to sing, to move and to invent — to leave a mark that bears witness to their passing, and to find in the world some answer to their being.
 
 Consider the ancient carvings on the walls of caves and rocks. Man did not stop at chasing and hunting the animal; he drew it, and recorded scenes from his daily life. He wanted to keep what his eyes had beheld, and to grant the passing moment a life longer than its own. It is as though those lines declare: I was here; I saw this world, and I lived in it.
 
@@ -29,7 +29,7 @@ For the human being does not want only to live, but to see and to be seen; to co
 
 >> I am here… I see the world, and I want the world to see me.`},
 
-1:{title:`The Sun and the Zodiac in the Qur’an: In Which Sign Will the Day of Resurrection Fall?`,sub:`(Knowledge to Be Guarded from Those Unworthy of It)`,body:`## Time and Divine Decree
+1:{quote:`The important question is no longer when the Resurrection will come, but what a person has prepared for that Promised Day.`,title:`The Sun and the Zodiac in the Qur’an: In Which Sign Will the Day of Resurrection Fall?`,sub:`(Knowledge to Be Guarded from Those Unworthy of It)`,body:`## Time and Divine Decree
 
 Among the ideas that have occupied humankind since the dawn of civilization is the notion of time as a closed circle that repeats without end. The sun rises and sets, the seasons follow one another, sowing and harvest return, births and deaths alternate, and existence seems an eternal motion with neither beginning nor end. In this vision, some nations took the sun as a god and a symbol of immortality, struck by the regularity of its course and its ceaseless return.
 
@@ -91,7 +91,7 @@ Returning to the opening question, in which sign will the Day of Resurrection fa
 
 Then the important question is no longer when the Resurrection will come, but what a person has prepared for that Promised Day.`},
 
-2:{title:`In the Beginning Was the Word`,sub:`Reclaiming the Mind from the Captivity of the Quick Flash`,body:`Our problem today is no longer a scarcity of information, but our inability to pause over it, to scrutinize it, to criticize it, and to build upon it.
+2:{quote:`What matters is not the length of the text, but the presence of the mind before it.`,title:`In the Beginning Was the Word`,sub:`Reclaiming the Mind from the Captivity of the Quick Flash`,body:`Our problem today is no longer a scarcity of information, but our inability to pause over it, to scrutinize it, to criticize it, and to build upon it.
 
 At the press of a button, scenes, opinions and every manner of content jostle before us, much of it engineered with precision to seize our attention for a few seconds before nudging us on to the next stimulus. We see a great deal and move on quickly, yet we rarely stay with a single idea long enough for it to ripen in our minds.
 
@@ -147,7 +147,7 @@ The quick flash feeds the senses for a moment, then pushes you on to another. Bu
 
 Stop. Think. Question. Then build your judgment yourself.`},
 
-3:{title:`May God Never Reveal How Dear You Are`,sub:`Reflections on the Eloquence of Love and the Hidden Depths of Human Attachment`,body:`Within popular folk speech lies one of the deepest paradoxes of the heart, tucked into a single phrase: “Allah la yibayyin ghalak”, “May God never reveal how dear you are.” On the surface it is a prayer for concealment; at its core it is a confession of a place in the heart whose true measure its owner dreads to test. How can the unveiling of one’s dearness be something we do not wish for, when human beings by nature long to have their worth known, and to hear others declare the place they hold?
+3:{quote:`We want to know the worth of those we love while they are still among us, not after they have gone.`,title:`May God Never Reveal How Dear You Are`,sub:`Reflections on the Eloquence of Love and the Hidden Depths of Human Attachment`,body:`Within popular folk speech lies one of the deepest paradoxes of the heart, tucked into a single phrase: “Allah la yibayyin ghalak”, “May God never reveal how dear you are.” On the surface it is a prayer for concealment; at its core it is a confession of a place in the heart whose true measure its owner dreads to test. How can the unveiling of one’s dearness be something we do not wish for, when human beings by nature long to have their worth known, and to hear others declare the place they hold?
 
 Perhaps this phrase holds more than one meaning, and draws its singularity from the many readings it can bear:
 
@@ -173,7 +173,7 @@ We often postpone expressing gratitude, assuming our loved ones’ presence is g
 
 And perhaps the loveliest thing in “May God not reveal how dear you are” is that it does not wish for ignorance of love, but for deliverance from its harshest examination. Some dearness we would never want to be ignorant of; we only hope not to be forced to discover its depth through the loss of the one we hold dear. We want to know the worth of those we love while they are still among us, not to learn it after they have gone.`},
 
-4:{title:`Guarding the Method of Doubt from the Vices of the Doubters`,sub:`The Ethics of Thinking and the Ailments of the Knowing Self`,body:`Not everyone who doubts is a thinker, nor everyone who denies a critic; and a multitude of questions does not necessarily bring us closer to the truth. Doubt is a method of reason, with its own principles and conditions. Doubt-mongering, by contrast, can harden into a mental habit whose aim is to overturn what has settled, to stir suspicion about what has been established, and to persuade its owner that they are more enlightened than those who trust knowledge and its evidence.
+4:{quote:`Doubt is a virtue if it leads you to the truth, but a vice if it makes you relish being lost.`,title:`Guarding the Method of Doubt from the Vices of the Doubters`,sub:`The Ethics of Thinking and the Ailments of the Knowing Self`,body:`Not everyone who doubts is a thinker, nor everyone who denies a critic; and a multitude of questions does not necessarily bring us closer to the truth. Doubt is a method of reason, with its own principles and conditions. Doubt-mongering, by contrast, can harden into a mental habit whose aim is to overturn what has settled, to stir suspicion about what has been established, and to persuade its owner that they are more enlightened than those who trust knowledge and its evidence.
 
 At its finest, doubt was a means of freeing the mind from the tyranny of tradition when tradition cannot make its case, and from the sway of impression when proof contradicts it. Its purpose is not to leave a person suspended in the void of perplexity, but to urge them toward verification, and toward telling apart what strong evidence supports from what still lies within the realm of possibility. Its worth lies not in demolishing certainty but in testing it: correcting what deserves correction, and keeping what withstands honest critique.
 
@@ -199,7 +199,7 @@ The free mind is not the one that practices suspicion of everything, but the one
 
 Doubt is a virtue if it leads you to the truth, but a vice if it makes you relish being lost. An abundance of objection is no evidence of awareness, just as a question is no proof. The safeguarding of doubt begins by freeing it from arrogance, which is what happens when a person objects to everything and cannot review themselves.`},
 
-5:{title:`Beyond the Table`,sub:`On the Philosophy of Food and the Gratitude of Being`,body:`The table does not begin the moment a dish is set down, nor end when we have finished eating. What reaches us in its final form carries behind it a long journey of transformations: from a seed settled in the soil to a sprout forcing its way toward the light; from a fruit ripening unhurriedly to a grain of wheat that someone ground, kneaded and baked; from a living creature that grew upon the earth to energy coursing through the body of another. Between beginning and end, sun, water, earth and the patience of time conspire to shape the fabric of life in a quiet daily current we seldom notice.
+5:{quote:`The sun at the height of the sky and the bread on the table are two ends of one rope.`,title:`Beyond the Table`,sub:`On the Philosophy of Food and the Gratitude of Being`,body:`The table does not begin the moment a dish is set down, nor end when we have finished eating. What reaches us in its final form carries behind it a long journey of transformations: from a seed settled in the soil to a sprout forcing its way toward the light; from a fruit ripening unhurriedly to a grain of wheat that someone ground, kneaded and baked; from a living creature that grew upon the earth to energy coursing through the body of another. Between beginning and end, sun, water, earth and the patience of time conspire to shape the fabric of life in a quiet daily current we seldom notice.
 
 We eat every day, and perhaps this very routine is what veils wonder from us. The senses grow so accustomed to the details of living that their meanings slip from our awareness; the loaf becomes a mere given that makes us forget the ear of grain that came before it, and we savor a flavor without a thought for the long path that made it possible.
 
@@ -217,7 +217,7 @@ The gratitude this contemplation stirs does not rest on a feeling of superiority
 
 Hence gratitude becomes a kind of pure presence: a gentle wakefulness that strips away the numbness of habit and mechanical consumption, without burdening the table with guilt or stern reckoning. It is simply a mindful tasting, a brief pause of silence, an appreciation of the source of what we eat. And so the ordinary mouthful turns from a mere quelling of hunger into a moment of clarity, in which we sense the beauty of our connection with this existence and its generosity.`},
 
-6:{title:`The Firmament of Truth and the Sanctuary of the Soul: A Reading of Vincent van Gogh’s Sky`,sub:`The Code of Forgiveness in The Starry Night`,body:`At dawn on the twenty-first of June, 1889, Vincent van Gogh stood behind the bars of his window in the Saint-Rémy asylum, watching the eastern sky before the light broke open. That blue dome was no free-roaming fancy; modern astronomical reconstruction confirms that he rendered a real scene with remarkable precision: the crescent moon in its phase, Venus blazing at the height of her brilliance, the stars arrayed along their plain dawn paths. But the genius of the painting lay not in matching the sky to reality. It lay in the moment he decided to pour into it the essence of his tragedy, and to conclude, above the orbits of the heavens, a final peace with his life.
+6:{quote:`What had been torment and guilt on earth became, at last, stillness and peace among the stars.`,title:`The Firmament of Truth and the Sanctuary of the Soul: A Reading of Vincent van Gogh’s Sky`,sub:`The Code of Forgiveness in The Starry Night`,body:`At dawn on the twenty-first of June, 1889, Vincent van Gogh stood behind the bars of his window in the Saint-Rémy asylum, watching the eastern sky before the light broke open. That blue dome was no free-roaming fancy; modern astronomical reconstruction confirms that he rendered a real scene with remarkable precision: the crescent moon in its phase, Venus blazing at the height of her brilliance, the stars arrayed along their plain dawn paths. But the genius of the painting lay not in matching the sky to reality. It lay in the moment he decided to pour into it the essence of his tragedy, and to conclude, above the orbits of the heavens, a final peace with his life.
 
 At the foot of the scene, Vincent summoned the church of his Dutch village and planted it in the Provençal countryside of France, to whose style it does not belong. It was a conjuring of the shadow of his stern father, the pastor, of the authority of duty, and of a chronic sense of guilt. The church appears cold and isolated at the valley’s floor, a sign of how his institutional faith could not contain his blazing soul. That was the soul the temple cast out when he descended into the depths of the earth to share the misery of the miners of the Borinage, so that they called him “the Christ of the mines.” There the church rejected Vincent because his love overflowed the walls of the temple, and his prayer remained free, pulsing in open space and not beneath an ancient wooden roof.
 
@@ -227,7 +227,7 @@ From this charged soil rises the towering cypress, like a dark flame piercing sp
 
 Thus astronomical precision became a sanctuary, where the exhausted man emptied his burdens into a majestic firmament and proclaimed the great rites of his forgiveness. What had been torment and guilt on earth became, at last, stillness and peace among the stars.`},
 
-7:{title:`Eclipses… When the Sky Reminds Us How Blessings Can Vanish`,body:`It is related of Umar ibn al-Khattab, may God be pleased with him, that he said: “The bonds of Islam will be undone one by one, when there grows up in Islam someone who never knew the Jahiliyya, the age of ignorance.”
+7:{quote:`If you are in a blessing, tend it; for sins remove blessings.`,title:`Eclipses… When the Sky Reminds Us How Blessings Can Vanish`,body:`It is related of Umar ibn al-Khattab, may God be pleased with him, that he said: “The bonds of Islam will be undone one by one, when there grows up in Islam someone who never knew the Jahiliyya, the age of ignorance.”
 
 That is why the Companions held most firmly, and most zealously and lovingly, to the guidance of the Prophet, peace and blessings be upon him. They knew the Jahiliyya and idolatry and what they led to, and then came to know the well-being of Islam; so they knew the measure of what they had gained through Islam, and the measure of the injustice and error they had been in. [Ibn al-Qayyim]
 
@@ -281,7 +281,7 @@ If you are in a blessing, tend it; for sins remove blessings.
 
 >> “The sun and the moon are among the signs of God. They are not eclipsed for the death of anyone, nor for his life. So when you see them, proclaim God’s greatness, call upon God, pray, and give in charity.” [Al-Bukhari]`},
 
-8:{title:`The Clay of Man… The Earth We Carry Within Us`,body:`When God willed that Adam be created, He commanded that a handful of the earth’s soil be taken. That gathering was no mere forming of a body; it was the lodging of this world’s secret in a single human mold.
+8:{quote:`Whoever fails to tend their inner earth will find it hard to tend the earth they walk upon.`,title:`The Clay of Man… The Earth We Carry Within Us`,body:`When God willed that Adam be created, He commanded that a handful of the earth’s soil be taken. That gathering was no mere forming of a body; it was the lodging of this world’s secret in a single human mold.
 
 In his clay were joined the soil of the plains, the dust of the deserts, the hardness of mountains and the fertility of valleys, until the human makeup became a miniature of the earth in all its diversity and contradiction, carrying in the soul as much of its temperaments as the body carries of its elements.
 
@@ -313,7 +313,7 @@ And whoever corrupts their clay with whim, or neglects their body, or squanders 
 
 Between the first handful of the earth’s soil and the breath that made that clay an accountable human being, the journey of all humanity unfolds: a journey in which will is tested, matter and spirit contend, and the human remains a witness to the greatness of stewardship, answerable for fulfilling the trust in themselves, in their offspring, and in the earth over which they were made steward.`},
 
-9:{title:`Bowed, Yet Bitter`,sub:`On Worship That Grows No Peace`,body:`The transactional believer stands midway between the terror of nothingness and the greed of possession, trying to tame the Absolute with the tools of earthly trade. At the deeper psychological level, their excessive ritualism arises not from an overflow of love or a desire for spiritual ascent, but from existential anxiety and an inability to face the fluidity and mystery of life.
+9:{quote:`True worship is not what stays confined in the prayer niche, but what overflows from it as mercy, forgiveness, and calm.`,title:`Bowed, Yet Bitter`,sub:`On Worship That Grows No Peace`,body:`The transactional believer stands midway between the terror of nothingness and the greed of possession, trying to tame the Absolute with the tools of earthly trade. At the deeper psychological level, their excessive ritualism arises not from an overflow of love or a desire for spiritual ascent, but from existential anxiety and an inability to face the fluidity and mystery of life.
 
 They fashion in their mind an image of a god cut to the measure of their fears: an authority to be placated and appeased, to ward off its wrath and draw down its gifts. Worship becomes a mechanism for controlling the unknown, an account awaiting its immediate worldly return. And when their expectations are dashed, and life does not come tailored to their desires, that stifled congestion bursts out as perpetual complaint and dark resentment, poured upon the details of their day, upon those closest to them, indeed upon existence as a whole.
 
@@ -323,7 +323,7 @@ The problem is not in supplication and hope, for they are the essence of human n
 
 Hence salvation begins by freeing worship from the “logic of the bargain.” Prayer should be a stripping away of selfishness, not its reinforcement; and one should remember that true worship is not what stays confined in the prayer niche, but what overflows from it as mercy, forgiveness, and a calm that everyone who passes by us in this world can feel.`},
 
-10:{title:`The Human Being Is the Root of Accountability, Not the Servant of Tools`,body:`This is the school of the human being, where the voice is the timekeeper and the eye is the scale.
+10:{quote:`Astronomy is calculated, but the human being is entrusted.`,title:`The Human Being Is the Root of Accountability, Not the Servant of Tools`,body:`This is the school of the human being, where the voice is the timekeeper and the eye is the scale.
 
 When prayer was made obligatory, no bell was brought in from the churches of Byzantium to call to it, no horn from the synagogues of the Jews, no drum from the drums of the pagans. Rather, the adhan rose from the heart of the city in a human voice.
 
@@ -391,7 +391,7 @@ For religion in its essence did not come merely to track orbits, but to awaken i
 Because the human being is the root of accountability,
 and not the servant of tools.`},
 
-11:{title:`When God Made Bashut Beautiful`,sub:`On the Origin of the Name and the Memory of Place in the Heights of Sarat Shamran`,body:`The land of Bashut sits high in the Sarat of Shamran, on a level expanse in a spacious spot of the Sarat massif, one of the loveliest corners of the Kingdom’s southwest. Farming terraces spread through its reaches, banks of mist drape it, and springs gush from its mountain ravines to water the heads of the valleys.
+11:{quote:`He left in its name a trace that points to its beauty.`,title:`When God Made Bashut Beautiful`,sub:`On the Origin of the Name and the Memory of Place in the Heights of Sarat Shamran`,body:`The land of Bashut sits high in the Sarat of Shamran, on a level expanse in a spacious spot of the Sarat massif, one of the loveliest corners of the Kingdom’s southwest. Farming terraces spread through its reaches, banks of mist drape it, and springs gush from its mountain ravines to water the heads of the valleys.
 
 Despite its ancient geographical and historical presence, some fall into the trap of “folk etymology,” attributing the name to the imported Ottoman word “pasha” or “pashas.” It is a claim that history refutes, that the geography of the place contradicts, and that the authenticity of its people’s tongues, rooted deep in the Arabian Peninsula, rejects. Those tongues precede that passing Ottoman presence by many centuries, a presence that came in the wake of the fall of Diriyah and the retreat of the Saudi state from the Sarat mountains.
 
@@ -423,7 +423,7 @@ To try to explain the name of so ancient a place as Bashut by stripping it of it
 
 And when God made Bashut beautiful, He did not only beautify its land; He left in its name a trace that points to its beauty.`},
 
-12:{title:`The Mirror of Likeness: Why Did God Make the Ape Resemble the Human?`,body:`When a person contemplates nature, no creature stirs in them such unease and wonder as the ape. This striking similarity in form, features and bodily structure poses a question that goes beyond anatomy to the heart of existence: why does this likeness stand before us as a mirror, reminding us of ourselves?
+12:{quote:`A person’s worth lies not in the breadth of what they can do, but in the courage of what they choose to refrain from.`,title:`The Mirror of Likeness: Why Did God Make the Ape Resemble the Human?`,body:`When a person contemplates nature, no creature stirs in them such unease and wonder as the ape. This striking similarity in form, features and bodily structure poses a question that goes beyond anatomy to the heart of existence: why does this likeness stand before us as a mirror, reminding us of ourselves?
 
 In the body and its vital drives, the human being meets their likeness on a single plane: the pursuit of food, the preservation of survival, reproduction, fear, pain, attachment. These are not purely human traits, and humans cannot claim a monopoly on them merely because they possess a more complex mind. The ape reminds the human being that their instincts are rooted in a biological origin they share with all other beings.
 
@@ -447,7 +447,7 @@ A person begins biologically with their birth, but their humanity is completed o
 
 There, when the human being rises from reaction to awareness, from desire to meaning, from power to trust, true humanity begins.`},
 
-13:{title:`A Moon Like Blood… and a Valley That Closed upon Its Foes`,sub:`The Poet Muhammad ibn Thamira’s Moon, Eclipsed by the Horror of War!`,body:`6 October 1903 CE | 15 Rajab 1321 AH
+13:{quote:`The force that had come to support was besieged, and became the quarry.`,title:`A Moon Like Blood… and a Valley That Closed upon Its Foes`,sub:`The Poet Muhammad ibn Thamira’s Moon, Eclipsed by the Horror of War!`,body:`6 October 1903 CE | 15 Rajab 1321 AH
 6:17 in the evening, Tuesday (local time in the Sarat mountains): a partial lunar eclipse veiled the moon just after sunset, observed by people from East Africa and Europe and Asia to the Arabian Peninsula.
 
 That night, the moon was no guiding light but a disc crowned with a thick shadow, turning by degrees to a blood-like red, as though the sky had spilled its warning across the face of the night. And in the Sarat mountains, between the lands of Ghamid and Zahran, the sight was no stranger to what had flared on earth.
@@ -468,7 +468,7 @@ And the sky grew darker than our dawn.
 
 ~ The poet: Muhammad ibn Thamira`},
 
-14:{title:`The Friendship of Gilgamesh and Enkidu…`,sub:`When the Sky Was a Tale Told Each Year`,body:`The fullness of the spring moon in Mesopotamia was no passing sight, but a moment when the motion of the heavens coincided with human destiny. The Epic of Gilgamesh is not merely a heroic biography; it is a living cosmic calendar whose twelve tablets move with the course of the two luminaries and the seasons of the sky across the year.
+14:{quote:`True immortality does not dwell in resisting the law of the heavens, but in the immortality of legacy.`,title:`The Friendship of Gilgamesh and Enkidu…`,sub:`When the Sky Was a Tale Told Each Year`,body:`The fullness of the spring moon in Mesopotamia was no passing sight, but a moment when the motion of the heavens coincided with human destiny. The Epic of Gilgamesh is not merely a heroic biography; it is a living cosmic calendar whose twelve tablets move with the course of the two luminaries and the seasons of the sky across the year.
 
 The tale begins with the time of the first crescent, when Enkidu is born in the wilderness, virgin as the untouched earth, embodying the faintness of light and the first energy of nature, while Gilgamesh stands in Uruk as a symbol of the solar order and human might. Through Shamhat, who represents Venus, drifting between light and darkness near the sun, Enkidu emerges from his seclusion and enters the orbit of consciousness and the city.
 
@@ -484,7 +484,7 @@ Gilgamesh awakens from his winter slumber disappointed in the immortality of the
 
 And so the cosmic circle closes only to open anew. As the sun rises from its winter standstill, and the crescent is born after every waning dark, spring returns, and the tale is retold with every spring full moon.`},
 
-15:{title:`The Village of Dhi Ayn…`,sub:`The Tale of the Four Eyes…!`,body:`From the lofty peaks of the Sarat, where mist thickens in the passes of the green Wadi Fayq, the tale began.
+15:{quote:`The water became a witness to the crime as it had been a witness to the miracle.`,title:`The Village of Dhi Ayn…`,sub:`The Tale of the Four Eyes…!`,body:`From the lofty peaks of the Sarat, where mist thickens in the passes of the green Wadi Fayq, the tale began.
 
 Fayq, this ancient valley, overlooking the edge of the western rift, where the mountain breaks away to let the eye witness the setting sun beyond the Red Sea, was an underground reservoir that hoarded the rain of the clouds to pour it down into the lowlands of Tihama, and a route for caravans and riding beasts. It is like a living echo of the name “Afiq,” rooted in the memory of the ancient Semitic languages, with its sense of ascending passes, mountain outlets, and streams and valleys where waters flow…
 
@@ -578,7 +578,7 @@ The eye of gold put out the eye of the careful man, and the eye of the envier st
 
 And but for that treachery, the spring in Tihama would have run like a river!`},
 
-17:{title:`Fossils of the Rain`,sub:`Ba‘li and ‘Aththari in the Memory of the Arabian Peninsula`,body:`When rain falls on the slopes of the Sarawat, or pours across the open wastes of Najd, it does not water the earth alone. It also stirs awake on the tongue old words that the memory of the people has long held close, as though the sky, each time it rains, were opening a door onto a time older than our everyday tales.
+17:{quote:`Languages, like the earth, keep their fossils in their deepest strata.`,title:`Fossils of the Rain`,sub:`Ba‘li and ‘Aththari in the Memory of the Arabian Peninsula`,body:`When rain falls on the slopes of the Sarawat, or pours across the open wastes of Najd, it does not water the earth alone. It also stirs awake on the tongue old words that the memory of the people has long held close, as though the sky, each time it rains, were opening a door onto a time older than our everyday tales.
 
 For languages, like the earth, keep their fossils in their deepest strata. Linguistic fossils are words that have passed through the turning of creeds, of states and of generations, withstood the changing of the ages, and remained alive on people’s lips long after their first setting was forgotten or its echoes had faded.
 
@@ -628,7 +628,7 @@ Thus the farming words of our dialects become an open historical record, not pas
 
 And so long as the rain falls, these words will keep springing up anew.`},
 
-18:{title:`Adam in His Image`,sub:`The Predicament of the Captured Image: Between the Lens and the Mirrors of Others, the Self and Time`,by:`A Reader`,body:`A person grows used to his face in the mirror. He sees it reversed, just as he has always known it, yet he sees it alive and in motion. He can smile, show surprise, turn his head, raise his eyebrows or knit them, and try out one expression after another, watching his face answer his movements and feelings from one moment to the next. Nor is it only his features that he grows used to; the familiarity extends to an appearance he himself helps to fashion. He chooses his angle, adjusts his stance, smiles or frowns, and sees the effect at once.
+18:{quote:`A human being is wider than a face that appears in a photograph, richer than a stage his memory preserves.`,title:`Adam in His Image`,sub:`The Predicament of the Captured Image: Between the Lens and the Mirrors of Others, the Self and Time`,by:`A Reader`,body:`A person grows used to his face in the mirror. He sees it reversed, just as he has always known it, yet he sees it alive and in motion. He can smile, show surprise, turn his head, raise his eyebrows or knit them, and try out one expression after another, watching his face answer his movements and feelings from one moment to the next. Nor is it only his features that he grows used to; the familiarity extends to an appearance he himself helps to fashion. He chooses his angle, adjusts his stance, smiles or frowns, and sees the effect at once.
 
 A photograph does something altogether different. It wrests a single expression from a running sequence of expressions, imprisons it in a fixed frame, and then presents it to its owner as his face. The shot may have been taken between two smiles, in the middle of a turn of the head, or at a moment when he was not ready to be photographed. When he looks at it, he does not see his face as it engages with life; he sees a likeness whose moment has passed and whose trace remains.
 
@@ -696,7 +696,7 @@ The eyes of others see only what appears to them; they may misread it and confin
 Perhaps reconciliation with our image begins when we recognise the limits of what we see: when we do not make the gaze of others a final verdict upon us, nor judge our present by the measures of our former selves, nor demand that our pictures represent all that we are, nor imprison others in our notions of them.
 
 For a human being is wider than a face that appears in a photograph, richer than a stage his memory preserves, and more intricate than an impression that settles in another’s mind. And perhaps the gravest wrong a person can suffer is to remain captive to an image he loved in the past, or an image he loathes in the present, while life carries him on toward a likeness he has not yet seen.`},
-19:{title:`From Nothingness, a World Is Born`,by:`A Reader`,sub:`On the Art of Letting Go of the Past and Investing in the Void`,body:`When an important chapter of our lives comes to an end — through the loss of someone, the leaving of a familiar job, or the fading of a passion that walked beside us for years — we lose more than what we were used to having. We also lose part of the order that gave our days their shape and meaning. Our hours change, our roles shift, voices we were used to hearing grow quiet, and we find ourselves facing an emptiness we do not know how to meet.
+19:{quote:`Yet emptiness is not necessarily nothingness.`,title:`From Nothingness, a World Is Born`,by:`A Reader`,sub:`On the Art of Letting Go of the Past and Investing in the Void`,body:`When an important chapter of our lives comes to an end — through the loss of someone, the leaving of a familiar job, or the fading of a passion that walked beside us for years — we lose more than what we were used to having. We also lose part of the order that gave our days their shape and meaning. Our hours change, our roles shift, voices we were used to hearing grow quiet, and we find ourselves facing an emptiness we do not know how to meet.
 
 This emptiness resembles "the Nothing" in the film The NeverEnding Story: that void which does not merely swallow the land of Fantasia, but threatens to extinguish people's very ability to imagine it. In our own lives, the Nothing may appear when we can no longer picture ourselves outside the roles and relationships that have ended. So we try to bring the past back as it was, or we rush to fill the space that absence left with new busyness and substitute relationships, afraid to face its silence.
 

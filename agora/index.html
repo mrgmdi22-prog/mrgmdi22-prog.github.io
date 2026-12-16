@@ -361,8 +361,10 @@ function paginate(a){
  const mid=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="folio"><span>%%F%%</span></div></div>`;
  const last=x=>`<div class="pg"><div class="kick"><span>${esc(CONFIG.name)} · ${s.name} · ${esc(a.title.length>34?a.title.slice(0,32)+'…':a.title)}</span></div><div class="mea"></div><div class="fit" style="margin-top:14px">${x}</div><div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio"><span>%%F%%</span></div></div>`;
  const body=P.map(x=>x.startsWith('## ')?{t:'h',x:x.slice(3)}:x.startsWith('﴿')?{t:'v',x}:x.startsWith('>> ')?{t:'v',x:x.slice(3)}:{t:'p',x});
- const pi=body.findIndex(b=>b.t==='p'),qi=body.findIndex((b,i)=>i>pi&&b.t==='p');
- if(qi>0)body.splice(Math.min(qi+2,body.length),0,{t:'q',x:(w=>w.length>22?w.slice(0,22).join(' ')+'…':w.join(' '))(firstSent(body[qi].x).split(/\s+/))});
+ // المقتطف البارز: يختاره الكاتب (quote) ويوضع قرب منتصف المقال، بعيداً عن فقرته الأصلية
+ if(a.quote){const q=a.quote.replace(/[«»“”"]/g,'').trim(),key=q.split(/\s+/).slice(0,3).join(' ').replace(/[.…؛;،,:]+$/,''),near=b=>b&&b.x.replace(/[«»"]/g,'').includes(key);
+  const ok=[];for(let i=2;i<body.length;i++)if(body[i-1].t==='p'&&(body[i].t==='p'||body[i].t==='h')&&!near(body[i-1])&&!near(body[i]))ok.push(i);
+  if(ok.length){const t=body.length*.45,at=ok.reduce((b,i)=>Math.abs(i-t)<Math.abs(b-t)?i:b,ok[0]);body.splice(at,0,{t:'q',x:q})}}
  const tail=[{t:'o'}].concat(a.bio?[{t:'b',x:a.bio}]:[]);
  if(mode==='m'){const all=body.concat(tail).map(itemHTML).join('');
   a._pages=[first(all).replace('<div class="folio">',`<div class="ft" style="background-image:url(img/${s.foot}.jpg)"></div><div class="folio">`)];a._n=1;return}
