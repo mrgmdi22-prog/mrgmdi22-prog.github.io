@@ -52,8 +52,8 @@ label.chk input{width:20px;height:20px}
 .unit small{font-weight:600;color:var(--mute);font-size:16px;direction:ltr}
 </style>
 <header class="top"><div class="hwrap">
- <div><h1><button class="titlebtn" data-go="" title="الصفحة الرئيسية">بنك أسئلة <span>Mega Goal 2</span></button></h1><button class="homebtn" id="homeBtn" data-go="" hidden>🏠 الصفحة الرئيسية</button><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربية، ونطق الكلمات 🔊</p></div>
- <div class="hside"><button class="sndbtn" id="sndBtn" aria-label="الأصوات">🔔 الأصوات تعمل</button><div class="badge">أجبت بشكل صحيح عن<b id="score">0</b><span id="scoreN">سؤال</span></div></div>
+ <div><h1><button class="titlebtn" data-go="" title="الصفحة الرئيسية">بنك أسئلة <span>Mega Goal 2</span></button></h1><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربية، ونطق الكلمات 🔊</p></div>
+ <div class="hside"><button class="sndbtn" id="sndBtn" aria-label="الأصوات"><span class="si">🔔</span><span class="sl">الأصوات تعمل</span></button><div class="badge"><span class="bl">أجبت بشكل صحيح عن</span><b id="score">0</b><span id="scoreN">سؤال</span></div></div>
 </div></header>
 
 <style>
@@ -1179,8 +1179,10 @@ const EX={}; // id -> exercise
 // ---------- helpers ----------
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const blankify=s=>esc(s).replace(/_{2,}/g,'<b>_______</b>');
+const NOAP={dont:"do not",doesnt:"does not",didnt:"did not",isnt:"is not",arent:"are not",wasnt:"was not",werent:"were not",hasnt:"has not",havent:"have not",hadnt:"had not",wont:"will not",cant:"can not",couldnt:"could not",shouldnt:"should not",wouldnt:"would not",im:"i am",youre:"you are",theyre:"they are",weve:"we have",ive:"i have",youve:"you have"};
 function norm(s){
  s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/ /g,' ');
+ s=s.replace(/\b[a-z]+\b/g,w=>NOAP[w]||w);
  s=s.replace(/won't/g,'will not').replace(/can't/g,'can not').replace(/cannot/g,'can not').replace(/n't/g,' not')
   .replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'ll\b/g,' will').replace(/'d\b/g,' would')
   .replace(/\b(it|he|she|that|there|what|who)'s\b/g,'$1 is');
@@ -1232,6 +1234,7 @@ function instant(ex,i,b){
  if(r){markItem(ex,i,'check');fb.innerHTML=`<b class="pr">${praise()}</b> ${it.ex}`;sfx('ok');li.classList.remove('pop');void li.offsetWidth;li.classList.add('pop');TRIES[id]=0;
   li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);li.querySelector('.qbtns')?.remove();$('#hb_'+CSS.escape(id))?.setAttribute('hidden','');
   const n=exProgress(ex);updScore();if(n===ex.items.length){setTimeout(()=>{sfx('win');confetti(90);cheer('أنهيت التمرين كاملاً! 🏆')},450)}}
+ else if(nearMiss(ex,it,st.v)&&!TRIES[id+'n']){TRIES[id+'n']=1;const inp=li.querySelector('.inp');if(inp)inp.classList.add('wrong');fb.className='fb show info';fb.innerHTML='👀 إجابتك قريبة جداً! راجع الإملاء أو ترتيب الكلمات، ثم اضغط «تحقّق» مرة أخرى.';sfx('tap')}
  else{TRIES[id]=(TRIES[id]||0)+1;
   if(TRIES[id]>=2){markItem(ex,i,'check');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);li.querySelector('.qbtns')?.remove();fb.insertAdjacentHTML('afterbegin','<b>لا بأس 🤍 تعلّم من الشرح: </b>')}
   else{li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));if(b)b.classList.add('wrong');else{const inp=li.querySelector('.inp');if(inp)inp.classList.add('wrong')}fb.className='fb show no';fb.innerHTML='ليست صحيحة. فكّر مرة أخرى وجرّب 💪 <span class="small">(يمكنك الضغط على 💡 تلميح)</span>'}
@@ -1301,6 +1304,8 @@ function redoWrong(id){
  list.forEach(i=>{const sid=id+'_'+i;delete store[sid];delete TRIES[sid];const li=document.querySelector(`[data-li="${CSS.escape(sid)}"]`);li.outerHTML=renderItem(ex,ex.items[i],i)});save();
  hlRT(document.getElementById(id));Q[id]={list,pos:0,end:false};sfx('flip');showQ(id,true);
 }
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>4)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function nearMiss(ex,it,v){if(ex.type!=='write'||!v)return false;const x=norm(v);return it.a.some(a=>{const y=norm(a);return lev(x,y)<=Math.max(1,Math.floor(y.length/14))})}
 function updScore(){let n=0;for(const k in store)if(store[k]&&store[k].ok)n++;$('#score').textContent=n;$('#score').hidden=(n===1||n===2);$('#scoreN').textContent=qWord(n)}
 
 // ---------- exercise rendering ----------
@@ -1330,7 +1335,7 @@ function renderEx(ex){
  EX[ex.id]=ex;
  const keys=ex.keys||ex.keysShow;
  return `<div class="card" id="${ex.id}">
- <span class="src">${ex.src}</span>${ex.type==='open'?'':`<div class="exbar"><i style="width:${ex.items.filter((it,i)=>(store[ex.id+'_'+i]||{}).ok).length*100/ex.items.length}%"></i></div>`}
+ <span class="src">${ex.src}</span>
  <h3 class="en">${esc(ex.title)}</h3>
  ${ex.note?`<div class="note">${ex.note}</div>`:''}
  ${ex.bank?`<div class="bank">${ex.bank.map(b=>`<span class="w"><span>${esc(b)}</span>${sayBtn(b)}</span>`).join('')}</div>`:''}
@@ -1338,12 +1343,12 @@ function renderEx(ex){
  ${ex.example?`<div class="example"><b>مثال:</b> <span class="en">${esc(ex.example)}</span></div>`:''}
  ${ex.intro?`<div class="example en">${esc(ex.intro)}</div>`:''}
  <div class="stepper" id="st_${ex.id}"></div><ol class="items one" id="ol_${ex.id}">${ex.items.map((it,i)=>renderItem(ex,it,i)).join('')}</ol><div class="qnav" id="qn_${ex.id}"></div><div class="endbox" id="eb_${ex.id}" hidden></div>
- <div class="bar">
+ <div class="bar exfoot">
   ${ex.type==='open'?`<button class="btn solid" data-check="${ex.id}">أظهر الإجابات النموذجية</button>`:''}
-  ${ex.type==='open'?'':`<button class="btn" data-show="${ex.id}">أظهر الحل والشرح</button>`}
-  <button class="btn ghost" data-reset="${ex.id}">أعد المحاولة</button>
-  <button class="btn orange" data-print="${ex.id}">🖨 اطبع هذا التمرين</button>
-  <span class="res" id="res_${ex.id}">${ex.type==='open'?'':`⭐ ${ex.items.filter((it,i)=>(store[ex.id+'_'+i]||{}).ok).length} من ${ex.items.length}`}</span>
+  ${ex.type==='open'?'':`<button class="btn ghost" data-show="${ex.id}">👀 أظهر كل الحلول</button>`}
+  <button class="btn ghost" data-reset="${ex.id}">🔄 ابدأ التمرين من جديد</button>
+  <button class="btn ghost" data-print="${ex.id}">🖨 اطبع التمرين</button>
+  <span class="res" id="res_${ex.id}" hidden></span>
  </div></div>`;
 }
 function correctText(ex,it){
@@ -1401,10 +1406,11 @@ function resetEx(id){
 // ---------- sections ----------
 const inUnit=u=>!unit||unit===u;
 const unitHead=u=>`<div class="unit">الوحدة ${u} <small>${UNIT_NAMES[u]}</small></div>`;
-function secHead(title,desc,key){return `<div class="sechead"><h2>${title}</h2><div class="pbar"><label class="chk"><input type="checkbox" id="withAns"> مع الإجابات</label><button class="btn orange" data-psec="${key}">🖨 اطبع هذا القسم</button></div><p>${desc}</p></div>`}
+function secHead(title,desc,key){return `<p class="secdesc">${desc}</p>`}
+function printBar(){return `<div class="printbar"><span>🖨 تريد ورقة تدريب مطبوعة؟</span><label class="chk"><input type="checkbox" id="withAns"> مع الإجابات</label><button class="btn orange" data-psec="${tab}">اطبع هذا القسم</button></div>`}
 
 function vocabHTML(){
- return secHead('المفردات','تمارين المفردات من كتاب الطالب وكتاب النشاط. اختر إجابتك ثم اضغط «✔ تحقّق» تحت السؤال. وإذا احترت فاضغط «💡 تلميح».','vocab')+
+ return secHead('المفردات','اختر إجابتك ثم اضغط «✔ تحقّق». وإذا احترت فاضغط «💡 تلميح»، وللنطق اضغط 🔊.','vocab')+
   VOCAB.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.ex.map(renderEx).join('')).join('');
 }
 function grammarHTML(){
@@ -1487,16 +1493,18 @@ function skillCount(k,u){
  if(k==='writing')return cnt(WRITING.filter(w=>w.u===u).length,'موضوع','موضوعان','موضوعات','موضوعاً');
  return 'بطاقات وتمارين';
 }
+const hasSkill=(k,u)=>k==='writing'?WRITING.some(w=>w.u===u):k==='reading'?READING.some(r=>r.u===u):k==='grammar'?GRAMMAR.some(g=>g.u===u):k==='vocab'?VOCAB.some(g=>g.u===u):REALTALK.some(g=>g.u===u);
+const skillsOf=u=>TABS.filter(([k])=>hasSkill(k,u));
 function skillsHTML(){
  return `<div class="crumb"><span class="where">الوحدة ${unit}<small>${UNIT_NAMES[unit]}</small></span><button class="home" data-go="">→ رجوع</button></div>
  <div class="pick-title"><span class="num">2</span>ماذا تريد أن تتدرّب عليه؟</div>
- <div class="slist">${TABS.map(([k],i)=>`<button class="skill2" data-go="u${unit}/${k}"><span class="ic">${SK[k][0]}</span><span class="tx"><b>${SK[k][1]}</b><small>${SKD[k]} · ${skillCount(k,unit)}</small></span><span class="arr">←</span></button>`).join('')}</div>`;
+ <div class="slist">${skillsOf(unit).map(([k],i)=>`<button class="skill2" data-go="u${unit}/${k}"><span class="ic">${SK[k][0]}</span><span class="tx"><b>${SK[k][1]}</b><small>${SKD[k]} · ${skillCount(k,unit)}</small></span><span class="arr">←</span></button>`).join('')}</div>`;
 }
 function skillTop(){
  return `<div class="crumb sk"><span class="where">${SK[tab][0]} ${SK[tab][1]}<small>الوحدة ${unit}</small></span><button class="home" data-go="u${unit}">→ رجوع</button><button class="home h2" data-go="" aria-label="الصفحة الرئيسية">🏠</button></div>`;
 }
 function nextBar(){
- const i=TABS.findIndex(t=>t[0]===tab);const nx=TABS[i+1];
+ const L=skillsOf(unit),i=L.findIndex(t=>t[0]===tab);const nx=L[i+1];
  return `<div class="donebox"><b>أنهيت ${SK[tab][1]}؟ 👏</b><div class="nextbar">${nx?`<button class="btn solid" data-go="u${unit}/${nx[0]}">التالي: ${SK[nx[0]][1]} ←</button>`:(unit<6?`<button class="btn solid" data-go="u${unit+1}">انتقل إلى الوحدة ${unit+1} ←</button>`:'')}<button class="btn" data-go="u${unit}">→ رجوع إلى المهارات</button><button class="btn ghost" data-go="">🏠 كل الوحدات</button></div></div>`;
 }
 function go(h){if(location.hash.slice(1)===h)fromHash();else location.hash=h}
@@ -1508,7 +1516,7 @@ function fromHash(){
 addEventListener('hashchange',fromHash);
 function render(){
  stopSay();
- $('#homeBtn').hidden=!unit||!!tab;
+ document.body.classList.toggle('inner',!!unit);
  const fb=$('#fHome');fb.hidden=!unit;
  if(unit&&tab){fb.textContent='→ رجوع';fb.dataset.go='u'+unit}else{fb.textContent='🏠 الرئيسية';fb.dataset.go=''}
  if(!unit){$('#main').innerHTML=homeHTML();return}
@@ -1516,11 +1524,10 @@ function render(){
  let body={vocab:vocabHTML,grammar:grammarHTML,reading:readingHTML,writing:writingHTML,realtalk:realtalkHTML}[tab]();
  body=body.replace(/<div class="unit">[\s\S]*?<\/div>/g,'');
  if(!/class="(card|passage|topic)/.test(body))body+=`<div class="card"><p style="margin:0">لا توجد تمارين في هذه المهارة لهذه الوحدة. اختر مهارة أخرى.</p></div>`;
- $('#main').innerHTML=skillTop()+'<div class="sayhint">🔊 اضغط زر السماعة بجانب أي كلمة أو جملة لتسمع نطقها.</div>'+body+nextBar();
+ $('#main').innerHTML=skillTop()+body+printBar()+nextBar();
  // highlight expressions in RT lines
  hlRT(document);
  initSteps();
- if(0)document.querySelectorAll('.card[id^=rc]').forEach(c=>{const ex=EX[c.id];c.querySelectorAll('.qt').forEach((q,i)=>{const e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.closest('.qline').insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} = ${sayBtn(e)}</div>`)})});
  document.querySelectorAll('[id$=_essay]').forEach(wc);
 }
 function wc(t){const n=(t.value.trim().match(/\S+/g)||[]).length;const el=document.getElementById(t.id.replace('_essay','_wc'));if(el)el.textContent=`عدد الكلمات: ${n}`}
@@ -1591,7 +1598,7 @@ document.addEventListener('click',e=>{
  else if(d.check)checkEx(d.check,'check');
  else if(d.show){checkEx(d.show,'show');d.show&&EX[d.show].items.forEach((_,i)=>{const sid=d.show+'_'+i;if(!(store[sid]||{}).ok)TRIES[sid]=2});showQ(d.show,false)}
  else if(d.reset)resetEx(d.reset);
- else if(d.print){const ex=EX[d.print];openPrint('تمرين',pEx(ex,false)+`<div style="break-before:page"></div>`.repeat(0))}
+ else if(d.print){const ex=EX[d.print];openPrint('تمرين — '+esc(ex.src||''),pEx(ex,!!($('#withAns')||{}).checked)+`<div style="break-before:page"></div>`.repeat(0))}
  else if(d.psec)printSection(d.psec);
  else if(d.pread){const r=READING.find(x=>x.id===d.pread);openPrint('القراءة',readPrint(r,!!($('#withAns')||{}).checked))}
  else if(d.pwrite){const w=WRITING.find(x=>x.id===d.pwrite);openPrint('الكتابة',writePrint(w))}
@@ -1614,7 +1621,7 @@ function game(b){const box=b.closest('.mgame'),g=REALTALK.find(x=>x.u===+box.dat
   const left=box.querySelectorAll('[data-e]:not(.done)').length;sfx('ok');if(!left){$('#gres_'+g.u).textContent='أحسنت! وصّلت كل التعابير 🏆';setTimeout(()=>{sfx('win');confetti(90);cheer('وصّلت كل التعابير! 🏆')},400)}}
  else{sfx('no');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),600)}}
 
-function sndLabel(){$('#sndBtn').textContent=SND?'🔔 الأصوات تعمل':'🔕 الأصوات مغلقة';$('#sndBtn').classList.toggle('off',!SND)}
+function sndLabel(){$('#sndBtn .si').textContent=SND?'🔔':'🔕';$('#sndBtn .sl').textContent=SND?'الأصوات تعمل':'الأصوات مغلقة';$('#sndBtn').title=SND?'إغلاق الأصوات':'تشغيل الأصوات';$('#sndBtn').classList.toggle('off',!SND)}
 sndLabel();fromHash();updScore();
 }
 
@@ -1794,5 +1801,24 @@ ol.items.one .qt{font-size:22px;line-height:1.65}
 .endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .endbtns .btn{min-height:50px;font-size:17px}
 .qnav[hidden],.stepper[hidden],.endbox[hidden],ol.items[hidden]{display:none!important}
+/* ===== structure pass ===== */
+body.inner .hwrap{padding:10px 16px 10px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+body.inner .hwrap h1{font-size:clamp(22px,4vw,30px)}
+body.inner .hwrap p{display:none}
+body.inner .hside{grid-auto-flow:column;align-items:center;gap:6px}
+body.inner .badge{display:flex;align-items:center;gap:4px;padding:4px 12px;width:auto}
+body.inner .badge .bl{display:none}
+body.inner .badge b{font-size:20px;display:inline}
+body.inner .badge::before{content:"⭐"}
+body.inner .sndbtn .sl{display:none}
+body.inner .sndbtn{width:42px;height:42px;padding:0;min-height:0}
+@media(max-width:700px){.sndbtn .sl{font-size:14px}}
+.secdesc{margin:4px 2px 10px;color:#36536b;font-size:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.printbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fff;border:1px dashed #e8c9a3;border-radius:16px;padding:10px 14px;margin:24px 0 0;color:#6b4a1f}
+.exfoot{border-top:1px dashed var(--line);padding-top:10px;justify-content:center}
+.exfoot .btn{font-size:15px;min-height:42px}
+.card h3{line-height:1.5}
+@media(max-width:480px){body.inner .hwrap h1{font-size:20px}}
+footer{padding-bottom:90px}
 </style></body>
 </html>
