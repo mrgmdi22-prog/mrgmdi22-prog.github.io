@@ -521,6 +521,7 @@ $('#listX').onclick=closeList;
 $('#listP').addEventListener('click',e=>{if(e.target.id==='listP'){closeList();return}if(e.target.closest('[data-go]'))setTimeout(()=>{$('#listP').hidden=true;dropOv()},0)});
 $('#lq').oninput=renderList;
 $('#lpWrite').onclick=()=>{$('#listP').hidden=true;goSeq(WRITE_P,'push');dropOv()};
+$('#toWrite').onclick=()=>goSeq(WRITE_P,'push');
 addEventListener('keydown',e=>{if(e.key==='Escape')closeList()});
 /* حماية النص من النسخ */
 const editable=t=>t&&t.closest&&t.closest('input,textarea,select');
