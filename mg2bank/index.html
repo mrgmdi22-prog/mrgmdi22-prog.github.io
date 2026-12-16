@@ -46,16 +46,16 @@ main{max-width:1100px;margin:auto;padding:18px}
 .btn.ghost{border-color:var(--line);color:var(--mute)}
 label.chk{display:inline-flex;gap:6px;align-items:center;font-size:16px;color:var(--mute)}
 label.chk input{width:20px;height:20px}
-@media(max-width:700px){.twrap{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px}.tab,.u{flex:none}.units{margin:0;flex-wrap:nowrap}.hwrap{grid-template-columns:1fr;padding:18px 16px 14px}.badge{display:flex;gap:8px;align-items:center;justify-content:center;padding:4px 12px;width:max-content}.badge b{font-size:22px}.hwrap p{font-size:17px}main{padding:12px}.card,.passage{padding:14px 12px}}
+@media(max-width:700px){.hwrap{grid-template-columns:1fr;padding:18px 16px 14px}.badge{display:flex;gap:8px;align-items:center;justify-content:center;padding:4px 12px;width:max-content}.badge b{font-size:22px}.hwrap p{font-size:17px}main{padding:12px}.card,.passage{padding:14px 12px}}
 .unit{margin:26px 0 8px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#8a4310}
 .unit::after{content:"";flex:1;height:2px;background:#f3d9c2}
 .unit small{font-weight:600;color:var(--mute);font-size:16px;direction:ltr}
 </style>
 <header class="top"><div class="hwrap">
- <div><h1>بنك أسئلة <span>Mega Goal 2</span></h1><p>تدريب ذاتي على الوحدات من 1 إلى 6، لكل سؤال تصحيح فوري وشرح بالعربية، ولكل قسم ورقة تدريب للطباعة.</p></div>
+ <div><h1>بنك أسئلة <span>Mega Goal 2</span></h1><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربي، ونطق الكلمات 🔊</p></div>
  <div class="badge">أجبتَ صحيحاً عن<b id="score">0</b>سؤالاً</div>
 </div></header>
-<nav class="tabs"><div class="twrap" id="tabs"></div></nav>
+
 <style>
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
 .card h3{margin:0 0 4px;font-size:20px;font-weight:700;color:#12466e}
@@ -1191,6 +1191,17 @@ function rng(seed){let x=seed%2147483647||7;return()=>(x=x*16807%2147483647)/214
 function shuffle(a,seed){const r=rng(seed),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)+1}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+// ---------- pronunciation ----------
+const TTS='speechSynthesis' in window;let VOICE=null;
+function pickVoice(){if(!TTS)return;const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en[-_]US/i.test(x.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function cleanSay(t){return String(t).replace(/_{2,}/g,' ... ').replace(/\(\d+\)/g,' ').replace(/[“”]/g,'"').replace(/\s+/g,' ').trim()}
+function sayBtn(t){return TTS?`<button class="say" data-saytxt="${esc(cleanSay(t))}" aria-label="استمع للنطق" title="استمع للنطق">🔊</button>`:''}
+function stopSay(){if(TTS)speechSynthesis.cancel();document.querySelectorAll('.say.on').forEach(b=>b.classList.remove('on'))}
+function say(t,btn,rate){if(!TTS){toast('جهازك لا يدعم النطق الصوتي');return}stopSay();
+ const parts=String(t).match(/[^.!?]+[.!?]*\s*/g)||[t];
+ parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=rate||0.85;
+  if(btn&&i===0){btn.classList.add('on')}if(btn&&i===parts.length-1)u.onend=()=>btn.classList.remove('on');speechSynthesis.speak(u)})}
 function updScore(){let n=0;for(const k in store)if(store[k]&&store[k].ok)n++;$('#score').textContent=n}
 
 // ---------- exercise rendering ----------
@@ -1202,11 +1213,11 @@ function renderItem(ex,it,i){
  if(ex.type==='choice'){
   const o=optsOf(ex,it);
   if(o.length<=4&&o.join('').length<90) body=`<div class="opts" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
-  else body=`<select class="inp en" data-i="${id}"><option value="">— choose —</option>${o.map((x,k)=>`<option value="${k}" ${st.v===k?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  else body=`<div class="opts stack" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
  } else if(ex.type==='tf'){
   body=`<div class="opts">${['True','False'].map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${x}</button>`).join('')}</div>`;
  } else if(ex.type==='match'){
-  body=`<select class="inp en" data-i="${id}"><option value="">—</option>${ex.keys.map(([k,t])=>`<option value="${k}" ${st.v===k?'selected':''}>${k}. ${esc(t.length>70?t.slice(0,68)+'…':t)}</option>`).join('')}</select>`;
+  body=`<div class="opts letters" role="group">${ex.keys.map(([k,t])=>`<button class="opt en" data-i="${id}" data-s="${k}" title="${esc(t)}" aria-pressed="${st.v===k}">${k}</button>`).join('')}</div>`;
  } else if(ex.type==='write'){
   body=`<input class="inp" id="${id}" data-i="${id}" autocomplete="off" spellcheck="false" value="${esc(st.v||'')}" placeholder="Write your answer here">`;
  } else if(ex.type==='open'){
@@ -1214,7 +1225,7 @@ function renderItem(ex,it,i){
  } else if(ex.type==='parts'){
   body=`<div class="parts">${it.parts.map(([lab,o],p)=>`<div><span class="pl en">${lab}</span>${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-p="${p}" data-k="${k}" aria-pressed="${(st.v||[])[p]===k}">${esc(x)}</button>`).join(' ')}</div>`).join('')}</div>`;
  }
- return `<li data-li="${id}"><div class="qrow"><div><div class="qt en">${blankify(it.q)}</div>${body}</div></div><div class="fb" id="fb_${id}"></div></li>`;
+ return `<li data-li="${id}"><div class="qrow"><div><div class="qline"><div class="qt en">${blankify(it.q)}</div>${sayBtn(it.q)}</div>${body}</div></div><div class="fb" id="fb_${id}"></div></li>`;
 }
 function renderEx(ex){
  EX[ex.id]=ex;
@@ -1223,8 +1234,8 @@ function renderEx(ex){
  <span class="src">${ex.src}</span>
  <h3 class="en">${esc(ex.title)}</h3>
  ${ex.note?`<div class="note">${ex.note}</div>`:''}
- ${ex.bank?`<div class="bank">${ex.bank.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:''}
- ${keys?`<div class="keys">${keys.map(([k,t])=>`<div><b>${k}.</b> ${esc(t)}</div>`).join('')}</div>`:''}
+ ${ex.bank?`<div class="bank">${ex.bank.map(b=>`<span class="w"><span>${esc(b)}</span>${sayBtn(b)}</span>`).join('')}</div>`:''}
+ ${keys?`<div class="keys">${keys.map(([k,t])=>`<div><b>${k}.</b> ${esc(t)} ${sayBtn(t)}</div>`).join('')}</div>`:''}
  ${ex.example?`<div class="example"><b>مثال:</b> <span class="en">${esc(ex.example)}</span></div>`:''}
  ${ex.intro?`<div class="example en">${esc(ex.intro)}</div>`:''}
  <ol class="items">${ex.items.map((it,i)=>renderItem(ex,it,i)).join('')}</ol>
@@ -1265,6 +1276,8 @@ function markItem(ex,i,mode){ // mode: 'check' | 'show'
   const k=ex.type==='tf'?(it.a?0:1):ansIndex(ex,it);
   li.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===k)b.classList.add('right');else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong')});
   li.querySelectorAll('select').forEach(s=>s.classList.add(ok?'right':'wrong'));
+ } else if(ex.type==='match'){
+  li.querySelectorAll('.opt').forEach(b=>{if(b.dataset.s===it.a)b.classList.add('right');else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong')});
  } else if(ex.type==='parts'){
   li.querySelectorAll('.opt').forEach(b=>{const p=+b.dataset.p,k=+b.dataset.k;if(it.parts[p][2]===k)b.classList.add('right');else if(b.getAttribute('aria-pressed')==='true')b.classList.add('wrong')});
  } else if(r!==null)li.querySelector('.inp').classList.add(ok?'right':'wrong');
@@ -1289,7 +1302,7 @@ function resetEx(id){
 // ---------- sections ----------
 const inUnit=u=>!unit||unit===u;
 const unitHead=u=>`<div class="unit">الوحدة ${u} <small>${UNIT_NAMES[u]}</small></div>`;
-function secHead(title,desc,key){return `<div class="sechead"><h2>${title}</h2><div class="pbar"><label class="chk"><input type="checkbox" id="withAns"> مع الإجابات</label><button class="btn orange" data-psec="${key}">🖨 اطبع القسم ${unit?'(الوحدة '+unit+')':'كاملاً'}</button></div><p>${desc}</p></div>`}
+function secHead(title,desc,key){return `<div class="sechead"><h2>${title}</h2><div class="pbar"><label class="chk"><input type="checkbox" id="withAns"> مع الإجابات</label><button class="btn orange" data-psec="${key}">🖨 اطبع هذا القسم</button></div><p>${desc}</p></div>`}
 
 function vocabHTML(){
  return secHead('المفردات','تمارين المفردات من كتاب الطالب وكتاب التمارين. اختر أو اكتب الإجابة ثم اضغط «تحقّق»، وسيظهر لك شرح كل سؤال.','vocab')+
@@ -1304,9 +1317,9 @@ function readingHTML(){
   READING.filter(r=>inUnit(r.u)).map(r=>{[r.qs,r.qs2].filter(Boolean).forEach(q=>{q.src=q.src||r.src});
    return unitHead(r.u)+`<article class="passage" id="${r.id}"><span class="src">${r.src}</span><h3>${r.title}</h3>
    <div class="before en"><b>Before Reading:</b> ${esc(r.before)}</div>
-   <div class="en">${r.text}</div>
-   <div class="bar"><button class="btn" data-tog="h_${r.id}">الشرح بالعربي</button><button class="btn orange" data-pread="${r.id}">🖨 اطبع النص مع أسئلته</button></div>
-   <div class="helpbox" id="h_${r.id}" hidden><b>ملخص النص:</b><p>${r.summary}</p><b>كلمات مهمة:</b><div class="voc">${r.vocab.map(([e,a])=>`<div><b>${esc(e)}</b>${a}</div>`).join('')}</div><b>كيف تجيب؟</b><ul>${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+   <div class="en" id="t_${r.id}">${r.text}</div>
+   <div class="bar"><button class="btn solid listen" data-read="t_${r.id}">🔊 استمع إلى النص</button><button class="btn ghost" data-stop="1">⏹ إيقاف</button><button class="btn" data-tog="h_${r.id}">الشرح بالعربي</button><button class="btn orange" data-pread="${r.id}">🖨 اطبع النص مع أسئلته</button></div>
+   <div class="helpbox" id="h_${r.id}" hidden><b>ملخص النص:</b><p>${r.summary}</p><b>كلمات مهمة:</b><div class="voc">${r.vocab.map(([e,a])=>`<div>${sayBtn(e)}<b>${esc(e)}</b><span>${a}</span></div>`).join('')}</div><b>كيف تجيب؟</b><ul>${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
    </article>`+[r.qs,r.qs2].filter(Boolean).map(q=>renderEx({...q,title:q.title})).join('')}).join('');
 }
 function writingHTML(){
@@ -1325,7 +1338,7 @@ function writingHTML(){
    <textarea class="inp" id="${w.id}_essay" style="min-height:220px" placeholder="Start writing here…">${esc(store[w.id+'_essay']||'')}</textarea>
    <div class="wc" id="${w.id}_wc"></div>
    <div class="bar"><button class="btn" data-tog="m_${w.id}">أظهر النموذج</button><button class="btn orange" data-pwrite="${w.id}">🖨 اطبع ورقة الكتابة</button></div>
-   <div id="m_${w.id}" hidden><p class="note">هذا نموذج للاسترشاد بطريقة البناء والعبارات، فاكتب موضوعك بأفكارك وكلماتك.</p><div class="model en">${esc(w.model)}</div></div></div>`}).join('');
+   <div id="m_${w.id}" hidden><p class="note">هذا نموذج للاسترشاد بطريقة البناء والعبارات، فاكتب موضوعك بأفكارك وكلماتك.</p><div class="bar"><button class="btn listen" data-saytxt="${esc(w.model)}">🔊 استمع إلى النموذج</button><button class="btn ghost" data-stop="1">⏹ إيقاف</button></div><div class="model en">${esc(w.model)}</div></div></div>`}).join('');
 }
 function rtExercise(g){
  // in-context quiz built only from book lines and the book's Real Talk box
@@ -1341,19 +1354,48 @@ function realtalkHTML(){
    const left=shuffle(g.box.map(b=>b[0]),hash('L'+g.u)), right=shuffle(g.box.map(b=>b[1]),hash('R'+g.u));
    const wb=(RT_EX.find(x=>x.u===g.u)||{ex:[]}).ex;
    return unitHead(g.u)+`<div class="card"><span class="src">${g.src}</span><h3>① بطاقات الحفظ — <span class="en" style="font-size:17px">${esc(g.convo)}</span></h3><p style="margin:0;color:var(--mute);font-size:16px">اضغط البطاقة لترى المعنى.</p>
-   <div class="cards">${g.box.map(([e,m],k)=>`<button class="flip" data-flip="${esc(m)}" data-front="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>`+
+   <div class="cards">${g.box.map(([e,m],k)=>`<div class="flipwrap"><button class="flip" data-flip="${esc(m)}" data-front="${esc(e)}">${esc(e)}</button>${sayBtn(e)}</div>`).join('')}</div></div>`+
    renderEx(qx).replace('<h3 class="en">','<h3 class="en">② ')+
    `<div class="card"><h3>③ لعبة التوصيل</h3><p style="margin:0;color:var(--mute);font-size:16px">اضغط تعبيراً من اليسار، ثم معناه من اليمين.</p>
    <div class="mgame" data-game="${g.u}"><div class="col">${left.map(e=>`<button class="mg" data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div><div class="col">${right.map(m=>`<button class="mg" data-m="${esc(m)}">${esc(m)}</button>`).join('')}</div></div><div class="res" id="gres_${g.u}"></div></div>`+
    wb.map(renderEx).join('');
   }).join('');
 }
+const SK={vocab:['📗','المفردات'],grammar:['📘','القواعد'],reading:['📖','القراءة'],writing:['✍️','الكتابة'],realtalk:['💬','Real Talk']};
+function unitIds(u){const ids=[];const add=e=>ids.push(...e.items.map((_,i)=>e.id+'_'+i));
+ VOCAB.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));GRAMMAR.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));
+ READING.filter(r=>r.u===u).forEach(r=>[r.qs,r.qs2].filter(Boolean).forEach(add));
+ RT_EX.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));
+ REALTALK.filter(g=>g.u===u).forEach(g=>{(g.ctx||[]).forEach((_,i)=>ids.push('rc'+u+'_'+i))});
+ return ids}
+function homeHTML(){
+ return `<div class="howto"><h2>كيف تتدرّب؟</h2><ol>
+  <li>اختر <b>الوحدة</b> من البطاقات بالأسفل.</li>
+  <li>اختر <b>المهارة</b>: المفردات، القواعد، القراءة، الكتابة، Real Talk.</li>
+  <li>أجب ثم اضغط <b>«تحقّق من إجاباتي»</b>، وسيظهر لك الشرح بالعربي.</li>
+  <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li></ol></div>
+ <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
+ <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
+  return `<button class="ucard" data-u="${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`;
+}
+function unitNav(){
+ return `<div class="crumb"><button class="home" data-u="0">🏠 كل الوحدات</button><span class="where">الوحدة ${unit}<small>${UNIT_NAMES[unit]}</small></span></div>
+ <div class="pick-title"><span class="num">2</span>اختر المهارة</div>
+ <div class="sgrid">${TABS.map(([k])=>`<button class="skill" data-tab="${k}" aria-current="${tab===k}"><span class="ic">${SK[k][0]}</span>${SK[k][1]}</button>`).join('')}</div>`;
+}
+function nextBar(){
+ const i=TABS.findIndex(t=>t[0]===tab);const nx=TABS[i+1];
+ return `<div class="nextbar">${nx?`<button class="btn solid" data-tab="${nx[0]}">التالي: ${SK[nx[0]][1]} ←</button>`:(unit<6?`<button class="btn solid" data-u="${unit+1}">انتقل إلى الوحدة ${unit+1} ←</button>`:'')}<button class="btn ghost" data-u="0">🏠 كل الوحدات</button></div>`;
+}
 function render(){
- $('#tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab" role="tab" aria-selected="${tab===k}" data-tab="${k}">${t}</button>`).join('')+
-  `<div class="units"><button class="u" aria-pressed="${!unit}" data-u="0">كل الوحدات</button>${[1,2,3,4,5,6].map(u=>`<button class="u" aria-pressed="${unit===u}" data-u="${u}">${u}</button>`).join('')}</div>`;
- $('#main').innerHTML={vocab:vocabHTML,grammar:grammarHTML,reading:readingHTML,writing:writingHTML,realtalk:realtalkHTML}[tab]();
+ stopSay();
+ if(!unit){$('#main').innerHTML=homeHTML();try{localStorage.setItem('mg2tab',tab+'|0')}catch(e){};return}
+ let body={vocab:vocabHTML,grammar:grammarHTML,reading:readingHTML,writing:writingHTML,realtalk:realtalkHTML}[tab]();
+ body=body.replace(/<div class="unit">[\s\S]*?<\/div>/g,'');
+ if(!/class="(card|passage|topic)/.test(body))body+=`<div class="card"><p style="margin:0">لا توجد تمارين في هذه المهارة لهذه الوحدة. اختر مهارة أخرى.</p></div>`;
+ $('#main').innerHTML=unitNav()+'<div class="sayhint">🔊 اضغط زر السماعة بجانب أي كلمة أو جملة لتسمع نطقها.</div>'+body+nextBar();
  // highlight expressions in RT lines
- document.querySelectorAll('.card[id^=rc]').forEach(c=>{const ex=EX[c.id];c.querySelectorAll('.qt').forEach((q,i)=>{const e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} =</div>`)})});
+ document.querySelectorAll('.card[id^=rc]').forEach(c=>{const ex=EX[c.id];c.querySelectorAll('.qt').forEach((q,i)=>{const e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.closest('.qline').insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} = ${sayBtn(e)}</div>`)})});
  document.querySelectorAll('[id$=_essay]').forEach(wc);
  try{localStorage.setItem('mg2tab',tab+'|'+unit)}catch(e){}
 }
@@ -1403,11 +1445,14 @@ function printSection(key){
 // ---------- events ----------
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.saytxt!==undefined){say(d.saytxt,b,b.classList.contains('say')&&d.saytxt.split(' ').length<4?0.75:0.85);return}
+ if(d.read){const el=document.getElementById(d.read);say(el.innerText,b);return}
+ if(d.stop){stopSay();return}
  if(d.tab){tab=d.tab;render();scrollTo({top:0})}
- else if(d.u!==undefined){unit=+d.u;render()}
+ else if(d.u!==undefined){unit=+d.u;render();scrollTo({top:0})}
  else if(b.classList.contains('opt')){const id=d.i,ex=EX[id.replace(/_\d+$/,'')];
   if(d.p!==undefined){const st=store[id]||{v:[]};const v=Array.isArray(st.v)?st.v.slice():[];v[+d.p]=+d.k;store[id]={v};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
-  else{store[id]={v:+d.k};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else{store[id]={v:d.s!==undefined?d.s:+d.k};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   save();const fb=$('#fb_'+CSS.escape(id));fb.className='fb';
   b.closest('li').querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'))}
  else if(d.check)checkEx(d.check,'check');
@@ -1441,5 +1486,63 @@ render();updScore();
 }
 
 </script>
+<style>
+/* ===== new navigation (no sliding menus) ===== */
+body{font-size:19px}
+.hwrap{padding:22px 18px 16px}
+.howto{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;margin:6px 0 18px}
+.howto h2{margin:0 0 6px;font-size:24px;color:#12466e}
+.howto ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}
+.howto li{font-size:19px}
+.pick-title{font-size:26px;font-weight:800;color:#12466e;margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+.pick-title .num{width:38px;height:38px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ucard{border:2px solid var(--line);background:#fff;border-radius:20px;padding:16px 18px;text-align:right;display:grid;gap:4px;min-height:120px;transition:border-color .15s,transform .15s}
+.ucard:hover{border-color:var(--pri);transform:translateY(-2px)}
+.ucard .n{font-size:24px;font-weight:800;color:#8a4310}
+.ucard .t{direction:ltr;text-align:left;font-size:20px;font-weight:700;color:#12466e}
+.ucard .pr{font-size:16px;color:var(--mute)}
+.ucard .pb{height:8px;background:#edf2f6;border-radius:9px;overflow:hidden}
+.ucard .pb i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.crumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:4px 0 14px}
+.crumb .home{border:2px solid var(--pri);background:var(--pri2);color:#12466e;border-radius:14px;padding:6px 16px;font-weight:800;font-size:18px;min-height:48px}
+.crumb .where{font-size:22px;font-weight:800;color:#8a4310}
+.crumb .where small{display:block;direction:ltr;text-align:right;color:var(--mute);font-weight:600;font-size:17px;margin-inline-start:6px}
+.sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:8px}
+@media(max-width:760px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:340px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.skill{font-size:17px;min-height:88px}.skill .ic{font-size:26px}}
+.skill{border:2px solid var(--line);background:#fff;border-radius:18px;padding:12px 8px;display:grid;justify-items:center;gap:2px;min-height:96px;font-weight:800;font-size:19px;color:#12466e}
+.skill .ic{font-size:30px;line-height:1.2}
+.skill small{font-weight:600;font-size:14px;color:var(--mute)}
+.skill[aria-current=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.skill[aria-current=true] small{color:#e3f0fa}
+.nextbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:26px 0 6px}
+.nextbar .btn{font-size:18px;min-height:52px;padding:8px 20px}
+/* bigger, clearer exercises */
+.card{padding:20px 20px 16px;border-radius:20px}
+.card h3{font-size:21px}
+.qt{font-size:20px}
+.opt{font-size:19px;min-height:50px;padding:8px 16px}
+.opts.stack{display:grid;grid-template-columns:1fr;gap:8px}
+.opts.stack .opt{width:100%}
+.opts.letters .opt{min-width:56px;text-align:center;font-weight:800}
+.fb{font-size:18px}
+.btn{font-size:17px;min-height:48px}
+/* pronunciation */
+.say{border:1.5px solid #c9dbea;background:#f3f8fd;border-radius:50%;width:40px;height:40px;min-height:0;padding:0;font-size:19px;line-height:1;display:inline-grid;place-items:center;flex:none;vertical-align:middle;margin-inline:4px}
+.say:hover,.say.on{background:var(--pri2);border-color:var(--pri)}
+.qline{display:flex;gap:6px;align-items:flex-start}
+.qline .qt{flex:1}
+.bank .w{display:inline-flex;align-items:center;gap:4px;background:#f1f7fc;border:1px solid #d7e6f3;border-radius:10px;padding:2px 4px 2px 12px;font-size:19px;min-height:44px}
+.bank .w .say{width:34px;height:34px;font-size:16px;margin:0}
+.bank .w>span{background:none;padding:0;border:0}
+.flipwrap{display:grid;gap:6px}
+.flipwrap .say{justify-self:center}
+.listen{display:inline-flex;align-items:center;gap:6px}
+.voc div{display:grid;grid-template-columns:auto 1fr;gap:0 6px;align-items:center}
+.voc div .say{grid-row:span 2;width:34px;height:34px;font-size:16px}
+.sayhint{background:#f3f8fd;border:1px dashed #c9dbea;border-radius:12px;padding:6px 12px;font-size:16px;color:#36536b;margin:8px 0}
+</style>
 </body>
 </html>
