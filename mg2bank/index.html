@@ -1238,9 +1238,10 @@ function instant(ex,i,b){
   sfx('no');li.classList.remove('shake2');void li.offsetWidth;li.classList.add('shake2');exProgress(ex)}
 }
 function qWord(n){if(n===1)return 'سؤال واحد';if(n===2)return 'سؤالين';const m=n%100;if(m>=3&&m<=10)return 'أسئلة';if(m>=11)return 'سؤالاً';return 'سؤال'}
-function qCheck(id){
+function qCheck(id){qCheck2(id);const eid=id.replace(/_\d+$/,'');if(Q[eid])showQ(eid,false)}
+function qCheck2(id){
  const ex=EX[id.replace(/_\d+$/,'')],i=+id.match(/_(\d+)$/)[1],it=ex.items[i],li=document.querySelector(`[data-li="${CSS.escape(id)}"]`);
- if(ex.type==='open'){markItem(ex,i,'show');sfx('flip');return}
+ if(ex.type==='open'){markItem(ex,i,'show');TRIES[id]=1;sfx('flip');return}
  if(ex.type==='write'){const inp=li.querySelector('.inp');store[id]={v:inp.value};save()}
  const st=store[id]||{};
  if(ex.type==='parts'){if(!Array.isArray(st.v)||!it.parts.every((_,p)=>st.v[p]!==undefined)){toast('اختر إجابة لكل جزء أولاً');return}}
@@ -1264,6 +1265,41 @@ function showHint(id){
  msg+=`<br>📖 ارجع إلى ${esc(ex.src||'الكتاب')}.`;
  hb.innerHTML=msg;hb.hidden=false;sfx('hint');
  const hbtn=li.querySelector('.hint');if(hbtn){hbtn.disabled=true;hbtn.textContent='💡 استعملت التلميح'}
+}
+// ---------- one question at a time ----------
+const Q={};
+function hlRT(root){if(!root)return;(root.matches&&root.matches('.card[id^=rc]')?[root]:root.querySelectorAll('.card[id^=rc]')).forEach(c=>{const ex=EX[c.id];c.querySelectorAll('li[data-li]').forEach(li=>{if(li.dataset.hl)return;li.dataset.hl=1;const i=+li.dataset.li.match(/_(\d+)$/)[1],q=li.querySelector('.qt'),e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.closest('.qline').insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} = ${sayBtn(e)}</div>`)})})}
+const isDone=(ex,i)=>{const id=ex.id+'_'+i;return !!((store[id]||{}).ok||TRIES[id]>=2||(ex.type==='open'&&TRIES[id]))};
+function initSteps(){document.querySelectorAll('ol.items.one').forEach(ol=>{const id=ol.id.slice(3),ex=EX[id];if(!ex)return;
+ if(!Q[id]){const all=ex.items.map((_,i)=>i);const first=all.findIndex(i=>!isDone(ex,i));Q[id]={list:all,pos:first<0?0:first,end:first<0}}
+ showQ(id,false)})}
+function showQ(id,scroll){
+ const ex=EX[id],q=Q[id];if(!ex||!q)return;const ol=$('#ol_'+CSS.escape(id)),st=$('#st_'+CSS.escape(id)),qn=$('#qn_'+CSS.escape(id)),eb=$('#eb_'+CSS.escape(id));
+ if(q.end){ol.hidden=true;st.hidden=true;qn.hidden=true;showEnd(id);return}
+ ol.hidden=false;st.hidden=false;qn.hidden=false;eb.hidden=true;
+ const cur=q.list[q.pos];
+ ol.querySelectorAll(':scope>li').forEach((li,i)=>li.classList.toggle('cur',i===cur));
+ st.innerHTML=`<div class="sttop"><b>السؤال ${q.pos+1} من ${q.list.length}</b><span>${q.list.filter(i=>(store[id+'_'+i]||{}).ok).length} ⭐</span></div><div class="dots">${q.list.map((i,k)=>{const sid=id+'_'+i,ok=(store[sid]||{}).ok,bad=!ok&&TRIES[sid];return `<button class="dot${k===q.pos?' now':''}${ok?' ok':bad?' bad':''}" data-jump="${id}|${k}" aria-label="السؤال ${k+1}">${k+1}</button>`}).join('')}</div>`;
+ const last=q.pos===q.list.length-1,done=isDone(ex,cur);
+ qn.innerHTML=`<button class="qnb prev" data-qprev="${id}" ${q.pos?'':'disabled'}>→ السابق</button><button class="qnb next${done?' go':''}" data-qnext="${id}">${last?'إنهاء التمرين ✓':'السؤال التالي ←'}</button>`;
+ if(scroll){const c=document.getElementById(id),r=c.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-100,behavior:'smooth'})}
+}
+function qMove(id,d){const q=Q[id];sfx('tap');if(d>0&&q.pos===q.list.length-1){q.end=true;showQ(id,true);return}q.pos=Math.max(0,Math.min(q.list.length-1,q.pos+d));showQ(id,true)}
+function showEnd(id){
+ const ex=EX[id],eb=$('#eb_'+CSS.escape(id)),n=ex.items.length,ok=ex.items.filter((_,i)=>(store[id+'_'+i]||{}).ok).length,wrong=n-ok;
+ const card=document.getElementById(id);let nextCard=card.nextElementSibling;while(nextCard&&!nextCard.querySelector('ol.items'))nextCard=nextCard.nextElementSibling;
+ const msg=ok===n?'ممتاز! أجبت عن كل الأسئلة بشكل صحيح 🏆':ok>=n*.7?'أحسنت! نتيجة جميلة 👏':'بداية جيدة! أعد الأسئلة الخاطئة لتتقنها 💪';
+ eb.innerHTML=`<div class="endstar">${'⭐'.repeat(Math.min(3,Math.round(ok*3/n)))||'💪'}</div><b>${msg}</b><div class="endscore">${ok} من ${n}</div><div class="endbtns">
+ ${wrong&&ex.type!=='open'?`<button class="btn solid" data-redo="${id}">🔁 أعد الأسئلة الخاطئة فقط (${wrong})</button>`:''}
+ ${nextCard?`<button class="btn ${wrong?'':'solid'}" data-nextcard="${nextCard.id}">التمرين التالي ←</button>`:''}
+ <button class="btn ghost" data-reset="${id}">أعد التمرين كاملاً</button>
+ <button class="btn ghost" data-review="${id}">👀 راجع الأسئلة</button></div>`;
+ eb.hidden=false;
+}
+function redoWrong(id){
+ const ex=EX[id],list=ex.items.map((_,i)=>i).filter(i=>!(store[id+'_'+i]||{}).ok);
+ list.forEach(i=>{const sid=id+'_'+i;delete store[sid];delete TRIES[sid];const li=document.querySelector(`[data-li="${CSS.escape(sid)}"]`);li.outerHTML=renderItem(ex,ex.items[i],i)});save();
+ hlRT(document.getElementById(id));Q[id]={list,pos:0,end:false};sfx('flip');showQ(id,true);
 }
 function updScore(){let n=0;for(const k in store)if(store[k]&&store[k].ok)n++;$('#score').textContent=n;$('#score').hidden=(n===1||n===2);$('#scoreN').textContent=qWord(n)}
 
@@ -1301,7 +1337,7 @@ function renderEx(ex){
  ${keys&&ex.type!=='match'?`<div class="keys">${keys.map(([k,t])=>`<div><b>${k}.</b> ${esc(t)} ${sayBtn(t)}</div>`).join('')}</div>`:''}
  ${ex.example?`<div class="example"><b>مثال:</b> <span class="en">${esc(ex.example)}</span></div>`:''}
  ${ex.intro?`<div class="example en">${esc(ex.intro)}</div>`:''}
- <ol class="items">${ex.items.map((it,i)=>renderItem(ex,it,i)).join('')}</ol>
+ <div class="stepper" id="st_${ex.id}"></div><ol class="items one" id="ol_${ex.id}">${ex.items.map((it,i)=>renderItem(ex,it,i)).join('')}</ol><div class="qnav" id="qn_${ex.id}"></div><div class="endbox" id="eb_${ex.id}" hidden></div>
  <div class="bar">
   ${ex.type==='open'?`<button class="btn solid" data-check="${ex.id}">أظهر الإجابات النموذجية</button>`:''}
   ${ex.type==='open'?'':`<button class="btn" data-show="${ex.id}">أظهر الحل والشرح</button>`}
@@ -1359,7 +1395,7 @@ function checkEx(id,mode){
 }
 function resetEx(id){
  const ex=EX[id];ex.items.forEach((it,i)=>{delete store[ex.id+'_'+i];delete TRIES[ex.id+'_'+i]});save();sfx('flip');
- const card=document.getElementById(id);card.outerHTML=renderEx(ex);updScore();
+ const card=document.getElementById(id);card.outerHTML=renderEx(ex);updScore();delete Q[id];hlRT(document.getElementById(id));initSteps();
 }
 
 // ---------- sections ----------
@@ -1482,7 +1518,9 @@ function render(){
  if(!/class="(card|passage|topic)/.test(body))body+=`<div class="card"><p style="margin:0">لا توجد تمارين في هذه المهارة لهذه الوحدة. اختر مهارة أخرى.</p></div>`;
  $('#main').innerHTML=skillTop()+'<div class="sayhint">🔊 اضغط زر السماعة بجانب أي كلمة أو جملة لتسمع نطقها.</div>'+body+nextBar();
  // highlight expressions in RT lines
- document.querySelectorAll('.card[id^=rc]').forEach(c=>{const ex=EX[c.id];c.querySelectorAll('.qt').forEach((q,i)=>{const e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.closest('.qline').insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} = ${sayBtn(e)}</div>`)})});
+ hlRT(document);
+ initSteps();
+ if(0)document.querySelectorAll('.card[id^=rc]').forEach(c=>{const ex=EX[c.id];c.querySelectorAll('.qt').forEach((q,i)=>{const e=ex.items[i].hl;q.innerHTML=q.innerHTML.replace(esc(e),`<mark>${esc(e)}</mark>`);q.classList.add('ctxline');q.closest('.qline').insertAdjacentHTML('afterend',`<div class="en" style="margin-top:6px;font-weight:700">${esc(e)} = ${sayBtn(e)}</div>`)})});
  document.querySelectorAll('[id$=_essay]').forEach(wc);
 }
 function wc(t){const n=(t.value.trim().match(/\S+/g)||[]).length;const el=document.getElementById(t.id.replace('_essay','_wc'));if(el)el.textContent=`عدد الكلمات: ${n}`}
@@ -1543,9 +1581,15 @@ document.addEventListener('click',e=>{
   save();const i=+id.match(/_(\d+)$/)[1];
   sfx('tap');const li=b.closest('li');li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));const fb=$('#fb_'+CSS.escape(id));if(fb.classList.contains('no'))fb.className='fb'}
  else if(d.qchk)qCheck(d.qchk);
+ else if(d.qnext)qMove(d.qnext,1);
+ else if(d.qprev)qMove(d.qprev,-1);
+ else if(d.jump){const [eid,k]=d.jump.split('|');Q[eid].pos=+k;sfx('tap');showQ(eid,false)}
+ else if(d.redo)redoWrong(d.redo);
+ else if(d.review){Q[d.review].end=false;Q[d.review].pos=0;showQ(d.review,true)}
+ else if(d.nextcard){const c=document.getElementById(d.nextcard);scrollTo({top:scrollY+c.getBoundingClientRect().top-100,behavior:'smooth'});sfx('tap')}
  else if(d.hint)showHint(d.hint);
  else if(d.check)checkEx(d.check,'check');
- else if(d.show)checkEx(d.show,'show');
+ else if(d.show){checkEx(d.show,'show');d.show&&EX[d.show].items.forEach((_,i)=>{const sid=d.show+'_'+i;if(!(store[sid]||{}).ok)TRIES[sid]=2});showQ(d.show,false)}
  else if(d.reset)resetEx(d.reset);
  else if(d.print){const ex=EX[d.print];openPrint('تمرين',pEx(ex,false)+`<div style="break-before:page"></div>`.repeat(0))}
  else if(d.psec)printSection(d.psec);
@@ -1723,5 +1767,32 @@ li.shake2{animation:shk .4s ease}
 .opts.stack .opt{display:flex;gap:10px;align-items:baseline}
 .opt .lt{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--pri2);color:var(--pri);font-size:15px}
 .fb .small{font-size:15px;opacity:.85}
+ol.items.one>li{display:none;border-top:0;padding:6px 0 4px}
+ol.items.one>li.cur{display:block;animation:slidein .3s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+ol.items.one>li .qrow::before{display:none}
+ol.items.one>li .qrow{grid-template-columns:minmax(0,1fr)}
+ol.items.one .qt{font-size:22px;line-height:1.65}
+.stepper{background:#f5faff;border:1px solid #dcebf7;border-radius:16px;padding:8px 12px;margin:10px 0 6px}
+.sttop{display:flex;justify-content:space-between;align-items:center;font-size:18px;color:#12466e}
+.sttop span{font-weight:800;color:#7a5a00}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dot{width:34px;height:34px;border-radius:50%;border:1.5px solid #c9dbea;background:#fff;font-size:14px;font-weight:800;color:var(--mute);padding:0;min-height:0}
+.dot.ok{background:var(--ok2);border-color:var(--ok);color:#145c39}
+.dot.bad{background:var(--bad2);border-color:var(--bad);color:#7c2d0b}
+.dot.now{outline:3px solid var(--acc);outline-offset:1px;color:#12466e}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin:14px 0 4px}
+.qnb{border-radius:14px;padding:8px 18px;min-height:52px;font-weight:800;font-size:18px;border:2px solid var(--pri);background:#fff;color:var(--pri)}
+.qnb:disabled{opacity:.35;cursor:default}
+.qnb.next{flex:1;max-width:320px}
+.qnb.next.go{background:var(--pri);color:#fff;animation:pulse 1.4s ease infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,120,180,.35)}50%{box-shadow:0 0 0 8px rgba(31,120,180,0)}}
+.endbox{text-align:center;background:linear-gradient(180deg,#fffbea,#fff);border:2px solid #f2d27a;border-radius:20px;padding:18px 14px;margin:12px 0;animation:fbin .4s ease}
+.endstar{font-size:40px;line-height:1.2}
+.endbox>b{display:block;font-size:22px;color:#12466e;margin:6px 0}
+.endscore{font-size:30px;font-weight:800;color:#1d8a55}
+.endbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.endbtns .btn{min-height:50px;font-size:17px}
+.qnav[hidden],.stepper[hidden],.endbox[hidden],ol.items[hidden]{display:none!important}
 </style></body>
 </html>
