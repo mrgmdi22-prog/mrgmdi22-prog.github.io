@@ -1369,7 +1369,8 @@ function unitIds(u){const ids=[];const add=e=>ids.push(...e.items.map((_,i)=>e.i
  REALTALK.filter(g=>g.u===u).forEach(g=>{(g.ctx||[]).forEach((_,i)=>ids.push('rc'+u+'_'+i))});
  return ids}
 function homeHTML(){
- return `<div class="howto"><h2>كيف تتدرّب؟</h2><ol>
+ return `<div class="about"><div class="abt">📚 ما هذا البنك؟</div><p>هذا تدريب على تمارين كتابك <b dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mega Goal 2</b>، أي تمارين <b>كتاب الطالب</b> وتمارين <b>كتاب النشاط</b>، منقولة كما هي ومكتوب بجانب كل تمرين رقم صفحته.</p><p><b>لا يغني عن الرجوع إلى الكتاب</b>، فالكتاب هو الأساس. لكنه مساعد لك: يضع التمارين على جوالك لتتمرّن أكثر في أي وقت، وتعرف إجابتك فوراً مع الشرح.</p></div>
+ <div class="howto"><h2>كيف تتدرّب؟</h2><ol>
   <li>اختر <b>الوحدة</b> من البطاقات بالأسفل.</li>
   <li>اختر <b>المهارة</b>: المفردات، القواعد، القراءة، الكتابة، Real Talk.</li>
   <li>أجب ثم اضغط <b>«تحقّق من إجاباتي»</b>، وسيظهر لك الشرح بالعربي.</li>
@@ -1551,5 +1552,8 @@ body{font-size:19px}
 .homebtn{margin-top:10px;border:2px solid var(--pri);background:#fff;color:#12466e;border-radius:14px;padding:6px 18px;font-weight:800;font-size:18px;min-height:48px}
 .homebtn:hover{background:var(--pri2)}
 .fhome{position:fixed;bottom:18px;left:18px;z-index:40;border:0;background:var(--pri);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:17px;min-height:52px;box-shadow:0 4px 14px rgba(18,70,110,.25)}
+.about{background:#fff8ec;border:1.5px solid #f0d3a8;border-radius:20px;padding:14px 20px;margin:6px 0 14px;font-size:19px;color:#4a3510}
+.about .abt{font-size:22px;font-weight:800;color:#8a4310}
+.about p{margin:6px 0}
 </style></body>
 </html>
