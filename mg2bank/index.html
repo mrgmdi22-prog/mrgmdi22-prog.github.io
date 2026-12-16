@@ -1211,6 +1211,7 @@ function whoosh(){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*.22)
  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,a.currentTime);f.frequency.exponentialRampToValueAtTime(2600,a.currentTime+.2);g.gain.value=.35;src.connect(f).connect(g).connect(a.destination);src.start()}
 function sfx(k){if(!SND)return;
  if(k==='tap')tone(660,0,.06,'triangle',.08);
+ if(k==='hint'){tone(1175,0,.12,'sine',.1);tone(1568,.1,.18,'sine',.1)}
  if(k==='flip'){whoosh();tone(880,.05,.08,'sine',.06)}
  if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.18,'triangle',.18));tone(1568,.3,.25,'sine',.08)}
  if(k==='no'){tone(330,0,.16,'square',.05,250);tone(247,.14,.22,'square',.05,196)}
@@ -1229,14 +1230,41 @@ function instant(ex,i,b){
  const it=ex.items[i],id=ex.id+'_'+i,st=store[id]||{},li=document.querySelector(`[data-li="${CSS.escape(id)}"]`),fb=$('#fb_'+CSS.escape(id));
  const r=isRight(ex,it,st.v);if(r===null)return;
  if(r){markItem(ex,i,'check');fb.innerHTML=`<b class="pr">${praise()}</b> ${it.ex}`;sfx('ok');li.classList.remove('pop');void li.offsetWidth;li.classList.add('pop');TRIES[id]=0;
-  li.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+  li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);li.querySelector('.qbtns')?.remove();$('#hb_'+CSS.escape(id))?.setAttribute('hidden','');
   const n=exProgress(ex);updScore();if(n===ex.items.length){setTimeout(()=>{sfx('win');confetti(90);cheer('أنهيت التمرين كاملاً! 🏆')},450)}}
  else{TRIES[id]=(TRIES[id]||0)+1;
-  if(TRIES[id]>=2){markItem(ex,i,'check');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.insertAdjacentHTML('afterbegin','<b>لا بأس 🤍 تعلّم من الشرح: </b>')}
-  else{li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add('wrong');fb.className='fb show no';fb.innerHTML='ليست صحيحة. فكّر مرة أخرى وجرّب 💪'}
+  if(TRIES[id]>=2){markItem(ex,i,'check');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);li.querySelector('.qbtns')?.remove();fb.insertAdjacentHTML('afterbegin','<b>لا بأس 🤍 تعلّم من الشرح: </b>')}
+  else{li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));if(b)b.classList.add('wrong');else{const inp=li.querySelector('.inp');if(inp)inp.classList.add('wrong')}fb.className='fb show no';fb.innerHTML='ليست صحيحة. فكّر مرة أخرى وجرّب 💪 <span class="small">(يمكنك الضغط على 💡 تلميح)</span>'}
   sfx('no');li.classList.remove('shake2');void li.offsetWidth;li.classList.add('shake2');exProgress(ex)}
 }
 function qWord(n){if(n===1)return 'سؤال واحد';if(n===2)return 'سؤالين';const m=n%100;if(m>=3&&m<=10)return 'أسئلة';if(m>=11)return 'سؤالاً';return 'سؤال'}
+function qCheck(id){
+ const ex=EX[id.replace(/_\d+$/,'')],i=+id.match(/_(\d+)$/)[1],it=ex.items[i],li=document.querySelector(`[data-li="${CSS.escape(id)}"]`);
+ if(ex.type==='open'){markItem(ex,i,'show');sfx('flip');return}
+ if(ex.type==='write'){const inp=li.querySelector('.inp');store[id]={v:inp.value};save()}
+ const st=store[id]||{};
+ if(ex.type==='parts'){if(!Array.isArray(st.v)||!it.parts.every((_,p)=>st.v[p]!==undefined)){toast('اختر إجابة لكل جزء أولاً');return}}
+ else if(st.v===undefined||st.v===null||st.v===''){toast(ex.type==='write'?'اكتب إجابتك أولاً ✍️':'اختر إجابة أولاً 👆');return}
+ instant(ex,i,li.querySelector('.opt[aria-pressed=true]'));
+}
+function showHint(id){
+ const ex=EX[id.replace(/_\d+$/,'')],i=+id.match(/_(\d+)$/)[1],it=ex.items[i],li=document.querySelector(`[data-li="${CSS.escape(id)}"]`),hb=$('#hb_'+CSS.escape(id));
+ let msg='';
+ if(ex.type==='choice'||ex.type==='match'){
+  const k=ex.type==='match'?it.a:String(ansIndex(ex,it));
+  const wrong=[...li.querySelectorAll('.opt:not(.out)')].filter(b=>(ex.type==='match'?b.dataset.s:b.dataset.k)!==k);
+  const cut=wrong.length>=2?Math.ceil(wrong.length/2):0;
+  shuffle(wrong,hash(id)).slice(0,cut).forEach(b=>{b.classList.add('out');b.disabled=true;b.setAttribute('aria-pressed','false')});
+  msg=cut?`✂️ حذفنا ${cut===1?'خياراً خاطئاً':cut===2?'خيارين خاطئين':cut+' خيارات خاطئة'}، فاختر من الباقي.`:'بقي خياران فقط، ففكّر جيداً.';
+  if(ex.type==='match')msg+=' ابحث عن المعنى الذي يناسب الكلمة.';
+ } else if(ex.type==='write'){const a=String(it.a[0]);msg=`🔤 تبدأ بالحرف «<b class="en">${esc(a[0])}</b>» وعدد حروفها ${a.replace(/[^A-Za-z]/g,'').length}.`;
+ } else if(ex.type==='tf'){msg='🔎 ابحث في النص عن الكلمات المهمة في الجملة، وانتبه للكلمات التي تغيّر المعنى مثل only و always و never.';
+ } else if(ex.type==='parts'){msg='🎯 المفعول المباشر هو الشيء (ماذا؟)، وغير المباشر هو الشخص الذي يستلم أو يستفيد (لمن؟).';
+ } else if(ex.type==='open'){const w=String(it.a).split(/\s+/).slice(0,4).join(' ');msg=`✍️ ابدأ إجابتك هكذا: <span class="en">${esc(w)} …</span>`}
+ msg+=`<br>📖 ارجع إلى ${esc(ex.src||'الكتاب')}.`;
+ hb.innerHTML=msg;hb.hidden=false;sfx('hint');
+ const hbtn=li.querySelector('.hint');if(hbtn){hbtn.disabled=true;hbtn.textContent='💡 استعملت التلميح'}
+}
 function updScore(){let n=0;for(const k in store)if(store[k]&&store[k].ok)n++;$('#score').textContent=n;$('#score').hidden=(n===1||n===2);$('#scoreN').textContent=qWord(n)}
 
 // ---------- exercise rendering ----------
@@ -1247,12 +1275,12 @@ function renderItem(ex,it,i){
  let body='';
  if(ex.type==='choice'){
   const o=optsOf(ex,it);
-  if(o.length<=4&&o.join('').length<90) body=`<div class="opts" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
+  if(o.every(x=>x.length<=24)||(o.length<=4&&o.join('').length<90)) body=`<div class="opts" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
   else body=`<div class="opts stack" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
  } else if(ex.type==='tf'){
   body=`<div class="opts">${['True','False'].map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${x}</button>`).join('')}</div>`;
  } else if(ex.type==='match'){
-  body=`<div class="opts letters" role="group">${ex.keys.map(([k,t])=>`<button class="opt en" data-i="${id}" data-s="${k}" title="${esc(t)}" aria-pressed="${st.v===k}">${k}</button>`).join('')}</div>`;
+  body=`<div class="opts stack" role="group">${ex.keys.map(([k,t])=>`<button class="opt en" data-i="${id}" data-s="${k}" aria-pressed="${st.v===k}"><b class="lt">${k}</b> ${esc(t)}</button>`).join('')}</div>`;
  } else if(ex.type==='write'){
   body=`<input class="inp" id="${id}" data-i="${id}" autocomplete="off" spellcheck="false" value="${esc(st.v||'')}" placeholder="Write your answer here">`;
  } else if(ex.type==='open'){
@@ -1260,7 +1288,7 @@ function renderItem(ex,it,i){
  } else if(ex.type==='parts'){
   body=`<div class="parts">${it.parts.map(([lab,o],p)=>`<div><span class="pl en">${lab}</span>${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-p="${p}" data-k="${k}" aria-pressed="${(st.v||[])[p]===k}">${esc(x)}</button>`).join(' ')}</div>`).join('')}</div>`;
  }
- return `<li data-li="${id}"><div class="qrow"><div><div class="qline"><div class="qt en">${blankify(it.q)}</div>${sayBtn(it.q)}</div>${body}</div></div><div class="fb" id="fb_${id}"></div></li>`;
+ return `<li data-li="${id}"><div class="qrow"><div><div class="qline"><div class="qt en">${blankify(it.q)}</div>${sayBtn(it.q)}</div>${body}<div class="qbtns"><button class="qb hint" data-hint="${id}">💡 تلميح</button><button class="qb chk" data-qchk="${id}">${ex.type==='open'?'👀 الإجابة النموذجية':'✔ تحقّق'}</button></div><div class="hintbox" id="hb_${id}" hidden></div></div></div><div class="fb" id="fb_${id}"></div></li>`;
 }
 function renderEx(ex){
  EX[ex.id]=ex;
@@ -1270,12 +1298,12 @@ function renderEx(ex){
  <h3 class="en">${esc(ex.title)}</h3>
  ${ex.note?`<div class="note">${ex.note}</div>`:''}
  ${ex.bank?`<div class="bank">${ex.bank.map(b=>`<span class="w"><span>${esc(b)}</span>${sayBtn(b)}</span>`).join('')}</div>`:''}
- ${keys?`<div class="keys">${keys.map(([k,t])=>`<div><b>${k}.</b> ${esc(t)} ${sayBtn(t)}</div>`).join('')}</div>`:''}
+ ${keys&&ex.type!=='match'?`<div class="keys">${keys.map(([k,t])=>`<div><b>${k}.</b> ${esc(t)} ${sayBtn(t)}</div>`).join('')}</div>`:''}
  ${ex.example?`<div class="example"><b>مثال:</b> <span class="en">${esc(ex.example)}</span></div>`:''}
  ${ex.intro?`<div class="example en">${esc(ex.intro)}</div>`:''}
  <ol class="items">${ex.items.map((it,i)=>renderItem(ex,it,i)).join('')}</ol>
  <div class="bar">
-  <button class="btn solid" data-check="${ex.id}">${ex.type==='open'?'أظهر الإجابات النموذجية':'✔ تحقّق من إجاباتي'}</button>
+  ${ex.type==='open'?`<button class="btn solid" data-check="${ex.id}">أظهر الإجابات النموذجية</button>`:''}
   ${ex.type==='open'?'':`<button class="btn" data-show="${ex.id}">أظهر الحل والشرح</button>`}
   <button class="btn ghost" data-reset="${ex.id}">أعد المحاولة</button>
   <button class="btn orange" data-print="${ex.id}">🖨 اطبع هذا التمرين</button>
@@ -1340,7 +1368,7 @@ const unitHead=u=>`<div class="unit">الوحدة ${u} <small>${UNIT_NAMES[u]}</
 function secHead(title,desc,key){return `<div class="sechead"><h2>${title}</h2><div class="pbar"><label class="chk"><input type="checkbox" id="withAns"> مع الإجابات</label><button class="btn orange" data-psec="${key}">🖨 اطبع هذا القسم</button></div><p>${desc}</p></div>`}
 
 function vocabHTML(){
- return secHead('المفردات','تمارين المفردات من كتاب الطالب وكتاب النشاط. اضغط الإجابة التي تختارها فتعرف فوراً هل هي صحيحة، ويظهر لك الشرح. وفي الأسئلة التي تكتب فيها، اضغط «تحقّق من إجاباتي».','vocab')+
+ return secHead('المفردات','تمارين المفردات من كتاب الطالب وكتاب النشاط. اختر إجابتك ثم اضغط «✔ تحقّق» تحت السؤال. وإذا احترت فاضغط «💡 تلميح».','vocab')+
   VOCAB.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.ex.map(renderEx).join('')).join('');
 }
 function grammarHTML(){
@@ -1408,7 +1436,7 @@ function homeHTML(){
  <div class="howto"><h2>كيف تتدرّب؟</h2><ol>
   <li>اختر <b>الوحدة</b> من البطاقات في الأسفل.</li>
   <li>اختر <b>المهارة</b>، فتنتقل إلى صفحتها مباشرة.</li>
-  <li>اضغط الإجابة التي تختارها، فتعرف فوراً هل هي صحيحة، ويظهر لك الشرح بالعربية. وفي الأسئلة التي تكتب فيها، اضغط <b>«تحقّق من إجاباتي»</b>.</li>
+  <li>اختر إجابتك أو اكتبها، ثم اضغط <b>«✔ تحقّق»</b> تحت السؤال، ويظهر لك الشرح بالعربية.</li><li>إذا احترت فاضغط <b>«💡 تلميح»</b> ليساعدك.</li>
   <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li><li>للرجوع اضغط زر <b>«→ رجوع»</b>، أو زر الرجوع في جوالك.</li></ol></div>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
  <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
@@ -1513,8 +1541,9 @@ document.addEventListener('click',e=>{
   if(d.p!==undefined){const st=store[id]||{v:[]};const v=Array.isArray(st.v)?st.v.slice():[];v[+d.p]=+d.k;store[id]={v};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else{store[id]={v:d.s!==undefined?d.s:+d.k};b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   save();const i=+id.match(/_(\d+)$/)[1];
-  if(d.p!==undefined){const v=store[id].v;if(ex.items[i].parts.every((_,p)=>v[p]!==undefined))instant(ex,i,b);else sfx('tap')}
-  else instant(ex,i,b)}
+  sfx('tap');const li=b.closest('li');li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));const fb=$('#fb_'+CSS.escape(id));if(fb.classList.contains('no'))fb.className='fb'}
+ else if(d.qchk)qCheck(d.qchk);
+ else if(d.hint)showHint(d.hint);
  else if(d.check)checkEx(d.check,'check');
  else if(d.show)checkEx(d.show,'show');
  else if(d.reset)resetEx(d.reset);
@@ -1531,7 +1560,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const s=e.target;if(s.tagName==='SELECT'&&s.dataset.i){const id=s.dataset.i,ex=EX[id.replace(/_\d+$/,'')];store[id]={v:s.value===''?undefined:(ex.type==='match'?s.value:+s.value)};save();s.classList.remove('right','wrong');$('#fb_'+CSS.escape(id)).className='fb'}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i){store[t.dataset.i]={v:t.value};save();t.classList.remove('right','wrong')}
  else if(t.id&&/^w\d/.test(t.id)){store[t.id]=t.value;save();if(t.id.endsWith('_essay'))wc(t)}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.inp')){const id=e.target.dataset.i;checkEx(id.replace(/_\d+$/,''),'check')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.inp')){qCheck(e.target.dataset.i)}});
 let pick=null;
 function game(b){const box=b.closest('.mgame'),g=REALTALK.find(x=>x.u===+box.dataset.game);if(b.classList.contains('done'))return;
  if(b.dataset.e!==undefined){sfx('tap');box.querySelectorAll('[data-e]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b;return}
@@ -1683,5 +1712,16 @@ li.shake2{animation:shk .4s ease}
 .mg.done{animation:pop .4s ease}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}}
 .badge b[hidden]{display:none}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;direction:rtl}
+.qb{border-radius:12px;padding:6px 16px;min-height:44px;font-weight:800;font-size:17px;border:1.5px solid}
+.qb.hint{background:#fff8e1;border-color:#f2d27a;color:#7a5a00}
+.qb.hint:disabled{opacity:.6;cursor:default}
+.qb.chk{background:var(--pri);border-color:var(--pri);color:#fff}
+.qb:active{transform:scale(.96)}
+.hintbox{direction:rtl;text-align:right;background:#fffbea;border:1.5px dashed #f2d27a;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:17px;color:#5a4300;animation:fbin .3s ease}
+.opt.out{opacity:.35;text-decoration:line-through;cursor:default}
+.opts.stack .opt{display:flex;gap:10px;align-items:baseline}
+.opt .lt{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--pri2);color:var(--pri);font-size:15px}
+.fb .small{font-size:15px;opacity:.85}
 </style></body>
 </html>
