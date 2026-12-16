@@ -52,8 +52,8 @@ label.chk input{width:20px;height:20px}
 .unit small{font-weight:600;color:var(--mute);font-size:16px;direction:ltr}
 </style>
 <header class="top"><div class="hwrap">
- <div><h1><button class="titlebtn" data-go="" title="الصفحة الرئيسية">بنك أسئلة <span>Mega Goal 2</span></button></h1><button class="homebtn" id="homeBtn" data-go="" hidden>🏠 الصفحة الرئيسية</button><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربي، ونطق الكلمات 🔊</p></div>
- <div class="hside"><button class="sndbtn" id="sndBtn" aria-label="الأصوات">🔔 الأصوات تعمل</button><div class="badge">أجبتَ صحيحاً عن<b id="score">0</b>سؤالاً</div></div>
+ <div><h1><button class="titlebtn" data-go="" title="الصفحة الرئيسية">بنك أسئلة <span>Mega Goal 2</span></button></h1><button class="homebtn" id="homeBtn" data-go="" hidden>🏠 الصفحة الرئيسية</button><p>تدرّب على الوحدات من 1 إلى 6: تصحيح فوري، وشرح بالعربية، ونطق الكلمات 🔊</p></div>
+ <div class="hside"><button class="sndbtn" id="sndBtn" aria-label="الأصوات">🔔 الأصوات تعمل</button><div class="badge">أجبت بشكل صحيح عن<b id="score">0</b><span id="scoreN">سؤال</span></div></div>
 </div></header>
 
 <style>
@@ -183,23 +183,23 @@ const VOCAB = [
    {q:'posted', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'posted = نشر على الإنترنت (He posted his own photo).'},
    {q:'virtual', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'virtual = افتراضي، أي موجود على الحاسوب والإنترنت لا في الواقع.'}
   ]},
- {id:'v1wa', src:'كتاب التمارين ص 217', title:'A. Read the descriptions of different people. Write the best word or phrase to describe each.',
+ {id:'v1wa', src:'كتاب النشاط ص 217', title:'A. Read the descriptions of different people. Write the best word or phrase to describe each.',
   bank:['adventurous','laid back','spontaneous','down-to-earth','loner','straightforward'],
   example:'Even though Brian is famous, he isn’t unfriendly or arrogant. He loves spending time in nature. He always wears jeans or shorts and a T-shirt. He likes to eat healthy food from the garden. → Brian is down-to-earth.',
   type:'choice', useBank:true,
   items:[
    {q:'Lee is the kind of person that will always tell you the truth. He doesn’t like to play games or pretend. He never says things just to make someone feel good. He is honest and doesn’t hide anything. You always know where you stand with him. Lee is ____.', a:'straightforward', ex:'straightforward = صريح ومباشر. الدليل: always tell you the truth و honest و doesn’t hide anything.'},
-   {q:'Fahad likes to spend time by himself. After school, he usually goes home and works on his computer. He likes playing computer games and watching films. He has a few friends at school, but he is happiest when he’s alone. Fahad is a ____.', a:'loner', ex:'loner = شخص يحب الانفراد. الدليل: spend time by himself و happiest when he’s alone. وانتبه: قبل الفراغ a، والكلمة الوحيدة التي تأتي اسماً بعد a هي loner.'},
+   {q:'Fahad likes to spend time by himself. After school, he usually goes home and works on his computer. He likes playing computer games and watching films. He has a few friends at school, but he is happiest when he’s alone. Fahad is a ____.', a:'loner', ex:'loner = شخص يحب الانفراد. الدليل: spend time by himself و happiest when he’s alone. وانتبه: قبل الفراغ a، والكلمة الوحيدة التي تصلح اسماً بعد a هي loner.'},
    {q:'Jason loves to try new things. Last year he went whitewater rafting in Chile. Two years ago, he climbed Mount Kilimanjaro in Tanzania. This year he’s going to hike the Appalachian Trail in the United States. He isn’t afraid of anything! Jason is ____.', a:'adventurous', ex:'adventurous = محبّ للمغامرة. الدليل: try new things و isn’t afraid of anything.'},
    {q:'Peter is not the kind of person who plans things out. He usually makes a decision and immediately acts on it. For example, last week, he really wanted to eat fish for dinner, so he got in his car and drove three hours to the beach to eat at his favorite seafood restaurant. After dinner, he got back in his car and drove home. Peter is ____.', a:'spontaneous', ex:'spontaneous = عفوي يتصرّف فوراً دون تخطيط. الدليل: not … plans things out و immediately acts on it.'},
    {q:'Jake is a casual and relaxed person. He is usually late, but he doesn’t worry about it. He is a flexible person and likes to just go with the flow. He’s very easy to be around because he’s always smiling and relaxed. Jake is ____.', a:'laid back', ex:'laid back = هادئ ومسترخٍ لا يقلق. الدليل: casual and relaxed و doesn’t worry.'}
   ]},
- {id:'v1wb', src:'كتاب التمارين ص 217', title:'B. Match the parts of the sentences to make proverbs.',
+ {id:'v1wb', src:'كتاب النشاط ص 217', title:'B. Match the parts of the sentences to make proverbs.',
   example:'e — The apple… doesn’t fall far from the tree.',
   type:'match', keys:[['a','is golden.'],['b','is the best medicine.'],['c','nothing gained.'],['d','is the best policy.'],['e','doesn’t fall far from the tree.'],['f','than never.']],
   items:[
    {q:'Silence…', a:'a', ex:'Silence is golden = السكوت من ذهب.'},
-   {q:'Better late…', a:'f', ex:'Better late than never = أن تأتي متأخراً خير من ألّا تأتي. لاحظ أن late تحتاج than للمقارنة.'},
+   {q:'Better late…', a:'f', ex:'Better late than never = أن تأتي متأخراً خير من ألّا تأتي. لاحظ أن Better تحتاج than للمقارنة.'},
    {q:'Laughter…', a:'b', ex:'Laughter is the best medicine = الضحك أفضل دواء.'},
    {q:'Honesty…', a:'d', ex:'Honesty is the best policy = الصدق أفضل سياسة.'},
    {q:'Nothing ventured,…', a:'c', ex:'Nothing ventured, nothing gained = من لم يغامر لم يكسب.'}
@@ -210,7 +210,7 @@ const VOCAB = [
   type:'match', keys:[['a','without permission'],['b','to leave or give up something'],['c','to refuse'],['d','a minor crime'],['e','to take control of a moving vehicle by force'],['f','a prisoner']],
   items:[
    {q:'decline', a:'c', ex:'decline = يرفض. في القصة: the card was declined أي رُفضت البطاقة.'},
-   {q:'unauthorized', a:'a', ex:'unauthorized = غير مصرّح به، أي بدون إذن. البادئة un تعني النفي و authorized = مأذون.'},
+   {q:'unauthorized', a:'a', ex:'unauthorized = غير مصرّح به، أي دون إذن. البادئة un تعني النفي و authorized = مأذون.'},
    {q:'to abandon', a:'b', ex:'abandon = يترك أو يتخلّى عن شيء.'},
    {q:'inmate', a:'f', ex:'inmate = سجين.'},
    {q:'misdemeanor', a:'d', ex:'misdemeanor = جنحة، أي جريمة بسيطة.'},
@@ -232,11 +232,11 @@ const VOCAB = [
    {q:'The news about the plane crash was ____. There were no survivors.', a:'grim', ex:'grim = كئيب ومحزن جداً. الدليل: no survivors (لا ناجين).'},
    {q:'I was just thinking of Tom when I bumped into him on the street. What a ____!', a:'coincidence', ex:'coincidence = مصادفة. كنت أفكر فيه فقابلته فجأة.'},
    {q:'Alex had a new house alarm ____ to keep his home safe.', a:'installed', ex:'installed = رُكِّب. التركيب had something + اسم مفعول (have something done).'},
-   {q:'My brother fell on the ____ at the skateboard park and broke his wrist.', a:'pavement', ex:'pavement = الرصيف أو الأرضية المرصوفة، وهي ما يقع عليه الشخص.'},
+   {q:'My brother fell on the ____ at the skateboard park and broke his wrist.', a:'pavement', ex:'pavement = الرصيف أو الأرضية المرصوفة، وهي الأرض التي سقط عليها.'},
    {q:'I ____ that I’m meeting her at the usual time. But maybe I’d better check.', a:'assume', ex:'assume = أفترض. الدليل: But maybe I’d better check، فهو غير متأكد. وبعد I نحتاج فعلاً.'},
    {q:'The department store has a beautiful vacation ____ in their window.', a:'display', ex:'display = عرض أو واجهة عرض في نافذة المتجر.'}
   ]},
- {id:'v2cw', src:'كتاب التمارين ص 227', title:'A. Complete the crossword puzzle.',
+ {id:'v2cw', src:'كتاب النشاط ص 227', title:'A. Complete the crossword puzzle.',
   type:'write', note:'اكتب الكلمة كاملة. بين القوسين عدد الحروف في شبكة الكلمات المتقاطعة.',
   items:[
    {q:'Across 1. a thief (7)', a:['burglar'], ex:'burglar = لص يقتحم البيوت والمحلات. عدد حروفها 7.'},
@@ -245,7 +245,7 @@ const VOCAB = [
    {q:'Across 7. refuse; to say no (7)', a:['decline'], ex:'decline = يرفض.'},
    {q:'Across 9. a small crime (11)', a:['misdemeanor','misdemeanour'], ex:'misdemeanor = جنحة (جريمة بسيطة).'},
    {q:'Across 10. ran away; escaped (4)', a:['fled'], ex:'fled = هرب، وهي ماضي الفعل flee.'},
-   {q:'Down 2. without permission (12)', a:['unauthorized','unauthorised'], ex:'unauthorized = بدون إذن.'},
+   {q:'Down 2. without permission (12)', a:['unauthorized','unauthorised'], ex:'unauthorized = دون إذن.'},
    {q:'Down 3. blame someone (6)', a:['accuse'], ex:'accuse = يتّهم شخصاً.'},
    {q:'Down 6. take something away (5)', a:['seize'], ex:'seize = يصادر أو يأخذ بالقوة. في قصة البطاقة: it was declined and seized.'},
    {q:'Down 8. a prisoner (6)', a:['inmate'], ex:'inmate = سجين.'}
@@ -268,7 +268,7 @@ const VOCAB = [
   items:[
    {q:'pristine', a:'i', ex:'pristine = بِكر نقي لم يُفسَد (pristine beach = شاطئ بِكر).'},
    {q:'preserve', a:'f', ex:'preserve = يحافظ على الشيء ويحميه من الضرر.'},
-   {q:'conservation', a:'e', ex:'conservation = الحفاظ أو الصون الدقيق (water conservation = ترشيد الماء والحفاظ عليه).'},
+   {q:'conservation', a:'e', ex:'conservation = الحفاظ على الموارد وصونها (water conservation = ترشيد الماء والحفاظ عليه).'},
    {q:'incentive', a:'c', ex:'incentive = حافز يدفع الشخص للعمل.'},
    {q:'deforestation', a:'a', ex:'deforestation = إزالة الغابات بقطع أشجارها. البادئة de تعني الإزالة و forest = غابة.'},
    {q:'characteristics', a:'b', ex:'characteristics = خصائص وسمات تميّز الشيء.'},
@@ -276,7 +276,7 @@ const VOCAB = [
    {q:'reduction', a:'g', ex:'reduction = انخفاض أو تقليل، من الفعل reduce.'},
    {q:'lush', a:'d', ex:'lush = كثيف الخضرة خصب (lush rainforest).'}
   ]},
- {id:'v3wa', src:'كتاب التمارين ص 237', title:'A. Write the missing letters.',
+ {id:'v3wa', src:'كتاب النشاط ص 237', title:'A. Write the missing letters.',
   example:'c o z y', type:'write',
   items:[
    {q:'r ___ l a ___ i v ___ ___ y', a:['relatively'], ex:'relatively = نسبياً. الحروف الناقصة: e – t – e – l.'},
@@ -289,7 +289,7 @@ const VOCAB = [
    {q:'c ___ ___ m e ___ c i a l', a:['commercial'], ex:'commercial = تجاري. الحروف الناقصة: o – m – r.'},
    {q:'___ n d i ___ t u r ___ e d', a:['undisturbed'], ex:'undisturbed = غير مُزعَج، على حاله الطبيعية. الحروف الناقصة: u – s – b.'}
   ]},
- {id:'v3wb', src:'كتاب التمارين ص 237', title:'B. Write the words from exercise A next to the definitions below.',
+ {id:'v3wb', src:'كتاب النشاط ص 237', title:'B. Write the words from exercise A next to the definitions below.',
   bank:['cozy','relatively','unique','alternative','ecosystem','surface','widespread','capsule','commercial','undisturbed'],
   example:'commercial: something that will be used for business purposes; not personal', type:'choice', useBank:true,
   items:[
@@ -327,7 +327,7 @@ const VOCAB = [
    {q:'milestone', a:'d', ex:'milestone = حدث مفصلي أو علامة فارقة في تطوّر شيء.'},
    {q:'affluence', a:'a', ex:'affluence = الثراء والرخاء.'}
   ]},
- {id:'v4wa', src:'كتاب التمارين ص 253', title:'A. Unscramble the words.',
+ {id:'v4wa', src:'كتاب النشاط ص 253', title:'A. Unscramble the words.',
   example:'zuzlignp → puzzling', type:'write',
   items:[
    {q:'atborcsad', a:['broadcast'], ex:'broadcast = يبثّ (9 حروف).'},
@@ -337,7 +337,7 @@ const VOCAB = [
    {q:'darwa', a:['award'], ex:'award = جائزة.'},
    {q:'lopt', a:['plot'], ex:'plot = حبكة القصة.'}
   ]},
- {id:'v4wb', src:'كتاب التمارين ص 253', title:'B. Write the words from exercise A above their synonyms.',
+ {id:'v4wb', src:'كتاب النشاط ص 253', title:'B. Write the words from exercise A above their synonyms.',
   bank:['puzzling','broadcast','contestants','version','prosperous','award','plot'],
   example:'This is a confusing mystery! → puzzling (above confusing)', type:'choice', useBank:true,
   items:[
@@ -373,7 +373,7 @@ const VOCAB = [
    {q:'captive', a:'d', ex:'captive = محبوس أو أسير (captive elephants = فيلة في الأسر).'},
    {q:'infection', a:'a', ex:'infection = عدوى أو التهاب ينتقل من شيء أو شخص.'}
   ]},
- {id:'v5wa', src:'كتاب التمارين ص 263', title:'A. Match the job titles with the job descriptions.',
+ {id:'v5wa', src:'كتاب النشاط ص 263', title:'A. Match the job titles with the job descriptions.',
   type:'match', keys:[['a','This is a special kind of doctor that operates on sick or injured people.'],['b','This person writes the plots and scripts for TV and films.'],['c','This person is involved in the study and care of animals.'],['d','This is a doctor for animals.'],['e','This person drives fast cars in contests.'],['f','This is someone who helps people in need, such as the poor or disabled.']],
   items:[
    {q:'zoologist', a:'c', ex:'zoologist = عالم الحيوان، يدرس الحيوانات ويعتني بها.'},
@@ -383,7 +383,7 @@ const VOCAB = [
    {q:'surgeon', a:'a', ex:'surgeon = جرّاح يُجري العمليات.'},
    {q:'veterinarian', a:'d', ex:'veterinarian = طبيب بيطري، أي طبيب حيوانات. انتبه للفرق بينه وبين zoologist.'}
   ]},
- {id:'v5wb', src:'كتاب التمارين ص 263', title:'B. Read the conversation between a college student and a career advisor. Write the missing words from the box.',
+ {id:'v5wb', src:'كتاب النشاط ص 263', title:'B. Read the conversation between a college student and a career advisor. Write the missing words from the box.',
   bank:['appreciated','entail','income','satisfaction','cooperate','entire','respectful','status'], type:'choice', useBank:true,
   intro:'Mr. Canon: So, Khaled, what kind of job are you interested in getting after college?',
   items:[
@@ -401,7 +401,7 @@ const VOCAB = [
  {id:'v6qc', src:'كتاب الطالب ص 83', title:'Quick Check A. Vocabulary. Complete the sentences with these words:',
   bank:['conserve','organic','source','consumption','pesticides','air conditioner'], type:'choice', useBank:true,
   items:[
-   {q:'It’s freezing in here. Why is the ____ set so high?', a:'air conditioner', ex:'air conditioner = المكيّف. الجو متجمّد لأن المكيف مضبوط على درجة عالية.'},
+   {q:'It’s freezing in here. Why is the ____ set so high?', a:'air conditioner', ex:'air conditioner = المكيّف. المكان بارد جداً لأن المكيّف يعمل بقوة عالية.'},
    {q:'Half of the average family’s energy ____ is used for heating and cooling their home.', a:'consumption', ex:'energy consumption = استهلاك الطاقة.'},
    {q:'Farmers use ____ to stop bugs and weeds from killing their crops.', a:'pesticides', ex:'pesticides = المبيدات الحشرية. الدليل: stop bugs.'},
    {q:'____ food is produced entirely without chemicals.', a:'organic', ex:'organic food = الطعام العضوي، المنتَج دون كيماويات.'},
@@ -420,7 +420,7 @@ const VOCAB = [
    {q:'enormous', a:'b', ex:'enormous = ضخم جداً.'},
    {q:'sacrifice', a:'a', ex:'sacrifice = تضحية، أي التخلّي عن شيء لهدف معيّن.'}
   ]},
- {id:'v6wa', src:'كتاب التمارين ص 273', title:'A. Write the words from the box next to their definitions.',
+ {id:'v6wa', src:'كتاب النشاط ص 273', title:'A. Write the words from the box next to their definitions.',
   bank:['conserve','efficient','plastic','tap water','consumption','organic','recycle','thermostat','crank up','pesticides','source'],
   example:'This is when food and plants are grown without chemicals. → organic', type:'choice', useBank:true,
   items:[
@@ -447,13 +447,13 @@ const GRAMMAR = [
 <p>Use <b>have</b> with present perfect and past perfect affirmative and negative statements, questions, and short answers.<br>She <b>has</b> (not) created her own website.<br><b>Has</b> she posted any photos yet? Yes, she has. / No, she hasn’t.<br><b>Have</b> you charged your cell phone? Yes, I have. / No, I haven’t.<br>I <b>had</b> gotten his email an hour before he called me.</p>
 <p>Use <b>be</b> with progressive affirmative and negative statements, questions, and short answers.<br>She <b>is</b> (not) answering her cell phone.<br><b>Is</b> your cell phone working? Yes, it is. / No, it isn’t.<br>He <b>was</b> using his brother’s cell phone yesterday.<br><b>Were</b> you surfing the Internet last night? Yes, I was. / No, I wasn’t.</p>
 <p>Also use <b>be</b> with passive affirmative and negative statements, questions, and short answers.<br>The Internet <b>is</b> (not) used by millions of people.<br><b>Were</b> you given a password? Yes, I was. / No, I wasn’t.</p>`,
-  ar:`<p>الفعل المساعد يأتي مع الفعل الرئيس ليكوّن الزمن أو النفي أو السؤال. عندنا ثلاثة أفعال مساعدة رئيسة:</p>
+  ar:`<p>الفعل المساعد يأتي مع الفعل الرئيس ليكوّن الزمن أو النفي أو السؤال. لدينا ثلاثة أفعال مساعدة رئيسة:</p>
 <table class="rt"><tr><th>الفعل المساعد</th><th>متى نستعمله؟</th><th>شكل الفعل الرئيس بعده</th></tr>
 <tr><td><b>do / does / did</b></td><td>النفي والسؤال والإجابة المختصرة في المضارع البسيط والماضي البسيط</td><td>مصدر (base): Did you <u>send</u>…?</td></tr>
 <tr><td><b>have / has / had</b></td><td>المضارع التام والماضي التام</td><td>التصريف الثالث (p.p.): She has <u>created</u>…</td></tr>
 <tr><td><b>am / is / are / was / were</b></td><td>الأزمنة المستمرة</td><td>فعل + ing: She is <u>answering</u>…</td></tr>
 <tr><td><b>be</b> أيضاً</td><td>المبني للمجهول</td><td>التصريف الثالث: The Internet is <u>used</u>…</td></tr></table>
-<p><b>كيف تكوّن سؤال Yes/No؟</b> انقل الفعل المساعد إلى أول الجملة. وإن لم يكن في الجملة فعل مساعد (مضارع أو ماضٍ بسيط)، فأحضر do / does / did وأرجع الفعل إلى المصدر:<br>He <u>found</u> resources. ← <b>Did</b> he <u>find</u> resources?</p>
+<p><b>كيف تكوّن سؤال Yes/No؟</b> انقل الفعل المساعد إلى أول الجملة. وإن لم يكن في الجملة فعل مساعد (مضارع أو ماضٍ بسيط)، فاستعمل do / does / did وأرجع الفعل إلى المصدر:<br>He <u>found</u> resources. ← <b>Did</b> he <u>find</u> resources?</p>
 <p><b>الإجابة المختصرة</b> تكرّر الفعل المساعد نفسه: Has she…? → Yes, she <b>has</b>.</p>
 <p><b>تنبيه:</b> قد يأتي have و be و do أفعالاً رئيسة أيضاً، مثل She’s <u>had</u> that bicycle. هنا ’s = has (مساعد)، و had فعل رئيس بمعنى «امتلك».</p>`},
 ],
@@ -468,7 +468,7 @@ ex:[
    {q:'My grandmother had never used the Internet before last week.', opts:['had','never','used','before'], a:0, ex:'had مساعد للماضي التام (had + used). و never ظرف نفي وليست فعلاً.'},
    {q:'We have been online for a long time.', opts:['We','have','been','online'], a:1, ex:'have هي الفعل المساعد للمضارع التام، و been هنا الفعل الرئيس (be بمعنى «نكون»).'}
   ]},
- {id:'g1wc', src:'كتاب التمارين ص 218', title:'C. Read the sentences. Tick the type of verb used. Look at the auxiliary verbs to help you.',
+ {id:'g1wc', src:'كتاب النشاط ص 218', title:'C. Read the sentences. Tick the type of verb used. Look at the auxiliary verbs to help you.',
   example:'The Internet has changed the world. → present or past perfect', type:'choice',
   items:[
    {q:'I am sending you a text message right now!', opts:['simple present or past','present or past perfect','present or past progressive','present or past passive'], a:2, ex:'am + sending (be + ing) = مضارع مستمر.'},
@@ -480,7 +480,7 @@ ex:[
    {q:'My laptop was stolen yesterday.', opts:['simple present or past','present or past perfect','present or past progressive','present or past passive'], a:3, ex:'was + stolen (be + p.p.) = مبني للمجهول في الماضي.'},
    {q:'Does Sara use messaging apps?', opts:['simple present or past','present or past perfect','present or past progressive','present or past passive'], a:0, ex:'Does + use (do + مصدر) = سؤال في المضارع البسيط.'}
   ]},
- {id:'g1wd', src:'كتاب التمارين ص 218', title:'D. Unscramble the questions. Then match the questions and answers.',
+ {id:'g1wd', src:'كتاب النشاط ص 218', title:'D. Unscramble the questions. Then match the questions and answers.',
   example:'d — get / Did / a smartphone / you / ? → Did you get a smartphone? → d. Yes, I did.', type:'write', note:'اكتب السؤال مرتّباً، ثم اكتب بعده حرف الإجابة المناسبة بين قوسين، مثل: Did you get a smartphone? (d)',
   keysShow:[['a','No, I don’t'],['b','Yes, it was.'],['c','Yes, I have.'],['d','Yes, I did.'],['e','No, I wasn’t.'],['f','No, I’m not.'],['g','No, it hasn’t.']],
   items:[
@@ -491,19 +491,19 @@ ex:[
    {q:'using / Are / a / you / messaging app / ?', a:['Are you using a messaging app? (f)','Are you using a messaging app? f','Are you using a messaging app?'], show:'Are you using a messaging app? → f. No, I’m not.', ex:'Are + you + using. الإجابة No, I’m not (f).'},
    {q:'changed / your password / you / Have / ?', a:['Have you changed your password? (c)','Have you changed your password? c','Have you changed your password?'], show:'Have you changed your password? → c. Yes, I have.', ex:'Have + you + changed. الإجابة Yes, I have (c).'}
   ]},
- {id:'g1we', src:'كتاب التمارين ص 219', title:'E. Complete the conversation with the correct forms of the auxiliary verbs do, have, and be.',
+ {id:'g1we', src:'كتاب النشاط ص 219', title:'E. Complete the conversation with the correct forms of the auxiliary verbs do, have, and be.',
   example:'Jasim: What did you do last night?', type:'write',
   items:[
    {q:'Ibrahim: I went to a restaurant with some friends. Why (1) (not) ____ you come?', a:['didn’t','didnt','did not'], ex:'الحديث عن الماضي (went)، والنفي بـ (not) مع سؤال Why → didn’t you come.'},
    {q:'Jasim: I (2) ____ signing up for an online job finding service. / Ibrahim: Wow! You were?', a:['was'], ex:'signing (ing) تحتاج be. ورد إبراهيم You were? يؤكد الماضي، فالإجابة was.'},
    {q:'Jasim: Yeah. I (3) (not) ____ done it before, but yesterday, I decided to try it.', a:['hadn’t','hadnt','had not'], ex:'done تصريف ثالث يحتاج have. والحدث قبل حدث ماضٍ (yesterday I decided)، فنستعمل الماضي التام: hadn’t done.'},
    {q:'Ibrahim: What kinds of questions (4) ____ they ask you?', a:['did'], ex:'سؤال في الماضي والفعل ask في المصدر، فنحتاج did.'},
-   {q:'Jasim: Well, they asked things like: When (5) ____ you born?', a:['were'], ex:'be born دائماً مع be، وللسؤال عن الميلاد: When were you born?'},
+   {q:'Jasim: Well, they asked things like: When (5) ____ you born?', a:['were'], ex:'born تأتي دائماً مع be، وللسؤال عن الميلاد: When were you born?'},
    {q:'What (6) ____ you like to do?', a:['do'], ex:'سؤال في المضارع البسيط والفعل like في المصدر، فنحتاج do.'},
    {q:'(7) ____ you ever had a job?', a:['have','Have'], ex:'had هنا تصريف ثالث، و ever تدل على الخبرة، فنستعمل المضارع التام: Have you ever had…?'},
    {q:'(8) ____ you want to work in Saudi Arabia?', a:['do','Do'], ex:'want في المصدر في سؤال مضارع، فنحتاج Do.'},
    {q:'Where (9) ____ you live?', a:['do'], ex:'Where do you live? مضارع بسيط.'},
-   {q:'What (10) ____ you do?', a:['do'], ex:'What do you do? = ما عملك؟ الأول مساعد، والثاني do فعل رئيس.'},
+   {q:'What (10) ____ you do?', a:['do'], ex:'What do you do? = ما عملك؟ do الأولى مساعدة، والثانية فعل رئيس.'},
    {q:'How much money (11) ____ you want to make?', a:['do'], ex:'want في المصدر، فنحتاج do.'},
    {q:'What kind of job (12) ____ you like?', a:['do','would'], ex:'What kind of job do you like? مضارع بسيط بالفعل المساعد do. (يصح لغوياً would، لكن التمرين على do و have و be).'}
   ]}
@@ -520,10 +520,10 @@ ex:[
 <tr><td>مستقبل</td><td>The police will fine him.</td><td>He <b>will be fined</b>.</td></tr>
 <tr><td>going to</td><td>They are going to hijack…</td><td>The airplane <b>is going to be hijacked</b>.</td></tr></table>
 <p><b>خطوات التحويل:</b> (1) حدّد المفعول به وانقله إلى أول الجملة. (2) اختر be حسب الزمن وحسب المفرد والجمع. (3) ضع التصريف الثالث. (4) احذف الفاعل إن كان عاماً (people, someone, they)، وأبقِه بـ by إن كان مهماً.</p>
-<p><b>عناوين الصحف</b> تحذف be، مثل Man Jailed. وعند كتابتها جملة كاملة نعيد be، والأغلب has been أو was.</p>`},
+<p><b>عناوين الصحف</b> تُحذف منها be، مثل Man Jailed. وعند كتابتها جملة كاملة نعيد be، والأغلب has been أو was.</p>`},
  {t:'Past Perfect & Past Perfect Progressive (الماضي التام والماضي التام المستمر)', src:'كتاب الطالب ص 22',
   book:`<p>We use the past perfect to talk about an activity or event that was completed before another activity or event in the past.<br>Reiko <b>had forgotten</b> to lock the door before she left the house.<br>The criminal <b>had already escaped</b> by the time the police arrived.</p><p>We use the past perfect progressive when the activity was in progress at the time another activity or event happened in the past.<br>Juan <b>had been getting</b> cash from the ATM when he was mugged.<br>The driver <b>had been swerving</b> between lanes when the police officer stopped him.</p>`,
-  ar:`<p>عندنا حدثان في الماضي. <b>الحدث الأول (الأقدم)</b> نضعه في الماضي التام، و<b>الحدث الثاني</b> في الماضي البسيط.</p>
+  ar:`<p>لدينا حدثان في الماضي. <b>الحدث الأول (الأقدم)</b> نضعه في الماضي التام، و<b>الحدث الثاني</b> في الماضي البسيط.</p>
 <ul><li><b>had + p.p.</b> لحدث انتهى قبل الحدث الثاني: I <b>had installed</b> an alarm before the robbery <u>took</u> place.</li>
 <li><b>had been + ing</b> لحدث كان مستمراً حين وقع الحدث الثاني: Tania <b>had been talking</b> on the phone when she <u>heard</u> an intruder.</li></ul>
 <p><b>أدوات الربط:</b></p><ul><li><b>when</b> + الحدث الثاني (ماضٍ بسيط).</li><li><b>before</b> + الحدث الثاني (ماضٍ بسيط)، والحدث الأول في الماضي التام.</li><li><b>because</b> + السبب، وهو الأقدم، في الماضي التام.</li></ul>
@@ -533,7 +533,7 @@ ex:[
  {id:'g2a', src:'كتاب الطالب ص 22', title:'A. Rewrite the active sentences as passive sentences.',
   example:'Police found the suspect wearing a cow costume. → The suspect was found wearing a cow costume.', type:'write',
   items:[
-   {q:'A 92-year-old grandmother chased and caught the criminal.', a:['The criminal was chased and caught by a 92-year-old grandmother.'], ex:'المفعول به the criminal ينتقل للأول، والزمن ماضٍ والفاعل مفرد فنستعمل was + chased and caught. نُبقي by a 92-year-old grandmother لأن الفاعل هو المهم والمدهش في الخبر.'},
+   {q:'A 92-year-old grandmother chased and caught the criminal.', a:['The criminal was chased and caught by a 92-year-old grandmother.'], ex:'المفعول به the criminal ينتقل إلى أول الجملة، والزمن ماضٍ والفاعل مفرد فنستعمل was + chased and caught. نُبقي by a 92-year-old grandmother لأن الفاعل هو المهم والمدهش في الخبر.'},
    {q:'The police discovered 54 money boxes in the suspect’s home.', a:['54 money boxes were discovered in the suspect’s home.','54 money boxes were discovered in the suspect’s home by the police.','Fifty-four money boxes were discovered in the suspect’s home.'], ex:'المفعول جمع (54 money boxes)، فنستعمل were + discovered. ونحذف by the police لأن الشرطة معروفة.'},
    {q:'Police found the suspect hiding in a trash can.', a:['The suspect was found hiding in a trash can.'], ex:'The suspect مفرد في الماضي: was found. ونحذف Police لأنهم معروفون.'},
    {q:'The jury found the suspect guilty of stealing $40,000 worth of bananas.', a:['The suspect was found guilty of stealing $40,000 worth of bananas.','The suspect was found guilty of stealing $40,000 worth of bananas by the jury.'], ex:'The suspect was found guilty… ونحذف by the jury لأن المحلّفين هم من يُصدرون الحكم عادة.'},
@@ -544,14 +544,14 @@ ex:[
   items:[
    {q:'(1st) Tania was talking on the phone. (2nd) She heard an intruder in the house. → ____ when ____.', a:['Tania had been talking on the phone when she heard an intruder in the house.'], ex:'الحدث الأول كان مستمراً (was talking)، فنستعمل had been talking. و when + الحدث الثاني بالماضي البسيط (heard).'},
    {q:'(1st) He was a trusted politician. (2nd) He was arrested for stealing state funds. → Before ____.', a:['Before he was arrested for stealing state funds, he had been a trusted politician.'], ex:'Before + الحدث الثاني (was arrested)، ثم الحدث الأول في الماضي التام. was تصير had been (حالة لا فعل مستمر).'},
-   {q:'(1st) Luckily, I installed an alarm. (2nd) The robbery took place. → ____ before ____.', a:['Luckily, I had installed an alarm before the robbery took place.'], ex:'التركيب حدث منتهٍ قبل السرقة، فنستعمل had installed. و before + took place.'},
+   {q:'(1st) Luckily, I installed an alarm. (2nd) The robbery took place. → ____ before ____.', a:['Luckily, I had installed an alarm before the robbery took place.'], ex:'تركيب الجهاز حدث منتهٍ قبل السرقة، فنستعمل had installed. و before + took place.'},
    {q:'(1st) He was jogging. (2nd) He got into his car. → Before ____.', a:['Before he got into his car, he had been jogging.'], ex:'was jogging فعل مستمر، فيصير had been jogging. والجملة تبدأ بـ Before + الحدث الثاني.'},
    {q:'(1st) My wallet was stolen. (2nd) I didn’t have any money. → ____ because ____.', a:['I didn’t have any money because my wallet had been stolen.'], ex:'السبب (السرقة) هو الأقدم، وهو مبني للمجهول، فيصير had been stolen. والنتيجة بالماضي البسيط قبل because.'}
   ]},
- {id:'g2wb', src:'كتاب التمارين ص 228', title:'B. Decide if each sentence is active or passive. Write A for Active or P for Passive.',
+ {id:'g2wb', src:'كتاب النشاط ص 228', title:'B. Decide if each sentence is active or passive. Write A for Active or P for Passive.',
   example:'P — Jerry’s bike was stolen last weekend.', type:'choice', print:'blank',
   items:[
-   {q:'She was upset.', opts:['A','P'], a:0, ex:'Active. upset هنا صفة (منزعجة)، ولا يوجد فعل وقع عليها من فاعل. ليست كل be + كلمة مبنياً للمجهول.'},
+   {q:'She was upset.', opts:['A','P'], a:0, ex:'Active. upset هنا صفة (منزعجة)، ولا يوجد فعل وقع عليها من فاعل. فليس كل be + كلمة مبنياً للمجهول.'},
    {q:'She called the police.', opts:['A','P'], a:0, ex:'Active. هي التي قامت بالاتصال، والفعل called له مفعول.'},
    {q:'The thief has been caught.', opts:['A','P'], a:1, ex:'Passive: has been + caught (p.p.). وقع الفعل على اللص.'},
    {q:'The jurors were selected yesterday.', opts:['A','P'], a:1, ex:'Passive: were + selected.'},
@@ -562,7 +562,7 @@ ex:[
    {q:'The trial was short.', opts:['A','P'], a:0, ex:'Active. short صفة لا تصريف ثالث.'},
    {q:'The suspect was found guilty.', opts:['A','P'], a:1, ex:'Passive: was + found.'}
   ]},
- {id:'g2wc', src:'كتاب التمارين ص 228', title:'C. Unscramble the passive sentences.',
+ {id:'g2wc', src:'كتاب النشاط ص 228', title:'C. Unscramble the passive sentences.',
   example:'robbed / Saturday / The MiniMart / was / on / . → The MiniMart was robbed on Saturday.', type:'write',
   items:[
    {q:'money / taken / A lot of / the cash register / was / from / .', a:['A lot of money was taken from the cash register.'], ex:'الفاعل A lot of money + was taken + from the cash register.'},
@@ -570,20 +570,20 @@ ex:[
    {q:'not / The / hurt / cashier / was / .', a:['The cashier was not hurt.','The cashier wasn’t hurt.'], ex:'النفي بـ not بعد was: was not hurt.'},
    {q:'been / the police / The burglar / arrested / has / by / .', a:['The burglar has been arrested by the police.'], ex:'مضارع تام مجهول: has been arrested + by the police.'},
    {q:'been / The store / reopened / has / .', a:['The store has been reopened.'], ex:'The store has been reopened.'},
-   {q:'be / by / alarm system / store owner / will / An / installed / the / .', a:['An alarm system will be installed by the store owner.'], ex:'مستقبل مجهول: will be installed + by the store owner. و An تأتي قبل alarm لأنها تبدأ بحرف علّة.'}
+   {q:'be / by / alarm system / store owner / will / An / installed / the / .', a:['An alarm system will be installed by the store owner.'], ex:'مستقبل مجهول: will be installed + by the store owner. و An تأتي قبل alarm لأن alarm تبدأ بحرف علّة.'}
   ]},
- {id:'g2wd', src:'كتاب التمارين ص 229', title:'D. Rewrite the active sentences as passive sentences.', type:'write',
+ {id:'g2wd', src:'كتاب النشاط ص 229', title:'D. Rewrite the active sentences as passive sentences.', type:'write',
   items:[
    {q:'Bob broke the window.', a:['The window was broken by Bob.'], ex:'ماضٍ بسيط: was broken. نُبقي by Bob لأن الفاعل شخص محدد ومهم.'},
    {q:'The police catch thieves.', a:['Thieves are caught by the police.','Thieves are caught.'], ex:'مضارع بسيط و thieves جمع: are caught.'},
    {q:'Somebody has opened the door.', a:['The door has been opened.'], ex:'مضارع تام: has been opened، ونحذف somebody لأنه فاعل مجهول.'},
    {q:'They stole the car.', a:['The car was stolen.'], ex:'ماضٍ: was stolen، ونحذف They.'},
    {q:'Somebody kidnapped the child.', a:['The child was kidnapped.'], ex:'The child was kidnapped، ونحذف Somebody.'},
-   {q:'They are going to hijack the airplane tomorrow.', a:['The airplane is going to be hijacked tomorrow.'], ex:'is going to + be + p.p. والفاعل المفرد the airplane يجعل are تصير is.'},
+   {q:'They are going to hijack the airplane tomorrow.', a:['The airplane is going to be hijacked tomorrow.'], ex:'is going to + be + p.p. والفاعل مفرد (the airplane)، فنستعمل is لا are.'},
    {q:'Somebody has murdered the captain.', a:['The captain has been murdered.'], ex:'has been murdered.'},
    {q:'The police detectives will solve the mystery.', a:['The mystery will be solved by the police detectives.','The mystery will be solved.'], ex:'مستقبل: will be solved.'}
   ]},
- {id:'g2we', src:'كتاب التمارين ص 229', title:'E. Combine the sentences to create one past perfect or past perfect progressive sentence. Use before, when, and because.',
+ {id:'g2we', src:'كتاب النشاط ص 229', title:'E. Combine the sentences to create one past perfect or past perfect progressive sentence. Use before, when, and because.',
   example:'(1st) He didn’t lock his door. (2nd) The burglars walked right in. → The burglars walked right in because he hadn’t locked his door.', type:'write',
   items:[
    {q:'(1st) Maha was sleeping. (2nd) She heard a knock on the door. → ____ when ____.', a:['Maha had been sleeping when she heard a knock on the door.'], ex:'was sleeping مستمر، فيصير had been sleeping، ثم when + heard.'},
@@ -619,12 +619,12 @@ ex:[
   items:[
    {q:'We ate anything on the airplane. (hardly)', a:['We hardly ate anything on the airplane.'], ex:'hardly قبل الفعل الرئيس ate. ومعنى الجملة: بالكاد أكلنا شيئاً.'},
    {q:'The food was bland for me. (too)', a:['The food was too bland for me.'], ex:'too قبل الصفة bland (عديم الطعم أكثر من اللازم).'},
-   {q:'The flight attendant dropped my meal on me. (nearly)', a:['The flight attendant nearly dropped my meal on me.'], ex:'nearly قبل الفعل dropped (كاد أن يُسقط).'},
+   {q:'The flight attendant dropped my meal on me. (nearly)', a:['The flight attendant nearly dropped my meal on me.'], ex:'nearly قبل الفعل dropped (كاد يُسقط).'},
    {q:'Sleeping on the train was uncomfortable. (rather)', a:['Sleeping on the train was rather uncomfortable.'], ex:'rather قبل الصفة uncomfortable.'},
    {q:'We were exhausted by the end of our trip. (absolutely)', a:['We were absolutely exhausted by the end of our trip.'], ex:'absolutely قبل الصفة exhausted (منهكين تماماً).'},
    {q:'The airplane seat wasn’t big for me. (enough)', a:['The airplane seat wasn’t big enough for me.','The airplane seat was not big enough for me.'], ex:'enough تأتي بعد الصفة: big enough.'}
   ]},
- {id:'g3wc', src:'كتاب التمارين ص 238', title:'C. Unscramble the sentences.',
+ {id:'g3wc', src:'كتاب النشاط ص 238', title:'C. Unscramble the sentences.',
   example:'got / a car accident / He / into / nearly / . → He nearly got into a car accident.', type:'write',
   items:[
    {q:'barely / anything / You’ve / eaten / !', a:['You’ve barely eaten anything!','You have barely eaten anything!'], ex:'barely بعد المساعد ’ve وقبل الفعل eaten.'},
@@ -636,16 +636,16 @@ ex:[
    {q:'extremely / That / dangerous / is / road / .', a:['That road is extremely dangerous.'], ex:'extremely قبل الصفة dangerous.'},
    {q:'planning / vacation / They’ve / finished / almost / their / .', a:['They’ve almost finished planning their vacation.','They have almost finished planning their vacation.'], ex:'almost بعد المساعد ’ve وقبل finished. وبعد finish يأتي الفعل بـ ing (planning).'}
   ]},
- {id:'g3wd', src:'كتاب التمارين ص 238', title:'D. Circle the correct adverb of degree in each sentence.', type:'choice', print:'plain',
+ {id:'g3wd', src:'كتاب النشاط ص 238', title:'D. Circle the correct adverb of degree in each sentence.', type:'choice', print:'plain',
   items:[
    {q:'There aren’t ( enough / scarcely ) rooms for us at this hotel. Some people can stay here, but other people will have to go to another hotel.', opts:['enough','scarcely'], a:0, ex:'not enough = لا يكفي. أما scarcely فمعناها منفي، فلا تجتمع مع aren’t.'},
    {q:'It is ( nearly / extremely ) cold in the winter in Finland. People need to wear a lot of clothes to stay warm.', opts:['nearly','extremely'], a:1, ex:'extremely cold = باردة جداً، والدليل الملابس الكثيرة. و nearly cold (تقريباً باردة) لا يناسب المعنى.'},
    {q:'I am ( almost / completely ) out of money. I only have 10 riyals left.', opts:['almost','completely'], a:0, ex:'بقي معه 10 ريالات، فهو «تقريباً» بلا مال (almost) وليس «تماماً».'},
    {q:'It’s ( hardly / too ) late to go to the museum now. I’m going back to the hotel.', opts:['hardly','too'], a:1, ex:'too late = متأخر أكثر من اللازم، ولذلك سيعود للفندق.'},
    {q:'The flight was ( rather / barely ) bumpy. I feel sick now.', opts:['rather','barely'], a:0, ex:'rather bumpy = مهتزّة إلى حدٍّ كبير، ولذلك أشعر بالغثيان. و barely تعني بالكاد مهتزة، وهذا لا يسبّب الغثيان.'},
-   {q:'There were ( just / quite ) enough seats on the bus for all of us. Every seat was taken after we got on.', opts:['just','quite'], a:0, ex:'just enough = بالكاد كفت تماماً، فلم يبقَ مقعد واحد.'}
+   {q:'There were ( just / quite ) enough seats on the bus for all of us. Every seat was taken after we got on.', opts:['just','quite'], a:0, ex:'just enough = كافية بالضبط، فلم يبقَ أي مقعد.'}
   ]},
- {id:'g3wf', src:'كتاب التمارين ص 239', title:'F. Rewrite each sentence to include the sentence adverbs.',
+ {id:'g3wf', src:'كتاب النشاط ص 239', title:'F. Rewrite each sentence to include the sentence adverbs.',
   example:'I don’t know what you’re talking about. (honestly) → Honestly, I don’t know what you’re talking about.', type:'write',
   items:[
    {q:'She is sleeping right now. (probably)', a:['She is probably sleeping right now.'], ex:'probably تأتي بعد be (is).'},
@@ -689,10 +689,10 @@ ex:[
    {q:'another chance / host offered / the contestant', a:['The host offered the contestant another chance. / The host offered another chance to the contestant.','Host offered the contestant another chance. / Host offered another chance to the contestant.'], ex:'offer + to. ويحسن إضافة The في أول الجملة.'},
    {q:'the chef made / the studio audience / a dessert', a:['The chef made the studio audience a dessert. / The chef made a dessert for the studio audience.'], ex:'make من أفعال for.'}
   ]},
- {id:'g4wc', src:'كتاب التمارين ص 254', title:'C. Underline the direct and indirect objects in the sentences. Write D.O. for the direct object and I.O. for the indirect object.',
+ {id:'g4wc', src:'كتاب النشاط ص 254', title:'C. Underline the direct and indirect objects in the sentences. Write D.O. for the direct object and I.O. for the indirect object.',
   example:'Camilla gave the laptop (D.O.) to Sarah (I.O.).', type:'parts',
   items:[
-   {q:'She told me a secret.', parts:[['D.O.',['me','a secret'],1],['I.O.',['me','a secret'],0]], ex:'السر هو الشيء المقول (D.O.)، و me هو الذي سمعه (I.O.).'},
+   {q:'She told me a secret.', parts:[['D.O.',['me','a secret'],1],['I.O.',['me','a secret'],0]], ex:'السرّ هو ما قيل (D.O.)، و me هو الذي سمعه (I.O.).'},
    {q:'He wrote the poem for his wife.', parts:[['D.O.',['the poem','his wife'],0],['I.O.',['the poem','his wife'],1]], ex:'the poem = الشيء المكتوب، و his wife بعد for هي المستفيدة.'},
    {q:'Badr cooked us dinner.', parts:[['D.O.',['us','dinner'],1],['I.O.',['us','dinner'],0]], ex:'dinner هو المطبوخ، و us المستفيدون.'},
    {q:'I sent the producer a letter.', parts:[['D.O.',['the producer','a letter'],1],['I.O.',['the producer','a letter'],0]], ex:'a letter هي المرسَلة، و the producer هو المستلم.'},
@@ -703,7 +703,7 @@ ex:[
    {q:'The judges give the winner 100,000.', parts:[['D.O.',['the winner','100,000'],1],['I.O.',['the winner','100,000'],0]], ex:'المبلغ هو المعطى (D.O.)، والفائز هو المستلم (I.O.).'},
    {q:'Would you show me the email?', parts:[['D.O.',['me','the email'],1],['I.O.',['me','the email'],0]], ex:'the email = D.O.، و me = I.O.'}
   ]},
- {id:'g4wf', src:'كتاب التمارين ص 255', title:'F. Correct the error in each sentence.',
+ {id:'g4wf', src:'كتاب النشاط ص 255', title:'F. Correct the error in each sentence.',
   example:'Elena prepared us dinner for. → Elena prepared dinner for us.', type:'write',
   items:[
    {q:'He sold me it.', a:['He sold it to me.'], ex:'إذا كان المفعول المباشر ضميراً (it) فلا يأتي في الآخر: sold it to me.'},
@@ -724,7 +724,7 @@ ex:[
 <ul><li>المصدر دائماً مهما كان الفاعل: that he <b>work</b> (لا works)، that you <b>talk</b> (لا talks).</li><li>be تبقى be: that you <b>be</b> clear (لا are).</li><li>النفي not قبل الفعل بلا do: that he <b>not be</b> late.</li><li>لا تُحذف that ولا تُستعمل to: ✗ I suggest you to give → ✓ I suggest <b>that you give</b>.</li></ul>
 <p><b>I’d like you / I want you + to + مصدر:</b> I want you <b>to tell</b> me… (هنا نستعمل to، بخلاف صيغة that).</p>
 <p><b>لا تخلط بين التركيبين:</b> ✗ I want that you call me → ✓ I want <b>you to call</b> me.</p>`},
- {t:'Question Tags & Polite Requests (الأسئلة الذيلية والطلبات المهذبة)', src:'كتاب التمارين ص 271',
+ {t:'Question Tags & Polite Requests (الأسئلة الذيلية والطلبات المهذبة)', src:'كتاب النشاط ص 271',
   book:'',
   ar:`<p><b>السؤال الذيلي:</b> نكرّر الفعل المساعد بعكس الجملة (مثبتة ← ذيل منفي، منفية ← ذيل مثبت) مع ضمير الفاعل.</p>
 <ul><li>It <b>was</b> a part-time job, <b>wasn’t it</b>?</li><li>He <b>works</b> (لا مساعد، مضارع) ← <b>doesn’t he</b>?</li><li>They <b>took</b> (ماضٍ) ← <b>didn’t they</b>?</li><li>You <b>are not</b> going ← <b>are you</b>?</li><li><b>There’s</b> a manager ← <b>isn’t there</b>?</li><li>We <b>won’t</b> ← <b>will we</b>?</li></ul>
@@ -745,7 +745,7 @@ ex:[
    {q:'that / it is imperative / wash his hands before entering the operating room / the doctor', a:['It is imperative that the doctor wash his hands before entering the operating room.'], ex:'that the doctor wash: مصدر بلا es رغم أن الفاعل مفرد.'},
    {q:'that / race car drivers / it is important / the necessary safety precautions / take', a:['It is important that race car drivers take the necessary safety precautions.'], ex:'It is important that + drivers + take.'}
   ]},
- {id:'g5wd', src:'كتاب التمارين ص 264', title:'D. Read the advice on interviewing. Rewrite the sentences in the subjunctive.',
+ {id:'g5wd', src:'كتاب النشاط ص 264', title:'D. Read the advice on interviewing. Rewrite the sentences in the subjunctive.',
   example:'Be on time. → It is essential that you be on time.', type:'write', note:'يمكنك استعمال It is essential / important / necessary / imperative that you…',
   items:[
    {q:'Bring your résumé.', a:['It is essential that you bring your résumé.','It is important that you bring your résumé.','It is necessary that you bring your résumé.','It is imperative that you bring your résumé.'], ex:'It is essential that you + bring.'},
@@ -755,17 +755,17 @@ ex:[
    {q:'Sit up straight.', a:['It is essential that you sit up straight.','It is important that you sit up straight.','It is necessary that you sit up straight.','It is imperative that you sit up straight.'], ex:'that you sit up straight.'},
    {q:'Use a confident voice.', a:['It is essential that you use a confident voice.','It is important that you use a confident voice.','It is necessary that you use a confident voice.','It is imperative that you use a confident voice.'], ex:'that you use a confident voice.'}
   ]},
- {id:'g5we', src:'كتاب التمارين ص 265', title:'E. Correct the error in each sentence. — How to Write a Good Résumé',
+ {id:'g5we', src:'كتاب النشاط ص 265', title:'E. Correct the error in each sentence. — How to Write a Good Résumé',
   example:'It is important you write your name at the top. → It is important that you write your name at the top.', type:'write',
   items:[
    {q:'I recommend you that put your educational background on it.', a:['I recommend that you put your educational background on it.'], ex:'الترتيب الصحيح: recommend + that + you.'},
    {q:'It is necessary to gives your phone number.', a:['It is necessary to give your phone number.','It is necessary that you give your phone number.'], ex:'بعد to يأتي المصدر give لا gives.'},
    {q:'I suggest you to give your email address, too.', a:['I suggest that you give your email address, too.','I suggest that you give your email address too.'], ex:'suggest لا تأخذ you + to، بل that you + مصدر.'},
-   {q:'It is essential that list your work experience.', a:['It is essential that you list your work experience.'], ex:'نسي الفاعل بعد that: that you list.'},
+   {q:'It is essential that list your work experience.', a:['It is essential that you list your work experience.'], ex:'الخطأ نسيان الفاعل بعد that، والصواب: that you list.'},
    {q:'It is imperative that you are clear and concise.', a:['It is imperative that you be clear and concise.'], ex:'في صيغة الطلب be تبقى be: that you be.'},
    {q:'I recommend that you talks about your skills.', a:['I recommend that you talk about your skills.'], ex:'المصدر talk بلا s.'}
   ]},
- {id:'g5wm', src:'كتاب التمارين ص 271', title:'M. Write the question tags.', type:'write',
+ {id:'g5wm', src:'كتاب النشاط ص 271', title:'M. Write the question tags.', type:'write',
   items:[
    {q:'It was a part-time job, ____ ?', a:['wasn’t it','wasnt it','was not it'], ex:'جملة مثبتة بـ was، فالذيل منفي: wasn’t it.'},
    {q:'He works in a bank, ____ ?', a:['doesn’t he','doesnt he'], ex:'works مضارع بسيط بلا مساعد ظاهر، فنستعمل does منفية: doesn’t he.'},
@@ -774,7 +774,7 @@ ex:[
    {q:'There’s a new manager in charge, ____ ?', a:['isn’t there','isnt there'], ex:'There is ← isn’t there.'},
    {q:'We won’t have another meeting today, ____ ?', a:['will we'], ex:'won’t منفية، فالذيل مثبت: will we.'}
   ]},
- {id:'g5wn', src:'كتاب التمارين ص 271', title:'N. Write requests for the situations. Use can, could or would.',
+ {id:'g5wn', src:'كتاب النشاط ص 271', title:'N. Write requests for the situations. Use can, could or would.',
   example:'You must speak to the manager. → Excuse me, could I speak to the manager?', type:'open',
   items:[
    {q:'You want to apply for a job. You don’t have an application form.', a:'Excuse me, could I have an application form, please?', ex:'Could I have … please? طلب مهذب لأخذ شيء.'},
@@ -785,14 +785,14 @@ ex:[
   ]}
 ]},
 {u:6, topics:[
- {t:'Gerunds and Infinitives After Verbs (المصدر بـ ing و to بعد الأفعال)', src:'كتاب الطالب ص 84',
+ {t:'Gerunds and Infinitives After Verbs (صيغة ing وصيغة to بعد الأفعال)', src:'كتاب الطالب ص 84',
   book:`<p><b>Gerunds After Verbs</b>: Gerunds are the -ing form of a verb. They act like nouns and answer the question what. I recommend <b>turning off</b> the lights when you leave the room. Our class enjoys <b>learning</b> about ways to help the environment.<br>We use gerunds after certain verbs, such as: advise, begin, can’t stand, consider, continue, enjoy, finish, go, hate, imagine, intend, keep, like, love, prefer, quit, recommend, start, stop, suggest.</p><p><b>Infinitives After Verbs</b>: An infinitive is to + the base form of a verb. Like gerunds, infinitives act like nouns and answer the question what. Don’t forget <b>to reuse</b> that plastic container. Do they intend <b>to buy</b> a hybrid car?<br>We use infinitives after certain verbs, such as: agree, ask*, attempt, begin, can’t stand, continue, decide, expect*, forget, hate, intend, learn, like, love, need*, offer, plan, prefer, promise, remember, start, try, want*.<br>*These verbs can be followed by an object before the infinitive. They want to plant a garden. / They want us to plant a garden.</p>`,
   ar:`<p>بعض الأفعال يأتي بعدها الفعل الثاني بصيغة <b>ing</b>، وبعضها بصيغة <b>to + مصدر</b>، وبعضها يقبل الاثنين.</p>
 <table class="rt"><tr><th>ing فقط</th><th>to فقط</th><th>الاثنان</th></tr>
 <tr><td>advise, consider, enjoy, finish, go, imagine, keep, quit, recommend, stop, suggest, avoid</td><td>agree, ask, attempt, decide, expect, forget, learn, need, offer, plan, promise, remember, want</td><td>begin, start, continue, like, love, hate, prefer, can’t stand, intend</td></tr></table>
 <p><b>طريقة للحفظ:</b> أفعال <b>to</b> غالباً تتجه نحو <u>المستقبل</u> (أريد، أخطط، أقرر، أعد، أحاول، أتعلم). وأفعال <b>ing</b> غالباً عن نشاط <u>تمارسه أو تتوقف عنه</u> (أستمتع، أنهي، أتوقف، أستمر، أقترح).</p>
 <p><b>أمثلة من التمارين:</b> plan <b>to set</b> / prefer <b>reading</b> أو <b>to read</b> / recommend <b>printing</b> / keep <b>leaving</b> / enjoy <b>gardening</b> / keep <b>finding</b>.</p>
-<p><b>تنبيه:</b> stop buying = توقف عن الشراء. أما stop to buy فمعناها توقف لكي يشتري، والمقصود في التمرين الأول.</p>`}
+<p><b>تنبيه:</b> stop buying = توقف عن الشراء. أما stop to buy فمعناها توقف لكي يشتري، والمقصود في التمرين هو الأول.</p>`}
 ],
 ex:[
  {id:'g6a', src:'كتاب الطالب ص 84', title:'A. Circle the correct verb forms. Sometimes both the gerund and the infinitive are possible.', type:'choice', print:'plain',
@@ -817,7 +817,7 @@ ex:[
    {q:'We’re going to set the air conditioner on a timer at night. (plan)', a:['We plan to set the air conditioner on a timer at night.','We’re planning to set the air conditioner on a timer at night.','We are planning to set the air conditioner on a timer at night.'], ex:'plan + to + مصدر. (going to تعني خطة، فنعبّر عنها بـ plan).'},
    {q:'I don’t really read newspapers. I like reading the news online better. (prefer)', a:['I prefer reading the news online.','I prefer to read the news online.','I prefer reading the news online to reading newspapers.'], ex:'prefer تقبل ing أو to. (like … better = prefer).'},
    {q:'Arya thinks it’s a good idea to print on both sides of the paper. (recommend)', a:['Arya recommends printing on both sides of the paper.'], ex:'recommend + ing. ولاحظ أن الفاعل Arya مفرد، فالفعل recommends.'},
-   {q:'I can’t believe I left the lights on again. (keep)', a:['I keep leaving the lights on.','I can’t believe I keep leaving the lights on.'], ex:'keep + ing = أكرّر الفعل باستمرار، وهي بديل again.'},
+   {q:'I can’t believe I left the lights on again. (keep)', a:['I keep leaving the lights on.','I can’t believe I keep leaving the lights on.'], ex:'keep + ing = تكرار الفعل باستمرار، وتحلّ محلّ again.'},
    {q:'Gardening is one of my favorite activities. (enjoy)', a:['I enjoy gardening.'], ex:'enjoy + ing.'},
    {q:'We should continue to find ways to use less energy. (keep)', a:['We should keep finding ways to use less energy.'], ex:'keep = continue، وبعدها ing: keep finding.'}
   ]}
@@ -897,7 +897,7 @@ const READING = [
 <p>Undoubtedly, ecotourism plays a critical role in preserving the land in Costa Rica as well as in other ecotourism destinations around the globe. At the same time, ecotourism provides visitors with a unique, unforgettable, and educational vacation. Basically, ecotourism is a win-win situation for both the tourists and the countries they visit.</p>`,
  summary:'السياحة البيئية هي أسرع اتجاه نمواً في صناعة السفر: سفر إلى أماكن طبيعية نائية يحمي البيئة ويدعم السكان المحليين. خصائصها خمس: أماكن طبيعية محمية، وإعادة تدوير وطاقة متجددة، ونشر الوعي البيئي، وحافز اقتصادي لحماية البيئة، ووظائف للسكان. كوستاريكا مثال ناجح: كانت الأعلى في إزالة الغابات، ثم انخفضت إزالتها بعد السياحة البيئية، وصار أكثر من ربع أرضها محمياً، وهي الوجهة الأولى عالمياً. والسائحة ستيسي تحكي تجربتها.',
  vocab:[['pristine','بِكر'],['preserve','يحافظ على'],['trend','اتجاه'],['remote','نائٍ'],['conservation','الحفاظ'],['renewable energy','طاقة متجددة'],['incentive','حافز'],['deforestation','إزالة الغابات'],['reduction','انخفاض'],['a quarter','الربع'],['lush','كثيف الخضرة'],['win-win situation','موقف يربح فيه الطرفان']],
- tips:['أسئلة الإكمال تحتاج كلمة أو كلمتين من النص نفسه: ابحث عن الجملة المطابقة وانقل الكلمة الناقصة بدقة.','انتبه للتفاصيل الرقمية: a quarter (ربع) وليس half، و five million سكان و three million زوار.'],
+ tips:['أسئلة الإكمال تحتاج كلمة أو كلمتين من النص نفسه: ابحث عن الجملة المطابقة وانقل الكلمة الناقصة بدقة.','انتبه للتفاصيل الرقمية: a quarter (ربع) وليس half، و five million عدد السكان، و three million عدد الزوار.'],
  qs:{id:'r3q', title:'After Reading — Complete the sentences.', type:'write', items:[
    {q:'____ is the fastest growing trend in the travel industry.', a:['Ecotourism'], ex:'النص: the fastest-growing trend in the travel industry. The trend is called ecotourism.'},
    {q:'____ is the world’s top ecotourism destination.', a:['Costa Rica'], ex:'النص: Costa Rica is now the world’s top ecotourism destination.'},
@@ -919,7 +919,7 @@ const READING = [
 <p>Now a new development is affecting communication and media further, namely that of web or Internet television. When Internet access is available along with adequate hardware, more and more viewers appear to be switching over to their laptops or desktops to watch films and other programs. Television sets are connected, allowing access to digital channels. The key word seems to be access. It is quick access and options that determine the popularity and, consequently, the commercial success of a medium. Television has so far been fairly well-established; it remains to be seen how digital technology will affect its evolution in the future.</p>`,
  summary:'التلفاز لم يخترعه شخص واحد، بل تطوّر بجهود كثيرين عبر عقود. بدأ بمدرستين: تلفاز ميكانيكي (أقراص نيبكو الدوّارة) وتلفاز إلكتروني (أنبوب أشعة الكاثود). النص يعرض أبرز المخترعين بالترتيب: نيبكو 1884، وفارنزورث (أول من بثّ صورة: علامة الدولار)، وبيرد (أول صورة متحركة ووجه بشري وتلفاز ملوّن)، وزوريكن 1929، وباركر 1948 (نظام الصوت الذي جعل التلفاز رخيصاً)، والبلازما 1964، ثم تلفاز الإنترنت اليوم.',
  vocab:[['evolution','تطوّر'],['distinct','مختلف بوضوح'],['schools of thought','مدارس فكرية / اتجاهات'],['cathode-ray tube','أنبوب أشعة الكاثود'],['prototype','نموذج أوّلي'],['transmit','يبثّ'],['patented','حصل على براءة اختراع'],['milestone','علامة فارقة'],['costly','مكلف'],['feasible','ممكن التحقيق'],['affluence','الثراء'],['access','الوصول']],
- tips:['هذا النص مليء بالأسماء والسنوات. اصنع جدولاً صغيراً: الاسم، الاختراع، السنة، الأثر. وهذا هو السؤال 6 نفسه.','سؤال How old is the concept? يحتاج حساباً: من 1904 إلى اليوم.','أسئلة Why تجد جوابها غالباً بعد because أو في جملة تشرح المعنى، مثل الربط بين tube و cathode-ray tube.'],
+ tips:['هذا النص مليء بالأسماء والسنوات. اصنع جدولاً صغيراً: الاسم، الاختراع، السنة، الأثر. وهو المطلوب في السؤال 6.','سؤال How old is the concept? يحتاج حساباً: من 1904 إلى اليوم.','أسئلة Why تجد جوابها غالباً بعد because أو في جملة تشرح المعنى، مثل الربط بين tube و cathode-ray tube.'],
  qs:{id:'r4q', title:'After Reading — Answer the questions.', type:'open', items:[
    {q:'Explain what the two main schools of thought were in the early days.', a:'The first was based on Paul Nipkow’s rotating disks that supported a mechanical television system. The second was an electronic television system that used a cathode-ray tube, developed by Campbell-Swinton and Rosing.', ex:'الجواب في الفقرة الثانية: mechanical (Nipkow’s rotating disks) و electronic (cathode-ray tube).'},
    {q:'How did Philo Farnsworth transmit an image? What did he use?', a:'He transmitted a television image of a dollar sign, using the dissector tube.', ex:'النص: the first inventor to transmit a television image, a dollar sign, using the dissector tube.'},
@@ -942,7 +942,7 @@ const READING = [
  tips:['كل وظيفة لها فقرة خاصة: حدّد الفقرة أولاً ثم ابحث عن الجواب داخلها.','كلمات السؤال قد تكون نفسها في النص: responsibilities = ما تفعله (analyzes, chooses, draws…)، و entail موجودة حرفياً.','أسئلة Why تجد جوابها بعد but أو because: captive elephants have fewer opportunities to roam.'],
  qs:{id:'r5q', title:'After Reading — Answer the questions.', type:'open', items:[
    {q:'What is Lily Martinez’s job?', a:'She is a doll fashion designer.', ex:'النص: Martinez is a doll fashion designer.'},
-   {q:'What are some of her responsibilities?', a:'She analyzes fashion trends, chooses fabrics, draws design sketches, and keeps a close eye on the styles of Paris and New York.', ex:'الجملة التي فيها أربعة أفعال متتالية في فقرة ليلي.'},
+   {q:'What are some of her responsibilities?', a:'She analyzes fashion trends, chooses fabrics, draws design sketches, and keeps a close eye on the styles of Paris and New York.', ex:'الجواب في الجملة ذات الأفعال الأربعة المتتالية في فقرة ليلي.'},
    {q:'Describe what a flavorist does.', a:'A flavorist creates natural and artificial flavorings that go into foods. First, he identifies the individual chemicals found in nature. Then he recreates the flavors using different chemical combinations.', ex:'التعريف ثم الخطوات: first identifying… Then they recreate…'},
    {q:'What are some of the benefits of manufactured flavors?', a:'They often last longer, have a stronger flavor, and smell better than flavors found in nature. They can also avoid the allergens in natural flavors.', ex:'النص: Such manufactured flavors often last longer, have a stronger flavor, and smell better… can also avoid the allergens.'},
    {q:'What does giving an elephant a pedicure entail?', a:'Elephant pedicurists scrape the bottom of the elephants’ feet to get rid of calluses, dirt, and embedded rocks. They also trim, file, and shape the elephants’ nails.', ex:'الجواب في آخر جملتين من الفقرة الخامسة.'},
@@ -962,7 +962,7 @@ const READING = [
  vocab:[['relying on','الاعتماد على'],['self-reliance','الاعتماد على النفس'],['bold','جريء'],['the grid','شبكة الكهرباء العامة'],['hooked up','موصول'],['renewable','متجدد'],['solar panels','ألواح شمسية'],['turbines / windmills','توربينات / طواحين هواء'],['generator','مولّد'],['wells','آبار'],['cistern','خزان مياه'],['committed','ملتزم'],['perspective','منظور'],['harsh','قاسٍ'],['outages','انقطاعات'],['sacrifices','تضحيات']],
  tips:['أسئلة Define تريد التعريف المكتوب في النص بعد is: The grid … is the linked system that supplies electricity…','How does … work? = اشرح الخطوات بالترتيب: الرياح ← الشفرات ← طاقة ← المولّد ← كهرباء.','تجد الأسباب بعد Out of concern for… و a desire for… في الفقرة الأولى.'],
  qs:{id:'r6q', title:'After Reading — Answer the questions.', type:'open', items:[
-   {q:'What are some public utilities that most of us rely upon?', a:'Electricity, natural gas, water, and garbage service.', ex:'المرافق المذكورة في النص: electricity (power plant)، water، garbage service، ومع الغاز في عنوان التمرين.'},
+   {q:'What are some public utilities that most of us rely upon?', a:'Electricity, natural gas, water, and garbage service.', ex:'المرافق المذكورة في النص: electricity (power plant)، water، garbage service، ويُضاف إليها الغاز من عنوان التمرين.'},
    {q:'Define “the grid.”', a:'The grid, short for “the power grid,” is the linked system that supplies electricity to most homes and buildings in developed nations.', ex:'التعريف منقول من الفقرة الثانية.'},
    {q:'How does wind energy work?', a:'Wind power is collected by turbines (windmills). When the wind blows, the blades move, producing energy which is turned into electricity by a generator.', ex:'الفقرة الثالثة: turbines، ثم the blades move، ثم energy، ثم generator، ثم electricity.'},
    {q:'What are some reasons people choose to live off the grid?', a:'Out of concern for the environment and a desire for self-reliance. They also avoid the environmental and financial costs of on-grid living.', ex:'الفقرة الأولى والثانية.'},
@@ -979,7 +979,7 @@ const WRITING = [
  chart:{cols:['Socializing in person / features','Socializing online / features','Same','Different'], rows:4},
  corner:['In an essay, you often have to discuss the similarities or differences between two different situations, opinions or ideas:','use phrases to say what is similar; Likewise …, In the same way …, Similarly …, as well as, …both …','use phrases to say what is different; In contrast, …, However, …, On the other hand, …,','provide examples to illustrate what you mean with phrases like: For example, as in …, such as …, in other words…','use phrases to state your preference and give reasons why: Personally, I prefer …, I’d rather …than …, because …, The reason for this is …'],
  ar:`<p>مقال المقارنة يعرض <b>أوجه التشابه</b> و<b>أوجه الاختلاف</b> بين شيئين، ثم يختم <b>برأيك</b> وسببه.</p>
-<ol><li><b>المقدمة:</b> عرّف الموضوع: الناس يتواصلون اليوم وجهاً لوجه وعبر الإنترنت.</li><li><b>فقرة التشابه:</b> ابدأ بـ In some ways… / Both… / Similarly…</li><li><b>فقرة الاختلاف:</b> ابدأ بـ However… / In contrast… / On the other hand…، مع أمثلة بـ For example / such as.</li><li><b>الخاتمة:</b> تفضيلك: Personally, I prefer… because… / The reason for this is…</li></ol>
+<ol><li><b>المقدمة:</b> قدّم الموضوع: الناس يتواصلون اليوم وجهاً لوجه وعبر الإنترنت.</li><li><b>فقرة التشابه:</b> ابدأ بـ In some ways… / Both… / Similarly…</li><li><b>فقرة الاختلاف:</b> ابدأ بـ However… / In contrast… / On the other hand…، مع أمثلة بـ For example / such as.</li><li><b>الخاتمة:</b> تفضيلك: Personally, I prefer… because… / The reason for this is…</li></ol>
 <p><b>قبل الكتابة</b> املأ الجدول: ميزات كل طريقة، ثم ضع علامة: هل هي متشابهة (Same) أم مختلفة (Different)؟</p>`,
  model:`Socializing Online and In Person
 
@@ -995,7 +995,7 @@ Personally, I prefer socializing in person because real meetings make friendship
  starter:'Title: ______ — The ______ was the target of an attempted robbery yesterday. However, the robber…',
  chart:{five:['Who?','What?','Where?','When?','Why?']},
  corner:['When you write an article, a story for a newspaper or magazine:','open with an account of an event that has happened recently; if a reader is attracted by the first few lines, they are more likely to read the whole story.','notice that articles which provide the account of an event do not usually present things in natural order (chronologically); Use a variety of verb tenses to jump back and forth in past time: What happened? What had happened?; What was going to happen (but probably didn’t)?; What has happened?','use time markers to help your reader follow the order of events in the narrative: Before...; Later that day ...; Soon after ...; When ...; While ...; and so on.','bear in mind that such articles are usually quite ‘dense’, i.e. they contain a lot of information in little space'],
- ar:`<p>المقال الصحفي يحكي خبر جريمة <b>غبية وغير عنيفة</b> (مثل لص نسي مفاتيحه، أو وقّع باسمه الحقيقي) بأسلوب الصحف.</p>
+ ar:`<p>المقال الصحفي يحكي خبر جريمة <b>حمقاء غير عنيفة</b> (مثل لص نسي مفاتيحه، أو وقّع باسمه الحقيقي) بأسلوب الصحف.</p>
 <ol><li><b>العنوان (Headline):</b> قصير وجذاب بلا be، مثل Thief Forgets Keys in Getaway Car.</li><li><b>الجملة الأولى:</b> أهم ما حدث مؤخراً، لتشدّ القارئ.</li><li><b>الأسئلة الخمسة:</b> Who? What? Where? When? Why? أجب عنها كلها.</li><li><b>القواعد:</b> استعمل المبني للمجهول (was arrested, has been charged) والماضي التام (had planned, had forgotten)، فهما قواعد هذه الوحدة.</li><li><b>كلمات الزمن:</b> Before… / Later that day… / Soon after… / When… / While…</li></ol>`,
  model:`Robber Forgets His Own Phone
 
@@ -1112,21 +1112,21 @@ const REALTALK = [
  ]}
 ];
 
-// تمارين Real Talk من كتاب التمارين
+// تمارين Real Talk من كتاب النشاط
 const RT_EX = [
  {u:1, ex:[
-  {id:'t1i', src:'كتاب التمارين ص 222', title:'I. Rewrite the text messages using abbreviations. Remember to find the shortest way of representing the way they sound.', type:'open',
+  {id:'t1i', src:'كتاب النشاط ص 222', title:'I. Rewrite the text messages using abbreviations. Remember to find the shortest way of representing the way they sound.', type:'open',
    note:'تذكّر اختصارات المحادثة: B4N = bye for now، Gr8 = Great، B ovr n 10 mins = Be over in ten minutes، DYWT = Do you want to.',
    items:[
     {q:'Where are you? Will you be over soon?', a:'Where r u? Will u b ovr soon?', ex:'are ← r، you ← u، be ← b، over ← ovr.'},
     {q:'He is not going to meet us. He’s busy.', a:'He’s nt gonna meet us. He’s bz.', ex:'not ← nt، going to ← gonna، busy ← bz.'},
     {q:'Who’s giving you all the information?', a:'Who’s givin u all the info?', ex:'you ← u، information ← info.'},
     {q:'Of course, I’ll do it for you. You’ve helped me so many times.', a:'OfC, I’ll do it 4 u. U’ve helped me so many times.', ex:'for ← 4 (تُنطق مثلها)، you ← u.'},
-    {q:'Check the store on the corner. It’s cheaper.', a:'Chk the store on the cornr. It’s cheapr.', ex:'نحذف الحروف المتحركة التي لا تُسمع: Check ← Chk.'}
+    {q:'Check the store on the corner. It’s cheaper.', a:'Chk the store on the cornr. It’s cheapr.', ex:'نحذف بعض الحروف المتحركة: Check ← Chk.'}
    ]}
  ]},
  {u:4, ex:[
-  {id:'t4h', src:'كتاب التمارين ص 256', title:'H. Complete the conversation with the words from the box.',
+  {id:'t4h', src:'كتاب النشاط ص 256', title:'H. Complete the conversation with the words from the box.',
    bank:['all','bug','c’mon','couch potato','get a kick out of','Nah'], type:'choice', useBank:true,
    intro:'Sue: What are you doing tomorrow at 2:00 p.m.? / Kathy: I’ll be in the library. / Sue: Forget the library. Come check out the final episode of Our World with me.',
    items:[
@@ -1139,7 +1139,7 @@ const RT_EX = [
    ]}
  ]},
  {u:5, ex:[
-  {id:'t5h', src:'كتاب التمارين ص 266', title:'H. Complete the conversations with the words from the box.',
+  {id:'t5h', src:'كتاب النشاط ص 266', title:'H. Complete the conversations with the words from the box.',
    bank:['cover','in a bind','keep it to yourself','take off','help me out','jumped ship','No kidding','Will do'],
    example:'A: Hey, Bob. Can you help me out? B: Of course. What do you need?', type:'choice', useBank:true,
    items:[
@@ -1151,7 +1151,7 @@ const RT_EX = [
     {q:'6. A: Do you want to go out on Saturday? B: Well, I’m supposed to work, but I can try to get someone to ____ for me.', a:'cover', ex:'cover for me = يحلّ مكاني في العمل.'},
     {q:'7. A: Did you hear? I got a job! B: ____? Congratulations!', a:'No kidding', ex:'No kidding? = حقاً؟ تعبير دهشة.'}
    ]},
-  {id:'t5o', src:'كتاب التمارين ص 271', title:'O. Choose the appropriate sentence or expression for a polite answer.', type:'choice',
+  {id:'t5o', src:'كتاب النشاط ص 271', title:'O. Choose the appropriate sentence or expression for a polite answer.', type:'choice',
    items:[
     {q:'Will you help me with my résumé?', opts:['Why should I?','Certainly.','Are you serious?'], a:1, ex:'Certainly = بكل تأكيد، وهو رد مهذب. والخياران الآخران فيهما رفض أو سخرية.'},
     {q:'I don’t understand these instructions.', opts:['So figure it out.','Can’t you read?','I’ll help you.'], a:2, ex:'I’ll help you = عرض مساعدة مهذب. والآخران وقحان.'},
@@ -1216,7 +1216,7 @@ function sfx(k){if(!SND)return;
  if(k==='no'){tone(330,0,.16,'square',.05,250);tone(247,.14,.22,'square',.05,196)}
  if(k==='win'){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,[0,.12,.24,.36,.52,.68,.8,.96][i],i==7?.6:.14,'triangle',.18));[262,330,392].forEach(f=>tone(f,.96,.6,'sine',.08))}
 }
-const PRAISE=['رائع! 🎉','ممتاز! 🌟','أحسنت! 👏','صح عليك! 💪','إجابة ذكية! ✨','بطل! 🏆','واصل! 🚀'];
+const PRAISE=['رائع! 🎉','ممتاز! 🌟','أحسنت! 👏','إجابة موفّقة! 💪','إجابة ذكية! ✨','بطل! 🏆','واصل! 🚀'];
 const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
 function confetti(n){const box=document.createElement('div');box.className='confetti';const C=['#1f78b4','#e8873a','#1d8a55','#f2c14e','#7fb8e6','#f4a3a8'];
  for(let i=0;i<(n||70);i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=C[i%C.length];p.style.animationDelay=Math.random()*.4+'s';p.style.animationDuration=1.6+Math.random()*1.2+'s';p.style.setProperty('--x',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*720)+'deg');box.appendChild(p)}
@@ -1236,7 +1236,8 @@ function instant(ex,i,b){
   else{li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));b.classList.add('wrong');fb.className='fb show no';fb.innerHTML='ليست صحيحة. فكّر مرة أخرى وجرّب 💪'}
   sfx('no');li.classList.remove('shake2');void li.offsetWidth;li.classList.add('shake2');exProgress(ex)}
 }
-function updScore(){let n=0;for(const k in store)if(store[k]&&store[k].ok)n++;$('#score').textContent=n}
+function qWord(n){if(n===1)return 'سؤال واحد';if(n===2)return 'سؤالين';const m=n%100;if(m>=3&&m<=10)return 'أسئلة';if(m>=11)return 'سؤالاً';return 'سؤال'}
+function updScore(){let n=0;for(const k in store)if(store[k]&&store[k].ok)n++;$('#score').textContent=n;$('#score').hidden=(n===1||n===2);$('#scoreN').textContent=qWord(n)}
 
 // ---------- exercise rendering ----------
 function optsOf(ex,it){return it.opts||ex.bank}
@@ -1339,25 +1340,25 @@ const unitHead=u=>`<div class="unit">الوحدة ${u} <small>${UNIT_NAMES[u]}</
 function secHead(title,desc,key){return `<div class="sechead"><h2>${title}</h2><div class="pbar"><label class="chk"><input type="checkbox" id="withAns"> مع الإجابات</label><button class="btn orange" data-psec="${key}">🖨 اطبع هذا القسم</button></div><p>${desc}</p></div>`}
 
 function vocabHTML(){
- return secHead('المفردات','تمارين المفردات من كتاب الطالب وكتاب التمارين. اختر أو اكتب الإجابة ثم اضغط «تحقّق»، وسيظهر لك شرح كل سؤال.','vocab')+
+ return secHead('المفردات','تمارين المفردات من كتاب الطالب وكتاب النشاط. اضغط الإجابة التي تختارها فتعرف فوراً هل هي صحيحة، ويظهر لك الشرح. وفي الأسئلة التي تكتب فيها، اضغط «تحقّق من إجاباتي».','vocab')+
   VOCAB.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.ex.map(renderEx).join('')).join('');
 }
 function grammarHTML(){
- return secHead('القواعد','اقرأ شرح القاعدة بالعربي أولاً، ويمكنك فتح جدول القاعدة كما هو في الكتاب، ثم تدرّب على التمارين.','grammar')+
+ return secHead('القواعد','اقرأ شرح القاعدة بالعربية أولاً، ويمكنك فتح جدول القاعدة كما هو في الكتاب، ثم تدرّب على التمارين.','grammar')+
   GRAMMAR.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.topics.map(t=>`<div class="topic"><h3>📘 ${t.t}</h3><div class="ar">${t.ar}</div>${t.book?`<details class="book"><summary>القاعدة كما في الكتاب (${t.src})</summary><div class="en">${t.book}</div></details>`:''}</div>`).join('')+g.ex.map(renderEx).join('')).join('');
 }
 function readingHTML(){
- return secHead('القراءة','اقرأ النص كاملاً، ثم افتح «الشرح بالعربي» إن احتجت: ملخص النص ومعاني كلماته وطريقة الإجابة. وبعدها أجب عن الأسئلة.','reading')+
+ return secHead('القراءة','اقرأ النص كاملاً، ثم افتح «الشرح بالعربية» إن احتجت: ملخص النص ومعاني كلماته وطريقة الإجابة. وبعدها أجب عن الأسئلة.','reading')+
   READING.filter(r=>inUnit(r.u)).map(r=>{[r.qs,r.qs2].filter(Boolean).forEach(q=>{q.src=q.src||r.src});
    return unitHead(r.u)+`<article class="passage" id="${r.id}"><span class="src">${r.src}</span><h3>${r.title}</h3>
    <div class="before en"><b>Before Reading:</b> ${esc(r.before)}</div>
    <div class="en" id="t_${r.id}">${r.text}</div>
-   <div class="bar"><button class="btn solid listen" data-read="t_${r.id}">🔊 استمع إلى النص</button><button class="btn ghost" data-stop="1">⏹ إيقاف</button><button class="btn" data-tog="h_${r.id}">الشرح بالعربي</button><button class="btn orange" data-pread="${r.id}">🖨 اطبع النص مع أسئلته</button></div>
+   <div class="bar"><button class="btn solid listen" data-read="t_${r.id}">🔊 استمع إلى النص</button><button class="btn ghost" data-stop="1">⏹ إيقاف</button><button class="btn" data-tog="h_${r.id}">الشرح بالعربية</button><button class="btn orange" data-pread="${r.id}">🖨 اطبع النص مع أسئلته</button></div>
    <div class="helpbox" id="h_${r.id}" hidden><b>ملخص النص:</b><p>${r.summary}</p><b>كلمات مهمة:</b><div class="voc">${r.vocab.map(([e,a])=>`<div>${sayBtn(e)}<b>${esc(e)}</b><span>${a}</span></div>`).join('')}</div><b>كيف تجيب؟</b><ul>${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
    </article>`+[r.qs,r.qs2].filter(Boolean).map(q=>renderEx({...q,title:q.title})).join('')}).join('');
 }
 function writingHTML(){
- return secHead('الكتابة','لكل موضوع: المطلوب كما في الكتاب، وشرح طريقة الكتابة بالعربي، ومنظّم أفكار تملؤه، ومساحة للكتابة مع عدّاد كلمات، ونموذج للاسترشاد.','writing')+
+ return secHead('الكتابة','لكل موضوع: المطلوب كما في الكتاب، وشرح طريقة الكتابة بالعربية، ومنظّم أفكار تملؤه، ومساحة للكتابة مع عدّاد كلمات، ونموذج للاسترشاد.','writing')+
   WRITING.filter(w=>inUnit(w.u)).map(w=>{
    const c=w.chart;let org='';
    if(c.cols)org=(c.title?`<label class="en" style="font-weight:700">${esc(c.title)}</label><input class="inp" id="${w.id}_t" value="${esc(store[w.id+'_t']||'')}">`:'')+`<div class="org">${c.cols.map((h,k)=>`<div><label>${esc(h)}</label><textarea class="inp" id="${w.id}_c${k}">${esc(store[w.id+'_c'+k]||'')}</textarea></div>`).join('')}</div>`;
@@ -1382,7 +1383,7 @@ function rtExercise(g){
    return {q:line, hl:e, opts, a:opts.indexOf(right), ex:ex}})};
 }
 function realtalkHTML(){
- return secHead('Real Talk','التعابير العامية من محادثات الكتاب بثلاث طرق: بطاقات تقلبها لتحفظ، ثم التعبير في جملته من المحادثة لتختار معناه، ثم لعبة توصيل سريعة. وبعدها تمارين كتاب التمارين.','realtalk')+
+ return secHead('Real Talk','التعابير العامية من محادثات الكتاب بثلاث طرق: بطاقات تقلبها لتحفظ، ثم التعبير في جملته من المحادثة لتختار معناه، ثم لعبة توصيل سريعة. وبعدها تمارين كتاب النشاط.','realtalk')+
   REALTALK.filter(g=>inUnit(g.u)).map(g=>{
    const qx=rtExercise(g);
    const left=shuffle(g.box.map(b=>b[0]),hash('L'+g.u)), right=shuffle(g.box.map(b=>b[1]),hash('R'+g.u));
@@ -1405,20 +1406,21 @@ function unitIds(u){const ids=[];const add=e=>ids.push(...e.items.map((_,i)=>e.i
 function homeHTML(){
  return `<div class="about"><div class="abt">📚 ما هذا البنك؟</div><p>هذا تدريب على تمارين كتابك <b dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mega Goal 2</b>، أي تمارين <b>كتاب الطالب</b> وتمارين <b>كتاب النشاط</b>، منقولة كما هي ومكتوب بجانب كل تمرين رقم صفحته.</p><p><b>لا يغني عن الرجوع إلى الكتاب</b>، فالكتاب هو الأساس. لكنه مساعد لك: يضع التمارين على جوالك لتتمرّن أكثر في أي وقت، وتعرف إجابتك فوراً مع الشرح.</p></div>
  <div class="howto"><h2>كيف تتدرّب؟</h2><ol>
-  <li>اختر <b>الوحدة</b> من البطاقات بالأسفل.</li>
+  <li>اختر <b>الوحدة</b> من البطاقات في الأسفل.</li>
   <li>اختر <b>المهارة</b>، فتنتقل إلى صفحتها مباشرة.</li>
-  <li>أجب ثم اضغط <b>«تحقّق من إجاباتي»</b>، وسيظهر لك الشرح بالعربي.</li>
+  <li>اضغط الإجابة التي تختارها، فتعرف فوراً هل هي صحيحة، ويظهر لك الشرح بالعربية. وفي الأسئلة التي تكتب فيها، اضغط <b>«تحقّق من إجاباتي»</b>.</li>
   <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li><li>للرجوع اضغط زر <b>«→ رجوع»</b>، أو زر الرجوع في جوالك.</li></ol></div>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
  <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
   return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`;
 }
 const SKD={vocab:'معاني الكلمات وتمارينها',grammar:'شرح القاعدة ثم تمارينها',reading:'نص القراءة وأسئلته',writing:'موضوع الكتابة ونموذج له',realtalk:'التعابير العامية من المحادثات'};
+function cnt(n,one,two,pl,acc){if(n===0)return 'لا يوجد في هذه الوحدة';if(n===1)return one+' واحد';if(n===2)return two;if(n<=10)return n+' '+pl;return n+' '+acc}
 function skillCount(k,u){
- if(k==='vocab')return (VOCAB.find(g=>g.u===u)||{ex:[]}).ex.length+' تمارين';
- if(k==='grammar')return (GRAMMAR.find(g=>g.u===u)||{ex:[]}).ex.length+' تمارين';
- if(k==='reading')return READING.filter(r=>r.u===u).length+' نص';
- if(k==='writing')return WRITING.filter(w=>w.u===u).length+' موضوع';
+ if(k==='vocab')return cnt((VOCAB.find(g=>g.u===u)||{ex:[]}).ex.length,'تمرين','تمرينان','تمارين','تمريناً');
+ if(k==='grammar')return cnt((GRAMMAR.find(g=>g.u===u)||{ex:[]}).ex.length,'تمرين','تمرينان','تمارين','تمريناً');
+ if(k==='reading')return cnt(READING.filter(r=>r.u===u).length,'نص','نصّان','نصوص','نصاً');
+ if(k==='writing')return cnt(WRITING.filter(w=>w.u===u).length,'موضوع','موضوعان','موضوعات','موضوعاً');
  return 'بطاقات وتمارين';
 }
 function skillsHTML(){
@@ -1680,5 +1682,6 @@ li.shake2{animation:shk .4s ease}
 .mg{transition:transform .12s}.mg:active{transform:scale(.96)}
 .mg.done{animation:pop .4s ease}
 @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.badge b[hidden]{display:none}
 </style></body>
 </html>
