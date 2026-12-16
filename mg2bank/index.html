@@ -1204,17 +1204,17 @@ function say(t,btn,rate){if(!TTS){toast('جهازك لا يدعم النطق ا�
   if(btn&&i===0){btn.classList.add('on')}if(btn&&i===parts.length-1)u.onend=()=>btn.classList.remove('on');speechSynthesis.speak(u)})}
 // ---------- sounds & celebration ----------
 let SND=true;try{SND=localStorage.getItem('mg2snd')!=='0'}catch(e){}
-let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+const VOLK=.35;let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 function tone(f,t0,d,type,vol,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,a.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+d);
- g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol||.2,a.currentTime+t0+.015);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+ g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,(vol||.2)*VOLK),a.currentTime+t0+.015);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
 function whoosh(){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*.22),buf=a.createBuffer(1,n,a.sampleRate),c=buf.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);
- const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,a.currentTime);f.frequency.exponentialRampToValueAtTime(2600,a.currentTime+.2);g.gain.value=.35;src.connect(f).connect(g).connect(a.destination);src.start()}
+ const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,a.currentTime);f.frequency.exponentialRampToValueAtTime(2600,a.currentTime+.2);g.gain.value=.1;src.connect(f).connect(g).connect(a.destination);src.start()}
 function sfx(k){if(!SND)return;
  if(k==='tap')tone(660,0,.06,'triangle',.08);
  if(k==='hint'){tone(1175,0,.12,'sine',.1);tone(1568,.1,.18,'sine',.1)}
  if(k==='flip'){whoosh();tone(880,.05,.08,'sine',.06)}
  if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.18,'triangle',.18));tone(1568,.3,.25,'sine',.08)}
- if(k==='no'){tone(330,0,.16,'square',.05,250);tone(247,.14,.22,'square',.05,196)}
+ if(k==='no'){tone(330,0,.14,'sine',.12,260);tone(262,.12,.18,'sine',.1,220)}
  if(k==='win'){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,[0,.12,.24,.36,.52,.68,.8,.96][i],i==7?.6:.14,'triangle',.18));[262,330,392].forEach(f=>tone(f,.96,.6,'sine',.08))}
 }
 const PRAISE=['رائع! 🎉','ممتاز! 🌟','أحسنت! 👏','إجابة موفّقة! 💪','إجابة ذكية! ✨','بطل! 🏆','واصل! 🚀'];
