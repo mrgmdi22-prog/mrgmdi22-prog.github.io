@@ -113,7 +113,7 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--blue)}
 
 <script>
 const OWNER='mrgmdi22-prog',REPO='mrgmdi22-prog.github.io',BRANCH='main',PATH='agora/articles.js',IMGDIR='agora/img/';
-const SECTIONS=[['wijdan','وجدانيات'],['tarikh','تاريخ'],['fikr','فكر'],['adab','أدب'],['falak','فلك'],['siyaha','سياحة'],['tarbiya','تربية'],['mujtama','مجتمع']];
+const SECTIONS=[['wijdan','وجدانيات'],['tarikh','تاريخ'],['fikr','فكر'],['adab','أدب'],['falak','فلك'],['siyaha','سياحة وأماكن'],['tarbiya','تربية'],['mujtama','مجتمع']];
 const $=s=>document.querySelector(s);
 let ARTS=[],HEAD='',SHA=null,curId=null,pendingImg=null,imgVal='';
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
