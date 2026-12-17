@@ -138,6 +138,31 @@ footer b{color:#12466e}
 #toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:#12466e;color:#fff;border-radius:14px;padding:10px 18px;display:none;z-index:50}
 </style>
 <footer>إعداد: <b>أحمد بن سالم</b></footer>
+<style>
+.tab[data-tab=mock]{border-color:var(--acc);background:var(--acc2);color:#8a4310}
+.tab[data-tab=mock][aria-selected=true]{background:var(--acc);color:#fff}
+.mform{max-width:560px}.mform label{display:block;font-weight:700;margin-top:12px}.mform .inp{direction:rtl}
+.mq .num{width:30px;height:30px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-size:15px;margin-top:4px}
+.wpick{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;cursor:pointer}.wpick input{width:22px;height:22px;margin-top:6px;flex:none}
+.mres{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0;color:#1d2a36}
+.mres.cap{width:860px;border:0;border-radius:0}
+.rhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #12466e;padding-bottom:8px;margin-bottom:12px}.rhead h2{margin:0;color:#12466e;font-size:26px}.rmeta{font-size:15px;text-align:left}
+.rinfo th{width:15%}.rinfo td{font-weight:700;font-size:18px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.scores div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#f7fafc}.scores span{display:block;color:var(--mute);font-size:15px}.scores b{font-size:22px;color:#12466e}
+.scores .tot{background:var(--acc2);border-color:var(--acc)}.scores .tot small{display:block;font-size:12px;color:#8a4310}
+.rdet{font-size:14px}.rdet td.en{font-size:14px;line-height:1.5}.rdet tr.okr td:nth-child(5){color:#1d8a55;font-weight:800}.rdet tr.nor td:nth-child(5){color:#c2410c;font-weight:800}
+.rsec{margin:16px 0 6px;padding:4px 12px;background:#eef6fc;border-radius:8px;font-weight:800;color:#12466e;direction:ltr;text-align:left;font-size:18px}
+.rins{font-size:14px;color:var(--mute);margin:6px 0 2px}
+.rq{border:1px solid var(--line);border-inline-start:5px solid #1d8a55;border-radius:10px;padding:6px 12px;margin:6px 0;break-inside:avoid}.rq.noq{border-inline-start-color:#c2410c}
+.rqh{font-size:16px;line-height:1.55}.rqh em{font-style:normal;font-weight:800;margin-left:6px}.okq .rqh em{color:#1d8a55}.noq .rqh em{color:#c2410c}
+.ropts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:4px}.ropts span{padding:0 6px;border-radius:6px}
+.g{color:#14703f;font-weight:800;background:#e5f5ec}.r{color:#b03a0a;font-weight:800;background:#fdece4;text-decoration:line-through}
+.ra{font-size:15px;margin-top:3px}.ra span{color:var(--mute)}.ra b.r{text-decoration:none}
+.rkey{font-size:14px;color:var(--mute);margin:6px 0;text-align:center}.rkey .r{text-decoration:none}
+.rfoot{text-align:center;color:var(--mute);margin-top:14px;font-size:14px}
+.mockcard{width:100%;display:flex;gap:14px;align-items:center;text-align:right;border:2px solid var(--acc);background:var(--acc2);border-radius:20px;padding:16px 18px;margin:6px 0 10px;min-height:44px}
+.mockcard .mi{font-size:34px}.mockcard b{display:block;font-size:22px;color:#8a4310}.mockcard small{display:block;font-size:16px;color:#5b4a3a;line-height:1.6}.mockcard .arr{margin-inline-start:auto;font-size:24px;color:#8a4310}
+</style>
 <div id="toast"></div><button class="fhome" id="fHome" data-go="" hidden>🏠 الرئيسية</button>
 <div id="printArea" class="psheet" aria-hidden="true"></div>
 <style>
@@ -1480,6 +1505,7 @@ function homeHTML(){
   <li>اختر <b>المهارة</b>، فتنتقل إلى صفحتها مباشرة.</li>
   <li>اختر إجابتك أو اكتبها، ثم اضغط <b>«✔ تحقّق»</b> تحت السؤال، ويظهر لك الشرح بالعربية.</li><li>إذا احترت فاضغط <b>«💡 تلميح»</b> ليساعدك.</li>
   <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li><li>للرجوع اضغط زر <b>«→ رجوع»</b>، أو زر الرجوع في جوالك.</li></ol></div>
+ <button class="mockcard" data-go="mock"><span class="mi">📝</span><span><b>اختبار تجريبي</b><small>نموذج منوّع يتولّد لك من تمارين البنك، لتحسين درجتك أو تعويض اختبار فاتك. في آخره تحمّل نتيجتك PDF وترسلها لمعلمك.</small></span><span class="arr">←</span></button>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
  <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
   return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`;
@@ -1508,7 +1534,9 @@ function nextBar(){
  return `<div class="donebox"><b>أنهيت ${SK[tab][1]}؟ 👏</b><div class="nextbar">${nx?`<button class="btn solid" data-go="u${unit}/${nx[0]}">التالي: ${SK[nx[0]][1]} ←</button>`:(unit<6?`<button class="btn solid" data-go="u${unit+1}">انتقل إلى الوحدة ${unit+1} ←</button>`:'')}<button class="btn" data-go="u${unit}">→ رجوع إلى المهارات</button><button class="btn ghost" data-go="">🏠 كل الوحدات</button></div></div>`;
 }
 function go(h){if(location.hash.slice(1)===h)fromHash();else location.hash=h}
+let MODE='';
 function fromHash(){
+ MODE=location.hash.slice(1)==='mock'?'mock':'';
  const m=location.hash.slice(1).match(/^u([1-6])(?:\/(\w+))?$/);
  unit=m?+m[1]:0;tab=m&&m[2]&&TABS.some(t=>t[0]===m[2])?m[2]:'';
  render();scrollTo({top:0});
@@ -1519,6 +1547,7 @@ function render(){
  document.body.classList.toggle('inner',!!unit);
  const fb=$('#fHome');fb.hidden=!unit;
  if(unit&&tab){fb.textContent='→ رجوع';fb.dataset.go='u'+unit}else{fb.textContent='🏠 الرئيسية';fb.dataset.go=''}
+ if(MODE==='mock'){document.body.classList.add('inner');fb.hidden=false;fb.textContent='🏠 الرئيسية';fb.dataset.go='';$('#main').innerHTML=`<div class="crumb"><span class="where">📝 اختبار تجريبي<small>من تمارين الوحدات 1–6</small></span><button class="home" data-go="">→ رجوع</button></div>`+mockHTML();return}
  if(!unit){$('#main').innerHTML=homeHTML();return}
  if(!tab){$('#main').innerHTML=skillsHTML();return}
  let body={vocab:vocabHTML,grammar:grammarHTML,reading:readingHTML,writing:writingHTML,realtalk:realtalkHTML}[tab]();
@@ -1575,6 +1604,7 @@ function printSection(key){
 
 // ---------- events ----------
 document.addEventListener('click',e=>{
+ if(MODE==='mock'&&mockEvents(e))return;
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='sndBtn'){SND=!SND;try{localStorage.setItem('mg2snd',SND?'1':'0')}catch(e){};sndLabel();if(SND)sfx('ok');return}
  if(d.go!==undefined)sfx('tap');
@@ -1611,7 +1641,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const s=e.target;if(s.tagName==='SELECT'&&s.dataset.i){const id=s.dataset.i,ex=EX[id.replace(/_\d+$/,'')];store[id]={v:s.value===''?undefined:(ex.type==='match'?s.value:+s.value)};save();s.classList.remove('right','wrong');$('#fb_'+CSS.escape(id)).className='fb'}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i){store[t.dataset.i]={v:t.value};save();t.classList.remove('right','wrong')}
  else if(t.id&&/^w\d/.test(t.id)){store[t.id]=t.value;save();if(t.id.endsWith('_essay'))wc(t)}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.inp')){qCheck(e.target.dataset.i)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.inp')&&e.target.dataset.i){qCheck(e.target.dataset.i)}});
 let pick=null;
 function game(b){const box=b.closest('.mgame'),g=REALTALK.find(x=>x.u===+box.dataset.game);if(b.classList.contains('done'))return;
  if(b.dataset.e!==undefined){sfx('tap');box.querySelectorAll('[data-e]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b;return}
@@ -1620,6 +1650,141 @@ function game(b){const box=b.closest('.mgame'),g=REALTALK.find(x=>x.u===+box.dat
  if(b.dataset.m===right){pick.classList.remove('sel');pick.classList.add('done');b.classList.add('done');pick=null;
   const left=box.querySelectorAll('[data-e]:not(.done)').length;sfx('ok');if(!left){$('#gres_'+g.u).textContent='أحسنت! وصّلت كل التعابير 🏆';setTimeout(()=>{sfx('win');confetti(90);cheer('وصّلت كل التعابير! 🏆')},400)}}
  else{sfx('no');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),600)}}
+
+// ================= الاختبار التجريبي =================
+let MOCK=null; // {name,sec,id,start,items:[],reading,writing:{opts:[...],pick,text},answers:{},done,result}
+try{MOCK=JSON.parse(localStorage.getItem('mg2mock')||'null')}catch(e){}
+const saveMock=()=>{try{localStorage.setItem('mg2mock',JSON.stringify(MOCK))}catch(e){}};
+const pickN=(arr,n,r)=>{const b=arr.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)};
+// pick n items, at most one per exercise first, spreading across units
+function spread(pool,n,r){const by={};pool.forEach(p=>(by[p.exid]=by[p.exid]||[]).push(p));
+ let groups=pickN(Object.values(by),99,r).map(g=>pickN(g,99,r));const out=[];
+ while(out.length<n&&groups.some(g=>g.length)){groups.forEach(g=>{if(out.length<n&&g.length)out.push(g.shift())})}
+ return out;}
+function buildMock(name,sec){
+ const seed=Date.now()%2147483646+1, r=rng(seed);
+ const vocabPool=[];
+ VOCAB.forEach(g=>g.ex.forEach(ex=>{
+  if(ex.type==='choice')ex.items.forEach((it,i)=>{let opts,a;
+   if(it.opts){opts=it.opts.slice();a=typeof it.a==='number'?it.a:opts.indexOf(it.a)}
+   else{const others=pickN(ex.bank.filter(b=>b!==it.a),3,r);opts=pickN([it.a,...others],4,r);a=opts.indexOf(it.a)}
+   vocabPool.push({exid:ex.id,sec:'v',instr:ex.title,q:it.q,type:'mcq',opts,a,ex:it.ex,src:ex.src})});
+  if(ex.type==='match')ex.items.forEach(it=>{const right=ex.keys.find(k=>k[0]===it.a)[1];const others=pickN(ex.keys.filter(k=>k[0]!==it.a).map(k=>k[1]),3,r);const opts=pickN([right,...others],4,r);
+   vocabPool.push({exid:ex.id,sec:'v',instr:'Choose the correct meaning.',q:it.q+' =',type:'mcq',opts,a:opts.indexOf(right),ex:it.ex,src:ex.src})});
+ }));
+ const rtPool=[];REALTALK.forEach(g=>{const q=rtExercise(g);q.items.forEach(it=>{const opts=pickN(it.opts,4,r);rtPool.push({exid:q.id,sec:'v',instr:'Real Talk: read the line and choose the meaning of the underlined expression.',q:it.q,hl:it.hl,type:'mcq',opts,a:opts.indexOf(it.opts[it.a]),ex:it.ex,src:q.src})})});
+ const gm=[],gw=[];
+ GRAMMAR.forEach(g=>g.ex.forEach(ex=>{
+  if(ex.type==='choice')ex.items.forEach(it=>gm.push({exid:ex.id,u:g.u,sec:'g',instr:ex.title,q:it.q,type:'mcq',opts:it.opts.slice(),a:it.a,ex:it.ex,src:ex.src}));
+  if(ex.type==='write'&&!['g1wd','g4b'].includes(ex.id))ex.items.forEach(it=>gw.push({exid:ex.id,u:g.u,sec:'g',instr:ex.title,example:ex.example,q:it.q,type:'write',accept:it.a,ex:it.ex,src:ex.src}));
+ }));
+ const items=[...spread(vocabPool,8,r),...spread(rtPool,2,r),...spread(gm,5,r),...spread(gw,5,r)];
+ const rd=pickN(READING.filter(x=>x.id==='r2'||x.id==='r3'),1,r)[0];
+ rd.qs.items.forEach(it=>items.push({sec:'r',instr:rd.qs.title,q:it.q,type:rd.qs.type==='tf'?'tf':'write',opts:rd.qs.type==='tf'?['True','False']:null,a:rd.qs.type==='tf'?(it.a?0:1):null,accept:it.a,ex:it.ex,src:rd.src}));
+ const wr=pickN(WRITING,2,r).map(w=>w.id);
+ MOCK={name,sec,id:'T'+seed.toString(36).toUpperCase().slice(-6),start:new Date().toISOString(),items,reading:rd.id,writing:{opts:wr,pick:null,text:''},answers:{},done:false};
+ saveMock();
+}
+const MARK={v:1,g:1,r:12/5};
+function gradeMock(){
+ let s={v:0,g:0,r:0};MOCK.items.forEach((it,i)=>{const v=MOCK.answers[i];let ok=false;
+  if(v!==undefined&&v!=='')ok=it.type==='write'?it.accept.some(a=>norm(a)===norm(v)):v===it.a;
+  it.ok=ok;if(ok)s[it.sec]+=MARK[it.sec]});
+ s.r=Math.round(s.r*10)/10;s.total=Math.round((s.v+s.g+s.r)*10)/10;MOCK.result=s;MOCK.done=true;MOCK.end=new Date().toISOString();saveMock();
+}
+const SECN={v:'Vocabulary',g:'Grammar',r:'Reading'};
+const fmtDate=iso=>{const d=new Date(iso);return d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})+' — '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})};
+function qHTML(it){let q=blankify(it.q);if(it.hl)q=q.replace(esc(it.hl),`<u><b>${esc(it.hl)}</b></u>`)+`<br><b>${esc(it.hl)} =</b>`;return q}
+function mockHTML(){
+ if(!MOCK)return `<div class="sechead"><h2>اختبار تجريبي</h2><p>اختبار منوّع يتولّد تلقائياً من تمارين البنك: مفردات، وقواعد، وقطعة قراءة، وموضوع كتابة، وكل محاولة تختلف عن غيرها. عند الانتهاء تظهر صفحة النتيجة، فحمّلها ملف PDF وأرسلها لمعلمك.</p></div>
+ <form class="card mform" id="mstart" novalidate>
+  <h3>بيانات الطالب</h3>
+  <label for="mname">اسم الطالب الثلاثي</label><input class="inp" id="mname" dir="rtl" autocomplete="name" required placeholder="مثال: محمد عبدالله الغامدي">
+  <label for="msec">الشعبة</label><select class="inp" id="msec" dir="rtl" required><option value="">— اختر الشعبة —</option>${[1,2,3,4].map(n=>`<option value="${n}">${n}</option>`).join('')}</select>
+  <div class="fb no" id="merr"></div>
+  <div class="note">يتكوّن الاختبار من: المفردات (10 درجات) – القواعد (10) – القراءة (12) – الكتابة (8، يصحّحها المعلم). المجموع 40.</div>
+  <button class="btn solid" type="submit" style="margin-top:10px">ابدأ الاختبار</button>
+ </form>`;
+ if(MOCK.done)return resultHTML();
+ let n=0;const sec=k=>MOCK.items.map((it,i)=>[it,i]).filter(([it])=>it.sec===k);
+ const block=(k,title,mark)=>`<div class="unit">${title} <small>${mark}</small></div>`+sec(k).map(([it,i])=>{n++;const v=MOCK.answers[i];
+  const inp=it.type==='write'?`<input class="inp" data-m="${i}" autocomplete="off" spellcheck="false" value="${esc(v||'')}" placeholder="Write your answer here">`:
+   `<div class="opts">${it.opts.map((o,k)=>`<button type="button" class="opt en" data-m="${i}" data-k="${k}" aria-pressed="${v===k}">${'abcd'[k]}. ${esc(o)}</button>`).join('')}</div>`;
+  return `<div class="card mq"><div class="en" style="font-size:16px;color:var(--mute)">${esc(it.instr)}${it.example?`<br><i>Example: ${esc(it.example)}</i>`:''}</div><div class="qrow" style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;direction:ltr"><b class="num">${n}</b><div><div class="qt en">${qHTML(it)}</div>${inp}</div></div></div>`}).join('');
+ const rd=READING.find(x=>x.id===MOCK.reading);
+ const wopts=MOCK.writing.opts.map(id=>WRITING.find(w=>w.id===id));
+ return `<div class="sechead"><h2>اختبار تجريبي</h2><p>الطالب: <b>${esc(MOCK.name)}</b> — الشعبة: <b>${MOCK.sec}</b> — رقم النموذج: <b dir="ltr">${MOCK.id}</b></p></div>`+
+  block('v','Vocabulary','10 درجات')+block('g','Grammar','10 درجات')+
+  `<div class="unit">Reading <small>12 درجة</small></div><article class="passage"><h3>${rd.title}</h3><div class="en">${rd.text}</div></article>`+
+  sec('r').map(([it,i])=>{n++;const v=MOCK.answers[i];const inp=it.type==='write'?`<input class="inp" data-m="${i}" autocomplete="off" value="${esc(v||'')}">`:`<div class="opts">${it.opts.map((o,k)=>`<button type="button" class="opt en" data-m="${i}" data-k="${k}" aria-pressed="${v===k}">${o}</button>`).join('')}</div>`;
+   return `<div class="card mq"><div class="qrow" style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;direction:ltr"><b class="num">${n}</b><div><div class="qt en">${blankify(it.q)}</div>${inp}</div></div></div>`}).join('')+
+  `<div class="unit">Writing <small>8 درجات — يصحّحها المعلم</small></div><div class="card"><p>اختر موضوعاً واحداً واكتب عنه:</p>${wopts.map(w=>`<label class="wpick"><input type="radio" name="wpick" value="${w.id}" ${MOCK.writing.pick===w.id?'checked':''}> <span><b>${w.kind}</b><span class="en" style="display:block;font-size:16px">${w.task.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,260)}…</span></span></label>`).join('')}
+  <textarea class="inp" id="mwrite" style="min-height:240px" placeholder="Write here…">${esc(MOCK.writing.text||'')}</textarea><div class="wc" id="mwc"></div></div>
+  <div class="fb no" id="msubErr"></div>
+  <div class="bar"><button class="btn solid" data-msubmit="1">إنهاء الاختبار وعرض النتيجة</button><button class="btn ghost" data-mcancel="1">إلغاء هذا الاختبار</button></div>`;
+}
+function resultHTML(){
+ const s=MOCK.result,w=MOCK.writing,wt=w.pick?WRITING.find(x=>x.id===w.pick):null;let n=0;
+ let last='';const rows=MOCK.items.map((it,i)=>{n++;const v=MOCK.answers[i];const blank=v===undefined||v==='';
+  const head=it.sec!==last?`<div class="rsec">${SECN[it.sec]}</div>`:'';last=it.sec;
+  const ins=it.instr&&it.instr!==(MOCK.items[i-1]||{}).instr?`<div class="rins en">${esc(it.instr)}</div>`:'';
+  let body;
+  if(it.type==='write')body=`<div class="ra en"><span>Student’s answer:</span> <b class="${it.ok?'g':'r'}">${blank?'— no answer —':esc(v)}</b></div>${it.ok?'':`<div class="ra en"><span>Correct answer:</span> <b class="g">${esc(it.accept[0])}</b></div>`}`;
+  else body=`<div class="ropts en">${it.opts.map((o,k)=>{const c=k===it.a?'g':(k===v?'r':'');return `<span class="${c}">${'abcd'[k]}. ${esc(o)}${k===v?' ◀':''}</span>`}).join('')}</div>${blank?'<div class="ra">— لم يُجب الطالب —</div>':''}`;
+  return head+ins+`<div class="rq ${it.ok?'okq':'noq'}"><div class="rqh en"><b>${n}.</b> ${qHTML(it)} <em>${it.ok?'✔':'✘'}</em></div>${body}</div>`}).join('');
+ return `<div class="bar" style="justify-content:center"><button class="btn solid" data-mpdf="1">⬇ تحميل النتيجة PDF</button><button class="btn" data-mprint="1">🖨 طباعة / حفظ PDF</button><button class="btn ghost" data-mnew="1">اختبار تجريبي جديد</button></div>
+ <div class="note" style="text-align:center">حمّل ملف النتيجة ثم أرسله لمعلمك.</div>
+ <div id="mres" class="mres">
+  <div class="rhead"><div><h2>نتيجة الاختبار التجريبي</h2><div>بنك أسئلة Mega Goal 2 — اللغة الإنجليزية</div></div><div class="rmeta">رقم النموذج: <b dir="ltr">${MOCK.id}</b><br>${fmtDate(MOCK.end)}</div></div>
+  <table class="rt rinfo"><tr><th>اسم الطالب</th><td>${esc(MOCK.name)}</td><th>الشعبة</th><td>${MOCK.sec}</td></tr></table>
+  <div class="scores">${[['المفردات',s.v,10],['القواعد',s.g,10],['القراءة',s.r,12],['الكتابة','؟',8]].map(([t,a,b])=>`<div><span>${t}</span><b dir="ltr">${a} / ${b}</b></div>`).join('')}<div class="tot"><span>المجموع</span><b dir="ltr">${s.total} / 32</b><small>+ الكتابة (8) يقدّرها المعلم</small></div></div>
+  <div class="rkey">◀ اختيار الطالب &nbsp;·&nbsp; <span class="g">الأخضر</span> الإجابة الصحيحة &nbsp;·&nbsp; <span class="r">الأحمر</span> اختيار خاطئ</div>${rows}
+  <h3>الكتابة${wt?' — '+wt.kind:''}</h3><div class="model en" style="min-height:80px">${w.text?esc(w.text):'— لم يكتب الطالب شيئاً —'}</div>
+  <div class="wc">عدد الكلمات: ${(w.text.trim().match(/\S+/g)||[]).length}</div>
+  <div class="rfoot">إعداد: أحمد بن سالم</div>
+ </div>`;
+}
+function loadLib(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function mockPDF(btn){
+ btn.disabled=true;const t=btn.textContent;btn.textContent='جارٍ تجهيز الملف…';
+ try{
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  const el=document.getElementById('mres');el.classList.add('cap');
+  const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:900});
+  el.classList.remove('cap');
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});const pw=210,ph=297,m=8,iw=pw-2*m;
+  const pxPerMm=cv.width/iw, pageH=Math.floor((ph-2*m)*pxPerMm);
+  for(let y=0,p=0;y<cv.height;y+=pageH,p++){
+   const h=Math.min(pageH,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=h;c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+   if(p)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',m,m,iw,h/pxPerMm);
+  }
+  pdf.save(`نتيجة_${MOCK.name.replace(/\s+/g,'_')}_ش${MOCK.sec}.pdf`);
+ }catch(e){toast('تعذّر إنشاء الملف هنا، استعمل زر «طباعة / حفظ PDF».')}
+ btn.disabled=false;btn.textContent=t;
+}
+function mockEvents(e){
+ const b=e.target.closest('button');if(!b)return false;const d=b.dataset;
+ if(d.m!==undefined&&d.k!==undefined){MOCK.answers[+d.m]=+d.k;saveMock();b.parentElement.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));return true}
+ if(d.msubmit){const miss=MOCK.items.filter((it,i)=>MOCK.answers[i]===undefined||MOCK.answers[i]==='').length;const err=$('#msubErr');
+  if(miss&&!b.dataset.sure){err.className='fb show no';err.textContent=`بقي ${miss} سؤالاً بلا إجابة${MOCK.writing.text.trim()?'':'، ولم تكتب موضوع الكتابة'}. اضغط «إنهاء الاختبار» مرة أخرى إن أردت التسليم الآن.`;b.dataset.sure=1;return true}
+  gradeMock();render();scrollTo({top:0});return true}
+ if(d.mcancel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';return true}MOCK=null;saveMock();render();return true}
+ if(d.mnew){MOCK=null;saveMock();render();scrollTo({top:0});return true}
+ if(d.mpdf){mockPDF(b);return true}
+ if(d.mprint){const el=$('#mres');openPrint('نتيجة الاختبار التجريبي',el.innerHTML);return true}
+ return false;
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='mstart')return;e.preventDefault();
+ const name=$('#mname').value.trim(),sec=$('#msec').value,err=$('#merr');
+ if(name.split(/\s+/).length<2){err.className='fb show no';err.textContent='اكتب اسمك الكامل (الاسم الثلاثي).';return}
+ if(!sec){err.className='fb show no';err.textContent='اختر الشعبة من القائمة.';return}
+ buildMock(name,sec);render();scrollTo({top:0});});
+document.addEventListener('input',e=>{const t=e.target;if(!MOCK||MOCK.done)return;
+ if(t.dataset&&t.dataset.m!==undefined&&t.tagName==='INPUT'){MOCK.answers[+t.dataset.m]=t.value;saveMock()}
+ if(t.id==='mwrite'){MOCK.writing.text=t.value;saveMock();const n=(t.value.trim().match(/\S+/g)||[]).length;$('#mwc').textContent='عدد الكلمات: '+n}});
+document.addEventListener('change',e=>{if(e.target.name==='wpick'&&MOCK){MOCK.writing.pick=e.target.value;saveMock()}});
+
 
 function sndLabel(){$('#sndBtn .si').textContent=SND?'🔔':'🔕';$('#sndBtn .sl').textContent=SND?'الأصوات تعمل':'الأصوات مغلقة';$('#sndBtn').title=SND?'إغلاق الأصوات':'تشغيل الأصوات';$('#sndBtn').classList.toggle('off',!SND)}
 sndLabel();fromHash();updScore();
