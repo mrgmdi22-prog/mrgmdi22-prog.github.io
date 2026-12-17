@@ -158,10 +158,11 @@ footer b{color:#12466e}
 .ropts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-top:4px}.ropts span{padding:0 6px;border-radius:6px}
 .g{color:#14703f;font-weight:800;background:#e5f5ec}.r{color:#b03a0a;font-weight:800;background:#fdece4;text-decoration:line-through}
 .ra{font-size:15px;margin-top:3px}.ra span{color:var(--mute)}.ra b.r{text-decoration:none}
-.rkey{font-size:14px;color:var(--mute);margin:6px 0;text-align:center}.rkey .r{text-decoration:none}
+.rkey{font-size:14px;color:var(--mute);margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rkey span{padding:2px 8px;border-radius:6px}.rkey .r{text-decoration:none}
+.wpick .wtx{display:grid;gap:2px}.wpick .wk{font-weight:700;font-size:16px;color:#12466e}.wpick .wt{font-size:15px;line-height:1.55;color:var(--mute)}.wpick .wt p{margin:2px 0}
+@media(max-width:600px){.rhead{flex-direction:column}.rmeta{text-align:right}.mres{padding:14px}.rinfo th{width:auto}}
 .rfoot{text-align:center;color:var(--mute);margin-top:14px;font-size:14px}
-.mockcard{width:100%;display:flex;gap:14px;align-items:center;text-align:right;border:2px solid var(--acc);background:var(--acc2);border-radius:20px;padding:16px 18px;margin:6px 0 10px;min-height:44px}
-.mockcard .mi{font-size:34px}.mockcard b{display:block;font-size:22px;color:#8a4310}.mockcard small{display:block;font-size:16px;color:#5b4a3a;line-height:1.6}.mockcard .arr{margin-inline-start:auto;font-size:24px;color:#8a4310}
+.mockcard{width:100%;border-color:var(--acc);background:var(--acc2)}.mockcard .ic{background:#fff!important}.mockcard b,.mockcard .arr{color:#8a4310}.mockcard small{line-height:1.6}
 </style>
 <div id="toast"></div><button class="fhome" id="fHome" data-go="" hidden>🏠 الرئيسية</button>
 <div id="printArea" class="psheet" aria-hidden="true"></div>
@@ -1505,10 +1506,11 @@ function homeHTML(){
   <li>اختر <b>المهارة</b>، فتنتقل إلى صفحتها مباشرة.</li>
   <li>اختر إجابتك أو اكتبها، ثم اضغط <b>«✔ تحقّق»</b> تحت السؤال، ويظهر لك الشرح بالعربية.</li><li>إذا احترت فاضغط <b>«💡 تلميح»</b> ليساعدك.</li>
   <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li><li>للرجوع اضغط زر <b>«→ رجوع»</b>، أو زر الرجوع في جوالك.</li></ol></div>
- <button class="mockcard" data-go="mock"><span class="mi">📝</span><span><b>اختبار تجريبي</b><small>نموذج منوّع يتولّد لك من تمارين البنك، لتحسين درجتك أو تعويض اختبار فاتك. في آخره تحمّل نتيجتك PDF وترسلها لمعلمك.</small></span><span class="arr">←</span></button>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
  <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
-  return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>`;
+  return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>
+ <div class="pick-title"><span class="num">✎</span>اختبر نفسك</div>
+ <button class="skill2 mockcard" data-go="mock"><span class="ic">📝</span><span class="tx"><b>اختبار تجريبي</b><small>نموذج منوّع من تمارين الوحدات 1–6، لتحسين درجتك أو تعويض اختبار فاتك. في آخره تحمّل نتيجتك PDF وترسلها لمعلمك.</small></span><span class="arr">←</span></button>`;
 }
 const SKD={vocab:'معاني الكلمات وتمارينها',grammar:'شرح القاعدة ثم تمارينها',reading:'نص القراءة وأسئلته',writing:'موضوع الكتابة ونموذج له',realtalk:'التعابير العامية من المحادثات'};
 function cnt(n,one,two,pl,acc){if(n===0)return 'لا يوجد في هذه الوحدة';if(n===1)return one+' واحد';if(n===2)return two;if(n<=10)return n+' '+pl;return n+' '+acc}
@@ -1668,7 +1670,7 @@ function buildMock(name,sec){
   if(ex.type==='choice')ex.items.forEach((it,i)=>{let opts,a;
    if(it.opts){opts=it.opts.slice();a=typeof it.a==='number'?it.a:opts.indexOf(it.a)}
    else{const others=pickN(ex.bank.filter(b=>b!==it.a),3,r);opts=pickN([it.a,...others],4,r);a=opts.indexOf(it.a)}
-   vocabPool.push({exid:ex.id,sec:'v',instr:ex.title,q:it.q,type:'mcq',opts,a,ex:it.ex,src:ex.src})});
+   vocabPool.push({exid:ex.id,sec:'v',instr:it.opts?ex.title:'Choose the correct answer.',q:it.q,type:'mcq',opts,a,ex:it.ex,src:ex.src})});
   if(ex.type==='match')ex.items.forEach(it=>{const right=ex.keys.find(k=>k[0]===it.a)[1];const others=pickN(ex.keys.filter(k=>k[0]!==it.a).map(k=>k[1]),3,r);const opts=pickN([right,...others],4,r);
    vocabPool.push({exid:ex.id,sec:'v',instr:'Choose the correct meaning.',q:it.q+' =',type:'mcq',opts,a:opts.indexOf(right),ex:it.ex,src:ex.src})});
  }));
@@ -1718,7 +1720,7 @@ function mockHTML(){
   `<div class="unit">Reading <small>12 درجة</small></div><article class="passage"><h3>${rd.title}</h3><div class="en">${rd.text}</div></article>`+
   sec('r').map(([it,i])=>{n++;const v=MOCK.answers[i];const inp=it.type==='write'?`<input class="inp" data-m="${i}" autocomplete="off" value="${esc(v||'')}">`:`<div class="opts">${it.opts.map((o,k)=>`<button type="button" class="opt en" data-m="${i}" data-k="${k}" aria-pressed="${v===k}">${o}</button>`).join('')}</div>`;
    return `<div class="card mq"><div class="qrow" style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;direction:ltr"><b class="num">${n}</b><div><div class="qt en">${blankify(it.q)}</div>${inp}</div></div></div>`}).join('')+
-  `<div class="unit">Writing <small>8 درجات — يصحّحها المعلم</small></div><div class="card"><p>اختر موضوعاً واحداً واكتب عنه:</p>${wopts.map(w=>`<label class="wpick"><input type="radio" name="wpick" value="${w.id}" ${MOCK.writing.pick===w.id?'checked':''}> <span><b>${w.kind}</b><span class="en" style="display:block;font-size:16px">${w.task.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,260)}…</span></span></label>`).join('')}
+  `<div class="unit">Writing <small>8 درجات — يصحّحها المعلم</small></div><div class="card"><p>اختر موضوعاً واحداً واكتب عنه:</p>${wopts.map(w=>`<label class="wpick"><input type="radio" name="wpick" value="${w.id}" ${MOCK.writing.pick===w.id?'checked':''}> <span class="wtx"><b>${w.kind.replace(/\s*\(.*\)/,'')}</b><span class="en wk">${w.kind.replace(/^[^(]*\(|\)$/g,'')}</span><span class="en wt">${w.task}</span></span></label>`).join('')}
   <textarea class="inp" id="mwrite" style="min-height:240px" placeholder="Write here…">${esc(MOCK.writing.text||'')}</textarea><div class="wc" id="mwc"></div></div>
   <div class="fb no" id="msubErr"></div>
   <div class="bar"><button class="btn solid" data-msubmit="1">إنهاء الاختبار وعرض النتيجة</button><button class="btn ghost" data-mcancel="1">إلغاء هذا الاختبار</button></div>`;
@@ -1737,8 +1739,8 @@ function resultHTML(){
  <div id="mres" class="mres">
   <div class="rhead"><div><h2>نتيجة الاختبار التجريبي</h2><div>بنك أسئلة Mega Goal 2 — اللغة الإنجليزية</div></div><div class="rmeta">رقم النموذج: <b dir="ltr">${MOCK.id}</b><br>${fmtDate(MOCK.end)}</div></div>
   <table class="rt rinfo"><tr><th>اسم الطالب</th><td>${esc(MOCK.name)}</td><th>الشعبة</th><td>${MOCK.sec}</td></tr></table>
-  <div class="scores">${[['المفردات',s.v,10],['القواعد',s.g,10],['القراءة',s.r,12],['الكتابة','؟',8]].map(([t,a,b])=>`<div><span>${t}</span><b dir="ltr">${a} / ${b}</b></div>`).join('')}<div class="tot"><span>المجموع</span><b dir="ltr">${s.total} / 32</b><small>+ الكتابة (8) يقدّرها المعلم</small></div></div>
-  <div class="rkey">◀ اختيار الطالب &nbsp;·&nbsp; <span class="g">الأخضر</span> الإجابة الصحيحة &nbsp;·&nbsp; <span class="r">الأحمر</span> اختيار خاطئ</div>${rows}
+  <div class="scores">${[['المفردات',s.v,10],['القواعد',s.g,10],['القراءة',s.r,12],['الكتابة','—',8]].map(([t,a,b])=>`<div><span>${t}</span><b dir="ltr">${a} / ${b}</b></div>`).join('')}<div class="tot"><span>المجموع</span><b dir="ltr">${s.total} / 32</b><small>+ الكتابة (8) يقدّرها المعلم</small></div></div>
+  <div class="rkey"><span class="g">✔ الإجابة الصحيحة</span> <span class="r">✘ اختيار خاطئ</span> <span>◀ اختيار الطالب</span></div>${rows}
   <h3>الكتابة${wt?' — '+wt.kind:''}</h3><div class="model en" style="min-height:80px">${w.text?esc(w.text):'— لم يكتب الطالب شيئاً —'}</div>
   <div class="wc">عدد الكلمات: ${(w.text.trim().match(/\S+/g)||[]).length}</div>
   <div class="rfoot">إعداد: أحمد بن سالم</div>
