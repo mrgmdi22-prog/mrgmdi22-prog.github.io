@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#FFFBF3,#FFFBF3);--card:light-dark(#FFFFFF,#1E2633);--ink:light-dark(#2A2A33,#F1EDE6);--mut:light-dark(#66646C,#B9B4AC);--line:light-dark(#F6E8D3,#F6E8D3);--sky:light-dark(#FFF4DE,#FFF4DE);--pri:#1FB5A4;--acc:#F2668B;--agree:#1FB5A4;--dis:#F2668B;--sh:0 10px 30px light-dark(rgb(60 40 20 / .08),rgb(0 0 0 / .3))}
+:root{color-scheme:light;--bg:light-dark(#FFFBF3,#FFFBF3);--card:light-dark(#FFFFFF,#1E2633);--ink:light-dark(#2A2A33,#F1EDE6);--mut:light-dark(#66646C,#B9B4AC);--line:light-dark(#F6E8D3,#F6E8D3);--sky:light-dark(#FFF4DE,#FFF4DE);--pri:#1FB5A4;--acc:#FF7F32;--agree:#1FB5A4;--dis:#FF7F32;--sh:0 10px 30px light-dark(rgb(60 40 20 / .08),rgb(0 0 0 / .3))}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.85 Tajawal,Cairo,Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -17,8 +17,8 @@ h1,h2,h3,.btn,.letters,.qn,.tc b,.tag,.st,.facts div{font-family:'Baloo Bhaijaan
 h1,h2,h3{line-height:1.4;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px);font-weight:900}h3{font-size:21px;font-weight:800}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:14px 30px;min-height:54px;font-weight:800;font-size:20px;background:linear-gradient(135deg,#FFA64D,#FF6F91);color:#fff;box-shadow:0 10px 24px rgb(255 111 145 / .32);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgb(255 111 145 / .4)}.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:14px 30px;min-height:54px;font-weight:800;font-size:20px;background:linear-gradient(135deg,#FFB33C,#FF7F32);color:#fff;box-shadow:0 10px 24px rgb(255 127 50 / .32);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgb(255 127 50 / .4)}.btn:active{transform:translateY(1px)}
 .yel{--h1:light-dark(#FDF1E6,#22201C);--h2:light-dark(#F2FBF7,#12282A);--h3:light-dark(#FFF6EC,#2A2320);background:linear-gradient(150deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%)}.mint{background:var(--card)}.peach{background:var(--bg)}.lemon{background:var(--bg)}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--line)}
 .ti{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);flex:none}.ti .em{font-size:28px}
@@ -35,11 +35,11 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 <!-- ============ HOME ============ -->
 <div id="home">
 <style>
-.hero{background-color:var(--sky);background-image:radial-gradient(#FFE08A 3px,transparent 4.5px),radial-gradient(#FFC9D6 3px,transparent 4.5px),radial-gradient(#BDEDE5 3px,transparent 4.5px),radial-gradient(#CDEFC6 3px,transparent 4px);background-size:130px 130px,160px 160px,190px 190px,110px 110px;background-position:12px 24px,70px 90px,120px 40px,40px 70px;padding:36px 0 56px}
+.hero{background-color:var(--sky);background-image:radial-gradient(#FFE08A 3px,transparent 4.5px),radial-gradient(#FFD9B8 3px,transparent 4.5px),radial-gradient(#BDEDE5 3px,transparent 4.5px),radial-gradient(#CDEFC6 3px,transparent 4px);background-size:130px 130px,160px 160px,190px 190px,110px 110px;background-position:12px 24px,70px 90px,120px 40px,40px 70px;padding:36px 0 56px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
-.tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:6px 18px;font-weight:700;color:#FF6F91;font-size:18px;box-shadow:var(--sh)}
+.tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:6px 18px;font-weight:700;color:#FF7F32;font-size:18px;box-shadow:var(--sh)}
 .hero h1{font-size:clamp(38px,6.4vw,60px);line-height:1.25;margin:14px 0 12px}
-.hero h1 span{color:#FF6F91}
+.hero h1 span{color:#FF7F32}
 .hero p{font-size:21px;color:var(--mut);margin:0 0 20px;max-width:32em}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
 .facts div{background:#fff;border-radius:16px;padding:8px 16px;font-weight:700;display:flex;gap:8px;align-items:center;font-size:18px;box-shadow:var(--sh)}
@@ -250,7 +250,7 @@ const DIMS={
   ad:'تلاحظ الحقائق والتفاصيل الواقعية وتثق بالتجربة.',bd:'تنتبه للأفكار والاحتمالات، وتحب التفكير في المستقبل.'},
  TF:{n:'طريقة القرار',q:'كيف تحسم أمرك؟',ic:'scale',c:'#1FB5A4',a:'T',b:'F',an:'منطقي',bn:'وجداني',
   ad:'تحسم قراراتك بالمنطق والعدل والحقائق.',bd:'تحسم قراراتك بالقيم ومراعاة مشاعر الناس.'},
- JP:{n:'أسلوب الحياة',q:'كيف تدير وقتك؟',ic:'compass',c:'#F2668B',a:'J',b:'P',an:'منظم',bn:'مرن',
+ JP:{n:'أسلوب الحياة',q:'كيف تدير وقتك؟',ic:'compass',c:'#FF7F32',a:'J',b:'P',an:'منظم',bn:'مرن',
   ad:'تحب التخطيط والتنظيم وإنهاء الأمور.',bd:'تحب المرونة والعفوية وترك الخيارات مفتوحة.'}
 };
 const ITEMS={
@@ -262,7 +262,7 @@ const ITEMS={
 const KEYS=['EI','SN','TF','JP'],Q=[];
 for(let i=0;i<12;i++)for(let j=0;j<4;j++){const d=KEYS[(i+j)%4],it=ITEMS[d][i];Q.push({d,k:it[0],t:it[1]})}
 const STN=[['محطة الانطلاق','rocket','أحسنت! أنهيت المحطة الأولى','هل تعلم؟ لا يوجد نمط أفضل من نمط، فلكل شخصية نقاط قوة خاصة بها.'],['محطة الاكتشاف','telescope','رائع! نصف الرحلة خلفك','تذكّر: الإجابة الصادقة سرّ دقة النتيجة، فأجب بما أنت عليه في الحقيقة، لا بما تتمنى أن تكون.'],['محطة العمق','mountain','ممتاز! بقيت محطة واحدة','نتيجتك المفصلة تنتظرك بعد المحطة الأخيرة، فواصل بالتركيز نفسه.'],['محطة القمة','trophy']];
-const GR={NT:{n:'العقول المبتكرة',ic:'brain',c:'#4CB25A',t:'#E4F5E1'},NF:{n:'القلوب الملهمة',ic:'heart',c:'#F2668B',t:'#FFE3EB'},SJ:{n:'الأعمدة الراسخة',ic:'landmark',c:'#F2A922',t:'#FFF0C9'},SP:{n:'أبطال الميدان',ic:'rocket',c:'#1FB5A4',t:'#D6F5F0'}};
+const GR={NT:{n:'العقول المبتكرة',ic:'brain',c:'#4CB25A',t:'#E4F5E1'},NF:{n:'القلوب الملهمة',ic:'heart',c:'#FF7F32',t:'#FFE9D6'},SJ:{n:'الأعمدة الراسخة',ic:'landmark',c:'#F2A922',t:'#FFF0C9'},SP:{n:'أبطال الميدان',ic:'rocket',c:'#1FB5A4',t:'#D6F5F0'}};
 const grpOf=t=>t[1]==='N'?(t[2]==='T'?'NT':'NF'):(t[3]==='J'?'SJ':'SP');
 const T={
 INTJ:['المخطط الاستراتيجي','map','ترى الصورة الكاملة وتحب أن تضع خطة ذكية لكل هدف. تفكيرك مستقل وعميق، وتسعى دائماً إلى التحسين والتطوير.',['التخطيط بعيد المدى','التفكير المستقل','حل المشكلات المعقدة','الإصرار على الهدف'],['تقبّل آراء الآخرين حتى لو بدت لك أقل منطقية','التعبير عن مشاعرك وتقدير مشاعر غيرك','المرونة عندما تتغير الخطة'],['اربط كل درس بالهدف الكبير الذي تريده','اصنع خرائط ذهنية تجمع الأفكار وتربطها','ذاكر وحدك في مكان هادئ، ثم ناقش زميلاً فيما فهمت'],['الهندسة','علوم الحاسب والذكاء الاصطناعي','الطب والبحث العلمي','إدارة المشاريع','الاقتصاد'],'تحترم من يقدّم أفكاراً واضحة ومدروسة. تذكّر أن كلمة تشجيع صغيرة تقوّي علاقتك بزملائك.'],
@@ -282,10 +282,10 @@ ISFP:['الفنان الهادئ','palette','لطيف ومرهف الحس، تح
 ESTP:['صاحب المبادرة','zap','نشيط وجريء، تحب الحركة والتحدي والتجربة المباشرة. تتصرف بسرعة وذكاء في المواقف المفاجئة.',['سرعة التصرف','الجرأة والمبادرة','المهارات الاجتماعية','الواقعية والعملية'],['التفكير في العواقب قبل التصرف','الصبر على المهام الطويلة','التخطيط للمستقبل'],['ذاكر بنشاط وحركة','حوّل المذاكرة إلى تحدٍّ ومسابقة','استخدم الأمثلة الواقعية'],['ريادة الأعمال والمبيعات','العلوم الرياضية','الهندسة التطبيقية','الطيران','الإعلام الميداني'],'طاقتك تحرّك الفريق. انتبه لمشاعر زملائك عندما تتحمس، وفكّر قبل أن تقرر.'],
 ESFP:['نجم الحضور','star','مرح ومحبوب، تجعل كل مكان أجمل بحضورك. تحب الناس والتجارب الجديدة، وتعيش اللحظة بحماس.',['المرح ونشر الإيجابية','المهارات الاجتماعية','العفوية والمرونة','الملاحظة العملية'],['التخطيط وتنظيم الوقت','التركيز في المهام الطويلة','التفكير في المستقبل'],['ذاكر مع زملائك بطريقة ممتعة','استخدم الألعاب والبطاقات التعليمية','خذ استراحات قصيرة بين الجلسات'],['الإعلام والتقديم','التسويق','السياحة والضيافة','التعليم','الفنون والتصميم'],'أنت مصدر بهجة لأصدقائك. حافظ على التزامك بالمواعيد، فهو يكمّل جمال شخصيتك.']
 };
-const WHY=[['user-round-search','#4CB25A','تعرف نفسك','تفهم من أين تأتي طاقتك، وكيف تفكر، وكيف تتخذ قراراتك.'],['book-open','#1FB5A4','تذاكر بذكاء','تختار طريقة المذاكرة التي تناسب شخصيتك، فتفهم أسرع وتتعب أقل.'],['graduation-cap','#F2A922','تختار تخصصك بوعي','تحصل على أفكار للتخصصات والمهن القريبة من ميولك الطبيعية.'],['users','#F2668B','تفهم زملاءك','تدرك أن اختلاف الناس طبيعي ومفيد، فتتعامل معهم براحة أكبر.'],['sprout','#1FB5A4','تطوّر نفسك','تعرف نقاط قوتك لتستثمرها، وما يحتاج إلى تطوير لتعمل عليه.'],['target','#FF9F43','تحدد أهدافك','تضع أهدافاً تناسب شخصيتك، فتزيد فرص نجاحك واستمرارك.']];
+const WHY=[['user-round-search','#4CB25A','تعرف نفسك','تفهم من أين تأتي طاقتك، وكيف تفكر، وكيف تتخذ قراراتك.'],['book-open','#1FB5A4','تذاكر بذكاء','تختار طريقة المذاكرة التي تناسب شخصيتك، فتفهم أسرع وتتعب أقل.'],['graduation-cap','#F2A922','تختار تخصصك بوعي','تحصل على أفكار للتخصصات والمهن القريبة من ميولك الطبيعية.'],['users','#FF7F32','تفهم زملاءك','تدرك أن اختلاف الناس طبيعي ومفيد، فتتعامل معهم براحة أكبر.'],['sprout','#1FB5A4','تطوّر نفسك','تعرف نقاط قوتك لتستثمرها، وما يحتاج إلى تطوير لتعمل عليه.'],['target','#FF9F43','تحدد أهدافك','تضع أهدافاً تناسب شخصيتك، فتزيد فرص نجاحك واستمرارك.']];
 const NEED=['اختيار المسار في الثانوية، ثم التخصص الجامعي.','كثرة الخيارات والنصائح المتعارضة من حولك.','ضغط الاختبارات والحاجة إلى طريقة مذاكرة فعّالة.','بناء صداقات قوية وفهم سبب اختلافك عن غيرك.','اكتشاف المواهب والهوايات التي تناسبك.'];
-const TC=['#F2668B','#4CB25A','#1FB5A4','#F2A922'];const TIPS=[['heart','أجب بصدق، فلا توجد إجابة صحيحة وأخرى خاطئة.'],['user','اختر ما أنت عليه في أغلب الأوقات، لا ما تتمنى أن تكونه.'],['timer','لا تفكر طويلاً، فإجابتك الأولى غالباً هي الأصدق.'],['circle-dot','لا تختر «محايد» إلا إذا لم تمِل إلى أي طرف.']];
-const EMO={'list-checks':'📝','clock':'⏱️','award':'🏅','sparkles':'✨','circle-check':'✅','battery-charging':'🔋','eye':'👀','scale':'⚖️','compass':'🧭','chart-bar-big':'📊','trophy':'🏆','sprout':'🌱','book-open':'📚','graduation-cap':'🎓','users':'🤝','gauge':'🎯','shapes':'🧩','info':'💡','star':'⭐','trending-up':'🚀','lightbulb':'💡','brain':'🧠','heart':'💗','landmark':'🏛️','rocket':'🚀','user-round-search':'🔍','target':'🎯','user':'🙋','timer':'⏳','circle-dot':'⚪','telescope':'🔭','mountain':'⛰️','map-pin':'📍'};
+const TC=['#FF7F32','#4CB25A','#1FB5A4','#F2A922'];const TIPS=[['heart','أجب بصدق، فلا توجد إجابة صحيحة وأخرى خاطئة.'],['user','اختر ما أنت عليه في أغلب الأوقات، لا ما تتمنى أن تكونه.'],['timer','لا تفكر طويلاً، فإجابتك الأولى غالباً هي الأصدق.'],['circle-dot','لا تختر «محايد» إلا إذا لم تمِل إلى أي طرف.']];
+const EMO={'list-checks':'📝','clock':'⏱️','award':'🏅','sparkles':'✨','circle-check':'✅','battery-charging':'🔋','eye':'👀','scale':'⚖️','compass':'🧭','chart-bar-big':'📊','trophy':'🏆','sprout':'🌱','book-open':'📚','graduation-cap':'🎓','users':'🤝','gauge':'🎯','shapes':'🧩','info':'💡','star':'⭐','trending-up':'🚀','lightbulb':'💡','brain':'🧠','heart':'🧡','landmark':'🏛️','rocket':'🚀','user-round-search':'🔍','target':'🎯','user':'🙋','timer':'⏳','circle-dot':'⚪','telescope':'🔭','mountain':'⛰️','map-pin':'📍'};
 const ICO=n=>EMO[n]?`<span class="em">${EMO[n]}</span>`:`<i data-lucide="${n}"></i>`,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
@@ -298,7 +298,7 @@ INTJ:{s:1,h:'side',hc:0,g:1,e:'dot',m:'smirk',col:'shirt',b:'🗺️'},INTP:{s:0
 ENTJ:{s:2,h:'ghutra',e:'dot',m:'smile',col:'shirt',b:'🚩'},ENTP:{s:1,h:'spiky',hc:1,e:'wink',m:'grin',b:'💡'},
 INFJ:{s:3,h:'short',hc:0,e:'calm',m:'smile',b:'🏮'},INFP:{s:0,h:'side',hc:2,e:'calm',m:'small',pat:'stripes',b:'🪶'},
 ENFJ:{s:2,h:'shemagh',e:'happy',m:'grin',b:'📣'},ENFP:{s:1,h:'curly',hc:1,e:'dot',m:'grin',pat:'dots',b:'🧭'},
-ISTJ:{s:0,h:'short',hc:1,g:1,e:'dot',m:'smile',col:'shirt',b:'📋'},ISFJ:{s:3,h:'short',hc:3,e:'calm',m:'smile',pat:'dots',b:'💗'},
+ISTJ:{s:0,h:'short',hc:1,g:1,e:'dot',m:'smile',col:'shirt',b:'📋'},ISFJ:{s:3,h:'short',hc:3,e:'calm',m:'smile',pat:'dots',b:'🧡'},
 ESTJ:{s:4,h:'ghutra',e:'dot',m:'smile',col:'shirt',b:'💼'},ESFJ:{s:2,h:'side',hc:0,e:'happy',m:'grin',b:'🤝'},
 ISTP:{s:2,h:'cap',hc:0,e:'dot',m:'smirk',b:'🔧'},ISFP:{s:0,h:'beanie',hc:2,e:'calm',m:'small',pat:'stripes',b:'🎨'},
 ESTP:{s:4,h:'buzz',hc:3,e:'dot',m:'grin',b:'⚡'},ESFP:{s:1,h:'curly',hc:0,e:'happy',m:'grin',pat:'stripes',b:'🎤'}};
@@ -339,7 +339,7 @@ function bust(o){
  const bc=o.h==='ghutra'||o.h==='shemagh'?'#2A2220':hc;
  d+=`<path d="M46 51Q51 48 55 50M65 50Q69 48 74 51" fill="none" stroke="${bc}" stroke-width="2.4" stroke-linecap="round"/>`;
  d+=`<path d="M60 61Q57 68 61 69" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>`;
- d+=`<circle cx="45" cy="68" r="4" fill="#EF8E7C" opacity=".4"/><circle cx="75" cy="68" r="4" fill="#EF8E7C" opacity=".4"/>`;
+ d+=`<circle cx="45" cy="68" r="4" fill="#F0A07E" opacity=".4"/><circle cx="75" cy="68" r="4" fill="#F0A07E" opacity=".4"/>`;
  d+= o.m==='grin'?`<path d="M51 73Q60 85 69 73Z" fill="#7A3A2C"/><path d="M53 74h14l-1 3h-12z" fill="#fff"/>`
   :o.m==='small'?`<path d="M56 76Q60 79 64 76" fill="none" stroke="#7A3A2C" stroke-width="2.4" stroke-linecap="round"/>`
   :o.m==='smirk'?`<path d="M54 76Q62 80 67 73" fill="none" stroke="#7A3A2C" stroke-width="2.4" stroke-linecap="round"/>`
@@ -356,7 +356,7 @@ function AV(t,cls){
 }
 function crowd(){
  let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280,pk=a=>a[Math.floor(r()*a.length)];
- const SH=['#FF8C42','#1FB5A4','#F2A922','#4CB25A','#8CC7BE','#F2B9A0','#C9A27E','#F2668B','#F5D68A','#F2CFC0','#C9DDB4'];
+ const SH=['#FF8C42','#1FB5A4','#F2A922','#4CB25A','#8CC7BE','#F2B9A0','#C9A27E','#FF7F32','#F5D68A','#F2CFC0','#C9DDB4'];
  const HS=['short','side','curly','spiky','buzz','cap','beanie','ghutra','shemagh','short','side','ghutra'];
  let out='';
  for(let row=0;row<9;row++){out+='<div class="row">';
@@ -382,10 +382,10 @@ $('go').onclick=startNew;$('go2').onclick=startNew;
 $('resume').onclick=()=>{show('quiz');renderQ()};
 
 /* ---------- الأسئلة ---------- */
-const SIZES=[66,54,44,54,66],VALS=[2,1,0,-1,-2],COLS=['#1FB5A4','#1FB5A4','#BDB6AA','#F2668B','#F2668B'],LBL=['أوافق بشدة','أوافق','محايد','لا أوافق','لا أوافق بشدة'];
+const SIZES=[66,54,44,54,66],VALS=[2,1,0,-1,-2],COLS=['#1FB5A4','#1FB5A4','#BDB6AA','#FF7F32','#FF7F32'],LBL=['أوافق بشدة','أوافق','محايد','لا أوافق','لا أوافق بشدة'];
 function renderQ(){
  const st=Math.min(3,Math.floor(S.i/12));
- const QB=['#FFF6DA','#FFEAF0','#E3F8F4','#EAF6E4'],QC=['#FF8C42','#F2668B','#1FB5A4','#4CB25A'];
+ const QB=['#FFF6DA','#FFF0E2','#E3F8F4','#EAF6E4'],QC=['#FF8C42','#FF7F32','#1FB5A4','#4CB25A'];
  const ps=S.pause>=0?S.pause:st;$('quiz').style.setProperty('--qb',QB[ps]);$('quiz').style.setProperty('--qc',QC[ps]);
  $('stName').textContent=STN[st][0];
  const done=S.a.filter(x=>x!==null).length;
