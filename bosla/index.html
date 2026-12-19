@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوصلة المسار</title>
+<meta name="claude:search" content="اختبار عربي للميول المهنية على نموذج هولاند (RIASEC) لطلاب المرحلة الثانوية، من 42 عبارة. يعرض رمز الميول الثلاثي ورسماً سداسياً للدرجات، ثم التخصصات والمهن والجامعات والكليات التقنية وبرامج التدريب السعودية المناسبة، مع خارطة طريق من المسار الثانوي إلى القبول الجامعي. واجهة ذهبية دافئة مستوحاة من قصيدة روبرت فروست «الطريق الذي لم يُسلك»، مع نص القصيدة وترجمتها وروابط للاستماع إليها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1d1712);--card:light-dark(#ffffff,#2a211a);--soft:light-dark(#f1f6ec,#232a1f);--peach:light-dark(#fdf1e2,#2b2219);--sage:light-dark(#86b17e,#9cc493);--ink:light-dark(#3a2a1c,#f4eadf);--mute:light-dark(#76604c,#c9b6a2);--acc:light-dark(#b5651d,#f0b46e);--line:light-dark(#f0e2cf,#3e3126);--sh:0 10px 30px light-dark(rgba(181,101,29,.13),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19.5px/1.85 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.big,.sub,summary,.q2,.num{font-family:"El Messiri",Tajawal,sans-serif}h1,h2,h3{line-height:1.35;margin:0 0 .4em;font-weight:700}h2{font-size:clamp(28px,4.4vw,38px)}h3{font-size:22px}
+.w{max-width:1120px;margin:auto;padding:0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:50px;padding:8px 26px;transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f6c453;outline-offset:3px}
+a{color:var(--acc);font-weight:600}
+.btn{background:linear-gradient(135deg,#e9a653,#c9772f);color:#fff;font-weight:700;box-shadow:0 8px 20px rgba(201,119,47,.32)}
+.ghost{background:var(--card);color:var(--ink);font-weight:600;border:2px solid var(--line)}
+.hide{display:none!important}
+.qm #poem,.qm .band,.qm #road,.qm #lib{display:none}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:clamp(560px,82vh,760px);display:flex;align-items:flex-end;background:#f3d9b1 url(img/fork.webp) center 35%/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,226,0) 55%,rgba(255,248,238,.4) 78%,light-dark(#fffaf2,#1d1712) 100%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:34px}
+.verse{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(18px,2.4vw,23px);color:#fff;text-shadow:0 2px 10px rgba(90,50,10,.55);direction:ltr;text-align:left;position:absolute;top:22px;left:18px;right:18px;z-index:2;margin:0;line-height:1.5}
+.verse small{display:block;font-size:15px;font-style:normal;opacity:.9}
+.hbox{background:light-dark(rgba(255,250,242,.9),rgba(29,23,18,.9));backdrop-filter:blur(8px);border-radius:28px;padding:22px 24px;max-width:500px;box-shadow:var(--sh)}
+.hero h1{font-size:clamp(40px,7vw,60px);color:var(--acc);margin:0}
+.hero .sub{font-size:clamp(19px,2.4vw,23px);font-weight:700;margin:.1em 0 .3em}
+.hero .lead{font-size:17px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.chips span{background:var(--peach);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:600}
+.startrow{display:flex;flex-wrap:wrap;gap:10px}.btn.big{font-size:21px;min-height:58px;padding-inline:34px;flex:1 1 200px}
+.startrow input{font:inherit;font-size:18px;padding:10px 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);flex:1 1 200px;min-height:50px}
+.hero .poemlink{display:inline-block;margin-top:10px;font-size:16px}
+@media(max-width:700px){.hero{display:block;min-height:0;background:var(--bg)}.hero::before{content:"";display:block;height:360px;background:#f3d9b1 url(img/fork.webp) 50% 40%/cover no-repeat}.hero::after{display:none}.hero .w{margin-top:-70px}}
+</style>
+<header class="hero" id="intro">
+ <p class="verse">“Two roads diverged in a yellow wood…”<small>Robert Frost, The Road Not Taken</small></p>
+ <div class="w">
+  <div class="hbox">
+   <h1>بوصلة المسار</h1>
+   <p class="sub">طريقان أمامك… فأيّهما يشبهك؟</p>
+   <p class="lead">اقرأ عبارات قصيرة، واختر ما يشبهك، لتعرف التخصصات المناسبة لك.</p>
+   <div class="chips"><span>8 دقائق تقريباً</span><span>لا توجد إجابة خاطئة</span></div>
+   <div class="startrow">
+    <input id="sname" placeholder="اسمك (اختياري)" autocomplete="off">
+    <button class="btn big" id="go">ابدأ الاختبار</button>
+   </div>
+   <a class="poemlink" href="#poem">اقرأ قصيدة «الطريق الذي لم يُسلك» واستمع إليها</a>
+  </div>
+ </div>
+</header>
+
+
+<style>
+#quiz{padding:30px 0 56px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qhead h2{margin:0}
+#ptxt{font-size:22px;font-weight:700;color:var(--acc)}
+#pct{color:var(--mute);font-size:17px}
+.bar{height:16px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9a653,#c9772f);border-radius:9px;transition:width .3s}
+.hint{color:var(--mute);font-size:17px;margin:4px 0 0}
+.item{background:var(--card);border-radius:28px;padding:26px 22px;margin:18px auto 0;box-shadow:var(--sh);max-width:720px;text-align:center}
+.qn{color:var(--mute);font-size:17px}
+.item p{margin:6px 0 22px;font-size:clamp(23px,3.6vw,30px);font-weight:700;line-height:1.6}
+.opts{display:grid;gap:12px;max-width:460px;margin:auto}
+.opts button{min-height:64px;font-size:21px;font-weight:700;border-radius:18px;border:3px solid transparent;color:#3a2a1c}
+.o2{background:#d9efd3}.o1{background:#fbeccf}.o0{background:#eee7e0}
+.opts button[aria-pressed=true]{border-color:#3a2a1c;box-shadow:0 0 0 4px rgba(201,119,47,.25)}
+.opts button[aria-pressed=true]::before{content:"✓ "}
+.nav{display:flex;gap:10px;justify-content:space-between;max-width:720px;margin:18px auto 0}
+.warn{color:#c2553f;font-weight:700;min-height:1.6em;text-align:center}
+</style>
+<section id="quiz" class="hide">
+ <div class="w">
+  <div class="qhead"><h2>العبارة <span id="ptxt"></span></h2><span id="pct"></span></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <p class="hint">اقرأ العبارة، ثم اضغط الجواب الأقرب لك. ستنتقل وحدك إلى العبارة التالية.</p>
+  <div id="items"></div>
+  <div class="warn" id="warn"></div>
+  <div class="nav">
+   <button class="ghost" id="prev">السابق</button>
+   <button class="ghost" id="next">التالي</button>
+  </div>
+ </div>
+</section>
+
+<style>
+#res{padding:36px 0 40px}
+.code{background:linear-gradient(135deg,light-dark(#fff3e2,#2d2319),light-dark(#fdf7ee,#262019) 55%,light-dark(#eef5e8,#222a1f));border-radius:28px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;box-shadow:var(--sh);max-width:760px;margin:auto}
+.code .big{font-size:clamp(32px,5.8vw,50px);font-weight:800;color:var(--acc);line-height:1.25}
+.code .lat{font-size:20px;color:var(--mute);letter-spacing:6px;direction:ltr;display:inline-block;font-weight:700}
+#hexRes{width:100%;max-width:360px;display:block;margin:auto}
+.rows{margin-top:14px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:17px;margin:7px 0;font-weight:600}
+.row .t{height:16px;background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));border-radius:9px;overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:9px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pair{background:var(--peach);border-radius:22px;padding:18px 22px;margin:24px 0}
+.card{--tc:var(--acc);background:var(--card);border-radius:24px;padding:22px;margin:22px 0;box-shadow:var(--sh);border-top:8px solid var(--tc)}
+.card h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-size:15px;padding:2px 14px;border-radius:20px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 22px}
+.grid h4{margin:12px 0 4px;color:var(--tc);font-size:18px;filter:light-dark(brightness(.8),brightness(1.15))}
+.grid ul{margin:0;padding-inline-start:1.2em}
+.grid li{margin:3px 0}.grid li::marker{color:var(--tc)}
+.more{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:6px 20px;margin:16px 0}.more summary{cursor:pointer;font-size:21px;font-weight:700;min-height:56px;display:flex;align-items:center}.more .card{box-shadow:none;padding:6px 0;margin:6px 0;border-top:0}
+.track{background:var(--soft);border-radius:16px;padding:12px 16px;margin-top:14px}
+@media(max-width:760px){.code{grid-template-columns:1fr}}
+</style>
+<section id="res" class="hide">
+ <div class="w">
+  <div class="code">
+   <div>
+    <div id="rname" style="font-size:18px;color:var(--mute);font-weight:600"></div>
+    <div style="font-weight:600">رمز ميولك المهنية</div>
+    <div class="big" id="rcode"></div>
+    <div class="lat" id="rlat"></div>
+    <p id="plain" style="font-size:20px;margin:10px 0 4px"></p>
+    <div style="font-weight:700;margin-top:14px">درجاتك في الأنماط الستة:</div>
+    <div class="rows" id="rows"></div>
+    <div id="close" style="font-size:16px;color:var(--mute)"></div>
+    <div class="tools">
+     <button class="btn" id="copy">نسخ النتيجة</button>
+     <button class="ghost" id="again">إعادة الاختبار</button>
+    </div>
+   </div>
+   
+  </div>
+  <div class="pair" id="pair"></div>
+  <div id="cards"></div>
+ </div>
+</section>
+
+<style>
+#poem{padding:52px 0;background:var(--peach)}
+.ptwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.pcol{background:var(--card);border-radius:24px;padding:22px 26px;box-shadow:var(--sh)}
+.en{direction:ltr;text-align:left;font-family:Lora,Georgia,serif;font-size:18px;line-height:1.75}
+.en h3{font-family:Lora,Georgia,serif;font-style:italic}
+.st{margin:0 0 16px}
+.ar .st{font-family:Amiri,serif;font-size:21px;line-height:2}.ar h3{font-family:Amiri,serif;font-size:24px}.muse{font-family:Amiri,serif;font-size:20px}
+.listen{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.listen a{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 20px;min-height:50px;text-decoration:none;font-weight:700}
+.listen a::before{content:"";width:0;height:0;border-block:8px solid transparent;border-inline-end:13px solid var(--acc)}
+.muse{background:var(--card);border-inline-start:6px solid var(--sage);border-radius:18px;padding:16px 20px;margin-top:22px}
+@media(max-width:820px){.ptwo{grid-template-columns:1fr}}
+</style>
+<section id="poem">
+ <div class="w">
+  <h2>الطريق الذي لم يُسلك</h2>
+  <p class="lead">قصيدة الشاعر الأمريكي روبرت فروست (1916)، وهي من أشهر ما كُتب عن لحظة الاختيار. اقرأها، ثم استمع إليها مُلقاة بصوت هادئ.</p>
+  <div class="listen">
+   <a href="https://www.poetryfoundation.org/poems/44272/the-road-not-taken" target="_blank" rel="noopener">استمع إلى القصيدة واقرأها (Poetry Foundation)</a>
+   <a href="https://www.smithsonianmag.com/smart-news/listen-robert-frost-read-his-poems-180959150/" target="_blank" rel="noopener">بصوت فروست نفسه (Smithsonian)</a>
+  </div>
+  <div class="ptwo">
+   <div class="pcol en">
+    <h3>The Road Not Taken</h3>
+    <p class="st">Two roads diverged in a yellow wood,<br>And sorry I could not travel both<br>And be one traveler, long I stood<br>And looked down one as far as I could<br>To where it bent in the undergrowth;</p>
+    <p class="st">Then took the other, as just as fair,<br>And having perhaps the better claim,<br>Because it was grassy and wanted wear;<br>Though as for that the passing there<br>Had worn them really about the same,</p>
+    <p class="st">And both that morning equally lay<br>In leaves no step had trodden black.<br>Oh, I kept the first for another day!<br>Yet knowing how way leads on to way,<br>I doubted if I should ever come back.</p>
+    <p class="st">I shall be telling this with a sigh<br>Somewhere ages and ages hence:<br>Two roads diverged in a wood, and I—<br>I took the one less traveled by,<br>And that has made all the difference.</p>
+   </div>
+   <div class="pcol ar">
+    <h3>ترجمة عربية</h3>
+    <p class="st">طريقان افترقا في غابةٍ صفراء،<br>وأسفتُ أني لا أقدر أن أسلكهما معاً<br>وأنا مسافرٌ واحد، فوقفتُ طويلاً<br>أتأمل أحدهما إلى أبعد ما استطعت<br>حتى انعطف بين الأدغال؛</p>
+    <p class="st">ثم سلكتُ الآخر، وكان جميلاً مثله،<br>وربما كان أحقَّ بالاختيار،<br>لأنه كان مُعشِباً يتوق إلى من يطؤه؛<br>وإن كان العابرون من هناك<br>قد وطئوهما على نحوٍ متقارب،</p>
+    <p class="st">وكانا ذلك الصباحَ ممتدَّين سواءً<br>تحت أوراقٍ لم تطأها قدمٌ بعد.<br>آه، لقد أبقيتُ الأول ليومٍ آخر!<br>لكني أعلم كيف يقود الطريقُ إلى طريق،<br>فشككتُ أني سأعود إليه يوماً.</p>
+    <p class="st">سأروي هذا مع تنهيدةٍ<br>في مكانٍ ما بعد زمنٍ طويل:<br>طريقان افترقا في غابة، وأنا…<br>سلكتُ الطريق الأقل عبوراً،<br>وهذا ما صنع الفارق كله.</p>
+   </div>
+  </div>
+  <div class="muse"><b>تأمّل:</b> يعترف الشاعر أن الطريقين كانا متشابهين تقريباً، ومع ذلك صنع اختياره «الفارق كله». فالمهم ليس أن تجد طريقاً مثالياً، بل أن تختار عن وعي ثم تمضي فيه بعزم. وهذا ما يساعدك عليه الاختبار والدليل.</div>
+ </div>
+</section>
+
+<style>
+.band{position:relative;min-height:340px;display:flex;align-items:flex-end;background:#f0c98f url(img/sunset.webp) center 55%/cover no-repeat}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(70,40,10,.55))}
+.band blockquote{position:relative;z-index:2;margin:0 auto;padding:0 18px 26px;max-width:1120px;width:100%;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.band .q1{direction:ltr;text-align:left;font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(19px,2.6vw,26px);margin:0}
+.band .q2{font-size:clamp(18px,2.2vw,22px);font-weight:700;margin:4px 0 0}
+</style>
+<div class="band"><blockquote><p class="q1">I took the one less traveled by, and that has made all the difference.</p><p class="q2">سلكتُ الطريق الأقل عبوراً، وهذا ما صنع الفارق كله.</p></blockquote></div>
+
+<style>
+#road{background:var(--soft);padding:48px 0}
+.steps{display:grid;gap:0;margin-top:20px;position:relative}
+.step{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;position:relative;padding-bottom:18px}
+.step::after{content:"";position:absolute;inset-inline-start:28px;top:60px;bottom:0;width:4px;background:light-dark(#ecd3b2,#4a3a2b);border-radius:2px}
+.step:last-child::after{display:none}
+.num{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.sbody{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:var(--sh)}
+.sbody h3{margin:0 0 4px;font-size:21px}
+.sbody p{margin:0 0 6px}
+.calc{background:var(--peach);border-radius:14px;padding:10px 14px;margin-top:8px;font-size:17px}
+</style>
+<section id="road">
+ <div class="w">
+  <h2>خارطة الطريق: من الثانوية إلى أول وظيفة</h2>
+  <p class="lead">نتيجة الاختبار بداية الطريق لا نهايته. هذه المحطات التي يمر بها طالب الثانوي في المملكة، وما يحسن به أن يفعله في كل محطة.</p>
+  <div class="steps" id="steps">
+   <div class="step"><div class="num">1</div><div class="sbody"><h3>اعرف نفسك من ثلاث زوايا</h3><p>الميول (ما تحبه، وهو ما يقيسه هذا الاختبار)، والقدرات (ما تتقنه: درجاتك في المواد ونتائج قياس)، والقيم (ما يهمك في العمل: الدخل، الاستقرار، خدمة الناس، الإبداع). التخصص الأنسب هو ما تلتقي عنده الثلاث.</p></div></div>
+   <div class="step"><div class="num">2</div><div class="sbody"><h3>اختر مسارك الثانوي بوعي</h3><p>نظام المسارات خمسة: المسار العام، وعلوم الحاسب والهندسة، والصحة والحياة، وإدارة الأعمال، والمسار الشرعي. يتيح نظام «التجسير» الانتقال بين المسارات وفق آلية محددة، فاسأل منسق المسارات في مدرستك عن الشروط قبل أن تقرر.</p>
+    <p class="calc">قاعدة عامة: المسارات العلمية (العام، والصحة والحياة، والحاسب والهندسة) تبقي أبواب الطب والهندسة والعلوم مفتوحة، ومسارا إدارة الأعمال والشرعي يتجهان إلى التخصصات الإدارية والإنسانية والشرعية.</p></div></div>
+   <div class="step"><div class="num">3</div><div class="sbody"><h3>استعد لاختبارات قياس مبكراً</h3><p>تبني الجامعات القبول على «النسبة الموزونة» التي تجمع معدل الثانوية ودرجة اختبار القدرات العامة ودرجة الاختبار التحصيلي، وتحدد كل جامعة أوزانها لكل تخصص. تدرّب على القدرات من الصف الثاني، وراجع مواد التحصيلي أولاً بأول.</p>
+    <p class="calc">مثال شائع للتخصصات العلمية: 30% ثانوية + 30% قدرات + 40% تحصيلي. الأوزان تختلف من جامعة إلى أخرى، فراجع دليل القبول الرسمي لكل جامعة.</p>
+    <p><a href="https://etec.gov.sa" target="_blank" rel="noopener">هيئة تقويم التعليم والتدريب (قياس)</a></p></div></div>
+   <div class="step"><div class="num">4</div><div class="sbody"><h3>قدّم عبر منصة القبول الموحد</h3><p>يُقدَّم على أغلب الجامعات الحكومية عبر المنصة الوطنية للقبول الموحد، ويستطيع طالب الثالث الثانوي استعراض التخصصات وإعداد قائمة رغباته فيها قبل التخرج. رتّب رغباتك من الأحب إلى الأقل، وضع بينها خيارات آمنة تناسب نسبتك.</p>
+    <p><a href="https://uap.sa" target="_blank" rel="noopener">المنصة الوطنية للقبول الموحد uap.sa</a></p></div></div>
+   <div class="step"><div class="num">5</div><div class="sbody"><h3>الجامعة ليست الطريق الوحيد</h3><p>الكليات التقنية والمعاهد الصناعية، وبرامج التدريب المنتهي بالتوظيف في الشركات الكبرى، والكليات العسكرية والأمنية، والدبلومات المهنية؛ كلها طرق محترمة يصل بعضها إلى الوظيفة أسرع من البكالوريوس، ويمكن بعدها إكمال الدراسة.</p>
+    <p><a href="https://tvtc.gov.sa" target="_blank" rel="noopener">المؤسسة العامة للتدريب التقني والمهني</a> · <a href="https://hrdf.org.sa" target="_blank" rel="noopener">صندوق تنمية الموارد البشرية (هدف)</a></p></div></div>
+   <div class="step"><div class="num">6</div><div class="sbody"><h3>ابنِ رصيدك قبل التخرج</h3><p>اللغة الإنجليزية، ومهارات الحاسب، وساعات التطوع، ومشروع التخرج، والمسابقات والأولمبيادات، والدورات القصيرة في مجال ميولك. هذا الرصيد يفرق بينك وبين من يحمل النسبة نفسها.</p>
+    <p><a href="https://www.mawhiba.org.sa" target="_blank" rel="noopener">موهبة</a> · <a href="https://misk.org.sa" target="_blank" rel="noopener">مؤسسة مسك</a></p></div></div>
+   <div class="step"><div class="num">7</div><div class="sbody"><h3>اسأل أهل الخبرة</h3><p>تحدث مع الموجه الطلابي في مدرستك، ومع شخص يعمل في المهنة التي تفكر فيها، واسأله عن يومه في العمل: ما الذي يحبه وما الذي يتعبه. زيارة واحدة لمكان العمل تختصر عليك كثيراً من الحيرة.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#lib{padding:48px 0}
+.libtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px;align-items:center}
+#hexIntro{width:100%;max-width:320px;display:block;margin:auto}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:18px}
+.types details{background:var(--card);border-radius:20px;padding:10px 18px;box-shadow:var(--sh)}
+.types details[open]{grid-column:1/-1}
+.types details .card{box-shadow:none;margin:8px 0;padding:6px 0;border-top:0}
+.types summary{cursor:pointer;font-weight:700;font-size:20px;min-height:48px;display:flex;align-items:center;gap:12px}
+.dot{width:22px;height:22px;border-radius:50%;flex:none}
+@media(max-width:760px){.libtop{grid-template-columns:1fr}}
+</style>
+<section id="lib">
+ <div class="w">
+  <div class="libtop">
+   <div>
+    <h2>الأنماط الستة ودليلها السعودي</h2>
+    <p class="lead">تصفّح أي نمط ولو لم تُجرِ الاختبار: التخصصات، والمهن، وأين تدرسها في المملكة. الأنماط المتجاورة في السداسي متقاربة، والمتقابلة متباعدة.</p>
+   </div>
+   <svg id="hexIntro" viewBox="0 0 400 380" role="img" aria-label="سداسي هولاند للأنماط الستة"></svg>
+  </div>
+  <div class="types" id="types"></div>
+ </div>
+</section>
+
+<style>
+footer{background:linear-gradient(180deg,var(--bg),light-dark(#fbe9d2,#2a2018));padding:30px 0 40px;font-size:16px;color:var(--mute)}
+footer .sig{font-size:22px;color:var(--acc);font-weight:800;margin-top:10px}
+</style>
+<footer>
+ <div class="w">
+  <p>هذا الاختبار أداة إرشادية مبنية على نظرية جون هولاند في الميول المهنية، وليس حكماً نهائياً على مستقبلك. الميول تنمو وتتغير، وشروط القبول والأوزان تتجدد كل عام؛ فراجع دائماً المواقع الرسمية للجامعات والجهات قبل أن تقرر.</p>
+  <p class="sig">أحمد بن سالم</p>
+  <p><a href="/">العودة إلى الصفحة الرئيسية</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const T={
+R:{n:'الواقعي',s:'العملي',c:'#ef9f76',
+ d:'يحب العمل بيديه مع الأدوات والآلات والأشياء الملموسة، ويميل إلى المهام العملية الواضحة والنشاط في الميدان أكثر من الجلوس الطويل خلف المكاتب.',
+ tr:['عملي وواقعي','يحب الإنجاز الملموس','مهارة يدوية وميكانيكية','صبور على المهام الدقيقة'],
+ tk:'مسار علوم الحاسب والهندسة، أو المسار العام. ويناسبه أيضاً التعليم التقني بعد الثانوية.',
+ m:['الهندسة الميكانيكية والكهربائية والمدنية','هندسة الطيران وصيانة الطائرات','التقنية الكهربائية والميكانيكية','الطاقة المتجددة','علوم الأغذية والزراعة','المساحة ونظم المعلومات الجغرافية'],
+ j:['مهندس ميداني','فني صيانة طائرات','طيار','فني كهرباء وتحكم آلي','مشرف إنتاج في مصنع','مهندس مساحة'],
+ u:[['جامعة الملك فهد للبترول والمعادن','https://www.kfupm.edu.sa'],['كليات الهندسة في جامعة الملك سعود','https://ksu.edu.sa'],['كلية الهندسة في جامعة الملك عبدالعزيز','https://www.kau.edu.sa'],['جامعة الباحة: كلية الهندسة','https://www.bu.edu.sa']],
+ t:[['الكليات التقنية والمعاهد الصناعية الثانوية (التدريب التقني والمهني)','https://tvtc.gov.sa'],['برامج التدريب المؤدي للتوظيف في أرامكو السعودية','https://www.aramco.com'],['الكليات العسكرية: الحربية والجوية والبحرية',''],['المعاهد التدريبية المشتركة مع الشركات الصناعية','']],
+ v:'الصناعة والتعدين، والطاقة، والطيران، والبنية التحتية والمشاريع الكبرى.'},
+I:{n:'الباحث',s:'الاستقصائي',c:'#5fa8d3',
+ d:'فضولي يحب أن يفهم «لماذا» و«كيف»، يستمتع بالتجارب والمسائل والتحليل، ويفضل التفكير العميق والبحث عن الإجابة بنفسه.',
+ tr:['محب للمعرفة','تفكير تحليلي ومنطقي','دقيق في الملاحظة','مستقل في التعلم'],
+ tk:'مسار الصحة والحياة للتخصصات الصحية، أو مسار علوم الحاسب والهندسة للتقنية، أو المسار العام.',
+ m:['الطب البشري وطب الأسنان','الصيدلة','علوم الحاسب والذكاء الاصطناعي وعلوم البيانات','الفيزياء والكيمياء والأحياء','الأمن السيبراني','الجيولوجيا وعلوم الأرض','الرياضيات والإحصاء'],
+ j:['طبيب','صيدلي','عالم بيانات','باحث علمي','مهندس ذكاء اصطناعي','محلل أمن سيبراني','أخصائي مختبرات'],
+ u:[['جامعة الملك سعود بن عبدالعزيز للعلوم الصحية','https://www.ksau-hs.edu.sa'],['جامعة الملك سعود: كليات الطب والعلوم والحاسب','https://ksu.edu.sa'],['جامعة الملك فهد للبترول والمعادن','https://www.kfupm.edu.sa'],['جامعة الإمام عبدالرحمن بن فيصل','https://www.iau.edu.sa']],
+ t:[['أكاديمية سدايا للبيانات والذكاء الاصطناعي',''],['مدينة الملك عبدالعزيز للعلوم والتقنية (كاكست)','https://www.kacst.gov.sa'],['برامج موهبة والأولمبيادات العلمية','https://www.mawhiba.org.sa'],['برامج الابتعاث (وزارة التعليم)','https://moe.gov.sa']],
+ v:'الصحة، والتقنية والذكاء الاصطناعي، والبحث والابتكار، والفضاء.'},
+A:{n:'الفني',s:'المبدع',c:'#a98bd6',
+ d:'يحب التعبير عن نفسه بالكلمة أو الصورة أو الصوت، ويستمتع بالتصميم والكتابة والإبداع، وينزعج من الأعمال الرتيبة المكررة.',
+ tr:['خيال واسع','حس جمالي','أصيل في أفكاره','يحب الحرية في العمل'],
+ tk:'المسار العام يبقي خياراته واسعة، ومسار إدارة الأعمال يناسب التسويق والإعلام. والمهم بناء ملف أعمال (بورتفوليو) مبكراً.',
+ m:['العمارة والتصميم الداخلي','التصميم الجرافيكي والوسائط المتعددة','الإعلام والاتصال وصناعة الأفلام','اللغة العربية وآدابها','الترجمة واللغات','تصميم الألعاب الرقمية','الفنون والحِرف التقليدية'],
+ j:['مصمم جرافيك','معماري','كاتب ومحرر محتوى','مخرج ومونتير','مترجم','مصمم ألعاب','مصور'],
+ u:[['جامعة الإمام محمد بن سعود: كلية الإعلام والاتصال','https://imamu.edu.sa'],['جامعة الملك عبدالعزيز: كلية التصاميم والفنون','https://www.kau.edu.sa'],['كليات العمارة والتخطيط في الجامعات','https://ksu.edu.sa'],['أقسام اللغة العربية والترجمة في الجامعات','']],
+ t:[['المعهد الملكي للفنون التقليدية (وِرث)',''],['برامج هيئة الأفلام التدريبية',''],['برامج هيئة الأدب والنشر والترجمة',''],['دبلومات التصميم والوسائط في الكليات التقنية','https://tvtc.gov.sa']],
+ v:'الثقافة والفنون، والإعلام، والترفيه، وصناعة المحتوى والألعاب.'},
+S:{n:'الاجتماعي',s:'المساعد',c:'#5fb88a',
+ d:'يجد نفسه في مساعدة الناس وتعليمهم ورعايتهم، يحب العمل في فريق، ويلجأ إليه الآخرون لأنه يحسن الإصغاء والتفهم.',
+ tr:['متعاون','حسن الإصغاء','صبور ومتفهم','يحب الخدمة والتطوع'],
+ tk:'مسار الصحة والحياة للتخصصات الصحية، والمسار العام أو الشرعي للتعليم والعلوم الإنسانية والاجتماعية.',
+ m:['التمريض','العلاج الطبيعي والوظيفي','التربية وإعداد المعلمين','علم النفس والإرشاد','الخدمة الاجتماعية','التربية الخاصة','السياحة والإرشاد السياحي'],
+ j:['معلم','ممرض','أخصائي علاج طبيعي','مرشد طلابي','أخصائي اجتماعي','مرشد سياحي','مدرب'],
+ u:[['جامعة الملك سعود بن عبدالعزيز للعلوم الصحية','https://www.ksau-hs.edu.sa'],['كليات التربية وكليات العلوم الطبية التطبيقية',''],['جامعة الملك سعود: كلية السياحة والآثار','https://ksu.edu.sa'],['جامعة الباحة','https://www.bu.edu.sa']],
+ t:[['برامج التدريب السياحي في وزارة السياحة',''],['الدبلومات الصحية المعتمدة من الهيئة السعودية للتخصصات الصحية','https://www.scfhs.org.sa'],['برامج التطوع في المنصة الوطنية للعمل التطوعي',''],['الدبلومات التدريبية في الكليات التقنية','https://tvtc.gov.sa']],
+ v:'الصحة، والتعليم، والسياحة والضيافة، والقطاع غير الربحي.'},
+E:{n:'المبادر',s:'الريادي',c:'#e9806e',
+ d:'قيادي يحب الإقناع والمنافسة وتحقيق الأهداف، يتحمس للمشاريع والتجارة وتنظيم الفعاليات، ولا يتردد في التحدث أمام الناس.',
+ tr:['قيادي','مقنع وواثق','محب للمنافسة','جريء في المبادرة'],
+ tk:'مسار إدارة الأعمال، أو المسار العام. ويستفيد كثيراً من الأنشطة الطلابية والقيادية.',
+ m:['إدارة الأعمال','التسويق','القانون والأنظمة','ريادة الأعمال','إدارة الفنادق والضيافة','العلاقات العامة','إدارة المشاريع'],
+ j:['رائد أعمال','مدير تسويق','محامٍ','مدير مبيعات','منظم فعاليات','مدير مشاريع','مستشار أعمال'],
+ u:[['كليات إدارة الأعمال في الجامعات الحكومية','https://ksu.edu.sa'],['كليات الحقوق والأنظمة',''],['جامعة الأمير سلطان (أهلية)','https://www.psu.edu.sa'],['جامعة الفيصل (أهلية)','https://www.alfaisal.edu']],
+ t:[['الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)','https://www.monshaat.gov.sa'],['برامج مؤسسة مسك للقيادة والشباب','https://misk.org.sa'],['معهد الإدارة العامة','https://www.ipa.edu.sa'],['برامج ريادة الأعمال في بنك التنمية الاجتماعية','']],
+ v:'التجارة، والسياحة والترفيه، والخدمات المالية، والمنشآت الصغيرة والمتوسطة.'},
+C:{n:'المنظِّم',s:'التقليدي',c:'#7f9cc0',
+ d:'يحب النظام والدقة والخطوات الواضحة، يرتاح مع الأرقام والجداول والملفات المرتبة، وينتبه لتفاصيل يغفل عنها غيره.',
+ tr:['منظم ودقيق','ملتزم بالمواعيد','يحب التعليمات الواضحة','موثوق في المهام المتكررة'],
+ tk:'مسار إدارة الأعمال، أو مسار علوم الحاسب والهندسة لمن يميل إلى نظم المعلومات.',
+ m:['المحاسبة والمراجعة','المالية والمصرفية','نظم المعلومات الإدارية','الإحصاء','سلاسل الإمداد واللوجستيات','التأمين','المعلوماتية الصحية والسجلات الطبية'],
+ j:['محاسب','مراجع حسابات','محلل مالي','أخصائي بيانات','أخصائي مشتريات ولوجستيات','موظف مصرفي','أخصائي سجلات طبية'],
+ u:[['كليات إدارة الأعمال: أقسام المحاسبة والمالية','https://ksu.edu.sa'],['الجامعة السعودية الإلكترونية','https://seu.edu.sa'],['جامعة الملك عبدالعزيز: كلية الاقتصاد والإدارة','https://www.kau.edu.sa'],['جامعة الباحة: كلية إدارة الأعمال','https://www.bu.edu.sa']],
+ t:[['الأكاديمية المالية','https://fa.gov.sa'],['الهيئة السعودية للمراجعين والمحاسبين (الشهادات المهنية)','https://socpa.org.sa'],['التقنية الإدارية والمحاسبة في الكليات التقنية','https://tvtc.gov.sa'],['التدريب المنتهي بالتوظيف عبر صندوق هدف','https://hrdf.org.sa']],
+ v:'الخدمات المالية، واللوجستيات، والقطاع الحكومي، والتقنية المالية.'}
+};
+const K=['R','I','A','S','E','C'];
+const Q={
+R:['أحب فك الأشياء وتركيبها لأعرف كيف تعمل.','أستمتع بإصلاح الأجهزة أو الدراجات أو السيارات.','أفضّل العمل بيديّ على الجلوس طويلاً أمام الأوراق.','أحب العمل في الهواء الطلق: الزراعة أو البناء أو الرحلات.','أستمتع باستخدام العُدد والأدوات والآلات.','تشدّني الطائرات والمحركات والمعدات الكبيرة.','أحب المهام العملية التي أرى نتيجتها بعيني.'],
+I:['أحب إجراء التجارب العلمية.','أستمتع بحل المسائل الرياضية والألغاز المنطقية.','أسأل كثيراً: لماذا؟ وكيف؟ حتى أفهم السبب.','أحب القراءة عن الفضاء أو جسم الإنسان أو الاكتشافات.','أستمتع بتحليل المعلومات والأرقام للوصول إلى نتيجة.','أحب البرمجة أو فهم طريقة عمل التقنية.','أفضّل أن أبحث عن الإجابة بنفسي بدل أن تُعطى لي جاهزة.'],
+A:['أحب الرسم أو التصميم أو التصوير.','أستمتع بكتابة القصص أو الخواطر أو المقالات.','أحب أن أعبّر عن أفكاري بطريقتي الخاصة.','أنجذب إلى الإلقاء أو التمثيل المسرحي أو الإنشاد.','أهتم بالألوان والجمال وتنسيق الأشياء من حولي.','أحب صناعة المحتوى: تصوير الفيديو أو المونتاج أو تصميم المنشورات.','أشعر بالملل من الأعمال الرتيبة المكررة.'],
+S:['أحب مساعدة زملائي في فهم الدروس.','أستمتع بالعمل التطوعي وخدمة الناس.','يلجأ إليّ أصدقائي حين تواجههم مشكلة.','أحب العمل ضمن فريق أكثر من العمل وحدي.','أهتم بصحة الآخرين وراحتهم.','أستمتع بتعريف الزوار بمعالم منطقتي وتاريخها.','أحب الإصغاء للناس وفهم ما يشعرون به.'],
+E:['أحب قيادة المجموعات وتوزيع المهام.','أستمتع بالبيع أو إقناع الآخرين بفكرة.','أفكّر في مشروع تجاري خاص بي مستقبلاً.','أحب المنافسة وتحقيق الأهداف الكبيرة.','لا أتردد في التحدث أمام الجمهور.','أحب تنظيم الفعاليات والمسابقات المدرسية.','أهتم بالأخبار الاقتصادية وأسعار السوق.'],
+C:['أحب ترتيب أغراضي وملفاتي بنظام دقيق.','أستمتع بالعمل على الجداول والأرقام.','أفضّل أن تكون التعليمات واضحة وخطوات العمل محددة.','أنتبه للتفاصيل الصغيرة والأخطاء التي يغفل عنها غيري.','أحب إدخال البيانات وتنظيمها في الحاسب.','ألتزم بالمواعيد والخطط وأنزعج من الفوضى.','أستمتع بحساب المصروف أو الميزانية وتدوينه.']
+};
+const P={
+RI:'الهندسة بأنواعها، والمختبرات الطبية، والأشعة، والجيولوجيا، والأمن السيبراني التطبيقي.',
+RA:'التصميم الداخلي، والتصوير والإنتاج المرئي، وتصميم المنتجات، والحِرف والفنون التقليدية.',
+RS:'العلاج الطبيعي، والإسعاف والطوارئ، والتربية البدنية، والإرشاد السياحي الميداني.',
+RE:'إدارة المشاريع الهندسية، والمقاولات، وإدارة المصانع والمزارع، والطيران.',
+RC:'المساحة ونظم المعلومات الجغرافية، والجودة والصيانة، واللوجستيات، والتقنية الكهربائية.',
+IA:'العمارة، وتصميم الألعاب والبرمجيات، والكتابة العلمية، وعلم النفس.',
+IS:'الطب وطب الأسنان، والصيدلة، والتغذية العلاجية، وتدريس العلوم.',
+IE:'الاقتصاد، وهندسة البرمجيات وريادة التقنية، والإدارة الصحية، والاستشارات.',
+IC:'علوم البيانات والإحصاء، ونظم المعلومات، والمراجعة المالية، والمختبرات.',
+AS:'تعليم اللغات والفنون، والإعلام، والترجمة، والتربية الخاصة.',
+AE:'التسويق والإعلان، والعلاقات العامة، وإدارة الفعاليات، وصناعة الأفلام.',
+AC:'التصميم الجرافيكي، والنشر والتحرير، والمكتبات والأرشفة، والترجمة الكتابية.',
+SE:'الموارد البشرية، والإدارة التعليمية، والضيافة والسياحة، والقانون والمحاماة.',
+SC:'التمريض، والمعلوماتية الصحية والسجلات الطبية، وشؤون الطلاب، والخدمات الحكومية.',
+EC:'المالية والمصرفية، وإدارة الأعمال، والتأمين، والمشتريات والتجارة.'
+};
+const OPT=['لا تشبهني','أحياناً','نعم، تشبهني'];
+const ITEMS=[];for(let i=0;i<7;i++)for(const k of K)ITEMS.push({k,q:Q[k][i]});
+const PER=1,PAGES=ITEMS.length/PER;
+let S={a:Array(ITEMS.length).fill(null),p:0,v:'intro',name:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function hex(svg,vals){
+ const cx=200,cy=190,R=135,pt=(i,r)=>{const a=(-90+i*60)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ let h='';
+ for(const f of[1,.66,.33]){h+=`<polygon points="${K.map((k,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="2"/>`}
+ if(vals){h+=`<polygon points="${K.map((k,i)=>pt(i,R*Math.max(.04,vals[k])).join(',')).join(' ')}" fill="var(--acc)" fill-opacity=".25" stroke="var(--acc)" stroke-width="3"/>`}
+ K.forEach((k,i)=>{const[x,y]=pt(i,R);const[lx,ly]=pt(i,R+34);
+  h+=`<circle cx="${x}" cy="${y}" r="${vals?8:22}" fill="${T[k].c}"/>`;
+  if(!vals)h+=`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="El Messiri">${k}</text>`;
+  h+=`<text x="${lx}" y="${ly+(vals?6:7)}" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)" font-family="El Messiri">${T[k].n}</text>`});
+ svg.innerHTML=h;
+}
+hex($('hexIntro'));
+
+function show(v){S.v=v;document.body.classList.toggle('qm',v==='quiz');$('intro').classList.toggle('hide',v!=='intro');$('quiz').classList.toggle('hide',v!=='quiz');$('res').classList.toggle('hide',v!=='res');save()}
+
+function drawPage(){
+ const i=S.p,it=ITEMS[i];
+ $('items').innerHTML=`<div class="item" id="it${i}"><p>${esc(it.q)}</p><div class="opts">${[2,1,0].map(j=>`<button class="o${j}" data-i="${i}" data-v="${j}" aria-pressed="${S.a[i]===j}">${OPT[j]}</button>`).join('')}</div></div>`;
+ $('warn').textContent='';
+ const done=S.a.filter(x=>x!==null).length;
+ $('ptxt').textContent=`${i+1} من ${ITEMS.length}`;$('pct').textContent=ITEMS.length-done?`بقي ${ITEMS.length-done}`:'أكملت كل العبارات';
+ $('pbar').style.width=(done/ITEMS.length*100)+'%';
+ $('prev').style.visibility=i?'visible':'hidden';
+ $('next').textContent=i===PAGES-1?'اعرض نتيجتي':'التالي';
+ $('next').className=i===PAGES-1?'btn':'ghost';
+}
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;S.a[i]=+b.dataset.v;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('it'+i).classList.remove('miss');
+ save();if(S.p<PAGES-1)setTimeout(()=>{if(S.p===i)$('next').click()},280);else{const d=S.a.filter(x=>x!==null).length;$('pbar').style.width=(d/ITEMS.length*100)+'%';$('pct').textContent='أكملت كل العبارات'}});
+$('next').onclick=()=>{const s=S.p*PER;const miss=[];for(let i=s;i<s+PER;i++)if(S.a[i]===null)miss.push(i);
+ if(miss.length){miss.forEach(i=>$('it'+i).classList.add('miss'));$('warn').textContent='اختر جواباً واحداً أولاً.';$('it'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(S.p<PAGES-1){S.p++;drawPage();save()}else{const f=S.a.findIndex(x=>x===null);if(f>=0){S.p=f;drawPage();$('warn').textContent='بقيت عبارة لم تُجب عنها.';return}results();show('res');$('res').scrollIntoView()}};
+$('prev').onclick=()=>{if(S.p){S.p--;drawPage();save()}};
+$('go').onclick=()=>{S.name=$('sname').value.trim();show('quiz');drawPage();$('quiz').scrollIntoView()};
+$('again').onclick=()=>{S.a=Array(ITEMS.length).fill(null);S.p=0;show('quiz');drawPage();$('quiz').scrollIntoView()};
+
+function list(arr){return `<ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+function links(arr){return `<ul>${arr.map(([t,u])=>`<li>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</li>`).join('')}</ul>`}
+function cardHTML(k,rank){const t=T[k];return `<div class="card" style="--tc:${t.c}">
+ <h3><span class="tag" style="background:${t.c};color:#fff">${rank||k}</span>النمط ${t.n} <span style="font-size:17px;color:var(--mute);font-weight:600">(${t.s})</span></h3>
+ <p>${t.d}</p>
+ <div class="grid">
+  <div><h4>سماتك</h4>${list(t.tr)}<h4>تخصصات جامعية مقترحة</h4>${list(t.m)}</div>
+  <div><h4>مهن تناسبك</h4>${list(t.j)}<h4>أين تدرس في المملكة؟</h4>${links(t.u)}</div>
+  <div><h4>معاهد وأكاديميات وبرامج تدريب</h4>${links(t.t)}<h4>قطاعات واعدة في رؤية 2030</h4><p style="margin:0">${t.v}</p></div>
+ </div>
+ <div class="track"><b>المسار الثانوي الأقرب:</b> ${t.tk}</div></div>`}
+$('types').innerHTML=K.map(k=>`<details><summary><span class="dot" style="background:${T[k].c}"></span>${T[k].n} (${k})</summary>${cardHTML(k)}</details>`).join('');
+
+let last=null;
+function results(){
+ const sc={};K.forEach(k=>sc[k]=0);ITEMS.forEach((it,i)=>sc[it.k]+=S.a[i]||0);
+ const ord=[...K].sort((a,b)=>sc[b]-sc[a]||K.indexOf(a)-K.indexOf(b));const top=ord.slice(0,3);
+ last={sc,top};
+ $('rname').textContent=S.name?`نتيجة: ${S.name}`:'';
+ $('rcode').textContent=top.map(k=>T[k].n).join(' · ');$('res').scrollIntoView();
+ $('rlat').textContent=top.join('');
+ $('rows').innerHTML=ord.map(k=>`<div class="row"><span>${T[k].n}</span><span class="t"><i style="width:${Math.round(sc[k]/14*100)}%;background:${T[k].c}"></i></span><b>${sc[k]}/14</b></div>`).join('');
+ $('close').textContent=sc[top[0]]-sc[top[1]]<=1?'نمطاك الأولان متقاربان جداً، فاقرأ وصفيهما معاً واختر ما تجد نفسك فيه أكثر.':'';
+ $('plain').textContent=`أنت تميل إلى النمط ${T[top[0]].n}: ${T[top[0]].d}`;
+ const key=[top[0],top[1]].sort((a,b)=>K.indexOf(a)-K.indexOf(b)).join('');
+ $('pair').innerHTML=`<h3 style="margin:0 0 6px">تخصصات تجمع بين نمطيك الأولين: ${T[top[0]].n} و${T[top[1]].n}</h3><p style="margin:0">${P[key]}</p>`;
+ $('cards').innerHTML='<h2 style="margin-top:26px">نمطك الأول بالتفصيل</h2>'+cardHTML(top[0],'الأول')+'<h2>نمطاك الثاني والثالث</h2><p class="lead">اضغط على أي منهما لتعرف تفاصيله.</p>'+top.slice(1).map((k,i)=>`<details class="more"><summary>${['الثاني','الثالث'][i]}: النمط ${T[k].n}</summary>${cardHTML(k,['الثاني','الثالث'][i])}</details>`).join('');
+}
+$('copy').onclick=async()=>{if(!last)return;const{sc,top}=last;
+ const txt=`بوصلة المسار — اختبار الميول المهنية\n${S.name?'الاسم: '+S.name+'\n':''}رمز الميول: ${top.map(k=>T[k].n).join(' · ')} (${top.join('')})\n${K.map(k=>`${T[k].n}: ${sc[k]}/14`).join('\n')}\nتخصصات مقترحة: ${T[top[0]].m.slice(0,4).join('، ')}\nإعداد: أحمد بن سالم`;
+ try{await navigator.clipboard.writeText(txt);$('copy').textContent='تم النسخ'}catch(e){$('copy').textContent='تعذّر النسخ'}setTimeout(()=>$('copy').textContent='نسخ النتيجة',2000)};
+
+document.querySelectorAll('.num').forEach((n,i)=>n.style.background=T[K[i%6]].c);
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+function start(d){if(d&&Array.isArray(d.a)&&d.a.length===ITEMS.length){S=d;$('sname').value=S.name||'';if(S.v==='quiz')drawPage();if(S.v==='res')results();show(S.v)}}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
