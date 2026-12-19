@@ -27,6 +27,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 .em{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:1.15em;line-height:1;display:inline-block}
 .av{display:block;overflow:visible}.av.sm{width:100px;height:108px;margin:0 auto 4px}.av.md{width:130px;height:140px;margin:0 auto}.av.lg{width:170px;height:184px;margin:0 auto 4px;filter:drop-shadow(0 8px 14px rgb(0 0 0 / .15));animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
+.btn .lucide-play{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -399,7 +400,7 @@ function renderQ(){
  $('qArea').innerHTML=`<div class="qcard fade"><span class="qn">${S.i+1}</span><div class="qt">${q.t}</div>
   <div class="lk" role="radiogroup" aria-label="درجة الموافقة">${VALS.map((v,k)=>`<button role="radio" aria-checked="${cur===v}" aria-label="${LBL[k]}" title="${LBL[k]}" data-v="${v}" class="${cur===v?'sel':''}" style="--c:${COLS[k]}"><span class="dw"><span class="dot" style="width:min(${SIZES[k]}px,${(SIZES[k]/4.55).toFixed(1)}vw);height:min(${SIZES[k]}px,${(SIZES[k]/4.55).toFixed(1)}vw)">${ICO('check')}</span></span><small>${LBL[k]}</small></button>`).join('')}</div>
   <p class="hint">اختر الدائرة التي تعبّر عنك، ويمكنك استخدام الأرقام من 1 إلى 5 في لوحة المفاتيح.</p></div>
-  <div class="qnav"><button class="lnk" id="back" ${S.i===0?'disabled style="visibility:hidden"':''}><span style="display:inline-flex;transform:scaleX(-1)">${ICO('play')}</span> السابق</button><button class="lnk" id="exit">${ICO('house')} الصفحة الرئيسية</button></div>`;
+  <div class="qnav"><button class="lnk" id="back" ${S.i===0?'disabled style="visibility:hidden"':''}>${ICO('play')} السابق</button><button class="lnk" id="exit">${ICO('house')} الصفحة الرئيسية</button></div>`;
  document.querySelectorAll('.lk button').forEach(b=>b.onclick=()=>answer(+b.dataset.v));
  $('back').onclick=()=>{if(S.i>0){S.i--;save();renderQ()}};
  $('exit').onclick=()=>{show('home');checkResume()};
