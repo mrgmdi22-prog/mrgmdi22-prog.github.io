@@ -157,21 +157,21 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 .stations{display:flex;gap:8px;justify-content:space-between}
 .stations span{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--mut);padding:4px;border-radius:10px;background:var(--card)}
 .stations span.on{background:var(--qc);color:#fff;transform:scale(1.06)}.stations span.done{background:color-mix(in srgb,var(--qc) 25%,var(--card));color:var(--qc)}
-.qcard{max-width:860px;margin:26px auto 0;background:var(--card);border-radius:30px;padding:clamp(22px,5vw,44px);text-align:center;box-shadow:var(--sh)}
+.qcard{max-width:860px;margin:26px auto 0;background:var(--card);border-radius:30px;padding:clamp(18px,5vw,44px) clamp(12px,4vw,44px);text-align:center;box-shadow:var(--sh)}
 .qn{display:inline-block;background:var(--qc);color:#fff;font-weight:900;border-radius:99px;padding:2px 18px;margin-bottom:12px}
 .qt{font-size:clamp(24px,3.8vw,32px);font-weight:700;line-height:1.75;min-height:3.2em;display:grid;place-items:center}
-.lk{display:flex;justify-content:center;align-items:flex-start;gap:clamp(2px,2vw,18px);margin:26px 0 8px}
-.lk button{background:none;border:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:clamp(58px,17vw,112px);border-radius:16px}
+.lk{display:flex;justify-content:center;align-items:flex-start;gap:clamp(4px,1.5vw,16px);margin:26px auto 8px;max-width:640px}
+.lk button{background:none;border:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;flex:1 1 0;min-width:0;max-width:116px;border-radius:16px}
 .lk .dot{border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;color:#fff;transition:transform .15s,background .15s;flex:none}
 .lk .dot svg{width:55%;height:55%;opacity:0}
 .lk button:hover .dot{transform:scale(1.08)}
 .lk button.sel .dot{background:var(--c)}.lk button.sel .dot svg{opacity:1}
-.lk .dw{height:66px;display:grid;place-items:center}.lk small{font-size:15px;font-weight:800;line-height:1.35;color:var(--c)}.lk button[data-v="0"] small{color:var(--mut)}
+.lk .dw{height:min(66px,14.5vw);display:grid;place-items:center}.lk small{font-size:clamp(14px,3.8vw,16px);font-weight:800;line-height:1.3;text-align:center;color:var(--c)}.lk button[data-v="0"] small{color:var(--mut)}
 .hint{color:var(--mut);font-size:16px;margin:6px 0 0}@media(max-width:700px){.hint{display:none}}
 .lkl{display:flex;justify-content:space-between;font-weight:800;font-size:17px;max-width:520px;margin:0 auto}
 .lkl span:first-child{color:var(--agree)}.lkl span:last-child{color:var(--dis)}
 .qnav{display:flex;justify-content:space-between;max-width:860px;margin:16px auto 0;gap:10px}
-.lnk{background:none;border:0;color:var(--mut);font-weight:700;display:flex;gap:6px;align-items:center;min-height:44px;padding:0 10px}
+.lnk{background:none;border:0;color:var(--mut);font-weight:700;font-size:18px;display:flex;gap:6px;align-items:center;min-height:44px;padding:0 10px}
 .lnk svg{width:20px;height:20px}
 .pause{max-width:640px;margin:40px auto 0;background:var(--card);border-radius:28px;padding:34px 26px;text-align:center}
 .pause .big{width:96px;height:96px;border-radius:50%;background:color-mix(in srgb,var(--qc) 18%,var(--card));display:grid;place-items:center;margin:0 auto 14px;animation:pop .5s}
@@ -393,13 +393,13 @@ function renderQ(){
  $('barI').style.width=(done/48*100)+'%';
  $('stations').innerHTML=STN.map((s,k)=>`<span class="${k<st?'done':k===st?'on':''}">${k+1}</span>`).join('');
  if(S.pause>=0){const p=STN[S.pause];
-  $('qArea').innerHTML=`<div class="pause fade"><div class="cheer">${AV(['ESFJ','ENFJ','ESTP'][S.pause],'av md')}<div class="big">${ICO(p[1])}</div></div><h2>${p[2]}</h2><p>${p[3]}</p><button class="btn" id="cont">${ICO('arrow-left')} انطلق إلى ${STN[S.pause+1][0]}</button></div>`;
+  $('qArea').innerHTML=`<div class="pause fade"><div class="cheer">${AV(['ESFJ','ENFJ','ESTP'][S.pause],'av md')}<div class="big">${ICO(p[1])}</div></div><h2>${p[2]}</h2><p>${p[3]}</p><button class="btn" id="cont">${ICO('play')} انطلق إلى ${STN[S.pause+1][0]}</button></div>`;
   $('cont').onclick=()=>{S.pause=-1;save();renderQ()};icons();return}
  const q=Q[S.i],cur=S.a[S.i];
  $('qArea').innerHTML=`<div class="qcard fade"><span class="qn">${S.i+1}</span><div class="qt">${q.t}</div>
-  <div class="lk" role="radiogroup" aria-label="درجة الموافقة">${VALS.map((v,k)=>`<button role="radio" aria-checked="${cur===v}" aria-label="${LBL[k]}" title="${LBL[k]}" data-v="${v}" class="${cur===v?'sel':''}" style="--c:${COLS[k]}"><span class="dw"><span class="dot" style="width:${SIZES[k]}px;height:${SIZES[k]}px">${ICO('check')}</span></span><small>${LBL[k]}</small></button>`).join('')}</div>
+  <div class="lk" role="radiogroup" aria-label="درجة الموافقة">${VALS.map((v,k)=>`<button role="radio" aria-checked="${cur===v}" aria-label="${LBL[k]}" title="${LBL[k]}" data-v="${v}" class="${cur===v?'sel':''}" style="--c:${COLS[k]}"><span class="dw"><span class="dot" style="width:min(${SIZES[k]}px,${(SIZES[k]/4.55).toFixed(1)}vw);height:min(${SIZES[k]}px,${(SIZES[k]/4.55).toFixed(1)}vw)">${ICO('check')}</span></span><small>${LBL[k]}</small></button>`).join('')}</div>
   <p class="hint">اختر الدائرة التي تعبّر عنك، ويمكنك استخدام الأرقام من 1 إلى 5 في لوحة المفاتيح.</p></div>
-  <div class="qnav"><button class="lnk" id="back" ${S.i===0?'disabled style="visibility:hidden"':''}>${ICO('arrow-right')} السابق</button><button class="lnk" id="exit">${ICO('house')} الصفحة الرئيسية</button></div>`;
+  <div class="qnav"><button class="lnk" id="back" ${S.i===0?'disabled style="visibility:hidden"':''}><span style="display:inline-flex;transform:scaleX(-1)">${ICO('play')}</span> السابق</button><button class="lnk" id="exit">${ICO('house')} الصفحة الرئيسية</button></div>`;
  document.querySelectorAll('.lk button').forEach(b=>b.onclick=()=>answer(+b.dataset.v));
  $('back').onclick=()=>{if(S.i>0){S.i--;save();renderQ()}};
  $('exit').onclick=()=>{show('home');checkResume()};
