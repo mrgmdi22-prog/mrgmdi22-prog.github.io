@@ -31,7 +31,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 <body id="top">
 <style>
 .topnav{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,250,242,.94),rgba(29,23,18,.94));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topnav .w{display:flex;gap:4px;align-items:center;overflow-x:auto;min-height:56px}
+.topnav .w{display:flex;gap:2px;align-items:center;min-height:56px}
 .topnav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:17px}
 .topnav a.brand{color:var(--acc);font-family:"El Messiri",sans-serif;font-size:20px;margin-inline-end:auto}
 .topnav a:hover{background:var(--peach)}
@@ -41,7 +41,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 <nav class="topnav"><div class="w">
  <a class="brand" href="#top">بوصلة المسار</a>
  <a href="#lib">الأنماط</a>
- <a href="#road">خارطة الطريق</a>
+ <a href="#road">الطريق</a>
  <a href="/">الرئيسية</a>
 </div></nav>
 
@@ -140,7 +140,8 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 .row .t{height:16px;background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08));border-radius:9px;overflow:hidden}
 .row .t i{display:block;height:100%;border-radius:9px}
 .navbtn{display:inline-flex;align-items:center;border-radius:999px;min-height:50px;padding:8px 26px;text-decoration:none}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}.tools>*{justify-content:center;text-align:center}
+.code .big{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.cp{color:#fff;border-radius:999px;padding:2px 18px;font-size:clamp(22px,5.5vw,30px);line-height:1.6;text-shadow:0 1px 2px rgba(0,0,0,.15)}
 .pair{background:var(--peach);border-radius:22px;padding:18px 22px;margin:24px 0}
 .card{--tc:var(--acc);background:var(--card);border-radius:24px;padding:22px;margin:22px 0;box-shadow:var(--sh);border-top:8px solid var(--tc)}
 .card h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -160,7 +161,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
     <div id="rname" style="font-size:18px;color:var(--mute);font-weight:600"></div>
     <div style="font-weight:600">رمز ميولك المهنية</div>
     <div class="big" id="rcode"></div>
-    <div class="lat" id="rlat"></div>
+    <div class="lat hide" id="rlat"></div>
     <p id="plain" style="font-size:20px;margin:10px 0 4px"></p>
     <div style="font-weight:700;margin-top:14px">درجاتك في الأنماط الستة:</div>
     <div class="rows" id="rows"></div>
@@ -200,13 +201,8 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 </style>
 <section id="lib">
  <div class="w">
-  <div class="libtop">
-   <div>
-    <h2>الأنماط الستة ودليلها السعودي</h2>
-    <p class="lead">تصفّح أي نمط ولو لم تُجرِ الاختبار: التخصصات، والمهن، وأين تدرسها في المملكة. الأنماط المتجاورة في السداسي متقاربة، والمتقابلة متباعدة.</p>
-   </div>
-   <svg id="hexIntro" viewBox="0 0 400 380" role="img" aria-label="سداسي هولاند للأنماط الستة"></svg>
-  </div>
+  <h2>الأنماط الستة ودليلها السعودي</h2>
+  <p class="lead">اضغط على أي نمط لترى تخصصاته ومهنه، وأين تدرسها في المملكة.</p>
   <div class="types" id="types"></div>
  </div>
 </section>
@@ -217,6 +213,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 .step{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;position:relative;padding-bottom:18px}
 .step::after{content:"";position:absolute;inset-inline-start:28px;top:60px;bottom:0;width:4px;background:light-dark(#ecd3b2,#4a3a2b);border-radius:2px}
 .step:last-child::after{display:none}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:0;padding-bottom:14px}.step::after{display:none}.steps .num{width:46px;height:46px;font-size:21px;margin:0 16px -23px;position:relative;z-index:1}.steps .sbody{padding-top:34px}}
 .num{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12)}
 .sbody{background:var(--card);border-radius:20px;padding:16px 20px;box-shadow:var(--sh)}
 .sbody h3{margin:0 0 4px;font-size:21px}
@@ -415,7 +412,7 @@ function hex(svg,vals){
   h+=`<text x="${lx}" y="${ly+(vals?6:7)}" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)" font-family="El Messiri">${T[k].n}</text>`});
  svg.innerHTML=h;
 }
-hex($('hexIntro'));
+
 
 function show(v){S.v=v;document.body.classList.toggle('qm',v==='quiz');$('intro').classList.toggle('hide',v!=='intro');$('how').classList.toggle('hide',v!=='intro');$('quiz').classList.toggle('hide',v!=='quiz');$('res').classList.toggle('hide',v!=='res');save()}
 
@@ -459,7 +456,7 @@ function results(){
  const ord=[...K].sort((a,b)=>sc[b]-sc[a]||K.indexOf(a)-K.indexOf(b));const top=ord.slice(0,3);
  last={sc,top};
  $('rname').textContent=S.name?`نتيجة: ${S.name}`:'';
- $('rcode').textContent=top.map(k=>T[k].n).join(' · ');$('res').scrollIntoView();
+ $('rcode').innerHTML=top.map((k,i)=>`<span class="cp" style="background:${T[k].c}">${i+1}. ${T[k].n}</span>`).join('');$('res').scrollIntoView();
  $('rlat').textContent=top.join('');
  $('rows').innerHTML=ord.map(k=>`<div class="row"><span>${T[k].n}</span><span class="t"><i style="width:${Math.round(sc[k]/14*100)}%;background:${T[k].c}"></i></span><b>${sc[k]}/14</b></div>`).join('');
  $('close').textContent=sc[top[0]]-sc[top[1]]<=1?'نمطاك الأولان متقاربان جداً، فاقرأ وصفيهما معاً واختر ما تجد نفسك فيه أكثر.':'';
