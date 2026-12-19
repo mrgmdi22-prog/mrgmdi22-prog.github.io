@@ -7,18 +7,18 @@
 <meta name="claude:search" content="اختبار شخصية تفاعلي باللغة العربية لطلاب المرحلة الثانوية مبني على نظرية الأنماط الستة عشر (مايرز وبريغز). يجيب الطالب عن 48 عبارة على مقياس من خمس درجات، ثم يرى نمطه من أربعة حروف مع نسب كل محور ووصف مفصل لنقاط القوة وطريقة المذاكرة والتخصصات المناسبة. تصميم فاتح بألوان مرحة وأيقونات ومحطات تحفيزية، يشبه اختبارات الشخصية MBTI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#FBF6EE,#141A24);--card:light-dark(#FFFFFF,#1E2633);--ink:light-dark(#2A2A33,#F1EDE6);--mut:light-dark(#66646C,#B9B4AC);--line:light-dark(#EFE5D6,#2F3746);--sky:light-dark(#F6ECDD,#1A212D);--pri:#2E9C92;--acc:#E9765B;--agree:#2E9C92;--dis:#E9765B;--sh:0 10px 30px light-dark(rgb(60 40 20 / .08),rgb(0 0 0 / .3))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#FFFBF3,#FFFBF3);--card:light-dark(#FFFFFF,#1E2633);--ink:light-dark(#2A2A33,#F1EDE6);--mut:light-dark(#66646C,#B9B4AC);--line:light-dark(#F6E8D3,#F6E8D3);--sky:light-dark(#FFF4DE,#FFF4DE);--pri:#1FB5A4;--acc:#F2668B;--agree:#1FB5A4;--dis:#F2668B;--sh:0 10px 30px light-dark(rgb(60 40 20 / .08),rgb(0 0 0 / .3))}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.85 Tajawal,Cairo,Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,.btn,.letters,.qn,.tc b{font-family:Cairo,Tajawal,Tahoma,sans-serif}p,li{word-spacing:.04em}
+h1,h2,h3,.btn,.letters,.qn,.tc b,.tag,.st,.facts div{font-family:'Baloo Bhaijaan 2',Cairo,Tajawal,sans-serif}h1,h2{font-weight:800!important}p,li{word-spacing:.04em}
 h1,h2,h3{line-height:1.4;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px);font-weight:900}h3{font-size:21px;font-weight:800}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:14px 30px;min-height:54px;font-weight:800;font-size:20px;background:linear-gradient(135deg,#F39A5B,#E9784A);color:#fff;box-shadow:0 10px 24px rgb(233 120 74 / .32);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgb(233 120 74 / .4)}.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:14px 30px;min-height:54px;font-weight:800;font-size:20px;background:linear-gradient(135deg,#FFA64D,#FF6F91);color:#fff;box-shadow:0 10px 24px rgb(255 111 145 / .32);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgb(255 111 145 / .4)}.btn:active{transform:translateY(1px)}
 .yel{--h1:light-dark(#FDF1E6,#22201C);--h2:light-dark(#F2FBF7,#12282A);--h3:light-dark(#FFF6EC,#2A2320);background:linear-gradient(150deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%)}.mint{background:var(--card)}.peach{background:var(--bg)}.lemon{background:var(--bg)}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--line)}
 .ti{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c);flex:none}.ti .em{font-size:28px}
@@ -35,25 +35,27 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 <!-- ============ HOME ============ -->
 <div id="home">
 <style>
-.hero{position:relative;overflow:hidden;background:var(--sky);display:grid;place-items:center;padding:clamp(150px,22vw,90px) 16px 70px;min-height:620px}
-.crowd{position:absolute;inset:-20px 0 0;overflow:hidden;opacity:.95}
-.crowd .row{display:flex;margin-top:-38px;width:max-content}
-.crowd .row:nth-child(even){margin-inline-start:-64px}
-.crowd svg{width:128px;height:138px;flex:none}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--sky) 55%,transparent) 0 35%,transparent 70%)}
-.hcard{position:relative;z-index:1;background:var(--card);border-radius:34px;padding:clamp(24px,5vw,46px);max-width:760px;width:100%;text-align:center;box-shadow:0 24px 60px rgb(60 40 20 / .18)}
-.tag{display:inline-flex;gap:8px;align-items:center;background:light-dark(#FDF0E6,#33261e);border-radius:99px;padding:5px 18px;font-weight:700;color:#D06A3A;font-size:17px}
-.hero h1{font-size:clamp(34px,6vw,54px);font-weight:900;line-height:1.3;margin:14px 0 12px}
-.hero h1 span{color:#2E9C92;background:linear-gradient(transparent 64%,light-dark(#F8DFA6,#5a4a20) 64%)}
-.hero p{font-size:20px;color:var(--mut);margin:0 auto 20px;max-width:34em}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;justify-content:center}
-.facts div{background:var(--bg);border-radius:14px;padding:8px 16px;font-weight:700;display:flex;gap:8px;align-items:center;font-size:17px}
-.start{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
-.start input{font:inherit;font-size:18px;padding:12px 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:54px;width:240px;text-align:center}
+.hero{background-color:var(--sky);background-image:radial-gradient(#FFE08A 3px,transparent 4.5px),radial-gradient(#FFC9D6 3px,transparent 4.5px),radial-gradient(#BDEDE5 3px,transparent 4.5px),radial-gradient(#CDEFC6 3px,transparent 4px);background-size:130px 130px,160px 160px,190px 190px,110px 110px;background-position:12px 24px,70px 90px,120px 40px,40px 70px;padding:36px 0 56px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:6px 18px;font-weight:700;color:#FF6F91;font-size:18px;box-shadow:var(--sh)}
+.hero h1{font-size:clamp(38px,6.4vw,60px);line-height:1.25;margin:14px 0 12px}
+.hero h1 span{color:#FF6F91}
+.hero p{font-size:21px;color:var(--mut);margin:0 0 20px;max-width:32em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.facts div{background:#fff;border-radius:16px;padding:8px 16px;font-weight:700;display:flex;gap:8px;align-items:center;font-size:18px;box-shadow:var(--sh)}
+.start{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.start .btn{font-size:23px;padding:16px 38px;min-height:62px}
+.start input{font:inherit;font-size:18px;padding:12px 20px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:56px;width:240px}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.faces div{text-align:center;animation:bob 3.6s ease-in-out infinite}
+.faces div:nth-child(2n){animation-delay:-1.2s}.faces div:nth-child(3n){animation-delay:-2.4s}
+.faces .av{width:100%;height:auto;max-width:150px;margin:0 auto}
+.faces b{display:inline-block;font-size:16px;background:var(--c);color:#fff;border-radius:99px;padding:0 12px;direction:ltr;margin-top:4px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.faces{order:-1}.faces div:nth-child(n+4){display:none}.start{flex-direction:column;align-items:stretch}.start input{width:100%}}
 </style>
 <section class="hero">
- <div class="crowd" id="crowd" aria-hidden="true"></div>
- <div class="hcard">
+ <div class="wrap hgrid">
+  <div>
   <span class="tag"><span class="em">✨</span> رحلة اكتشاف الذات</span>
   <h1>اكتشف <span>نمط شخصيتك</span> من بين 16 نمطاً</h1>
   <p>اختبار مبسّط لطلاب المرحلة الثانوية، يكشف لك من أين تأتي طاقتك، وكيف تفكر، وكيف تقرر، وما طريقة المذاكرة والتخصصات التي تناسبك.</p>
@@ -64,10 +66,12 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
     <div><span class="em">🏅</span> نتيجة مفصلة</div>
    </div>
   <div class="start">
-    <input id="nm" type="text" placeholder="اكتب اسمك (اختياري)" maxlength="30" aria-label="الاسم">
+    <input id="nm" type="text" placeholder="اسمك (اختياري)" maxlength="30" aria-label="الاسم">
     <button class="btn" id="go"><i data-lucide="play"></i> ابدأ الرحلة</button>
     <button class="btn ghost" id="resume" hidden><i data-lucide="rotate-cw"></i> أكمل من حيث توقفت</button>
    </div>
+  </div>
+  <div class="faces" id="faces" aria-hidden="true"></div>
  </div>
 </section>
 
@@ -187,15 +191,15 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 <!-- ============ RESULT ============ -->
 <div id="result" hidden>
 <style>
-.rhero{background:linear-gradient(150deg,var(--g),color-mix(in srgb,var(--g) 72%,#fff));color:#fff;padding:30px 0 70px;text-align:center}
-.rhero .who{font-weight:700;font-size:19px;opacity:.95}
+.rhero{background:linear-gradient(170deg,var(--gt),#FFFBF3);color:var(--ink);padding:30px 0 70px;text-align:center}
+.rhero .who{font-weight:700;font-size:20px;color:var(--mut)}
 .letters{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin:16px 0 10px;direction:ltr}
-.letters div{width:clamp(62px,15vw,96px);aspect-ratio:3/4;border-radius:20px;background:#fff;color:var(--g);display:grid;place-items:center;font-size:clamp(40px,9vw,62px);font-weight:900;animation:flip .6s both;box-shadow:0 8px 0 rgb(0 0 0 / .12)}
+.letters div{width:clamp(62px,15vw,96px);aspect-ratio:3/4;border-radius:22px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:clamp(40px,9vw,62px);font-weight:900;animation:flip .6s both;box-shadow:0 8px 0 rgb(0 0 0 / .12)}
 @keyframes flip{from{transform:rotateY(90deg)}to{transform:none}}
-.rhero h1{font-size:clamp(32px,6vw,50px);font-weight:900;margin:8px 0 2px}
-.grp{display:inline-flex;gap:8px;align-items:center;background:rgb(255 255 255 / .2);border-radius:99px;padding:4px 18px;font-weight:700}
+.rhero h1{font-size:clamp(34px,6vw,54px);margin:8px 0 2px;color:var(--g)}
+.grp{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:99px;padding:4px 18px;font-weight:700}
 .grp svg{width:20px;height:20px}
-.rhero p{max-width:40em;margin:14px auto 0;font-size:20px}
+.rhero p{max-width:40em;margin:14px auto 0;font-size:20px;color:var(--ink)}
 .rbody{margin-top:-46px}
 .box{background:var(--card);border-radius:24px;padding:clamp(18px,4vw,30px);margin-bottom:18px;box-shadow:0 8px 24px rgb(60 40 20 / .06)}
 .box h3{display:flex;gap:10px;align-items:center}.box h3 .em{font-size:26px}
@@ -240,13 +244,13 @@ button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outl
 {
 /* ---------- البيانات ---------- */
 const DIMS={
- EI:{n:'مصدر الطاقة',q:'من أين تستمد نشاطك؟',ic:'battery-charging',c:'#E2A33B',a:'E',b:'I',an:'اجتماعي',bn:'متأمل',
+ EI:{n:'مصدر الطاقة',q:'من أين تستمد نشاطك؟',ic:'battery-charging',c:'#F2A922',a:'E',b:'I',an:'اجتماعي',bn:'متأمل',
   ad:'تستمد طاقتك من الناس والنشاط والحركة.',bd:'تستمد طاقتك من الهدوء والتأمل والوقت مع نفسك.'},
- SN:{n:'طريقة الملاحظة',q:'كيف تتلقى المعلومات؟',ic:'eye',c:'#7FA65A',a:'S',b:'N',an:'واقعي',bn:'حدسي',
+ SN:{n:'طريقة الملاحظة',q:'كيف تتلقى المعلومات؟',ic:'eye',c:'#4CB25A',a:'S',b:'N',an:'واقعي',bn:'حدسي',
   ad:'تلاحظ الحقائق والتفاصيل الواقعية وتثق بالتجربة.',bd:'تنتبه للأفكار والاحتمالات، وتحب التفكير في المستقبل.'},
- TF:{n:'طريقة القرار',q:'كيف تحسم أمرك؟',ic:'scale',c:'#2E9C92',a:'T',b:'F',an:'منطقي',bn:'وجداني',
+ TF:{n:'طريقة القرار',q:'كيف تحسم أمرك؟',ic:'scale',c:'#1FB5A4',a:'T',b:'F',an:'منطقي',bn:'وجداني',
   ad:'تحسم قراراتك بالمنطق والعدل والحقائق.',bd:'تحسم قراراتك بالقيم ومراعاة مشاعر الناس.'},
- JP:{n:'أسلوب الحياة',q:'كيف تدير وقتك؟',ic:'compass',c:'#E9765B',a:'J',b:'P',an:'منظم',bn:'مرن',
+ JP:{n:'أسلوب الحياة',q:'كيف تدير وقتك؟',ic:'compass',c:'#F2668B',a:'J',b:'P',an:'منظم',bn:'مرن',
   ad:'تحب التخطيط والتنظيم وإنهاء الأمور.',bd:'تحب المرونة والعفوية وترك الخيارات مفتوحة.'}
 };
 const ITEMS={
@@ -258,7 +262,7 @@ const ITEMS={
 const KEYS=['EI','SN','TF','JP'],Q=[];
 for(let i=0;i<12;i++)for(let j=0;j<4;j++){const d=KEYS[(i+j)%4],it=ITEMS[d][i];Q.push({d,k:it[0],t:it[1]})}
 const STN=[['محطة الانطلاق','rocket','أحسنت! أنهيت المحطة الأولى','هل تعلم؟ لا يوجد نمط أفضل من نمط، فلكل شخصية نقاط قوة خاصة بها.'],['محطة الاكتشاف','telescope','رائع! نصف الرحلة خلفك','تذكّر: الإجابة الصادقة سرّ دقة النتيجة، فأجب بما أنت عليه في الحقيقة، لا بما تتمنى أن تكون.'],['محطة العمق','mountain','ممتاز! بقيت محطة واحدة','نتيجتك المفصلة تنتظرك بعد المحطة الأخيرة، فواصل بالتركيز نفسه.'],['محطة القمة','trophy']];
-const GR={NT:{n:'العقول المبتكرة',ic:'brain',c:'#7FA65A',t:'#E6EFDA'},NF:{n:'القلوب الملهمة',ic:'heart',c:'#2E9C92',t:'#D6EEEA'},SJ:{n:'الأعمدة الراسخة',ic:'landmark',c:'#E2A33B',t:'#FBEBC8'},SP:{n:'أبطال الميدان',ic:'rocket',c:'#E9765B',t:'#FBDDD3'}};
+const GR={NT:{n:'العقول المبتكرة',ic:'brain',c:'#4CB25A',t:'#E4F5E1'},NF:{n:'القلوب الملهمة',ic:'heart',c:'#F2668B',t:'#FFE3EB'},SJ:{n:'الأعمدة الراسخة',ic:'landmark',c:'#F2A922',t:'#FFF0C9'},SP:{n:'أبطال الميدان',ic:'rocket',c:'#1FB5A4',t:'#D6F5F0'}};
 const grpOf=t=>t[1]==='N'?(t[2]==='T'?'NT':'NF'):(t[3]==='J'?'SJ':'SP');
 const T={
 INTJ:['المخطط الاستراتيجي','map','ترى الصورة الكاملة وتحب أن تضع خطة ذكية لكل هدف. تفكيرك مستقل وعميق، وتسعى دائماً إلى التحسين والتطوير.',['التخطيط بعيد المدى','التفكير المستقل','حل المشكلات المعقدة','الإصرار على الهدف'],['تقبّل آراء الآخرين حتى لو بدت لك أقل منطقية','التعبير عن مشاعرك وتقدير مشاعر غيرك','المرونة عندما تتغير الخطة'],['اربط كل درس بالهدف الكبير الذي تريده','اصنع خرائط ذهنية تجمع الأفكار وتربطها','ذاكر وحدك في مكان هادئ، ثم ناقش زميلاً فيما فهمت'],['الهندسة','علوم الحاسب والذكاء الاصطناعي','الطب والبحث العلمي','إدارة المشاريع','الاقتصاد'],'تحترم من يقدّم أفكاراً واضحة ومدروسة. تذكّر أن كلمة تشجيع صغيرة تقوّي علاقتك بزملائك.'],
@@ -278,9 +282,9 @@ ISFP:['الفنان الهادئ','palette','لطيف ومرهف الحس، تح
 ESTP:['صاحب المبادرة','zap','نشيط وجريء، تحب الحركة والتحدي والتجربة المباشرة. تتصرف بسرعة وذكاء في المواقف المفاجئة.',['سرعة التصرف','الجرأة والمبادرة','المهارات الاجتماعية','الواقعية والعملية'],['التفكير في العواقب قبل التصرف','الصبر على المهام الطويلة','التخطيط للمستقبل'],['ذاكر بنشاط وحركة','حوّل المذاكرة إلى تحدٍّ ومسابقة','استخدم الأمثلة الواقعية'],['ريادة الأعمال والمبيعات','العلوم الرياضية','الهندسة التطبيقية','الطيران','الإعلام الميداني'],'طاقتك تحرّك الفريق. انتبه لمشاعر زملائك عندما تتحمس، وفكّر قبل أن تقرر.'],
 ESFP:['نجم الحضور','star','مرح ومحبوب، تجعل كل مكان أجمل بحضورك. تحب الناس والتجارب الجديدة، وتعيش اللحظة بحماس.',['المرح ونشر الإيجابية','المهارات الاجتماعية','العفوية والمرونة','الملاحظة العملية'],['التخطيط وتنظيم الوقت','التركيز في المهام الطويلة','التفكير في المستقبل'],['ذاكر مع زملائك بطريقة ممتعة','استخدم الألعاب والبطاقات التعليمية','خذ استراحات قصيرة بين الجلسات'],['الإعلام والتقديم','التسويق','السياحة والضيافة','التعليم','الفنون والتصميم'],'أنت مصدر بهجة لأصدقائك. حافظ على التزامك بالمواعيد، فهو يكمّل جمال شخصيتك.']
 };
-const WHY=[['user-round-search','#7FA65A','تعرف نفسك','تفهم من أين تأتي طاقتك، وكيف تفكر، وكيف تتخذ قراراتك.'],['book-open','#2E9C92','تذاكر بذكاء','تختار طريقة المذاكرة التي تناسب شخصيتك، فتفهم أسرع وتتعب أقل.'],['graduation-cap','#E2A33B','تختار تخصصك بوعي','تحصل على أفكار للتخصصات والمهن القريبة من ميولك الطبيعية.'],['users','#E9765B','تفهم زملاءك','تدرك أن اختلاف الناس طبيعي ومفيد، فتتعامل معهم براحة أكبر.'],['sprout','#2E9C92','تطوّر نفسك','تعرف نقاط قوتك لتستثمرها، وما يحتاج إلى تطوير لتعمل عليه.'],['target','#D9825B','تحدد أهدافك','تضع أهدافاً تناسب شخصيتك، فتزيد فرص نجاحك واستمرارك.']];
+const WHY=[['user-round-search','#4CB25A','تعرف نفسك','تفهم من أين تأتي طاقتك، وكيف تفكر، وكيف تتخذ قراراتك.'],['book-open','#1FB5A4','تذاكر بذكاء','تختار طريقة المذاكرة التي تناسب شخصيتك، فتفهم أسرع وتتعب أقل.'],['graduation-cap','#F2A922','تختار تخصصك بوعي','تحصل على أفكار للتخصصات والمهن القريبة من ميولك الطبيعية.'],['users','#F2668B','تفهم زملاءك','تدرك أن اختلاف الناس طبيعي ومفيد، فتتعامل معهم براحة أكبر.'],['sprout','#1FB5A4','تطوّر نفسك','تعرف نقاط قوتك لتستثمرها، وما يحتاج إلى تطوير لتعمل عليه.'],['target','#FF9F43','تحدد أهدافك','تضع أهدافاً تناسب شخصيتك، فتزيد فرص نجاحك واستمرارك.']];
 const NEED=['اختيار المسار في الثانوية، ثم التخصص الجامعي.','كثرة الخيارات والنصائح المتعارضة من حولك.','ضغط الاختبارات والحاجة إلى طريقة مذاكرة فعّالة.','بناء صداقات قوية وفهم سبب اختلافك عن غيرك.','اكتشاف المواهب والهوايات التي تناسبك.'];
-const TC=['#E9765B','#7FA65A','#2E9C92','#E2A33B'];const TIPS=[['heart','أجب بصدق، فلا توجد إجابة صحيحة وأخرى خاطئة.'],['user','اختر ما أنت عليه في أغلب الأوقات، لا ما تتمنى أن تكونه.'],['timer','لا تفكر طويلاً، فإجابتك الأولى غالباً هي الأصدق.'],['circle-dot','لا تختر «محايد» إلا إذا لم تمِل إلى أي طرف.']];
+const TC=['#F2668B','#4CB25A','#1FB5A4','#F2A922'];const TIPS=[['heart','أجب بصدق، فلا توجد إجابة صحيحة وأخرى خاطئة.'],['user','اختر ما أنت عليه في أغلب الأوقات، لا ما تتمنى أن تكونه.'],['timer','لا تفكر طويلاً، فإجابتك الأولى غالباً هي الأصدق.'],['circle-dot','لا تختر «محايد» إلا إذا لم تمِل إلى أي طرف.']];
 const EMO={'list-checks':'📝','clock':'⏱️','award':'🏅','sparkles':'✨','circle-check':'✅','battery-charging':'🔋','eye':'👀','scale':'⚖️','compass':'🧭','chart-bar-big':'📊','trophy':'🏆','sprout':'🌱','book-open':'📚','graduation-cap':'🎓','users':'🤝','gauge':'🎯','shapes':'🧩','info':'💡','star':'⭐','trending-up':'🚀','lightbulb':'💡','brain':'🧠','heart':'💗','landmark':'🏛️','rocket':'🚀','user-round-search':'🔍','target':'🎯','user':'🙋','timer':'⏳','circle-dot':'⚪','telescope':'🔭','mountain':'⛰️','map-pin':'📍'};
 const ICO=n=>EMO[n]?`<span class="em">${EMO[n]}</span>`:`<i data-lucide="${n}"></i>`,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -320,8 +324,8 @@ function bust(o){
   curly:[[40,40,10],[50,32,10],[62,29,11],[74,32,10],[82,42,9],[37,51,7],[84,53,7]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${hc}"/>`).join(''),
   spiky:`<path d="M36 54L37 34L46 38L49 24L58 33L64 21L70 33L78 25L80 38L86 36L84 54Q76 40 60 40Q44 40 36 54Z" fill="${hc}"/>`,
   buzz:`<path d="M37 50Q38 31 60 31Q82 31 83 50Q74 39 60 39Q46 39 37 50Z" fill="${hc}"/>`,
-  cap:`<path d="M35 50Q34 25 60 25Q86 25 85 50Z" fill="#2E9C92"/><path d="M60 47Q90 42 100 51Q88 56 60 52Z" fill="#24796F"/><circle cx="60" cy="26" r="3" fill="#24796F"/>`,
-  beanie:`<path d="M34 52Q32 21 60 21Q88 21 86 52Z" fill="#E2A33B"/><rect x="33" y="44" width="54" height="10" rx="5" fill="#C98A28"/><circle cx="60" cy="19" r="6" fill="#F5D68A"/>`};
+  cap:`<path d="M35 50Q34 25 60 25Q86 25 85 50Z" fill="#1FB5A4"/><path d="M60 47Q90 42 100 51Q88 56 60 52Z" fill="#16998A"/><circle cx="60" cy="26" r="3" fill="#16998A"/>`,
+  beanie:`<path d="M34 52Q32 21 60 21Q88 21 86 52Z" fill="#F2A922"/><rect x="33" y="44" width="54" height="10" rx="5" fill="#C98A28"/><circle cx="60" cy="19" r="6" fill="#F5D68A"/>`};
  if(o.h==='ghutra'||o.h==='shemagh'){
   const f=o.h==='ghutra'?'#FBFAF7':`url(#${id}s)`;
   d+=`<path d="M27 64Q24 18 60 18Q96 18 93 64L99 122Q88 115 82 101L81 62Q80 40 60 40Q40 40 39 62L38 101Q32 115 21 122Z" fill="${f}" stroke="#E4DDD0" stroke-width="1.5"/>`;
@@ -352,7 +356,7 @@ function AV(t,cls){
 }
 function crowd(){
  let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280,pk=a=>a[Math.floor(r()*a.length)];
- const SH=['#E9784A','#2E9C92','#E2A33B','#7FA65A','#8CC7BE','#F2B9A0','#C9A27E','#E9765B','#F5D68A','#F2CFC0','#C9DDB4'];
+ const SH=['#FF8C42','#1FB5A4','#F2A922','#4CB25A','#8CC7BE','#F2B9A0','#C9A27E','#F2668B','#F5D68A','#F2CFC0','#C9DDB4'];
  const HS=['short','side','curly','spiky','buzz','cap','beanie','ghutra','shemagh','short','side','ghutra'];
  let out='';
  for(let row=0;row<9;row++){out+='<div class="row">';
@@ -362,7 +366,7 @@ function crowd(){
 }
 
 /* ---------- الصفحة الرئيسية ---------- */
-$('crowd').innerHTML=crowd();
+$('faces').innerHTML=['ENFP','ISTJ','INFJ','ESTP','INTP','ESFJ'].map(x=>`<div style="--c:${GR[grpOf(x)].c}">${AV(x,'av')}<b>${x}</b></div>`).join('');
 $('whyList').innerHTML=WHY.map(w=>`<div class="why" style="--c:${w[1]}"><div class="ico">${ICO(w[0])}</div><h3>${w[2]}</h3><p>${w[3]}</p></div>`).join('');
 $('needList').innerHTML=NEED.map((n,i)=>`<li><span class="em">${['🎓','🤔','📚','🤝','⭐'][i]}</span><span>${n}</span></li>`).join('');
 $('dimList').innerHTML=KEYS.map(k=>{const d=DIMS[k];return`<div class="dim" style="--c:${d.c}"><div class="hd">${ICO(d.ic)}<h3 style="margin:0">${d.n}: ${d.q}</h3></div><div class="poles"><div class="pole"><b>${d.a} ${d.an}</b>${d.ad}</div><div class="pole"><b>${d.b} ${d.bn}</b>${d.bd}</div></div></div>`}).join('');
@@ -378,10 +382,10 @@ $('go').onclick=startNew;$('go2').onclick=startNew;
 $('resume').onclick=()=>{show('quiz');renderQ()};
 
 /* ---------- الأسئلة ---------- */
-const SIZES=[66,54,44,54,66],VALS=[2,1,0,-1,-2],COLS=['#2E9C92','#2E9C92','#BDB6AA','#E9765B','#E9765B'],LBL=['أوافق بشدة','أوافق','محايد','لا أوافق','لا أوافق بشدة'];
+const SIZES=[66,54,44,54,66],VALS=[2,1,0,-1,-2],COLS=['#1FB5A4','#1FB5A4','#BDB6AA','#F2668B','#F2668B'],LBL=['أوافق بشدة','أوافق','محايد','لا أوافق','لا أوافق بشدة'];
 function renderQ(){
  const st=Math.min(3,Math.floor(S.i/12));
- const QB=['light-dark(#FBF3E8,#1A212D)','light-dark(#EEF7F4,#152826)','light-dark(#FCEEE7,#2A201D)','light-dark(#F3F7EE,#1A2218)'],QC=['#E9784A','#2E9C92','#E2A33B','#7FA65A'];
+ const QB=['#FFF6DA','#FFEAF0','#E3F8F4','#EAF6E4'],QC=['#FF8C42','#F2668B','#1FB5A4','#4CB25A'];
  const ps=S.pause>=0?S.pause:st;$('quiz').style.setProperty('--qb',QB[ps]);$('quiz').style.setProperty('--qc',QC[ps]);
  $('stName').textContent=STN[st][0];
  const done=S.a.filter(x=>x!==null).length;
@@ -426,7 +430,7 @@ function score(){
 /* ---------- عرض النتيجة ---------- */
 function renderR(celebrate){
  const sc=score(),t=sc.type,d=T[t],g=GR[grpOf(t)];
- document.documentElement.style.setProperty('--g',g.c);
+ document.documentElement.style.setProperty('--g',g.c);document.documentElement.style.setProperty('--gt',g.t);
  const nm=S.n?esc(S.n):'';
  const bars=KEYS.map(k=>{const D=DIMS[k],x=sc.r[k],win=x.l===D.a,p=win?x.pct:100-x.pct,bal=Math.abs(x.pct-50)<=6;
   return`<div class="drow"><div class="dl"><span class="${win?'w':''}">${D.a} ${D.an} ${x.pct}%</span><span>${ICO(D.ic)} ${D.n}</span><span class="${win?'':'w'}">${100-x.pct}% ${D.bn} ${D.b}</span></div>
