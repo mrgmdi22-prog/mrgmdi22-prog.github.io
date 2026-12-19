@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>بوصلة المسار</title>
 <meta name="claude:search" content="اختبار عربي للميول المهنية على نموذج هولاند (RIASEC) لطلاب المرحلة الثانوية، من 42 عبارة. يعرض رمز الميول الثلاثي ورسماً سداسياً للدرجات، ثم التخصصات والمهن والجامعات والكليات التقنية وبرامج التدريب السعودية المناسبة، مع خارطة طريق من المسار الثانوي إلى القبول الجامعي. واجهة ذهبية دافئة مستوحاة من قصيدة روبرت فروست «الطريق الذي لم يُسلك»، مع نص القصيدة وترجمتها وروابط للاستماع إليها.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#1d1712);--card:light-dark(#ffffff,#2a211a);--soft:light-dark(#f1f6ec,#232a1f);--peach:light-dark(#fdf1e2,#2b2219);--sage:light-dark(#86b17e,#9cc493);--ink:light-dark(#3a2a1c,#f4eadf);--mute:light-dark(#76604c,#c9b6a2);--acc:light-dark(#b5651d,#f0b46e);--line:light-dark(#f0e2cf,#3e3126);--sh:0 10px 30px light-dark(rgba(181,101,29,.13),rgba(0,0,0,.4))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fffaf2,#1d1712);--card:light-dark(#ffffff,#2a211a);--soft:light-dark(#f1f6ec,#232a1f);--peach:light-dark(#fdf1e2,#2b2219);--sage:light-dark(#86b17e,#9cc493);--ink:light-dark(#3a2a1c,#f4eadf);--mute:light-dark(#76604c,#c9b6a2);--acc:light-dark(#b5651d,#f0b46e);--line:light-dark(#f0e2cf,#3e3126);--sh:0 10px 30px light-dark(rgba(181,101,29,.13),rgba(0,0,0,.4))}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 19.5px/1.85 Tajawal,Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,h4,.big,.sub,summary,.q2,.num{font-family:"El Messiri",Tajawal,sans-serif}h1,h2,h3{line-height:1.35;margin:0 0 .4em;font-weight:700}h2{font-size:clamp(28px,4.4vw,38px)}h3{font-size:22px}
@@ -31,10 +32,11 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 <style>
 .topnav{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,250,242,.94),rgba(29,23,18,.94));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topnav .w{display:flex;gap:4px;align-items:center;overflow-x:auto;min-height:56px}
-.topnav a{text-decoration:none;color:var(--ink);font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:17px}
+.topnav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:17px}
 .topnav a.brand{color:var(--acc);font-family:"El Messiri",sans-serif;font-size:20px;margin-inline-end:auto}
 .topnav a:hover{background:var(--peach)}
 .qm .topnav{display:none}
+@media(max-width:480px){.topnav .w{gap:0;padding-inline:10px}.topnav a{font-size:15px;padding:8px 8px}.topnav a.brand{font-size:17px}}
 </style>
 <nav class="topnav"><div class="w">
  <a class="brand" href="#top">بوصلة المسار</a>
