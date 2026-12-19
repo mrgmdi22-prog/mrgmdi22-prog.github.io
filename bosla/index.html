@@ -54,7 +54,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 .hbox{background:light-dark(rgba(255,250,242,.9),rgba(29,23,18,.9));backdrop-filter:blur(8px);border-radius:28px;padding:22px 24px;max-width:500px;box-shadow:var(--sh)}
 .hero h1{font-size:clamp(40px,7vw,60px);color:var(--acc);margin:0}
 .hero .sub{font-size:clamp(19px,2.4vw,23px);font-weight:700;margin:.1em 0 .3em}
-.hero .lead{font-size:17px;margin:0}
+.hero .lead{font-size:18px;margin:0;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
 .chips span{background:var(--peach);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:600}
 .startrow{display:flex;flex-wrap:wrap;gap:10px}.btn.big{font-size:21px;min-height:58px;padding-inline:34px;flex:1 1 200px}
@@ -67,7 +67,7 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
   <div class="hbox">
    <h1>بوصلة المسار</h1>
    <p class="sub">طريقان أمامك… فأيّهما يشبهك؟</p>
-   <p class="lead">اقرأ عبارات قصيرة، واختر ما يشبهك، لتعرف التخصصات المناسبة لك.</p>
+   <p class="lead">اختبار للميول المهنية يساعدك على اختيار التخصص المناسب لك بعد المرحلة الثانوية، سواء في الجامعة أو الكليات التقنية أو المعاهد أو برامج التدريب والتوظيف، ومعه دليل للتخصصات وأماكن دراستها في المملكة العربية السعودية.</p>
    <div class="chips"><span>8 دقائق تقريباً</span><span>لا توجد إجابة خاطئة</span></div>
    <div class="startrow">
     <input id="sname" placeholder="اسمك (اختياري)" autocomplete="off">
@@ -79,18 +79,20 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 <style>
 .how{padding:30px 0 10px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.how li{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center}
+.how li{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--sh);display:flex;gap:14px;align-items:flex-start}
 .how b{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:22px;font-family:"El Messiri",sans-serif}
-.how span{font-weight:700;font-size:19px;line-height:1.5}
+.how span{font-weight:600;font-size:18px;line-height:1.65}
 @media(max-width:700px){.how ol{grid-template-columns:1fr}}
 </style>
 <section class="how" id="how">
  <div class="w">
+  <h2>ماذا يقدم لك هذا الاختبار؟</h2>
   <ol>
-   <li><b style="background:#e9a653">1</b><span>أجب عن 42 عبارة قصيرة</span></li>
-   <li><b style="background:#5fb88a">2</b><span>اعرف نمطك المهني</span></li>
-   <li><b style="background:#5fa8d3">3</b><span>اكتشف تخصصك وطريقك في المملكة</span></li>
+   <li><b style="background:#e9a653">1</b><span>تجيب عن 42 عبارة قصيرة عن الأعمال والأنشطة التي تحبها، في نحو 8 دقائق.</span></li>
+   <li><b style="background:#5fb88a">2</b><span>تعرف أقرب ثلاثة أنماط مهنية إليك، وما تعنيه صفاتك وميولك.</span></li>
+   <li><b style="background:#5fa8d3">3</b><span>تطّلع على التخصصات والمهن المناسبة لك، وأين تدرسها في المملكة: جامعة أو كلية تقنية أو معهد أو برنامج تدريب.</span></li>
   </ol>
+  <p class="lead" style="margin-top:14px">ثم تجد في آخر الصفحة خارطة طريق تشرح لك ما تفعله في كل مرحلة: اختيار المسار الثانوي، واختبارات قياس، والتقديم على الجامعات، والبدائل الأخرى.</p>
  </div>
 </section>
 
@@ -201,8 +203,8 @@ html{scroll-padding-top:66px;scroll-behavior:smooth}
 </style>
 <section id="lib">
  <div class="w">
-  <h2>الأنماط الستة ودليلها السعودي</h2>
-  <p class="lead">اضغط على أي نمط لترى تخصصاته ومهنه، وأين تدرسها في المملكة.</p>
+  <h2>دليل الأنماط الستة: التخصصات والمهن وأماكن الدراسة في المملكة</h2>
+  <p class="lead">لكل إنسان مزيج من ستة أنماط مهنية. اضغط على أي نمط لترى صفاته، والتخصصات والمهن التي تناسبه، والجامعات والكليات التقنية والمعاهد وبرامج التدريب التي تقدمها في المملكة، حتى لو لم تُجرِ الاختبار بعد.</p>
   <div class="types" id="types"></div>
  </div>
 </section>
