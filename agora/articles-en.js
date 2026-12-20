@@ -9,6 +9,50 @@
    ============================================================ */
 const ARTICLES_EN={
 
+22:{quote:`The hand does not carry its ethics in its shape, but in the intention that moves it and the end toward which it reaches.`,title:`Between Creation and Character`,sub:`The Moral Architecture of the Body: A Meditation on the Human Frame`,body:`Pause for a moment and consider your body, and you will find it is no heap of organs set side by side, but an edifice of precise design, in which every member carries a meaning and every number a sign. It is as though creation held a moral lesson that preceded all writing — before the Code of Hammurabi was carved, or the Law of Moses set down.
+
+## In Direction, a Purpose
+
+Seen from above, the human form is a rectangle, with a front, a back and two sides. It is not a circle turning without direction, nor a shape without orientation. The face, the eyes, the nose, the mouth, the hands and the feet all look forward, while the ears rest upon the sides. As if this very design were a hint that the human being is a creature with a direction, not a mere existence circling in place.
+
+## In Support, Steadfastness
+
+As for the back, it holds the spine, which bears the body and grants it uprightness. It is a chain of linked vertebrae — strong enough to carry the body, and supple enough to let it move. And in this structure lies another lesson: firmness in principle, flexibility in practice.
+
+## In Pairs, a Choice
+
+When we pass from the body's form to the details of its members, we find that some were created in pairs — as though in this pairing lay a space for choice, and for trial.
+
+We have two eyes, not one. With them we see things from two angles, judge distances and depths, and tell the near from the far. As if complete vision cannot rest on a single angle, but needs comparison, and looking from more than one side. Here too lies a moral meaning: judging things requires fairness, and fairness demands that we not settle for what a single eye can see. Even the eyelids that close over the eyes teach us that not all we see deserves our stare, and that closing one's eyes is sometimes a choice, not a weakness.
+
+We have two ears, not one. With them we hear what is said, of good and of ill; yet hearing differs from listening, and listening differs from believing. Words may reach us from many directions, and it remains our responsibility to tell truth from falsehood, and counsel from deception.
+
+We have two hands. With them we give, build and help — and with the very same power we can strike, destroy and harm. The hand does not carry its ethics in its shape, but in the intention that moves it and the end toward which it reaches.
+
+We have two feet, which carry us wherever we wish. Yet the ability to walk does not make the path right; our feet may lead us to places of good, or bear us to places of evil. The choice lies not in possessing the power to move, but in the direction we give it.
+
+Even the brain, in its two complementary halves, offers another image of this balance: its parts work together in processing what it receives and weighing one possibility against another, as though thought itself needs more than one side to be complete.
+
+And so the paired members seem like a scale left open for as long as breath remains in a person — two paths, many possibilities to choose from, and a trial that never ends.
+
+## In Oneness, a Trust
+
+From another side of this design, we arrive at two central organs that are single, with no twin.
+
+We have one tongue, not two. As if the word, in its essence, should be one — not changing its faces with interest and occasion. The tongue that speaks the truth should not utter falsehood when circumstances shift; and whoever gives his word two faces has broken the unity of speech. Even the lips that surround it seem like a guard reminding us that speech has a door, and that wisdom lies not in saying all we are able to say, but in knowing when to speak and when to be silent.
+
+We have one heart, not two. As if belief, loyalty and certainty should settle in a single place, so that a person's inner self is not divided between two faces, saying one thing while hiding its opposite. In the fullness of moral meaning, tongue and heart should be in harmony; and any contradiction between them is but one of the doors of hypocrisy.
+
+## In Protection, Openness
+
+And if the heart is the seat of belief and loyalty, a look at its setting reveals yet another meaning of protection. It is enclosed by the ribcage; the ribs guard it without cutting it off from life. Protection, then, does not mean closing in: a person must guard his heart and his values while remaining open to people and to the world.
+
+## Conclusion
+
+The body furnishes the human being with his tools and his direction, but it does not guarantee him virtue. The eyes do not impose fairness, the hands do not choose the good, and the feet do not know the way on their own. The responsibility remains with the person — in how he uses what he has been given, and in the direction he chooses for himself.
+
+In pairing there is room for choice; in oneness, a trust; in direction, a purpose; in support, steadfastness; in protection, openness — and between all of these, the human being lives out his trial.`},
+
 21:{quote:`However long life may grow, there remains within a small human being who deserves my love.`,title:`The Child Who Never Left`,sub:`Reflections on Gentleness Toward the Self and Making Peace with Beginnings`,body:`I gaze at that small face for a long time; I know it well, for I was once that child. I study its features as though standing before an old companion, separated from me by a distance the years have drawn. I recall his first look at things and his restless curiosity, and I wonder: what did he expect of life? What dreams were quietly growing within him, without his knowing which would walk beside him, and which would remain as witnesses to that beginning?
 
 In that face I saw a human being whom life had not yet reshaped — one who saw the world with pure spontaneity, gave things his attention without counting the cost, and rejoiced or grew angry with a sincerity untouched by concern for appearances. He had not yet learned to hide his feelings, nor mastered the masks adults wear to protect their image before others. He asked without fear of seeming naïve, and found in the simplest details — a passing cloud, an old toy, a tiny insect — a delight enough to fill a whole day.
