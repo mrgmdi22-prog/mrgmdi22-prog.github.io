@@ -11,15 +11,9 @@ const ARTICLES_EN={
 
 22:{quote:`The hand does not carry its ethics in its shape, but in the intention that moves it and the end toward which it reaches.`,title:`Between Creation and Character`,sub:`The Moral Architecture of the Body: A Meditation on the Human Frame`,body:`Pause for a moment and consider your body, and you will find it is no heap of organs set side by side, but an edifice of precise design, in which every member carries a meaning and every number a sign. It is as though creation held a moral lesson that preceded all writing — before the Code of Hammurabi was carved, or the Law of Moses set down.
 
-## In Direction, a Purpose
-
 Seen from above, the human form is a rectangle, with a front, a back and two sides. It is not a circle turning without direction, nor a shape without orientation. The face, the eyes, the nose, the mouth, the hands and the feet all look forward, while the ears rest upon the sides. As if this very design were a hint that the human being is a creature with a direction, not a mere existence circling in place.
 
-## In Support, Steadfastness
-
 As for the back, it holds the spine, which bears the body and grants it uprightness. It is a chain of linked vertebrae — strong enough to carry the body, and supple enough to let it move. And in this structure lies another lesson: firmness in principle, flexibility in practice.
-
-## In Pairs, a Choice
 
 When we pass from the body's form to the details of its members, we find that some were created in pairs — as though in this pairing lay a space for choice, and for trial.
 
@@ -35,19 +29,13 @@ Even the brain, in its two complementary halves, offers another image of this ba
 
 And so the paired members seem like a scale left open for as long as breath remains in a person — two paths, many possibilities to choose from, and a trial that never ends.
 
-## In Oneness, a Trust
-
 From another side of this design, we arrive at two central organs that are single, with no twin.
 
 We have one tongue, not two. As if the word, in its essence, should be one — not changing its faces with interest and occasion. The tongue that speaks the truth should not utter falsehood when circumstances shift; and whoever gives his word two faces has broken the unity of speech. Even the lips that surround it seem like a guard reminding us that speech has a door, and that wisdom lies not in saying all we are able to say, but in knowing when to speak and when to be silent.
 
 We have one heart, not two. As if belief, loyalty and certainty should settle in a single place, so that a person's inner self is not divided between two faces, saying one thing while hiding its opposite. In the fullness of moral meaning, tongue and heart should be in harmony; and any contradiction between them is but one of the doors of hypocrisy.
 
-## In Protection, Openness
-
 And if the heart is the seat of belief and loyalty, a look at its setting reveals yet another meaning of protection. It is enclosed by the ribcage; the ribs guard it without cutting it off from life. Protection, then, does not mean closing in: a person must guard his heart and his values while remaining open to people and to the world.
-
-## Conclusion
 
 The body furnishes the human being with his tools and his direction, but it does not guarantee him virtue. The eyes do not impose fairness, the hands do not choose the good, and the feet do not know the way on their own. The responsibility remains with the person — in how he uses what he has been given, and in the direction he chooses for himself.
 
