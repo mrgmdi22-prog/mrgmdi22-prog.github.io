@@ -1316,10 +1316,10 @@ function showQ(id,scroll){
  ol.hidden=false;st.hidden=false;qn.hidden=false;eb.hidden=true;
  const cur=q.list[q.pos];
  ol.querySelectorAll(':scope>li').forEach((li,i)=>li.classList.toggle('cur',i===cur));
- st.innerHTML=`<div class="sttop"><b>السؤال ${q.pos+1} من ${q.list.length}</b><span>${q.list.filter(i=>(store[id+'_'+i]||{}).ok).length} ⭐</span></div><div class="dots">${q.list.map((i,k)=>{const sid=id+'_'+i,ok=(store[sid]||{}).ok,bad=!ok&&TRIES[sid];return `<button class="dot${k===q.pos?' now':''}${ok?' ok':bad?' bad':''}" data-jump="${id}|${k}" aria-label="السؤال ${k+1}">${k+1}</button>`}).join('')}</div>`;
+ st.innerHTML=`<div class="sttop"><b>السؤال ${q.pos+1} من ${q.list.length}</b><span>⭐ ${q.list.filter(i=>(store[id+'_'+i]||{}).ok).length}</span></div><div class="stbar"><i style="width:${Math.round((q.pos+1)*100/q.list.length)}%"></i></div><div class="dots">${q.list.map((i,k)=>{const sid=id+'_'+i,ok=(store[sid]||{}).ok,bad=!ok&&TRIES[sid];return `<button class="dot${k===q.pos?' now':''}${ok?' ok':bad?' bad':''}" data-jump="${id}|${k}" aria-label="السؤال ${k+1}">${k+1}</button>`}).join('')}</div>`;
  const last=q.pos===q.list.length-1,done=isDone(ex,cur);
- qn.innerHTML=`<button class="qnb prev" data-qprev="${id}" ${q.pos?'':'disabled'}>→ السابق</button><button class="qnb next${done?' go':''}" data-qnext="${id}">${last?'إنهاء التمرين ✓':'السؤال التالي ←'}</button>`;
- if(scroll){const c=document.getElementById(id),r=c.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-100,behavior:'smooth'})}
+ qn.innerHTML=`<button class="qnb prev" data-qprev="${id}" ${q.pos?'':'disabled style="visibility:hidden"'}>→ السابق</button><button class="qnb next${done?' go':''}" data-qnext="${id}">${last?'إنهاء التمرين ✓':'السؤال التالي ←'}</button>`;
+ if(scroll){const c=document.getElementById(id),r=c.getBoundingClientRect(),h=document.querySelector('.crumb.sk'),off=(h?h.getBoundingClientRect().bottom:0)+12;if(r.top<off||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-off,behavior:'smooth'})}
 }
 function qMove(id,d){const q=Q[id];sfx('tap');if(d>0&&q.pos===q.list.length-1){q.end=true;showQ(id,true);return}q.pos=Math.max(0,Math.min(q.list.length-1,q.pos+d));showQ(id,true)}
 function showEnd(id){
@@ -1350,8 +1350,8 @@ function renderItem(ex,it,i){
  let body='';
  if(ex.type==='choice'){
   const o=optsOf(ex,it);
-  if(o.every(x=>x.length<=24)||(o.length<=4&&o.join('').length<90)) body=`<div class="opts" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
-  else body=`<div class="opts stack" role="group">${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${esc(x)}</button>`).join('')}</div>`;
+  const ob=o.map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}"><b class="lt">${'abcdefgh'[k]}</b><span>${esc(x)}</span></button>`).join('');
+  body=`<div class="opts ${o.every(x=>x.length<=16)?'grid':'stack'}" role="group">${ob}</div>`;
  } else if(ex.type==='tf'){
   body=`<div class="opts">${['True','False'].map((x,k)=>`<button class="opt en" data-i="${id}" data-k="${k}" aria-pressed="${st.v===k}">${x}</button>`).join('')}</div>`;
  } else if(ex.type==='match'){
@@ -1363,18 +1363,18 @@ function renderItem(ex,it,i){
  } else if(ex.type==='parts'){
   body=`<div class="parts">${it.parts.map(([lab,o],p)=>`<div><span class="pl en">${lab}</span>${o.map((x,k)=>`<button class="opt en" data-i="${id}" data-p="${p}" data-k="${k}" aria-pressed="${(st.v||[])[p]===k}">${esc(x)}</button>`).join(' ')}</div>`).join('')}</div>`;
  }
- return `<li data-li="${id}"><div class="qrow"><div><div class="qline"><div class="qt en">${blankify(it.q)}</div>${sayBtn(it.q)}</div>${body}<div class="qbtns"><button class="qb hint" data-hint="${id}">💡 تلميح</button><button class="qb chk" data-qchk="${id}">${ex.type==='open'?'👀 الإجابة النموذجية':'✔ تحقّق'}</button></div><div class="hintbox" id="hb_${id}" hidden></div></div></div><div class="fb" id="fb_${id}"></div></li>`;
+ return `<li data-li="${id}"><div class="qrow"><div><div class="qline qbox">${sayBtn(it.q)}<div class="qt en">${blankify(it.q)}</div></div>${body}<div class="qbtns"><button class="qb chk" data-qchk="${id}">${ex.type==='open'?'👀 الإجابة النموذجية':'✔ تحقّق من إجابتي'}</button><button class="qb hint" data-hint="${id}">💡 تلميح</button></div><div class="hintbox" id="hb_${id}" hidden></div></div></div><div class="fb" id="fb_${id}"></div></li>`;
 }
 function renderEx(ex){
  EX[ex.id]=ex;
  const keys=ex.keys||ex.keysShow;
  return `<div class="card" id="${ex.id}">
  <span class="src">${ex.src}</span>
- <h3 class="en">${esc(ex.title)}</h3>
+ <div class="task"><span class="tk">المطلوب</span><h3 class="en">${esc(ex.title)}</h3></div>
  ${ex.note?`<div class="note">${ex.note}</div>`:''}
  ${ex.bank?`<div class="bank">${ex.bank.map(b=>`<span class="w"><span>${esc(b)}</span>${sayBtn(b)}</span>`).join('')}</div>`:''}
  ${keys&&ex.type!=='match'?`<div class="keys">${keys.map(([k,t])=>`<div><b>${k}.</b> ${esc(t)} ${sayBtn(t)}</div>`).join('')}</div>`:''}
- ${ex.example?`<div class="example"><b>مثال:</b> <span class="en">${esc(ex.example)}</span></div>`:''}
+ ${ex.example?exampleHTML(ex.example):''}${remindHTML(ex)}
  ${ex.intro?`<div class="example en">${esc(ex.intro)}</div>`:''}
  <div class="stepper" id="st_${ex.id}"></div><ol class="items one" id="ol_${ex.id}">${ex.items.map((it,i)=>renderItem(ex,it,i)).join('')}</ol><div class="qnav" id="qn_${ex.id}"></div><div class="endbox" id="eb_${ex.id}" hidden></div>
  <div class="bar exfoot">
@@ -1437,6 +1437,46 @@ function resetEx(id){
  const card=document.getElementById(id);card.outerHTML=renderEx(ex);updScore();delete Q[id];hlRT(document.getElementById(id));initSteps();
 }
 
+
+// ---------- القاعدة باختصار (شرح مبسّط فوق كل قاعدة) ----------
+const QUICK={
+1:[{idea:'الفعل المساعد كلمة صغيرة تأتي قبل الفعل الرئيس، وهي التي تدلّك على نوع الزمن.',
+ rows:[['البسيط','do / does / did + base','<u>Did</u> you <u>send</u> it?'],['التام','have / has / had + p.p.','She <u>has created</u> a website.'],['المستمر','am / is / are / was / were + ing','I <u>am sending</u> a message.'],['المبني للمجهول','am / is / are / was / were + p.p.','The Internet <u>is used</u> every day.']],
+ tip:'انظر إلى الكلمة التي بعد الفعل المساعد: فعل بـ <b>ing</b> ← مستمر. تصريف ثالث بعد <b>have</b> ← تام. تصريف ثالث بعد <b>be</b> ← مجهول. مصدر بعد <b>do</b> ← بسيط.'}],
+2:[{idea:'نستعمل المبني للمجهول عندما يهمّنا «ماذا حدث» لا «من فعل».',
+ rows:[['القاعدة','object + be + p.p.','The car <u>was stolen</u>.'],['المضارع','am / is / are + p.p.','Thieves <u>are caught</u>.'],['الماضي','was / were + p.p.','The car <u>was stolen</u>.'],['المضارع التام','has / have been + p.p.','The door <u>has been opened</u>.'],['المستقبل','will be + p.p.','He <u>will be fined</u>.']],
+ tip:'زمن <b>be</b> هو زمن الجملة الأصلية نفسه، والفعل الرئيس دائماً تصريف ثالث. ونحذف الفاعل إن كان معروفاً أو عاماً (people, someone, the police).'},
+ {idea:'عندنا حدثان في الماضي: الحدث الأقدم منهما نضعه في الماضي التام.',
+ rows:[['الماضي التام','had + p.p.','I <u>had installed</u> an alarm before the robbery.'],['الماضي التام المستمر','had been + ing','She <u>had been talking</u> when she heard a noise.'],['الحدث الثاني','simple past','… when she <u>heard</u> a noise.']],
+ tip:'الحدث الأقدم = <b>had</b>. إن كان حدثاً انتهى فاستعمل <b>had + p.p.</b>، وإن كان مستمراً مدةً فاستعمل <b>had been + ing</b>. والحدث الثاني يبقى ماضياً بسيطاً.'}],
+3:[{idea:'ظرف الدرجة يجيب عن سؤال: إلى أي حد؟',
+ rows:[['قبل الصفة','too / very / rather + adjective','The food was <u>too bland</u>.'],['قبل الفعل الرئيس','hardly / nearly + verb','We <u>hardly ate</u> anything.'],['بعد الفعل المساعد','have + almost + p.p.','We have <u>almost recovered</u>.'],['بعد الصفة','adjective + enough','The room is <u>big enough</u>.']],
+ tip:'<b>hardly</b> و <b>barely</b> معناهما «بالكاد»، فلا نضع معهما not. و <b>too</b> تعني «أكثر من اللازم»، و <b>enough</b> وحدها تأتي بعد الصفة.'},
+ {idea:'ظرف الجملة يبيّن رأي المتكلم في الجملة كلها: بصراحة، على الأرجح، في الواقع، بلا شك.',
+ rows:[['أول الجملة','Honestly, + sentence','<u>Honestly,</u> I don’t know.'],['بعد be','be + probably','She is <u>probably</u> sleeping.'],['قبل الفعل البسيط','actually + verb','We <u>actually missed</u> the start.'],['بعد الفعل المساعد','have + undoubtedly + p.p.','They have <u>undoubtedly tried</u>.']],
+ tip:'إذا جاء الظرف في أول الجملة فضع بعده فاصلة. وفي غير ذلك: بعد <b>be</b>، أو قبل الفعل البسيط، أو بعد الفعل المساعد.'}],
+4:[{idea:'المفعول غير المباشر هو الشخص (لمن؟)، والمفعول المباشر هو الشيء (ماذا؟).',
+ rows:[['الترتيب الأول','verb + person + thing','She gave <u>me</u> the remote.'],['الترتيب الثاني','verb + thing + to / for + person','She gave the remote <u>to me</u>.'],['أفعال to','give, send, tell, show, sell','He sent a letter <u>to</u> her.'],['أفعال for','buy, make, cook, get, book','He bought a gift <u>for</u> her.']],
+ tip:'<b>to</b> = الشخص يستلم الشيء. <b>for</b> = تفعل الشيء خدمةً له. وإذا كان الشيء <b>it</b> أو <b>them</b> فاستعمل الترتيب الثاني: <span dir="ltr">He sold <u>it to me</u>.</span>'}],
+5:[{idea:'بعد أفعال الطلب والتأكيد مثل suggest و insist يأتي الفعل في المصدر مهما كان الفاعل.',
+ rows:[['صيغة الطلب','suggest / insist + that + subject + base','I suggest that he <u>work</u> hard.'],['النفي','that + subject + not + base','… that he <u>not be</u> late.'],['أريدك أن','want / would like + person + to + base','I want you <u>to call</u> me.']],
+ tip:'بعد <b>that</b> لا نضيف s ولا to ولا do: نقول <span dir="ltr">✓ that he work</span> وليس <span dir="ltr">✗ that he works</span>. أما بعد want فنستعمل to: <span dir="ltr">I want you to call me.</span>'},
+ {idea:'السؤال الذيلي يعكس الجملة: المثبتة يأتي بعدها ذيل منفي، والمنفية يأتي بعدها ذيل مثبت.',
+ rows:[['مثبتة ← ذيل منفي','…, aux + n’t + pronoun?','It was late, <u>wasn’t it</u>?'],['منفية ← ذيل مثبت','…, aux + pronoun?','You aren’t going, <u>are you</u>?'],['لا يوجد مساعد','works → doesn’t / took → didn’t','He works hard, <u>doesn’t he</u>?'],['طلب مهذب','Could / Would you + base?','<u>Could you</u> help me, please?']],
+ tip:'كرّر الفعل المساعد نفسه مع ضمير الفاعل. و <b>Could</b> و <b>Would</b> أكثر تهذيباً من Can.'}],
+6:[{idea:'بعض الأفعال يأتي بعدها الفعل الثاني بـ ing، وبعضها بـ to، وبعضها يقبل الاثنين.',
+ rows:[['ing فقط','enjoy, finish, keep, suggest, avoid + ing','I enjoy <u>gardening</u>.'],['to فقط','want, plan, decide, need, promise + to','We plan <u>to set</u> goals.'],['الاثنان','like, love, hate, start, prefer','I hate <u>throwing</u> / <u>to throw</u> food away.']],
+ tip:'أفعال <b>to</b> غالباً تتجه إلى المستقبل (أريد، أخطط، أقرر، أعد). وأفعال <b>ing</b> غالباً عن نشاط تمارسه أو تتوقف عنه (أستمتع، أنهي، أستمر).'}]
+};
+function quickHTML(q){if(!q)return '';
+ return `<div class="quick"><div class="idea"><span class="qi">💡</span><div><b>الفكرة باختصار:</b> ${q.idea}</div></div>
+ <div class="frows">${q.rows.map(r=>`<div class="fr"><div class="fl">${r[0]}</div><div class="ff en">${r[1].split(' + ').map(x=>`<span class="chip">${x}</span>`).join('<i>+</i>')}</div><div class="fe en"><span>${r[2]}</span>${sayBtn(r[2].replace(/<[^>]+>/g,''))}</div></div>`).join('')}</div>
+ <div class="tip"><span class="qi">🎯</span><div><b>كيف تعرف بسرعة؟</b> ${q.tip}</div></div></div>`}
+function remindHTML(ex){const m=/^g(\d)/.exec(ex.id||'');if(!m||!QUICK[m[1]])return '';
+ return `<details class="remind"><summary>📘 تذكّر القاعدة قبل أن تجيب</summary>${QUICK[m[1]].map(quickHTML).join('')}</details>`}
+function exampleHTML(e){const k=e.indexOf('→');if(k<0)return `<div class="example"><b>مثال:</b><div class="en">${esc(e)}</div></div>`;
+ return `<div class="example"><b>مثال:</b><div class="exq en">${esc(e.slice(0,k).trim())}</div><div class="exa en">→ ${esc(e.slice(k+1).trim())}</div></div>`}
+
 // ---------- sections ----------
 const inUnit=u=>!unit||unit===u;
 const unitHead=u=>`<div class="unit">الوحدة ${u} <small>${UNIT_NAMES[u]}</small></div>`;
@@ -1448,8 +1488,8 @@ function vocabHTML(){
   VOCAB.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.ex.map(renderEx).join('')).join('');
 }
 function grammarHTML(){
- return secHead('القواعد','اقرأ شرح القاعدة بالعربية أولاً، ويمكنك فتح جدول القاعدة كما هو في الكتاب، ثم تدرّب على التمارين.','grammar')+
-  GRAMMAR.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.topics.map(t=>`<div class="topic"><h3>📘 ${t.t}</h3><div class="ar">${t.ar}</div>${t.book?`<details class="book"><summary>القاعدة كما في الكتاب (${t.src})</summary><div class="en">${t.book}</div></details>`:''}</div>`).join('')+g.ex.map(renderEx).join('')).join('');
+ return secHead('القواعد','ابدأ بـ«الفكرة باختصار» وجدول القاعدة الملوّن، وافتح «الشرح المفصّل» إن احتجت مزيداً، ثم تدرّب على التمارين.','grammar')+
+  GRAMMAR.filter(g=>inUnit(g.u)).map(g=>unitHead(g.u)+g.topics.map((t,ti)=>`<div class="topic"><h3>📘 ${t.t}</h3>${quickHTML((QUICK[g.u]||[])[ti])}<details class="more"><summary>📖 الشرح المفصّل بالعربية</summary><div class="ar">${t.ar}</div></details>${t.book?`<details class="book"><summary>القاعدة كما في الكتاب (${t.src})</summary><div class="en">${t.book}</div></details>`:''}</div>`).join('')+g.ex.map(renderEx).join('')).join('');
 }
 function readingHTML(){
  return secHead('القراءة','اقرأ النص كاملاً، ثم افتح «الشرح بالعربية» إن احتجت: ملخص النص ومعاني كلماته وطريقة الإجابة. وبعدها أجب عن الأسئلة.','reading')+
@@ -1995,5 +2035,53 @@ body.inner .sndbtn{width:42px;height:42px;padding:0;min-height:0}
 .card h3{line-height:1.5}
 @media(max-width:480px){body.inner .hwrap h1{font-size:20px}}
 footer{padding-bottom:90px}
+
+/* ===== ترتيب عرض الأسئلة وشرح القواعد (ديسمبر 2026) ===== */
+.task{display:flex;gap:10px;align-items:flex-start;background:#f3f9ff;border:1px solid #d6e7f5;border-radius:14px;padding:10px 12px;margin:6px 0 8px}
+.task .tk{flex:none;background:var(--pri);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:15px;margin-top:3px}
+.task h3{margin:0;flex:1;font-size:20px}
+.example{background:#fffaf0;border:1px solid #f1dfbd;border-inline-start:5px solid #e3c79a;border-radius:12px;padding:8px 14px}
+.example>b{display:block;color:#8a5a14;font-size:16px}
+.example .exa{font-weight:700;color:#1d8a55}
+.qbox{display:flex;align-items:flex-start;gap:10px;direction:ltr;background:#fff;border:2px solid #d6e7f5;border-radius:16px;padding:14px 16px;margin:4px 0 12px}
+.qbox .qt{flex:1}
+.qbox .say{margin:2px 0 0}
+.opts.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opts.stack{display:grid;gap:10px}
+.opts .opt{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:54px;border-radius:14px;width:100%}
+.opts .opt .lt{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pri2);color:var(--pri);font-size:16px;font-weight:800;text-transform:uppercase}
+.opt[aria-pressed=true] .lt{background:var(--pri);color:#fff}
+.opt.right .lt{background:var(--ok);color:#fff}.opt.wrong .lt{background:var(--bad);color:#fff}
+.qbtns{justify-content:center;gap:10px;margin-top:14px}
+.qb{min-height:50px;font-size:18px}
+.qb.chk{flex:1;max-width:340px}
+.stbar{height:10px;background:#e6eef5;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.stbar i{display:block;height:100%;background:linear-gradient(90deg,#7fb8e6,#1f78b4);border-radius:9px;transition:width .4s ease}
+.dots{justify-content:center}
+.qnav{justify-content:center;gap:12px;border-top:1px dashed var(--line);padding-top:12px}
+.qnb.prev{min-width:120px}
+.qnb.next{flex:1;max-width:340px}
+.topic .quick{padding:12px 16px 4px}
+.quick .idea,.quick .tip{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:10px 14px;margin:4px 0 10px;font-size:18px;line-height:1.8}
+.quick .idea{background:#fffbea;border:1px solid #f2d27a}
+.quick .tip{background:#ecf8f1;border:1px solid #b8e2c8}
+.quick .qi{font-size:22px;line-height:1.4}
+.frows{display:grid;gap:8px;margin-bottom:8px}
+.fr{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.fr:nth-child(4n+1){border-inline-start:5px solid #7fb8e6}.fr:nth-child(4n+2){border-inline-start:5px solid #f2b37a}.fr:nth-child(4n+3){border-inline-start:5px solid #8fd0a8}.fr:nth-child(4n+4){border-inline-start:5px solid #c9b3ea}
+.fl{font-weight:800;color:#12466e;font-size:17px}
+.ff{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:17px}
+.ff .chip{background:#f3f8fd;border:1px solid #d6e7f5;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+.ff i{font-style:normal;color:var(--acc);font-weight:800}
+.fe{display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:17px}
+.fe u{text-decoration:none;background:#fff1c9;border-radius:4px;padding:0 3px;font-weight:700}
+.fe .say{width:34px;height:34px;font-size:16px}
+details.more{margin:0 18px 12px;border:1px solid #d6e7f5;border-radius:12px;padding:6px 12px;background:#fbfdff}
+details.more summary,details.remind summary{cursor:pointer;font-weight:800;color:var(--pri);min-height:40px;padding:6px 0}
+details.more .ar{padding:4px 0 6px}
+details.remind{margin:8px 0;border:1.5px dashed #9cc7e8;border-radius:14px;padding:4px 12px;background:#f7fbff}
+details.remind[open]{background:#fff}
+details.remind .quick{padding:4px 0}
+@media(max-width:700px){.fr{grid-template-columns:1fr;gap:4px;padding:8px 10px}.fl{font-size:16px}.quick .idea,.quick .tip{font-size:17px}.task h3{font-size:18px}.qnb.prev{min-width:96px}.opts.grid{grid-template-columns:1fr 1fr}}
 </style></body>
 </html>
