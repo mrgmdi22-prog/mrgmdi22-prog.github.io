@@ -971,7 +971,7 @@ const READING = [
 <p>But perhaps you would prefer a job working with animals? If so, you might consider a career as an elephant pedicurist. It may sound silly, but keeping elephants’ nails clean and trim is critical to their health. Like human nails, elephant nails grow continuously. Elephants in the wild wear down their nails naturally, but captive elephants have fewer opportunities to roam. Elephant pedicurists scrape the bottom of the elephants’ feet to get rid of calluses, dirt, and embedded rocks that can cause infection. They also trim, file, and shape the elephants’ nails.</p>
 <p>Mike Hayward, the elephant pedicurist for the Ringling Bros. and Barnum &amp; Bailey Circus®, loves his job. He gives pedicures to his twelve elephants every five weeks. The elephants generally cooperate with Hayward, waiting patiently through the two-hour process. Says Hayward, “It’s almost like not going to work because the elephants are like my family.”</p>
 <p>So the next time you mull over your future career path, you might want to consider some non-traditional career options. After all, there just may be a new flavor waiting to be discovered, or an elephant whose feet will benefit from your expert care.</p>`,
- summary:'النص عن وظائف غريبة لا يعرفها أكثر الناس: مصممة أزياء الدمى (ليلي مارتينيز)، وصانع النكهات flavorist الذي يحلّل الكيماويات الطبيعية ثم يعيد صنع النكهات، ومقلّم أظافر الفيلة الذي ينظّف أقدامها ويقصّ أظافرها لأن الفيلة في الأسر لا تمشي كثيراً فلا تتآكل أظافرها.',
+ summary:'النص عن وظائف غير اعتيادية لا يعرفها أكثر الناس: مصممة أزياء الدمى (ليلي مارتينيز)، وصانع النكهات flavorist الذي يحلّل الكيماويات الطبيعية ثم يعيد صنع النكهات، ومقلّم أظافر الفيلة الذي ينظّف أقدامها ويقصّ أظافرها لأن الفيلة في الأسر لا تمشي كثيراً فلا تتآكل أظافرها.',
  vocab:[['unusual','غير مألوف'],['doll fashion designer','مصممة أزياء الدمى'],['fabrics','أقمشة'],['sketches','رسومات أولية'],['flair','موهبة'],['flavorist','صانع النكهات'],['entails','يتطلّب'],['allergens','مسبّبات الحساسية'],['identical','متطابق'],['captive','في الأسر'],['roam','يتجوّل'],['calluses','الجلد المتصلّب'],['infection','عدوى / التهاب']],
  tips:['كل وظيفة لها فقرة خاصة: حدّد الفقرة أولاً ثم ابحث عن الجواب داخلها.','كلمات السؤال قد تكون نفسها في النص: responsibilities = ما تفعله (analyzes, chooses, draws…)، و entail موجودة حرفياً.','أسئلة Why تجد جوابها بعد but أو because: captive elephants have fewer opportunities to roam.'],
  qs:{id:'r5q', title:'After Reading — Answer the questions.', type:'open', items:[
@@ -1059,7 +1059,7 @@ I really hope you can visit Saudi Arabia one day so we can go there together.
 Write to me soon, and give my best wishes to your family.
 Your friend,
 Saad`},
-{u:5, id:'w5', src:'كتاب الطالب ص 77', kind:'مقال رأي عن وظيفة غريبة (Opinion essay)',
+{u:5, id:'w5', src:'كتاب الطالب ص 77', kind:'مقال رأي عن وظيفة غير اعتيادية (Opinion essay)',
  task:`<p>B. 1. Write an essay about an unusual job you might like to have.</p><p>2. Before you write, think about and/or find on the Internet:<br>• a description of the job<br>• the background you should have for this job<br>• personal characteristics that would help you perform the job effectively</p><p>3. Use the chart to help you brainstorm and organize your information.</p>`,
  starter:'The Job of a/an ______ — Although I am good at ______ and everybody expects me to become a ______, I would like to be a/an ______',
  chart:{map:['Job description','Job responsibilities','Important background','Important background','Helpful characteristics','Helpful characteristics']},
@@ -1758,6 +1758,34 @@ function gradeMock(){
 const SECN={v:'Vocabulary',g:'Grammar',r:'Reading'};
 const fmtDate=iso=>{const d=new Date(iso);return d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})+' — '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})};
 function qHTML(it){let q=blankify(it.q);if(it.hl)q=q.replace(esc(it.hl),`<u><b>${esc(it.hl)}</b></u>`)+`<br><b>${esc(it.hl)} =</b>`;return q}
+
+// ---------- إرشادات التعبير ومنع الغش في الاختبار ----------
+const WGUIDE={
+w1:{t:'قارن بين التواصل مع الأصدقاء وجهاً لوجه والتواصل عبر الإنترنت، ثم اذكر أيهما تفضّل.',
+ e:[['المقدمة','اذكر الطريقتين: <span dir="ltr">in person</span> و <span dir="ltr">on the Internet</span>.'],['أوجه الشبه','ما الذي يمكن فعله في الحالتين؟ استعمل <span dir="ltr">Similarly / In the same way / both</span>.'],['أوجه الاختلاف','بماذا تختلف الطريقتان؟ استعمل <span dir="ltr">However / In contrast / On the other hand</span>.'],['أمثلة','وضّح كل فكرة بمثال: <span dir="ltr">For example / such as</span>.'],['الخاتمة','أيهما تفضّل ولماذا: <span dir="ltr">I prefer … because …</span>']]},
+w2:{t:'اكتب خبراً صحفياً عن جريمة حمقاء غير عنيفة، حقيقية أو من خيالك.',
+ e:[['العنوان','عنوان قصير يجذب القارئ (headline).'],['البداية','ابدأ بأهم ما حدث في أول جملة.'],['الأسئلة الخمسة','أجب عن: <span dir="ltr">Who? What? Where? When? Why?</span>'],['القواعد','استعمل الماضي البسيط، والماضي التام، والمبني للمجهول مثل <span dir="ltr">was arrested</span>.'],['الخاتمة','ماذا حدث للمجرم في النهاية؟']]},
+w3:{t:'اكتب رسالة إلى صديقك البريطاني (لم يزر السعودية) عن مكان في المملكة تنوي زيارته.',
+ e:[['التحية','ابدأ بتحية ودية <span dir="ltr">Dear …,</span> واذكر سبب رسالتك.'],['المكان','اسمه وموقعه وتاريخه، ولماذا يستحق الزيارة.'],['الرحلة','متى ستذهب، وماذا ستفعل هناك. صِف المكان بصفات كثيرة.'],['مشاعرك','ما توقعاتك وما الذي يشوّقك؟'],['الختام','ختام ودي مثل <span dir="ltr">Best wishes,</span> ثم اسمك.']]},
+w5:{t:'اكتب مقال رأي عن وظيفة غير اعتيادية تحب أن تعمل فيها.',
+ e:[['المقدمة','اذكر الوظيفة غير الاعتيادية التي اخترتها، ولماذا اخترتها.'],['وصف الوظيفة','ماذا يفعل صاحب هذه الوظيفة؟'],['الخلفية المطلوبة','ما الدراسة أو الخبرة التي تحتاجها؟'],['الصفات الشخصية','ما الصفات التي تساعدك على النجاح فيها؟'],['رأيك والخاتمة','عبّر عن رأيك ومشاعرك: <span dir="ltr">In my opinion / I think … because …</span>']]}
+};
+function wguideHTML(id){const g=WGUIDE[id];if(!g)return '<div class="wgnone">👆 اختر موضوعاً لتظهر لك العناصر المطلوبة فيه.</div>';
+ return `<div class="wg"><div class="wgt">📋 المطلوب: ${g.t}</div><ol>${g.e.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ol><div class="wgn">✍️ اكتب ثلاث فقرات على الأقل (مقدمة، وعرض، وخاتمة)، بجمل كاملة من تعبيرك أنت.</div></div>`}
+function integ(){if(!MOCK.integ)MOCK.integ={paste:0,bulk:0,away:0,ws:null};return MOCK.integ}
+function mwarn(m){const w=document.getElementById('mwarn');if(w){w.textContent=m;w.hidden=false;clearTimeout(mwarn.t);mwarn.t=setTimeout(()=>{w.hidden=true},5000)}}
+const MOCK_ON=()=>MODE==='mock'&&MOCK&&!MOCK.done;
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='mwrite'&&MOCK_ON()){e.preventDefault();integ().paste++;saveMock();mwarn('🚫 اللصق غير مسموح في التعبير. اكتب بنفسك (تظهر محاولات اللصق للمعلم).')}},true));
+document.addEventListener('beforeinput',e=>{if(e.target&&e.target.id==='mwrite'&&MOCK_ON()&&/^insertFrom(Paste|Drop|PasteAsQuotation|YankDrop)$/.test(e.inputType)){e.preventDefault();integ().paste++;saveMock();mwarn('🚫 اللصق غير مسموح في التعبير. اكتب بنفسك (تظهر محاولات اللصق للمعلم).')}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&MOCK_ON()){integ().away++;saveMock()}});
+const fmtMin=ms=>{const m=Math.round(ms/60000);return m<1?'أقل من دقيقة':m===1?'دقيقة واحدة':m===2?'دقيقتان':m<=10?m+' دقائق':m+' دقيقة'};
+function integHTML(){const I=integ(),dur=MOCK.end&&MOCK.start?new Date(MOCK.end)-new Date(MOCK.start):0;
+ return `<table class="rt rinteg"><tr><th colspan="2">متابعة الاختبار (للمعلم)</th></tr>
+ <tr><td>مدة الاختبار كاملاً</td><td>${fmtMin(dur)}</td></tr>
+ <tr><td>مدة كتابة التعبير</td><td>${I.ws&&MOCK.end?fmtMin(new Date(MOCK.end)-new Date(I.ws)):'—'}</td></tr>
+ <tr><td>محاولات لصق في التعبير (مُنعت)</td><td class="${I.paste?'warnc':''}">${I.paste}</td></tr>
+ <tr><td>إدخال نص طويل دفعة واحدة (مُنع)</td><td class="${I.bulk?'warnc':''}">${I.bulk}</td></tr>
+ <tr><td>مرات الخروج من صفحة الاختبار</td><td class="${I.away?'warnc':''}">${I.away}</td></tr></table>`}
 function mockHTML(){
  if(!MOCK)return `<div class="sechead"><h2>اختبار تجريبي / تعويضي</h2><p>اختبار منوّع يتولّد تلقائياً من تمارين البنك: مفردات، وقواعد، وقطعة قراءة، وموضوع كتابة، وكل محاولة تختلف عن غيرها. عند الانتهاء تظهر نتيجتك مباشرة، وتحتها زر واحد يرسل اختبارك ملف PDF إلى المعلم عبر الواتساب.</p></div>
  <form class="card mform" id="mstart" novalidate>
@@ -1765,6 +1793,7 @@ function mockHTML(){
   <label for="mname">اسم الطالب الثلاثي</label><input class="inp" id="mname" dir="rtl" autocomplete="name" required placeholder="مثال: محمد عبدالله الغامدي">
   <label for="msec">الشعبة</label><select class="inp" id="msec" dir="rtl" required><option value="">— اختر الشعبة —</option>${[1,2,3,4].map(n=>`<option value="${n}">${n}</option>`).join('')}</select>
   <div class="fb no" id="merr"></div>
+  <div class="note">⚠️ قبل أن تبدأ: يُمنع اللصق في سؤال التعبير، وتُسجَّل في نتيجتك مدة الاختبار وعدد مرات خروجك من صفحة الاختبار، ويطّلع عليها المعلم.</div>
   <div class="note">يتكوّن الاختبار من: المفردات (10 درجات) – القواعد (10) – القراءة (12) – الكتابة (8، يصحّحها المعلم). المجموع 40.</div>
   <button class="btn solid" type="submit" style="margin-top:10px">ابدأ الاختبار</button>
  </form>`;
@@ -1782,7 +1811,9 @@ function mockHTML(){
   sec('r').map(([it,i])=>{n++;const v=MOCK.answers[i];const inp=it.type==='write'?`<input class="inp" data-m="${i}" autocomplete="off" value="${esc(v||'')}">`:`<div class="opts">${it.opts.map((o,k)=>`<button type="button" class="opt en" data-m="${i}" data-k="${k}" aria-pressed="${v===k}">${o}</button>`).join('')}</div>`;
    return `<div class="card mq"><div class="qrow" style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;direction:ltr"><b class="num">${n}</b><div><div class="qt en">${blankify(it.q)}</div>${inp}</div></div></div>`}).join('')+
   `<div class="unit">Writing <small>8 درجات — يصحّحها المعلم</small></div><div class="card"><p>اختر موضوعاً واحداً واكتب عنه:</p>${wopts.map(w=>`<label class="wpick"><input type="radio" name="wpick" value="${w.id}" ${MOCK.writing.pick===w.id?'checked':''}> <span class="wtx"><b>${w.kind.replace(/\s*\(.*\)/,'')}</b><span class="en wk">${w.kind.replace(/^[^(]*\(|\)$/g,'')}</span><span class="en wt">${w.task}</span></span></label>`).join('')}
-  <textarea class="inp" id="mwrite" style="min-height:240px" placeholder="Write here…">${esc(MOCK.writing.text||'')}</textarea><div class="wc" id="mwc"></div></div>
+  <div id="wguide">${wguideHTML(MOCK.writing.pick)}</div>
+  <div class="nopaste">✍️ اكتب بنفسك مباشرة؛ اللصق في هذا المربع غير مسموح.</div>
+  <textarea class="inp" id="mwrite" style="min-height:240px" placeholder="Write here…" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" data-gramm="false">${esc(MOCK.writing.text||'')}</textarea><div class="fb no show" id="mwarn" hidden></div><div class="wc" id="mwc"></div></div>
   <div class="fb no" id="msubErr"></div>
   <div class="bar"><button class="btn solid" data-msubmit="1">إنهاء الاختبار وعرض النتيجة</button><button class="btn ghost" data-mcancel="1">إلغاء هذا الاختبار</button></div>`;
 }
@@ -1803,7 +1834,7 @@ function resultHTML(){
  <div class="rlabel">👇 تفاصيل إجاباتك (هذا ما سيصل إلى المعلم)</div>
  <div id="mres" class="mres">
   <div class="rhead"><div><h2>نتيجة الاختبار التجريبي / التعويضي</h2><div>بنك أسئلة Mega Goal 2 — اللغة الإنجليزية</div></div><div class="rmeta">رقم النموذج: <b dir="ltr">${MOCK.id}</b><br>${fmtDate(MOCK.end)}</div></div>
-  <table class="rt rinfo"><tr><th>اسم الطالب</th><td>${esc(MOCK.name)}</td><th>الشعبة</th><td>${MOCK.sec}</td></tr></table>
+  <table class="rt rinfo"><tr><th>اسم الطالب</th><td>${esc(MOCK.name)}</td><th>الشعبة</th><td>${MOCK.sec}</td></tr></table>${integHTML()}
   <div class="scores">${[['المفردات',s.v,10],['القواعد',s.g,10],['القراءة',s.r,12],['الكتابة','—',8]].map(([t,a,b])=>`<div><span>${t}</span><b dir="ltr">${a} / ${b}</b></div>`).join('')}<div class="tot"><span>المجموع</span><b dir="ltr">${s.total} / 32</b><small>+ الكتابة (8) يقدّرها المعلم</small></div></div>
   <div class="rkey"><span class="g">✔ الإجابة الصحيحة</span> <span class="r">✘ اختيار خاطئ</span> <span>◀ اختيار الطالب</span></div>${rows}
   <h3>الكتابة${wt?' — '+wt.kind:''}</h3><div class="model en" style="min-height:80px">${w.text?esc(w.text):'— لم يكتب الطالب شيئاً —'}</div>
@@ -1813,7 +1844,7 @@ function resultHTML(){
 }
 function loadLib(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 const TEACHER_WA='966550769242';
-function waText(){const s=MOCK.result;return `السلام عليكم أستاذ أحمد،\nأرسل لكم نتيجة الاختبار التجريبي / التعويضي (Mega Goal 2).\nالاسم: ${MOCK.name}\nالشعبة: ${MOCK.sec}\nرقم النموذج: ${MOCK.id}\nالدرجة دون الكتابة: ${s.total} من 32\n(ملف PDF مرفق)`}
+function waText(){const s=MOCK.result;return `السلام عليكم أستاذ أحمد،\nأرسل لكم نتيجة الاختبار التجريبي / التعويضي (Mega Goal 2).\nالاسم: ${MOCK.name}\nالشعبة: ${MOCK.sec}\nرقم النموذج: ${MOCK.id}\nالدرجة دون الكتابة: ${s.total} من 32\nمحاولات اللصق: ${integ().paste} — الخروج من الصفحة: ${integ().away}\n(ملف PDF مرفق)`}
 async function sendPDF(pdf,fname){
  const blob=pdf.output('blob');let file=null;try{file=new File([blob],fname,{type:'application/pdf'})}catch(e){}
  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
@@ -1864,8 +1895,8 @@ document.addEventListener('submit',e=>{if(e.target.id!=='mstart')return;e.preven
  buildMock(name,sec);render();scrollTo({top:0});});
 document.addEventListener('input',e=>{const t=e.target;if(!MOCK||MOCK.done)return;
  if(t.dataset&&t.dataset.m!==undefined&&t.tagName==='INPUT'){MOCK.answers[+t.dataset.m]=t.value;saveMock()}
- if(t.id==='mwrite'){MOCK.writing.text=t.value;saveMock();const n=(t.value.trim().match(/\S+/g)||[]).length;$('#mwc').textContent='عدد الكلمات: '+n}});
-document.addEventListener('change',e=>{if(e.target.name==='wpick'&&MOCK){MOCK.writing.pick=e.target.value;saveMock()}});
+ if(t.id==='mwrite'){const prev=MOCK.writing.text||'';if(t.value.length-prev.length>20){const I=integ();I.bulk++;saveMock();t.value=prev;mwarn('🚫 أُدخل نص طويل دفعة واحدة، فحُذف. اكتب بنفسك حرفاً حرفاً.');return}if(!integ().ws&&t.value.trim())integ().ws=new Date().toISOString();MOCK.writing.text=t.value;saveMock();const n=(t.value.trim().match(/\S+/g)||[]).length;$('#mwc').textContent='عدد الكلمات: '+n}});
+document.addEventListener('change',e=>{if(e.target.name==='wpick'&&MOCK){MOCK.writing.pick=e.target.value;saveMock();const g=document.getElementById('wguide');if(g)g.innerHTML=wguideHTML(e.target.value)}});
 
 
 function sndLabel(){$('#sndBtn .si').textContent=SND?'🔔':'🔕';$('#sndBtn .sl').textContent=SND?'الأصوات تعمل':'الأصوات مغلقة';$('#sndBtn').title=SND?'إغلاق الأصوات':'تشغيل الأصوات';$('#sndBtn').classList.toggle('off',!SND)}
@@ -2067,6 +2098,16 @@ body.inner .sndbtn{width:42px;height:42px;padding:0;min-height:0}
 .card h3{line-height:1.5}
 @media(max-width:480px){body.inner .hwrap h1{font-size:20px}}
 footer{padding-bottom:90px}
+
+.wg{background:#f3f9ff;border:1.5px solid #cfe3f3;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:17px}
+.wgt{font-weight:800;color:#12466e;margin-bottom:4px}
+.wg ol{margin:4px 0;padding-inline-start:22px;display:grid;gap:3px}
+.wg b{color:#8a4310}
+.wgn{margin-top:6px;color:#145c39;font-weight:700}
+.wgnone{color:var(--mute);background:#f7fafc;border-radius:12px;padding:8px 12px;margin:10px 0}
+.nopaste{font-size:15px;color:#8a4310;font-weight:700;margin:4px 2px}
+#mwarn[hidden]{display:none}
+table.rinteg{font-size:15px;margin-top:6px}.rinteg th{background:#fff8ec;color:#8a4310}.rinteg td:last-child{font-weight:800;text-align:center;width:30%}.rinteg .warnc{color:#c2410c}
 
 /* ===== نتيجة الاختبار وزر الإرسال ===== */
 .donehead{background:linear-gradient(180deg,#ecf8f1,#fff);border:2px solid #b8e2c8;border-radius:20px;padding:16px;text-align:center;margin:8px 0 12px}
