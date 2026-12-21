@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+/* يُظهر سبب العطل على الشاشة إن لم تعمل الصفحة في جوال الطالب */
+(function(){var shown=0;function box(t){if(shown)return;shown=1;var go=function(){var d=document.createElement('div');d.setAttribute('dir','rtl');d.style.cssText='margin:16px;padding:16px;border:2px solid #e0a040;background:#fff8ec;border-radius:14px;font:17px/1.7 Tajawal,Cairo,sans-serif;color:#333';d.innerHTML='<b>لم تعمل الصفحة على هذا الجوال.</b><br>صوّر هذه الرسالة وأرسلها لمعلمك.<div dir="ltr" style="margin-top:8px;font:13px/1.5 monospace;color:#a33;word-break:break-all">'+String(t).replace(/</g,'&lt;')+'<br>'+String(navigator.userAgent).replace(/</g,'&lt;')+'</div>';var m=document.getElementById('main')||document.body;m.insertBefore(d,m.firstChild)};if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
+window.addEventListener('error',function(e){box((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});
+window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('main');if(m&&!m.children.length)box('empty main')},1500)});})();
+</script>
+
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
