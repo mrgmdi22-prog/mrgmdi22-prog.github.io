@@ -275,10 +275,14 @@ const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.is
 
 /* ===== الصوت والاهتزاز ===== */
 let ac;
+// تهيئة الصوت عند أول لمسة، لأن الجوال يمنع الصوت إن لم يبدأ بلمسة
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+addEventListener('pointerdown',unlock,true);addEventListener('touchend',unlock,true);addEventListener('keydown',unlock,true);
+// بيب صغير: نغمته ترتفع كلما اتجه المفتاح نحو «موافق»
 function tick(v){
   try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
   if(S.muted)return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=330+v*75;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.08)}catch(e){}
+  try{unlock();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=600+v*110;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.07)}catch(e){}
 }
 function chime(){if(S.muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)})}catch(e){}}
 
