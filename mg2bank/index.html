@@ -1547,18 +1547,29 @@ function unitIds(u){const ids=[];const add=e=>ids.push(...e.items.map((_,i)=>e.i
  RT_EX.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));
  REALTALK.filter(g=>g.u===u).forEach(g=>{(g.ctx||[]).forEach((_,i)=>ids.push('rc'+u+'_'+i))});
  return ids}
+function skillIds(k,u){const ids=[];const add=e=>ids.push(...e.items.map((_,i)=>e.id+'_'+i));
+ if(k==='vocab')VOCAB.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));
+ if(k==='grammar')GRAMMAR.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));
+ if(k==='reading')READING.filter(r=>r.u===u).forEach(r=>[r.qs,r.qs2].filter(Boolean).forEach(add));
+ if(k==='realtalk'){RT_EX.filter(g=>g.u===u).forEach(g=>g.ex.forEach(add));REALTALK.filter(g=>g.u===u).forEach(g=>{(g.ctx||[]).forEach((_,i)=>ids.push('rc'+u+'_'+i))})}
+ return ids}
+const doneOf=ids=>ids.filter(k=>store[k]&&store[k].ok).length;
+function lastPlace(){try{const h=localStorage.getItem('mg2last');const m=h&&h.match(/^u([1-6])\/(\w+)$/);if(m&&SK[m[2]])return {h,u:+m[1],k:m[2]}}catch(e){}return null}
 function homeHTML(){
- return `<div class="about"><div class="abt">📚 ما هذا البنك؟</div><p>هذا تدريب على تمارين كتابك <b dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mega Goal 2</b>، أي تمارين <b>كتاب الطالب</b> وتمارين <b>كتاب النشاط</b>، منقولة كما هي ومكتوب بجانب كل تمرين رقم صفحته.</p><p><b>لا يغني عن الرجوع إلى الكتاب</b>، فالكتاب هو الأساس. لكنه مساعد لك: يضع التمارين على جوالك لتتمرّن أكثر في أي وقت، وتعرف إجابتك فوراً مع الشرح.</p></div>
- <div class="howto"><h2>كيف تتدرّب؟</h2><ol>
-  <li>اختر <b>الوحدة</b> من البطاقات في الأسفل.</li>
-  <li>اختر <b>المهارة</b>، فتنتقل إلى صفحتها مباشرة.</li>
-  <li>اختر إجابتك أو اكتبها، ثم اضغط <b>«✔ تحقّق»</b> تحت السؤال، ويظهر لك الشرح بالعربية.</li><li>إذا احترت فاضغط <b>«💡 تلميح»</b> ليساعدك.</li>
-  <li>اضغط زر السماعة <b>🔊</b> لتسمع نطق أي كلمة أو جملة.</li><li>للرجوع اضغط زر <b>«→ رجوع»</b>، أو زر الرجوع في جوالك.</li></ol></div>
+ const last=lastPlace();
+ return `<div class="hquick">
+  ${last?`<button class="qcard cont" data-go="${last.h}"><span class="ic">▶️</span><span class="tx"><b>تابع من حيث توقفت</b><small>الوحدة ${last.u} · ${SK[last.k][1]}</small></span></button>`:`<button class="qcard cont" data-go="u1"><span class="ic">▶️</span><span class="tx"><b>ابدأ التدريب</b><small>من الوحدة 1</small></span></button>`}
+  <button class="qcard mock" data-go="mock"><span class="ic">📝</span><span class="tx"><b>اختبار تجريبي</b><small>لرفع درجتك أو تعويض اختبار فاتك</small></span></button>
+ </div>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
- <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=ids.filter(k=>store[k]&&store[k].ok).length,pc=ids.length?Math.round(ok*100/ids.length):0;
-  return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pr">أنجزت ${ok} من ${ids.length} سؤالاً</span><span class="pb"><i style="width:${pc}%"></i></span></button>`}).join('')}</div>
- <div class="pick-title"><span class="num">✎</span>اختبر نفسك</div>
- <button class="skill2 mockcard" data-go="mock"><span class="ic">📝</span><span class="tx"><b>اختبار تجريبي</b><small>نموذج منوّع من تمارين الوحدات 1–6، لتحسين درجتك أو تعويض اختبار فاتك. في آخره تحمّل نتيجتك PDF وترسلها لمعلمك.</small></span><span class="arr">←</span></button>`;
+ <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=doneOf(ids),pc=ids.length?Math.round(ok*100/ids.length):0;
+  return `<button class="ucard" data-go="u${u}"><span class="n">الوحدة ${u}</span><span class="t">${UNIT_NAMES[u]}</span><span class="pb"><i style="width:${pc}%"></i></span><span class="pr"><b>${pc}%</b> · ${ok} من ${ids.length}</span></button>`}).join('')}</div>
+ <details class="helpfold"><summary>❓ كيف أستعمل البنك؟</summary>
+ <p>هذا تدريب على تمارين كتابك <b dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">Mega Goal 2</b>: تمارين <b>كتاب الطالب</b> و<b>كتاب النشاط</b> منقولة كما هي، وبجانب كل تمرين رقم صفحته. <b>لا يغني عن الرجوع إلى الكتاب</b>، لكنه يساعدك على التمرّن في أي وقت ومعرفة إجابتك فوراً مع الشرح.</p>
+ <ol><li>اختر <b>الوحدة</b>، ثم اختر <b>المهارة</b>.</li>
+  <li>اختر إجابتك أو اكتبها، ثم اضغط <b>«✔ تحقّق من إجابتي»</b>، فيظهر لك الشرح بالعربية.</li>
+  <li>إذا احترت فاضغط <b>«💡 تلميح»</b>، ولسماع النطق اضغط <b>🔊</b>.</li>
+  <li>يحفظ البنك تقدّمك على جهازك، وتعود إليه من زر «تابع من حيث توقفت».</li></ol></details>`;
 }
 const SKD={vocab:'معاني الكلمات وتمارينها',grammar:'شرح القاعدة ثم تمارينها',reading:'نص القراءة وأسئلته',writing:'موضوع الكتابة ونموذج له',realtalk:'التعابير العامية من المحادثات'};
 function cnt(n,one,two,pl,acc){if(n===0)return 'لا يوجد في هذه الوحدة';if(n===1)return one+' واحد';if(n===2)return two;if(n<=10)return n+' '+pl;return n+' '+acc}
@@ -1574,7 +1585,7 @@ const skillsOf=u=>TABS.filter(([k])=>hasSkill(k,u));
 function skillsHTML(){
  return `<div class="crumb"><span class="where">الوحدة ${unit}<small>${UNIT_NAMES[unit]}</small></span><button class="home" data-go="">→ رجوع</button></div>
  <div class="pick-title"><span class="num">2</span>ماذا تريد أن تتدرّب عليه؟</div>
- <div class="slist">${skillsOf(unit).map(([k],i)=>`<button class="skill2" data-go="u${unit}/${k}"><span class="ic">${SK[k][0]}</span><span class="tx"><b>${SK[k][1]}</b><small>${SKD[k]} · ${skillCount(k,unit)}</small></span><span class="arr">←</span></button>`).join('')}</div>`;
+ <div class="slist">${skillsOf(unit).map(([k],i)=>`<button class="skill2" data-go="u${unit}/${k}"><span class="ic">${SK[k][0]}</span><span class="tx"><b>${SK[k][1]}</b><small>${SKD[k]} · ${skillCount(k,unit)}</small>${(()=>{const ids=skillIds(k,unit);if(!ids.length)return '';const ok=doneOf(ids),pc=Math.round(ok*100/ids.length);return `<span class="spb"><i style="width:${pc}%"></i></span><span class="spr">${pc===100?'✔ أنجزتها كاملة':`أنجزت ${ok} من ${ids.length}`}</span>`})()}</span><span class="arr">←</span></button>`).join('')}</div>`;
 }
 function skillTop(){
  return `<div class="crumb sk"><span class="where">${SK[tab][0]} ${SK[tab][1]}<small>الوحدة ${unit}</small></span><button class="home" data-go="u${unit}">→ رجوع</button><button class="home h2" data-go="" aria-label="الصفحة الرئيسية">🏠</button></div>`;
@@ -1588,10 +1599,11 @@ let MODE='';
 function fromHash(){
  MODE=location.hash.slice(1)==='mock'?'mock':'';
  const m=location.hash.slice(1).match(/^u([1-6])(?:\/(\w+))?$/);
- unit=m?+m[1]:0;tab=m&&m[2]&&TABS.some(t=>t[0]===m[2])?m[2]:'';
+ unit=m?+m[1]:0;tab=m&&m[2]&&TABS.some(t=>t[0]===m[2])?m[2]:'';if(unit&&tab){try{localStorage.setItem('mg2last','u'+unit+'/'+tab)}catch(e){}}
  render();scrollTo({top:0});
 }
 addEventListener('hashchange',fromHash);
+{let ly=scrollY;addEventListener('scroll',()=>{const f=document.getElementById('fHome');if(f){f.classList.toggle('away',scrollY>ly+4&&scrollY>120);if(scrollY<ly-4)f.classList.remove('away')}ly=scrollY},{passive:true})}
 function render(){
  stopSay();
  document.body.classList.toggle('inner',!!unit);
@@ -2035,6 +2047,35 @@ body.inner .sndbtn{width:42px;height:42px;padding:0;min-height:0}
 .card h3{line-height:1.5}
 @media(max-width:480px){body.inner .hwrap h1{font-size:20px}}
 footer{padding-bottom:90px}
+
+/* ===== واجهة الصفحة الرئيسية (ديسمبر 2026) ===== */
+.hquick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}
+.qcard{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;text-align:right;min-height:84px;background:#fff}
+.qcard .ic{font-size:30px;flex:none}
+.qcard .tx{display:grid;gap:2px}
+.qcard b{font-size:19px;color:#12466e;line-height:1.35}
+.qcard small{font-size:14px;color:var(--mute);line-height:1.5}
+.qcard.cont{border-color:#9cc7e8;background:linear-gradient(180deg,#eef7ff,#fff)}
+.qcard.mock{border-color:#f0c79a;background:linear-gradient(180deg,#fff4e6,#fff)}
+.qcard.mock b{color:#8a4310}
+.ugrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:10px!important}
+.ucard{min-height:0!important;padding:12px 14px!important;gap:6px!important}
+.ucard .n{font-size:21px!important}
+.ucard .t{font-size:16px!important;line-height:1.4}
+.ucard .pb{height:10px!important}
+.ucard .pb i{background:linear-gradient(90deg,#8fd0a8,#1d8a55)!important}
+.ucard .pr{font-size:14px!important}
+.ucard .pr b{color:#1d8a55;font-size:16px}
+.helpfold{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin:18px 0 6px;font-size:18px}
+.helpfold summary{cursor:pointer;font-weight:800;color:#12466e;min-height:44px;padding:8px 0;font-size:19px}
+.helpfold ol{margin:4px 0 10px;padding-inline-start:22px;display:grid;gap:4px}
+.spb{display:block;height:8px;background:#edf2f6;border-radius:9px;overflow:hidden;margin-top:6px;max-width:260px}
+.spb i{display:block;height:100%;background:linear-gradient(90deg,#8fd0a8,#1d8a55);border-radius:9px}
+.spr{display:block;font-size:14px;color:#1d8a55;font-weight:700}
+.fhome{padding:8px 16px!important;min-height:46px!important;font-size:16px!important;opacity:.95;transition:transform .25s ease,opacity .25s ease}
+.fhome.away{transform:translateY(90px);opacity:0;pointer-events:none}
+.sndbtn{white-space:nowrap}
+@media(max-width:420px){.qcard{flex-direction:column;align-items:flex-start;gap:4px;min-height:0}.qcard .ic{font-size:26px}.qcard b{font-size:17px}.ugrid{grid-template-columns:1fr 1fr!important}}
 
 /* ===== ترتيب عرض الأسئلة وشرح القواعد (ديسمبر 2026) ===== */
 .task{display:flex;gap:10px;align-items:flex-start;background:#f3f9ff;border:1px solid #d6e7f5;border-radius:14px;padding:10px 12px;margin:6px 0 8px}
