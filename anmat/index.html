@@ -33,6 +33,7 @@ header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:
 header .logo{font-weight:800;font-size:21px;flex:1}
 header .logo span{color:var(--or)}
 header button{min-height:44px;padding:4px 14px;font-size:16px;background:var(--mint);color:var(--ink)}
+@media(max-width:520px){header .wrap{gap:8px}header .logo{font-size:17px;white-space:nowrap;flex:1 0 100%;padding-top:8px}header button{flex:1;font-size:15px;margin-bottom:8px}}
 </style>
 <header><div class="wrap">
   <div class="logo">اختبار <span>الأنماط</span> الستة عشر</div>
@@ -62,7 +63,7 @@ main{padding:22px 0 30px;min-height:70vh}
 .demo .dc:nth-child(2) .dk{animation-duration:3.2s;animation-delay:-1s}.demo .dc:nth-child(3) .dk{animation-duration:4.6s;animation-delay:-2s}.demo .dc:nth-child(4) .dk{animation-duration:3.7s;animation-delay:-.5s}
 @keyframes dk{0%{bottom:8%}35%{bottom:72%}70%{bottom:30%}100%{bottom:84%}}
 .demo .dl{font-weight:800;font-size:22px;color:var(--c)}
-.demo .cap{grid-column:1/-1;text-align:center;font-size:16px;color:var(--soft)}
+.demo .dcap{grid-column:1/-1;text-align:center;font-size:16px;color:var(--soft)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.demo{order:-1}.demo .dt{height:150px}.why{grid-template-columns:1fr}}
 </style>
 <main id="app" aria-live="polite"></main>
@@ -311,7 +312,7 @@ function rIntro(){
   app.innerHTML=`<div class="wrap"><section class="hero">
   <div>
     <h1>اكتشف نمط شخصيتك بلوحة المكسر</h1>
-    <p class="lead">48 عبارة في رحلة من أربع محطات. حرّك المفتاح لأعلى إن كانت العبارة تصفك، ولأسفل إن كانت لا تصفك، ثم شاهد نتيجتك ترتفع كأعمدة المعادل الصوتي.</p>
+    <p class="lead">48 عبارة في رحلة من أربع محطات. حرّك المفتاح نحو «موافق» إن كانت العبارة تصفك، ونحو «غير موافق» إن كانت لا تصفك، ثم شاهد نتيجتك ترتفع كأعمدة المعادل الصوتي.</p>
     <div class="why">
       <div><b>تعرف نفسك أكثر</b>كيف تفكر، وكيف تقرر، ومن أين تستمد طاقتك.</div>
       <div><b>تذاكر بذكاء</b>طرق مذاكرة تناسب نمطك فتتعلم بجهد أقل.</div>
@@ -327,7 +328,7 @@ function rIntro(){
   </div>
   <div class="demo" aria-hidden="true">
     ${DK.map(d=>`<div class="dc" style="--c:${DIMS[d].c}"><div class="dt"><div class="dk"></div></div><div class="dl">${DIMS[d].a}/${DIMS[d].b}</div></div>`).join('')}
-    <div class="cap">أربع قنوات تقيس أربعة جوانب من شخصيتك</div>
+    <div class="dcap">أربع قنوات تقيس أربعة جوانب من شخصيتك</div>
   </div>
   </section></div>`;
   $('#nm').oninput=e=>{S.name=e.target.value.slice(0,40);save()};
