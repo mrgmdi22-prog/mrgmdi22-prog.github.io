@@ -467,9 +467,9 @@ $('copy').onclick=async()=>{if(!last)return;const{sc,top}=last;
  try{await navigator.clipboard.writeText(txt);$('copy').textContent='تم النسخ'}catch(e){$('copy').textContent='تعذّر النسخ'}setTimeout(()=>$('copy').textContent='نسخ النتيجة',2000)};
 
 document.querySelectorAll('.num').forEach((n,i)=>n.style.background=T[K[i%6]].c);
-function save(){window.claude?.hot?.snapshot?.(()=>S)}
+function save(){var h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S)}
 function start(d){if(d&&Array.isArray(d.a)&&d.a.length===ITEMS.length){S=d;$('sname').value=S.name||'';if(S.v==='quiz')drawPage();if(S.v==='res')results();show(S.v)}}
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+(function(){var h=window.claude&&window.claude.hot;if(h&&h.ready)h.ready(start);else start((h&&h.data)||{})})();
 }
 </script>
 </body>

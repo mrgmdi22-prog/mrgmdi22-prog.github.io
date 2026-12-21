@@ -1259,11 +1259,11 @@ function instant(ex,i,b){
  const it=ex.items[i],id=ex.id+'_'+i,st=store[id]||{},li=document.querySelector(`[data-li="${CSS.escape(id)}"]`),fb=$('#fb_'+CSS.escape(id));
  const r=isRight(ex,it,st.v);if(r===null)return;
  if(r){markItem(ex,i,'check');fb.innerHTML=`<b class="pr">${praise()}</b> ${it.ex}`;sfx('ok');li.classList.remove('pop');void li.offsetWidth;li.classList.add('pop');TRIES[id]=0;
-  li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);li.querySelector('.qbtns')?.remove();$('#hb_'+CSS.escape(id))?.setAttribute('hidden','');
+  li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);{const qb=li.querySelector('.qbtns');if(qb)qb.remove()}{const hb=$('#hb_'+CSS.escape(id));if(hb)hb.setAttribute('hidden','')}
   const n=exProgress(ex);updScore();if(n===ex.items.length){setTimeout(()=>{sfx('win');confetti(90);cheer('أنهيت التمرين كاملاً! 🏆')},450)}}
  else if(nearMiss(ex,it,st.v)&&!TRIES[id+'n']){TRIES[id+'n']=1;const inp=li.querySelector('.inp');if(inp)inp.classList.add('wrong');fb.className='fb show info';fb.innerHTML='👀 إجابتك قريبة جداً! راجع الإملاء أو ترتيب الكلمات، ثم اضغط «تحقّق» مرة أخرى.';sfx('tap')}
  else{TRIES[id]=(TRIES[id]||0)+1;
-  if(TRIES[id]>=2){markItem(ex,i,'check');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);li.querySelector('.qbtns')?.remove();fb.insertAdjacentHTML('afterbegin','<b>لا بأس 🤍 تعلّم من الشرح: </b>')}
+  if(TRIES[id]>=2){markItem(ex,i,'check');li.querySelectorAll('.opt').forEach(x=>x.disabled=true);li.querySelectorAll('.inp').forEach(x=>x.readOnly=true);{const qb=li.querySelector('.qbtns');if(qb)qb.remove()}fb.insertAdjacentHTML('afterbegin','<b>لا بأس 🤍 تعلّم من الشرح: </b>')}
   else{li.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));if(b)b.classList.add('wrong');else{const inp=li.querySelector('.inp');if(inp)inp.classList.add('wrong')}fb.className='fb show no';fb.innerHTML='ليست صحيحة. فكّر مرة أخرى وجرّب 💪 <span class="small">(يمكنك الضغط على 💡 تلميح)</span>'}
   sfx('no');li.classList.remove('shake2');void li.offsetWidth;li.classList.add('shake2');exProgress(ex)}
 }

@@ -506,8 +506,8 @@ function boot(data){
  icons();
 }
 $('nm').oninput=()=>{S.n=$('nm').value.trim();save()};
-window.claude?.hot?.snapshot?.(()=>({S}));
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+(function(){var h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({S}))})();
+(function(){var h=window.claude&&window.claude.hot;if(h&&h.ready)h.ready(boot);else boot((h&&h.data)||{})})();
 }
 </script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" onload="try{lucide.createIcons()}catch(e){}"></script>
