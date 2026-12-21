@@ -208,25 +208,25 @@ const VOCAB = [
   bank:['asthma','extraordinary','paramedics','unique','cyber','networking','posted','virtual'],
   type:'choice', print:'cat', cats:['Related to Computers','Synonym for “Special”','Related to Health'],
   items:[
-   {q:'asthma', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:2, ex:'asthma = الربو، مرض يصيب الجهاز التنفسي؛ فهو من كلمات الصحة.'},
-   {q:'extraordinary', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:1, ex:'extraordinary = غير عادي / استثنائي، ومعناها قريب من special (مميّز).'},
-   {q:'paramedics', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:2, ex:'paramedics = المسعفون الذين يقدّمون الإسعاف الأولي؛ فهي من كلمات الصحة.'},
-   {q:'unique', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:1, ex:'unique = فريد من نوعه، وهي مرادف لكلمة special.'},
-   {q:'cyber', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'cyber = متعلّق بالإنترنت والحاسوب (مثل cyber game في نص القراءة).'},
-   {q:'networking', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'networking = التواصل عبر الشبكات، مثل social networking sites.'},
-   {q:'posted', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'posted = نشر على الإنترنت (He posted his own photo).'},
-   {q:'virtual', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'virtual = افتراضي، أي موجود على الحاسوب والإنترنت لا في الواقع.'}
+   {q:'asthma', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:2, ex:'asthma = الربو، وهو مرض يصيب الجهاز التنفسي، فهي من كلمات الصحة (Related to Health). وليست من كلمات الحاسوب، ولا تعني «مميّز».'},
+   {q:'extraordinary', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:1, ex:'extraordinary = غير عادي أو استثنائي، ومعناها قريب من special (مميّز)، فهي مرادف لها. ولا علاقة لها بالحاسوب ولا بالصحة.'},
+   {q:'paramedics', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:2, ex:'paramedics = المسعفون الذين يقدّمون الإسعاف الأولي، فهي من كلمات الصحة (Related to Health). ولا علاقة لها بالحاسوب، ولا تعني «مميّز».'},
+   {q:'unique', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:1, ex:'unique = فريد من نوعه لا مثيل له، فهي مرادف لكلمة special. ولا علاقة لها بالحاسوب ولا بالصحة.'},
+   {q:'cyber', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'cyber = متعلّق بالإنترنت والحاسوب، مثل cyber game في نص القراءة، فهي من كلمات الحاسوب (Related to Computers). ولا علاقة لها بالصحة، ولا تعني «مميّز».'},
+   {q:'networking', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'networking = التواصل عبر الشبكات، مثل social networking sites (مواقع التواصل)، فهي من كلمات الحاسوب والإنترنت. ولا علاقة لها بالصحة، ولا تعني «مميّز».'},
+   {q:'posted', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'posted = نشر شيئاً على الإنترنت، مثل He posted his own photo، فهي من كلمات الحاسوب والإنترنت. ولا علاقة لها بالصحة، ولا تعني «مميّز».'},
+   {q:'virtual', opts:['Related to Computers','Synonym for “Special”','Related to Health'], a:0, ex:'virtual = افتراضي، أي موجود على الحاسوب والإنترنت لا في الواقع، فهي من كلمات الحاسوب. ولا علاقة لها بالصحة، ولا تعني «مميّز».'}
   ]},
  {id:'v1wa', src:'كتاب النشاط ص 217', title:'A. Read the descriptions of different people. Write the best word or phrase to describe each.',
   bank:['adventurous','laid back','spontaneous','down-to-earth','loner','straightforward'],
   example:'Even though Brian is famous, he isn’t unfriendly or arrogant. He loves spending time in nature. He always wears jeans or shorts and a T-shirt. He likes to eat healthy food from the garden. → Brian is down-to-earth.',
   type:'choice', useBank:true,
   items:[
-   {q:'Lee is the kind of person that will always tell you the truth. He doesn’t like to play games or pretend. He never says things just to make someone feel good. He is honest and doesn’t hide anything. You always know where you stand with him. Lee is ____.', a:'straightforward', ex:'straightforward = صريح ومباشر. الدليل: always tell you the truth و honest و doesn’t hide anything.'},
+   {q:'Lee is the kind of person that will always tell you the truth. He doesn’t like to play games or pretend. He never says things just to make someone feel good. He is honest and doesn’t hide anything. You always know where you stand with him. Lee is ____.', a:'straightforward', ex:'straightforward = صريح ومباشر. الدليل: always tell you the truth و doesn’t hide anything، أي يقول الحقيقة دائماً ولا يخفي شيئاً. أما down-to-earth فتعني متواضع وواقعي، وليست عن الصدق.'},
    {q:'Fahad likes to spend time by himself. After school, he usually goes home and works on his computer. He likes playing computer games and watching films. He has a few friends at school, but he is happiest when he’s alone. Fahad is a ____.', a:'loner', ex:'loner = شخص يحب الانفراد. الدليل: spend time by himself و happiest when he’s alone. وانتبه: قبل الفراغ a، والكلمة الوحيدة التي تصلح اسماً بعد a هي loner.'},
-   {q:'Jason loves to try new things. Last year he went whitewater rafting in Chile. Two years ago, he climbed Mount Kilimanjaro in Tanzania. This year he’s going to hike the Appalachian Trail in the United States. He isn’t afraid of anything! Jason is ____.', a:'adventurous', ex:'adventurous = محبّ للمغامرة. الدليل: try new things و isn’t afraid of anything.'},
-   {q:'Peter is not the kind of person who plans things out. He usually makes a decision and immediately acts on it. For example, last week, he really wanted to eat fish for dinner, so he got in his car and drove three hours to the beach to eat at his favorite seafood restaurant. After dinner, he got back in his car and drove home. Peter is ____.', a:'spontaneous', ex:'spontaneous = عفوي يتصرّف فوراً دون تخطيط. الدليل: not … plans things out و immediately acts on it.'},
-   {q:'Jake is a casual and relaxed person. He is usually late, but he doesn’t worry about it. He is a flexible person and likes to just go with the flow. He’s very easy to be around because he’s always smiling and relaxed. Jake is ____.', a:'laid back', ex:'laid back = هادئ ومسترخٍ لا يقلق. الدليل: casual and relaxed و doesn’t worry.'}
+   {q:'Jason loves to try new things. Last year he went whitewater rafting in Chile. Two years ago, he climbed Mount Kilimanjaro in Tanzania. This year he’s going to hike the Appalachian Trail in the United States. He isn’t afraid of anything! Jason is ____.', a:'adventurous', ex:'adventurous = محبّ للمغامرة. الدليل: يحب تجربة أشياء جديدة (try new things)، وجرّب التجديف في الأنهار وتسلّق الجبال، ولا يخاف شيئاً. أما spontaneous فتعني عفوي يتصرّف فجأة، والنص هنا عن حب المغامرة لا عن سرعة القرار.'},
+   {q:'Peter is not the kind of person who plans things out. He usually makes a decision and immediately acts on it. For example, last week, he really wanted to eat fish for dinner, so he got in his car and drove three hours to the beach to eat at his favorite seafood restaurant. After dinner, he got back in his car and drove home. Peter is ____.', a:'spontaneous', ex:'spontaneous = عفوي يتصرّف فوراً دون تخطيط. الدليل: لا يخطط للأمور (not the kind of person who plans things out) وينفّذ قراره فوراً (immediately acts on it). أما adventurous فعن حب المغامرة، وليس عن ترك التخطيط.'},
+   {q:'Jake is a casual and relaxed person. He is usually late, but he doesn’t worry about it. He is a flexible person and likes to just go with the flow. He’s very easy to be around because he’s always smiling and relaxed. Jake is ____.', a:'laid back', ex:'laid back = هادئ ومسترخٍ لا يقلق. الدليل: casual and relaxed (بسيط ومرتاح)، ويتأخر لكنه لا يقلق (doesn’t worry). أما spontaneous فعن التصرّف دون تخطيط، والنص هنا عن الهدوء وعدم القلق.'}
   ]},
  {id:'v1wb', src:'كتاب النشاط ص 217', title:'B. Match the parts of the sentences to make proverbs.',
   example:'e — The apple… doesn’t fall far from the tree.',
@@ -262,13 +262,13 @@ const VOCAB = [
   bank:['assume','coincidence','grim','installed','pavement','suspect','display','insured'], type:'choice', useBank:true,
   items:[
    {q:'That watch is valuable. You should have it ____ in case it’s ever stolen.', a:'insured', ex:'insured = مؤمَّن عليه. الدليل: valuable و in case it’s ever stolen، فالتأمين يعوّضك عند السرقة. والتركيب have it + اسم مفعول.'},
-   {q:'The police are looking for the ____. He has dark hair and was wearing a green shirt.', a:'suspect', ex:'suspect = المشتبه به. قبل الفراغ the، فنحتاج اسماً، والشرطة تبحث عن شخص.'},
-   {q:'The news about the plane crash was ____. There were no survivors.', a:'grim', ex:'grim = كئيب ومحزن جداً. الدليل: no survivors (لا ناجين).'},
-   {q:'I was just thinking of Tom when I bumped into him on the street. What a ____!', a:'coincidence', ex:'coincidence = مصادفة. كنت أفكر فيه فقابلته فجأة.'},
-   {q:'Alex had a new house alarm ____ to keep his home safe.', a:'installed', ex:'installed = رُكِّب. التركيب had something + اسم مفعول (have something done).'},
-   {q:'My brother fell on the ____ at the skateboard park and broke his wrist.', a:'pavement', ex:'pavement = الرصيف أو الأرضية المرصوفة، وهي الأرض التي سقط عليها.'},
-   {q:'I ____ that I’m meeting her at the usual time. But maybe I’d better check.', a:'assume', ex:'assume = أفترض. الدليل: But maybe I’d better check، فهو غير متأكد. وبعد I نحتاج فعلاً.'},
-   {q:'The department store has a beautiful vacation ____ in their window.', a:'display', ex:'display = عرض أو واجهة عرض في نافذة المتجر.'}
+   {q:'The police are looking for the ____. He has dark hair and was wearing a green shirt.', a:'suspect', ex:'suspect = المشتبه به. قبل الفراغ the فنحتاج اسماً، والشرطة تبحث عن شخص وتصف شعره وقميصه، فهو المشتبه به. ولا تصلح pavement أو display لأنهما ليسا شخصاً.'},
+   {q:'The news about the plane crash was ____. There were no survivors.', a:'grim', ex:'grim = كئيب ومحزن جداً. الدليل: There were no survivors، أي لم ينجُ أحد، فالخبر محزن. والفراغ بعد was يحتاج صفة، و grim هي الصفة المناسبة في القائمة.'},
+   {q:'I was just thinking of Tom when I bumped into him on the street. What a ____!', a:'coincidence', ex:'coincidence = مصادفة. كان يفكر في توم فقابله في الشارع فجأة دون موعد، وهذه مصادفة. وبعد What a نحتاج اسماً، فلا تصلح assume لأنها فعل.'},
+   {q:'Alex had a new house alarm ____ to keep his home safe.', a:'installed', ex:'installed = رُكِّب. التركيب had something done معناه: طلب من غيره أن يفعل له الشيء، أي أن أليكس جعل أحداً يركّب له جهاز إنذار. ولا تصلح insured لأن المقصود تركيب الجهاز لحماية البيت، لا التأمين عليه.'},
+   {q:'My brother fell on the ____ at the skateboard park and broke his wrist.', a:'pavement', ex:'pavement = الأرضية المرصوفة (الأسفلت أو الرصيف)، وهي الأرض التي سقط عليها أخوه في حديقة التزلّج فكُسر معصمه. وبعد on the نحتاج اسماً لمكان، ولا يصلح display لأنه واجهة عرض.'},
+   {q:'I ____ that I’m meeting her at the usual time. But maybe I’d better check.', a:'assume', ex:'assume = أفترض أو أظن. الدليل: But maybe I’d better check، أي ربما يجب أن أتأكد، فهو غير متأكد. وبعد I نحتاج فعلاً في المضارع، و assume هي الفعل الوحيد المناسب في القائمة.'},
+   {q:'The department store has a beautiful vacation ____ in their window.', a:'display', ex:'display = عرض أو واجهة عرض. الدليل: in their window، أي في نافذة المتجر، والمتاجر تعرض بضاعتها في النوافذ. وقبل الفراغ vacation (صفة للعرض)، فنحتاج اسماً.'}
   ]},
  {id:'v2cw', src:'كتاب النشاط ص 227', title:'A. Complete the crossword puzzle.',
   type:'write', note:'اكتب الكلمة كاملة. بين القوسين عدد الحروف في شبكة الكلمات المتقاطعة.',
@@ -290,12 +290,12 @@ const VOCAB = [
   bank:['commercial','relatively','undisturbed','ecosystem','surface','widespread'], type:'choice', useBank:true,
   intro:'I live in a beautiful area of Panama that is very popular with tourists.',
   items:[
-   {q:'In the last few years, there has been (1) ____ development of large, impersonal hotels.', a:'widespread', ex:'widespread = واسع الانتشار. وصف لكلمة development: تطوير منتشر في كل مكان.'},
+   {q:'In the last few years, there has been (1) ____ development of large, impersonal hotels.', a:'widespread', ex:'widespread = واسع الانتشار. الفراغ قبل الاسم development فنحتاج صفة، والمعنى: انتشر بناء الفنادق الكبيرة في كل مكان. ولا تصلح relatively لأنها ظرف لا يصف الاسم.'},
    {q:'Lately, I’ve been thinking about opening a small, friendly hotel. It would be (2) ____ close to the center of town,', a:'relatively', ex:'relatively = نسبياً. تأتي قبل الصفة close، فالفراغ يحتاج ظرفاً (ينتهي بـ ly).'},
-   {q:'but far enough away that the guests would be (3) ____ by the noise and traffic.', a:'undisturbed', ex:'undisturbed = غير منزعج. الفندق بعيد بما يكفي فلا يزعجهم الضجيج.'},
-   {q:'I’d like my hotel to have a view of the water. There’s nothing I like better than to watch the sun reflect off the (4) ____ of a lake.', a:'surface', ex:'surface = سطح. الشمس تنعكس على سطح البحيرة.'},
-   {q:'I’d also like to run a wildlife park close to the hotel. I wouldn’t charge admission to the park because I don’t think enjoying nature should be a (5) ____ activity.', a:'commercial', ex:'commercial = تجاري. لن يأخذ رسوماً لأنه لا يريد أن يكون الاستمتاع بالطبيعة نشاطاً تجارياً.'},
-   {q:'However, I’d limit the number of people who could enter the park each day, as too many visitors would disrupt the (6) ____.', a:'ecosystem', ex:'ecosystem = النظام البيئي. كثرة الزوار تُخلّ بالنظام البيئي في المحمية.'}
+   {q:'but far enough away that the guests would be (3) ____ by the noise and traffic.', a:'undisturbed', ex:'undisturbed = غير منزعجين. الدليل: far enough away … by the noise and traffic، فالفندق بعيد بما يكفي فلا يزعج الضجيجُ والزحامُ النزلاءَ.'},
+   {q:'I’d like my hotel to have a view of the water. There’s nothing I like better than to watch the sun reflect off the (4) ____ of a lake.', a:'surface', ex:'surface = سطح. الدليل: the sun reflect off the ____ of the lake، والشمس تنعكس على سطح البحيرة. ولا تصلح ecosystem لأن الضوء لا ينعكس على «نظام بيئي».'},
+   {q:'I’d also like to run a wildlife park close to the hotel. I wouldn’t charge admission to the park because I don’t think enjoying nature should be a (5) ____ activity.', a:'commercial', ex:'commercial = تجاري. الدليل: I wouldn’t charge admission، أي لن يأخذ رسوم دخول، لأنه لا يرى أن الاستمتاع بالطبيعة يجب أن يكون تجارياً.'},
+   {q:'However, I’d limit the number of people who could enter the park each day, as too many visitors would disrupt the (6) ____.', a:'ecosystem', ex:'ecosystem = النظام البيئي. الدليل: too many visitors would disrupt، أي أن كثرة الزوار تُخلّ بتوازن النبات والحيوان في المحمية. ولا تصلح surface لأن الزوار لا يُخلّون بـ«سطح».'}
   ]},
  {id:'v3vb', src:'كتاب الطالب ص 39', title:'Vocabulary Building A. You will see these words in the reading on pages 40 and 41. Match the words with their meanings.',
   type:'match', keys:[['a','the action of cutting down trees to clear forests'],['b','distinguishing traits or qualities'],['c','something that causes a person to act'],['d','abundantly green, fertile'],['e','careful protection of something'],['f','to keep safe from injury, harm, or destruction'],['g','lessening, diminishing'],['h','geographically isolated'],['i','not spoiled']],
@@ -327,12 +327,12 @@ const VOCAB = [
   bank:['cozy','relatively','unique','alternative','ecosystem','surface','widespread','capsule','commercial','undisturbed'],
   example:'commercial: something that will be used for business purposes; not personal', type:'choice', useBank:true,
   items:[
-   {q:'____: mostly; more or less', a:'relatively', ex:'relatively = نسبياً، أي إلى حدٍّ ما.'},
+   {q:'____: mostly; more or less', a:'relatively', ex:'relatively = نسبياً، أي إلى حدٍّ ما، وهذا معنى mostly; more or less.'},
    {q:'____: one of a kind; unusual', a:'unique', ex:'unique = فريد، لا مثيل له (one of a kind).'},
    {q:'____: another option or choice', a:'alternative', ex:'alternative = بديل، أي خيار آخر.'},
-   {q:'____: warm and comforting', a:'cozy', ex:'cozy = دافئ ومريح.'},
+   {q:'____: warm and comforting', a:'cozy', ex:'cozy = دافئ ومريح، وهذا معنى warm and comforting. نقول a cozy room، أي غرفة دافئة مريحة.'},
    {q:'____: covering a large area', a:'widespread', ex:'widespread = منتشر على مساحة واسعة.'},
-   {q:'____: the outside or top of something', a:'surface', ex:'surface = السطح الخارجي أو الأعلى.'},
+   {q:'____: the outside or top of something', a:'surface', ex:'surface = السطح، أي الجزء الخارجي أو الأعلى من الشيء، مثل the surface of the water (سطح الماء).'},
    {q:'____: plants and animals that work together in nature', a:'ecosystem', ex:'ecosystem = النظام البيئي: نبات وحيوان يعيشان معاً في توازن.'},
    {q:'____: in its natural state; not bothered or touched', a:'undisturbed', ex:'undisturbed = على حاله الطبيعية، لم يُلمس ولم يُزعَج.'},
    {q:'____: a kind of container', a:'capsule', ex:'capsule = كبسولة، أي نوع من الحاويات (ومنها capsule hotels).'}
@@ -375,12 +375,12 @@ const VOCAB = [
   bank:['puzzling','broadcast','contestants','version','prosperous','award','plot'],
   example:'This is a confusing mystery! → puzzling (above confusing)', type:'choice', useBank:true,
   items:[
-   {q:'They will air the TV show tomorrow night at 8:00.', a:'broadcast', ex:'air = broadcast (يبثّ).'},
-   {q:'The story is about aliens that come to Earth.', a:'plot', ex:'story = plot (حبكة القصة).'},
-   {q:'There are only two competitors left!', a:'contestants', ex:'competitors = contestants (المتسابقون).'},
-   {q:'I like the graphics variation of that computer game.', a:'version', ex:'variation = version (نسخة).'},
-   {q:'The winner gets a cash prize.', a:'award', ex:'prize = award (جائزة).'},
-   {q:'There are many wealthy people who work in the television industry.', a:'prosperous', ex:'wealthy = prosperous (ثري ومزدهر).'}
+   {q:'They will air the TV show tomorrow night at 8:00.', a:'broadcast', ex:'air هنا فعل بمعنى «يبثّ» البرنامج على التلفاز، ومرادفه broadcast. الدليل: the TV show tomorrow night at 8:00.'},
+   {q:'The story is about aliens that come to Earth.', a:'plot', ex:'story هنا تعني أحداث القصة، ومرادفها plot (حبكة القصة). وليست version لأن version تعني نسخة أو إصدار.'},
+   {q:'There are only two competitors left!', a:'contestants', ex:'competitors = المتنافسون، ومرادفها contestants (المتسابقون في مسابقة).'},
+   {q:'I like the graphics variation of that computer game.', a:'version', ex:'variation = نسخة معدّلة من الشيء، ومرادفها version (نسخة أو إصدار)، مثل نسخة جديدة من لعبة.'},
+   {q:'The winner gets a cash prize.', a:'award', ex:'prize = جائزة، ومرادفها award. الدليل: The winner gets، أي الفائز يحصل عليها.'},
+   {q:'There are many wealthy people who work in the television industry.', a:'prosperous', ex:'wealthy = ثري، ومرادفها prosperous (مزدهر وناجح مالياً).'}
   ]}
 ]},
 {u:5, ex:[
@@ -422,25 +422,25 @@ const VOCAB = [
   intro:'Mr. Canon: So, Khaled, what kind of job are you interested in getting after college?',
   items:[
    {q:'Khaled: Actually, I’m not sure. That’s why I’m here. I know I want to have a lot of job (1) ____.', a:'satisfaction', ex:'job satisfaction = الرضا الوظيفي. ويؤكّده الرد: it is important to like your job.'},
-   {q:'Mr. Canon: Yes, well, it is important to like your job. What kind of (2) ____ do you hope to earn?', a:'income', ex:'income = الدخل. الدليل: earn (يكسب) و enough money في الرد.'},
-   {q:'Khaled: Well, I mostly just want to be sure that I have enough money to live on. What’s more important to me is that I feel (3) ____. I need to know that people are grateful for what I do.', a:'appreciated', ex:'appreciated = مُقدَّر. الدليل: people are grateful for what I do.'},
-   {q:'Mr. Canon: I see. And what about working with others? Do any of your classes (4) ____ groupwork?', a:'entail', ex:'entail = تتطلّب. بعد Do any of your classes نحتاج فعلاً في المصدر.'},
-   {q:'Khaled: Oh, yes, a lot of them do. In fact, my (5) ____ senior seminar grade is based on a group project. / Mr. Canon: Wow—the whole thing?', a:'entire', ex:'entire = كامل. الدليل: the whole thing في رد المرشد.'},
-   {q:'Khaled: Yeah, but I don’t mind. I (6) ____ well with others when I’m in a group. We always get along well.', a:'cooperate', ex:'cooperate = أتعاون. الدليل: well with others و get along well.'},
-   {q:'I try to be (7) ____ when working with other people. / Mr. Canon: Well, it’s important to be polite and show consideration.', a:'respectful', ex:'respectful = محترم. الدليل: polite and show consideration.'},
-   {q:'Mr. Canon: What’s your current employment (8) ____? / Khaled: Well, I have a part-time job at the library.', a:'status', ex:'employment status = الوضع الوظيفي، أي هل تعمل الآن أم لا.'}
+   {q:'Mr. Canon: Yes, well, it is important to like your job. What kind of (2) ____ do you hope to earn?', a:'income', ex:'income = الدخل. الدليل: الفعل earn (يكسب)، ورد خالد عن enough money to live on، أي مال يكفيه للعيش. ولا تصلح satisfaction لأن الرضا لا «يُكسَب» مالاً.'},
+   {q:'Khaled: Well, I mostly just want to be sure that I have enough money to live on. What’s more important to me is that I feel (3) ____. I need to know that people are grateful for what I do.', a:'appreciated', ex:'appreciated = مُقدَّر. الدليل: people are grateful for what I do، أي يريد أن يشعر أن الناس ممتنّون لعمله. وبعد feel نحتاج صفة، فلا تصلح income أو status.'},
+   {q:'Mr. Canon: I see. And what about working with others? Do any of your classes (4) ____ groupwork?', a:'entail', ex:'entail = تتطلّب. بعد Do any of your classes نحتاج فعلاً في المصدر، والمعنى: هل في موادك عمل جماعي؟ ولا تصلح cooperate لأن الفاعل هو المواد (classes)، والمواد لا «تتعاون».'},
+   {q:'Khaled: Oh, yes, a lot of them do. In fact, my (5) ____ senior seminar grade is based on a group project. / Mr. Canon: Wow—the whole thing?', a:'entire', ex:'entire = كامل. الدليل: رد المرشد the whole thing، أي درجة المادة كلها قائمة على مشروع جماعي. والفراغ قبل الاسم grade فنحتاج صفة.'},
+   {q:'Khaled: Yeah, but I don’t mind. I (6) ____ well with others when I’m in a group. We always get along well.', a:'cooperate', ex:'cooperate = أتعاون. الدليل: well with others و We always get along well، أي يتفاهم مع زملائه دائماً. وبعد I نحتاج فعلاً، و cooperate هي الفعل المناسب.'},
+   {q:'I try to be (7) ____ when working with other people. / Mr. Canon: Well, it’s important to be polite and show consideration.', a:'respectful', ex:'respectful = محترم ومراعٍ للآخرين. الدليل: رد المرشد polite and show consideration، أي مهذّب ويراعي غيره. وبعد to be نحتاج صفة.'},
+   {q:'Mr. Canon: What’s your current employment (8) ____? / Khaled: Well, I have a part-time job at the library.', a:'status', ex:'employment status = الوضع الوظيفي، أي هل تعمل الآن أم لا. الدليل: رد خالد I have a part-time job at the library.'}
   ]}
 ]},
 {u:6, ex:[
  {id:'v6qc', src:'كتاب الطالب ص 83', title:'Quick Check A. Vocabulary. Complete the sentences with these words:',
   bank:['conserve','organic','source','consumption','pesticides','air conditioner'], type:'choice', useBank:true,
   items:[
-   {q:'It’s freezing in here. Why is the ____ set so high?', a:'air conditioner', ex:'air conditioner = المكيّف. المكان بارد جداً لأن المكيّف يعمل بقوة عالية.'},
-   {q:'Half of the average family’s energy ____ is used for heating and cooling their home.', a:'consumption', ex:'energy consumption = استهلاك الطاقة.'},
-   {q:'Farmers use ____ to stop bugs and weeds from killing their crops.', a:'pesticides', ex:'pesticides = المبيدات الحشرية. الدليل: stop bugs.'},
-   {q:'____ food is produced entirely without chemicals.', a:'organic', ex:'organic food = الطعام العضوي، المنتَج دون كيماويات.'},
-   {q:'Pollution is the ____ of many environmental problems.', a:'source', ex:'source = المصدر أو الأصل.'},
-   {q:'When the cost of electricity increases, people are more likely to ____ energy.', a:'conserve', ex:'conserve = يوفّر أو يقتصد. بعد to نحتاج فعلاً.'}
+   {q:'It’s freezing in here. Why is the ____ set so high?', a:'air conditioner', ex:'air conditioner = المكيّف. الدليل: It’s freezing in here، أي المكان بارد جداً، لأن المكيّف مضبوط على درجة عالية (set so high).'},
+   {q:'Half of the average family’s energy ____ is used for heating and cooling their home.', a:'consumption', ex:'energy consumption = استهلاك الطاقة. الدليل: is used for heating and cooling، أي ما نستعمله من طاقة. ولا تصلح source لأن المقصود كمية الاستعمال لا مصدر الطاقة.'},
+   {q:'Farmers use ____ to stop bugs and weeds from killing their crops.', a:'pesticides', ex:'pesticides = المبيدات الحشرية. الدليل: to stop bugs and weeds from killing their crops، أي يستعملها المزارعون ليمنعوا الحشرات والأعشاب من إتلاف المحصول.'},
+   {q:'____ food is produced entirely without chemicals.', a:'organic', ex:'organic food = الطعام العضوي. الدليل: produced entirely without chemicals، أي يُنتَج دون أي مواد كيميائية.'},
+   {q:'Pollution is the ____ of many environmental problems.', a:'source', ex:'source = المصدر أو الأصل. المعنى: التلوث هو أصل كثير من المشكلات البيئية. ولا تصلح consumption لأن المقصود من أين تأتي المشكلات، لا الاستهلاك.'},
+   {q:'When the cost of electricity increases, people are more likely to ____ energy.', a:'conserve', ex:'conserve = يوفّر أو يقتصد. الدليل: When the cost of electricity increases، أي عندما ترتفع الفاتورة يحاول الناس التوفير. وبعد to نحتاج فعلاً، و conserve هي الفعل المناسب.'}
   ]},
  {id:'v6vb', src:'كتاب الطالب ص 87', title:'Vocabulary Building A. You will see these words in the reading on pages 88 and 89. Match the words with their meanings.',
   type:'match', keys:[['a','loss of something for a specific purpose'],['b','extremely large'],['c','dedicated'],['d','basic service supplied by a business or facility such as electricity or running water'],['e','depending on'],['f','strong and courageous'],['g','a way of seeing something'],['h','severe, difficult']],
@@ -458,16 +458,16 @@ const VOCAB = [
   bank:['conserve','efficient','plastic','tap water','consumption','organic','recycle','thermostat','crank up','pesticides','source'],
   example:'This is when food and plants are grown without chemicals. → organic', type:'choice', useBank:true,
   items:[
-   {q:'This is the water that you get right out of the sink.', a:'tap water', ex:'tap water = ماء الصنبور.'},
-   {q:'This is what we do when we turn something up, like the heat or the volume on our radio.', a:'crank up', ex:'crank up = يرفع (الحرارة أو الصوت).'},
-   {q:'These are chemicals that farmers use to keep bugs and animals away from the fruits and vegetables they grow.', a:'pesticides', ex:'pesticides = مبيدات حشرية.'},
-   {q:'This is the gauge that controls the temperature of our heat, air conditioning, or hot water heater.', a:'thermostat', ex:'thermostat = منظّم الحرارة.'},
-   {q:'This is when we try to save something by only using a little of it. We usually do this because there is a limited supply of it and we don’t want to waste it.', a:'conserve', ex:'conserve = يقتصد ويوفّر.'},
-   {q:'This is a synthetic material that we use in place of metal and wood. It’s light and difficult to break.', a:'plastic', ex:'plastic = البلاستيك، مادة صناعية خفيفة.'},
-   {q:'This is the act of using something, or the amount that we use of something.', a:'consumption', ex:'consumption = الاستهلاك.'},
-   {q:'This is where something comes from; the origin.', a:'source', ex:'source = المصدر.'},
+   {q:'This is the water that you get right out of the sink.', a:'tap water', ex:'tap water = ماء الصنبور. الدليل: right out of the sink، أي الماء الذي يخرج من حنفية المغسلة.'},
+   {q:'This is what we do when we turn something up, like the heat or the volume on our radio.', a:'crank up', ex:'crank up = يرفع الشيء، مثل الحرارة أو صوت الراديو. الدليل: turn something up.'},
+   {q:'These are chemicals that farmers use to keep bugs and animals away from the fruits and vegetables they grow.', a:'pesticides', ex:'pesticides = مبيدات حشرية. الدليل: chemicals … to keep bugs and animals away، أي مواد كيميائية تُبعد الحشرات عن المحاصيل.'},
+   {q:'This is the gauge that controls the temperature of our heat, air conditioning, or hot water heater.', a:'thermostat', ex:'thermostat = منظّم الحرارة. الدليل: the gauge that controls the temperature، أي الجهاز الذي يضبط درجة الحرارة.'},
+   {q:'This is when we try to save something by only using a little of it. We usually do this because there is a limited supply of it and we don’t want to waste it.', a:'conserve', ex:'conserve = يقتصد ويوفّر. الدليل: save something by only using a little of it، أي نستعمل القليل منه لأن كميته محدودة.'},
+   {q:'This is a synthetic material that we use in place of metal and wood. It’s light and difficult to break.', a:'plastic', ex:'plastic = البلاستيك. الدليل: a synthetic material، أي مادة صناعية نستعملها بدل المعدن والخشب، وهي خفيفة ويصعب كسرها.'},
+   {q:'This is the act of using something, or the amount that we use of something.', a:'consumption', ex:'consumption = الاستهلاك. الدليل: the act of using something، أي استعمال الشيء أو الكمية التي نستعملها منه.'},
+   {q:'This is where something comes from; the origin.', a:'source', ex:'source = المصدر. الدليل: where something comes from; the origin، أي المكان الذي يأتي منه الشيء.'},
    {q:'This is how we describe something that is productive or economical.', a:'efficient', ex:'efficient = كفء واقتصادي (fuel efficient = موفّر للوقود).'},
-   {q:'This is when we make something new out of old material.', a:'recycle', ex:'recycle = يعيد التدوير.'}
+   {q:'This is when we make something new out of old material.', a:'recycle', ex:'recycle = يعيد التدوير. الدليل: make something new out of old material، أي نصنع شيئاً جديداً من مواد قديمة.'}
   ]}
 ]}
 ];
@@ -913,11 +913,11 @@ const READING = [
    {q:'Detective Colmes was at the police station when he heard about the robbery.', a:false, ex:'خطأ. النص يقول: Detective Colmes was at the coffee shop around the corner. كان في المقهى لا في مركز الشرطة.'},
    {q:'The broken glass was inside the store.', a:false, ex:'خطأ. الزجاج كان على الرصيف خارج المحل (broken glass on the pavement / the sidewalk, littered with glass)، وهذا هو الدليل على أن الكسر من الداخل.'},
    {q:'The Center Street Bowling Alley is the only bowling alley in the city.', a:false, ex:'خطأ. النص يقول the oldest bowling alley in the city، أي الأقدم لا الوحيدة. وهذا مهم للّغز: لو كانت الوحيدة لعرف جينر مكانها دون أن يكون هناك.'},
-   {q:'Mike Jenner was Bob Reynolds’s friend.', a:false, ex:'خطأ. كانا متنافسين: have been having a bitter campaign battle.'},
+   {q:'Mike Jenner was Bob Reynolds’s friend.', a:false, ex:'خطأ. لم يكونا صديقين، بل متنافسين في الانتخابات. الدليل: have been having a bitter campaign battle، أي بينهما معركة انتخابية حادة.'},
    {q:'Colmes left his cell phone at the bowling alley on purpose.', a:true, ex:'صحيح. Colmes took his cell phone out of his pocket and left it behind، فقد أخرجه وتركه عمداً ليختبر جينر.'}
  ]},
  qs2:{id:'r2p', title:'Crime Puzzles — the two questions in the passage', type:'open', items:[
-   {q:'What crime does Colmes suspect Mr. Jones of committing? Why?', a:'Detective Colmes suspects that Mr. Jones took the jewelry himself and pretended that there had been a burglary so he could collect insurance money. The broken window is Colmes’s clue. If someone had broken into the shop, the broken glass should have been on the inside of the shop. Since it was outside the store, the window must have been broken from inside.', ex:'الجواب منقول من مربع Answer في الكتاب. الدليل الأقوى مكان الزجاج.'},
+   {q:'What crime does Colmes suspect Mr. Jones of committing? Why?', a:'Detective Colmes suspects that Mr. Jones took the jewelry himself and pretended that there had been a burglary so he could collect insurance money. The broken window is Colmes’s clue. If someone had broken into the shop, the broken glass should have been on the inside of the shop. Since it was outside the store, the window must have been broken from inside.', ex:'الجواب من مربع Answer في الكتاب. وفكرته: الزجاج المكسور كان على الرصيف خارج المحل، ولو كسر لصٌّ النافذةَ من الخارج لسقط الزجاج داخل المحل. فالنافذة كُسرت من الداخل، أي أن السيد جونز هو من فعل ذلك ليحصل على مال التأمين.'},
    {q:'He was arrested and charged with murder. Why?', a:'Detective Colmes never told Mr. Jenner in which bowling alley the murder took place. Yet Mr. Jenner knew which bowling alley to go to for Colmes’s phone. Mr. Jenner must have known where the murder took place because he was there!', ex:'الجواب من مربع Answer في الكتاب. وفكرته: المحقق لم يخبر السيد جينر بمكان الجريمة، ومع ذلك ذهب جينر إلى صالة البولينغ الصحيحة، فلا بد أنه كان هناك وقت الجريمة.'}
  ]}},
 {u:3, id:'r3', src:'كتاب الطالب ص 40–41', title:'Ecotourism: See the World While Saving It',
@@ -956,11 +956,11 @@ const READING = [
  tips:['هذا النص مليء بالأسماء والسنوات. اصنع جدولاً صغيراً: الاسم، الاختراع، السنة، الأثر. وهو المطلوب في السؤال 6.','سؤال How old is the concept? يحتاج حساباً: من 1904 إلى اليوم.','أسئلة Why تجد جوابها غالباً بعد because أو في جملة تشرح المعنى، مثل الربط بين tube و cathode-ray tube.'],
  qs:{id:'r4q', title:'After Reading — Answer the questions.', type:'open', items:[
    {q:'Explain what the two main schools of thought were in the early days.', a:'The first was based on Paul Nipkow’s rotating disks that supported a mechanical television system. The second was an electronic television system that used a cathode-ray tube, developed by Campbell-Swinton and Rosing.', ex:'الجواب في الفقرة الثانية: mechanical (Nipkow’s rotating disks) و electronic (cathode-ray tube).'},
-   {q:'How did Philo Farnsworth transmit an image? What did he use?', a:'He transmitted a television image of a dollar sign, using the dissector tube.', ex:'النص: the first inventor to transmit a television image, a dollar sign, using the dissector tube.'},
+   {q:'How did Philo Farnsworth transmit an image? What did he use?', a:'He transmitted a television image of a dollar sign, using the dissector tube.', ex:'في النص أن فارنزورث أول مخترع بثّ صورة تلفزيونية، وكانت الصورة علامة الدولار، واستعمل في ذلك أنبوباً اسمه the dissector tube.'},
    {q:'How old is the concept of color TV?', a:'It is more than a hundred years old. The earliest proposal for color television was patented in 1904.', ex:'النص: the earliest proposal for color television was patented in 1904. احسب من 1904 حتى اليوم: أكثر من 120 سنة.'},
-   {q:'Why is television called “the tube” by some people?', a:'Because of the cathode-ray tube (the kinescope) inside the television set.', ex:'النص يربط بين كلمة the tube و the cathode-ray tube في فقرة Zworykin.'},
+   {q:'Why is television called “the tube” by some people?', a:'Because of the cathode-ray tube (the kinescope) inside the television set.', ex:'السبب أن داخل جهاز التلفاز القديم أنبوباً اسمه the cathode-ray tube (أنبوب أشعة الكاثود)، فسمّى الناس التلفاز كله the tube. والمعلومة في فقرة Zworykin.'},
    {q:'How did Parker’s system affect developments?', a:'His intercarrier sound system (1948) is used in all television receivers in the world. Without it, televisions would probably have been too costly for most people, so it made TVs affordable.', ex:'النص: Without it, televisions would probably have been too costly for most people.'},
-   {q:'Read the text again. Find each inventor’s name, the name of his invention, and the approximate year. Write the information in the chart along with the effect that each invention had on the evolution of television. (Year – Inventor – Invention – Effects)', a:'1884 – Paul Nipkow – Nipkow disk – discovered the scanning principle.\n1924–1928 – John Baird – mechanical television – first moving pictures, first human face, color TV.\n(early) – Philo Farnsworth – dissector tube – first transmitted TV image; basis of all electronic TVs.\n1929 – Vladimir Zworykin – iconoscope and kinescope (cathode-ray tube) – TV with all the features of modern television.\n1948 – Louis W. Parker – intercarrier sound system – made TVs cheaper for most people.\n1964 – Bitzer, Slottow and Wilson – plasma display monitor – flat screen with improved image.', ex:'رتّب المخترعين حسب السنة، واكتب لكل واحد الأثر في جملة قصيرة.'}
+   {q:'Read the text again. Find each inventor’s name, the name of his invention, and the approximate year. Write the information in the chart along with the effect that each invention had on the evolution of television. (Year – Inventor – Invention – Effects)', a:'1884 – Paul Nipkow – Nipkow disk – discovered the scanning principle.\n1924–1928 – John Baird – mechanical television – first moving pictures, first human face, color TV.\n(early) – Philo Farnsworth – dissector tube – first transmitted TV image; basis of all electronic TVs.\n1929 – Vladimir Zworykin – iconoscope and kinescope (cathode-ray tube) – TV with all the features of modern television.\n1948 – Louis W. Parker – intercarrier sound system – made TVs cheaper for most people.\n1964 – Bitzer, Slottow and Wilson – plasma display monitor – flat screen with improved image.', ex:'رتّب المخترعين من الأقدم إلى الأحدث حسب السنة. واكتب لكل واحد: اسمه، ثم اسم اختراعه، ثم أثره في جملة قصيرة.'}
  ]}},
 {u:5, id:'r5', src:'كتاب الطالب ص 74–75', title:'You Do What for a Living?',
  before:'Read the passages and make a list of the unusual jobs.',
@@ -976,8 +976,8 @@ const READING = [
  tips:['كل وظيفة لها فقرة خاصة: حدّد الفقرة أولاً ثم ابحث عن الجواب داخلها.','كلمات السؤال قد تكون نفسها في النص: responsibilities = ما تفعله (analyzes, chooses, draws…)، و entail موجودة حرفياً.','أسئلة Why تجد جوابها بعد but أو because: captive elephants have fewer opportunities to roam.'],
  qs:{id:'r5q', title:'After Reading — Answer the questions.', type:'open', items:[
    {q:'What is Lily Martinez’s job?', a:'She is a doll fashion designer.', ex:'النص: Martinez is a doll fashion designer.'},
-   {q:'What are some of her responsibilities?', a:'She analyzes fashion trends, chooses fabrics, draws design sketches, and keeps a close eye on the styles of Paris and New York.', ex:'الجواب في الجملة ذات الأفعال الأربعة المتتالية في فقرة ليلي.'},
-   {q:'Describe what a flavorist does.', a:'A flavorist creates natural and artificial flavorings that go into foods. First, he identifies the individual chemicals found in nature. Then he recreates the flavors using different chemical combinations.', ex:'التعريف ثم الخطوات: first identifying… Then they recreate…'},
+   {q:'What are some of her responsibilities?', a:'She analyzes fashion trends, chooses fabrics, draws design sketches, and keeps a close eye on the styles of Paris and New York.', ex:'الجواب في فقرة ليلي، في الجملة التي فيها أربعة أفعال متتالية تصف عملها: تحلّل اتجاهات الموضة (analyzes)، وتختار الأقمشة (chooses)، وترسم التصاميم (draws)، وتتابع أزياء باريس ونيويورك (keeps a close eye on). انقل الأفعال الأربعة بترتيبها.'},
+   {q:'Describe what a flavorist does.', a:'A flavorist creates natural and artificial flavorings that go into foods. First, he identifies the individual chemicals found in nature. Then he recreates the flavors using different chemical combinations.', ex:'ابدأ بالتعريف: من يصنع النكهات الطبيعية والصناعية للطعام. ثم اذكر الخطوات كما في النص: أولاً يتعرّفون على مكوّنات النكهة (first identifying)، ثم يعيدون صنعها (Then they recreate).'},
    {q:'What are some of the benefits of manufactured flavors?', a:'They often last longer, have a stronger flavor, and smell better than flavors found in nature. They can also avoid the allergens in natural flavors.', ex:'النص: Such manufactured flavors often last longer, have a stronger flavor, and smell better… can also avoid the allergens.'},
    {q:'What does giving an elephant a pedicure entail?', a:'Elephant pedicurists scrape the bottom of the elephants’ feet to get rid of calluses, dirt, and embedded rocks. They also trim, file, and shape the elephants’ nails.', ex:'الجواب في آخر جملتين من الفقرة الخامسة: يكشطون باطن أقدام الفيلة لإزالة الجلد المتصلب والأوساخ والحصى، ثم يقصّون الأظافر ويبردونها ويشذبونها.'},
    {q:'Why is it important to give pedicures to captive elephants?', a:'Because their nails grow continuously, and captive elephants have fewer opportunities to roam, so their nails don’t wear down naturally. Also, dirt and embedded rocks can cause infection.', ex:'السبب: captive elephants have fewer opportunities to roam، والأوساخ والحصى قد تسبّب عدوى.'}
