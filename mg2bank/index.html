@@ -1560,7 +1560,7 @@ function homeHTML(){
  const last=lastPlace();
  return `<div class="hquick">
   ${last?`<button class="qcard cont" data-go="${last.h}"><span class="ic">▶️</span><span class="tx"><b>تابع من حيث توقفت</b><small>الوحدة ${last.u} · ${SK[last.k][1]}</small></span></button>`:`<button class="qcard cont" data-go="u1"><span class="ic">▶️</span><span class="tx"><b>ابدأ التدريب</b><small>من الوحدة 1</small></span></button>`}
-  <button class="qcard mock" data-go="mock"><span class="ic">📝</span><span class="tx"><b>اختبار تجريبي / تعويضي</b><small>لرفع درجتك أو تعويض اختبار فاتك</small></span></button>
+  <button class="qcard mock" data-go="mock"><span class="ic">📝</span><span class="tx"><b>اختبار تجريبي / تعويضي</b><small>لتعويض اختبار فاتك أو رفع درجتك، وللتدرّب على الاختبار النهائي</small></span></button>
  </div>
  <div class="pick-title"><span class="num">1</span>اختر الوحدة</div>
  <div class="ugrid">${[1,2,3,4,5,6].map(u=>{const ids=unitIds(u),ok=doneOf(ids),pc=ids.length?Math.round(ok*100/ids.length):0;
@@ -1610,7 +1610,7 @@ function render(){
  document.body.classList.toggle('inner',!!unit);
  const fb=$('#fHome');fb.hidden=!unit;
  if(unit&&tab){fb.textContent='→ رجوع';fb.dataset.go='u'+unit}else{fb.textContent='🏠 الرئيسية';fb.dataset.go=''}
- if(MODE==='mock'){document.body.classList.add('inner');fb.hidden=false;fb.textContent='🏠 الرئيسية';fb.dataset.go='';$('#main').innerHTML=`<div class="crumb"><span class="where">📝 اختبار تجريبي / تعويضي<small>من تمارين الوحدات 1–6</small></span><button class="home" data-go="">→ رجوع</button></div>`+mockHTML();return}
+ if(MODE==='mock'){document.body.classList.add('inner');fb.hidden=false;fb.textContent='🏠 الرئيسية';fb.dataset.go='';$('#main').innerHTML=`<div class="crumb"><span class="where">📝 اختبار تجريبي / تعويضي<small>تعويض ورفع درجة، وتدريب على الاختبار النهائي</small></span><button class="home" data-go="">→ رجوع</button></div>`+mockHTML();return}
  if(!unit){$('#main').innerHTML=homeHTML();return}
  if(!tab){$('#main').innerHTML=skillsHTML();return}
  let body={vocab:vocabHTML,grammar:grammarHTML,reading:readingHTML,writing:writingHTML,realtalk:realtalkHTML}[tab]();
@@ -1787,7 +1787,7 @@ function integHTML(){const I=integ(),dur=MOCK.end&&MOCK.start?new Date(MOCK.end)
  <tr><td>إدخال نص طويل دفعة واحدة (مُنع)</td><td class="${I.bulk?'warnc':''}">${I.bulk}</td></tr>
  <tr><td>مرات الخروج من صفحة الاختبار</td><td class="${I.away?'warnc':''}">${I.away}</td></tr></table>`}
 function mockHTML(){
- if(!MOCK)return `<div class="sechead"><h2>اختبار تجريبي / تعويضي</h2><p>اختبار منوّع يتولّد تلقائياً من تمارين البنك: مفردات، وقواعد، وقطعة قراءة، وموضوع كتابة، وكل محاولة تختلف عن غيرها. عند الانتهاء تظهر نتيجتك مباشرة، وتحتها زر واحد يرسل اختبارك ملف PDF إلى المعلم عبر الواتساب.</p></div>
+ if(!MOCK)return `<div class="sechead"><h2>اختبار تجريبي / تعويضي</h2><p class="mintro">لهذا الاختبار هدفان: فهو <b>تعويضي</b> لمن فاته اختبار أو يريد رفع درجته، وهو <b>تجريبي</b> يدرّبك على الاختبار النهائي، فتعرف شكل أسئلته ومستواك قبله.</p><p>اختبار منوّع يتولّد تلقائياً من تمارين البنك: مفردات، وقواعد، وقطعة قراءة، وموضوع كتابة، وكل محاولة تختلف عن غيرها. عند الانتهاء تظهر نتيجتك مباشرة، وتحتها زر واحد يرسل اختبارك ملف PDF إلى المعلم عبر الواتساب.</p></div>
  <form class="card mform" id="mstart" novalidate>
   <h3>بيانات الطالب</h3>
   <label for="mname">اسم الطالب الثلاثي</label><input class="inp" id="mname" dir="rtl" autocomplete="name" required placeholder="مثال: محمد عبدالله الغامدي">
@@ -2098,6 +2098,7 @@ body.inner .sndbtn{width:42px;height:42px;padding:0;min-height:0}
 .card h3{line-height:1.5}
 @media(max-width:480px){body.inner .hwrap h1{font-size:20px}}
 footer{padding-bottom:90px}
+.mintro{background:#fff8ec;border:1.5px solid #f0d3a8;border-radius:14px;padding:10px 14px;color:#4a3510;margin:6px 0 10px}
 
 .wg{background:#f3f9ff;border:1.5px solid #cfe3f3;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:17px}
 .wgt{font-weight:800;color:#12466e;margin-bottom:4px}
