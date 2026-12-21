@@ -70,17 +70,14 @@ main{padding:22px 0 30px;min-height:70vh}
 
 <style>
 /* trail */
-.trail{position:relative;height:104px;border-radius:20px;overflow:hidden;background:linear-gradient(#e6f6fd,#f3fbf6);margin-bottom:16px}
-.trail svg{position:absolute;inset:0;width:100%;height:100%}
-.trail .path{position:absolute;inset-inline:6%;bottom:34px;height:0;border-top:4px dashed #b9cdc1}
-.trail .done{position:absolute;inset-inline-start:6%;bottom:34px;height:4px;background:var(--gr);border-radius:4px;transition:width .5s}
-.pin{position:absolute;bottom:22px;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700;color:var(--soft)}
-.pin i{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #b9cdc1;margin-bottom:2px}
-.pin.on i{border-color:var(--gr);background:var(--mint)}
-.pin.on{color:var(--ink)}
-.pin small{position:absolute;top:28px;white-space:nowrap}
-.walker{position:absolute;bottom:46px;transform:translateX(50%);transition:right .5s;width:34px;height:34px;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--or);box-shadow:0 3px 8px rgba(0,0,0,.2)}
-.walker::after{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+.trail{position:relative;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px 26px 20px;margin:6px 0 18px;box-shadow:0 6px 18px rgba(40,90,60,.07)}
+.trail .rail{position:relative;height:30px}
+.trail .rail::before{content:"";position:absolute;inset-inline:15px;top:13px;height:5px;border-radius:5px;background:#e3ece6}
+.trail .done{position:absolute;inset-inline-start:15px;top:13px;height:5px;border-radius:5px;background:var(--gr);transition:width .5s}
+.pin{position:absolute;top:0;transform:translateX(50%);width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #cfdcd4;display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--soft);transition:.3s}
+.pin.on{border-color:var(--gr);background:var(--gr);color:#fff}
+.pin.cur{border-color:var(--or);color:var(--or);background:#fff;box-shadow:0 0 0 5px rgba(240,154,46,.18)}
+.trail .pct{text-align:center;margin-top:12px;font-size:15px;color:var(--soft);font-weight:700}
 .stage{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .stage b{font-size:20px}.stage span{color:var(--soft);font-size:17px}
 </style>
@@ -232,7 +229,6 @@ const Q=[];
 const NQ=Q.length,PER=4,NB=NQ/PER;
 const LBL=['غير موافق بشدة','غير موافق','غير موافق قليلاً','محايد','موافق قليلاً','موافق','موافق بشدة'];
 const LED=['#ec7f12','#f39a2e','#f8bf73','#e7c442','#8fd6ad','#45b97f','#22995f'];
-const PINS=['الانطلاق','الوادي','الغابة','الجبل','القمة'];
 
 const DIMS={
 EI:{a:'E',b:'I',an:'منفتح اجتماعي',bn:'هادئ متأمّل',c:'#f39a2e',q:'من أين تستمد طاقتك؟',ad:'تستمد طاقتك من الناس والنشاط والحديث.',bd:'تستمد طاقتك من الهدوء والتفكير والوقت مع نفسك.'},
@@ -262,9 +258,9 @@ ESFP:{n:'صانع البهجة',d:'مرح عفوي، يحب الناس والح�
 const GRID=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
 
 const BREAKS=[
- {t:'وصلت الوادي!',s:'قطعت ربع الطريق، أحسنت.',f:'لا يوجد نمط أفضل من غيره؛ فلكل نمط نقاط قوة يحتاجها الفريق.'},
- {t:'وصلت الغابة!',s:'أنت الآن في منتصف الرحلة.',f:'المتأمّل الهادئ ليس خجولاً بالضرورة؛ هو فقط يستعيد طاقته في الهدوء.'},
- {t:'وصلت الجبل!',s:'بقيت محطة واحدة وتصل إلى القمة.',f:'شخصيتك تنمو مع الوقت، وتستطيع تطوير أي مهارة مهما كان نمطك.'}
+ {t:'أنهيت المحطة الأولى!',s:'قطعت ربع الطريق، أحسنت.',f:'لا يوجد نمط أفضل من غيره؛ فلكل نمط نقاط قوة يحتاجها الفريق.'},
+ {t:'أنهيت المحطة الثانية!',s:'أنت الآن في منتصف الرحلة.',f:'المتأمّل الهادئ ليس خجولاً بالضرورة؛ هو فقط يستعيد طاقته في الهدوء.'},
+ {t:'أنهيت المحطة الثالثة!',s:'بقيت محطة واحدة وتصل إلى نتيجتك.',f:'شخصيتك تنمو مع الوقت، وتستطيع تطوير أي مهارة مهما كان نمطك.'}
 ];
 
 /* ===== الحالة ===== */
@@ -342,12 +338,12 @@ function rIntro(){
 }
 
 function trail(){
-  const p=answered()/NQ*100;
-  return `<div class="trail" aria-label="تقدمك: ${answered()} من ${NQ}">
-  <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q12 14 24 26 T50 22 T76 14 T100 24 V40 H0Z" fill="#cdebd9"/><path d="M0 34 Q18 24 36 32 T70 28 T100 32 V40 H0Z" fill="#b6e1c7"/></svg>
-  <div class="path"></div><div class="done" style="width:${p*0.88}%"></div>
-  ${PINS.map((n,i)=>`<div class="pin ${p>=i*25?'on':''}" style="right:${6+i*22}%"><i></i><small>${n}</small></div>`).join('')}
-  <div class="walker" style="right:${6+p*0.88}%"></div></div>`;
+  const n=answered(),p=n/NQ*100,cur=S.done?4:Math.floor(S.b/3);
+  const pos=i=>`calc(15px + (100% - 30px) * ${i/4})`;
+  return `<div class="trail" aria-label="تقدمك: ${n} من ${NQ}"><div class="rail">
+  <div class="done" style="width:calc((100% - 30px) * ${p/100})"></div>
+  ${[0,1,2,3,4].map(i=>{const on=i<cur,c=i===cur&&i<4;return `<div class="pin ${on?'on':''} ${c?'cur':''}" style="right:${pos(i)}">${i===4?'★':(on?'✓':i+1)}</div>`}).join('')}
+  </div><div class="pct">أنجزت ${Math.round(p)}%</div></div>`;
 }
 
 function rTest(){
@@ -365,7 +361,7 @@ function rTest(){
       <div class="val"><span>حرّك المفتاح</span></div></div>`;
   }
   app.innerHTML=`<div class="wrap">${trail()}
-   <div class="stage"><b>المحطة ${st+1} من 4: نحو ${PINS[st+1]}</b><span>اللوحة ${S.b%3+1} من 3 · العبارات ${first+1}–${first+PER}</span></div>
+   <div class="stage"><b>المحطة ${st+1} من 4</b><span>اللوحة ${S.b%3+1} من 3 · العبارات ${first+1}–${first+PER}</span></div>
    <div class="board"><div class="legend" aria-hidden="true"><span>موافق بشدة ▲</span><span>محايد</span><span>غير موافق بشدة ▼</span></div>${ch}</div>
    <div class="msg" id="msg"></div>
    <div class="navrow"><button class="btn ghost" id="back">رجوع</button><button class="btn" id="next">${S.b===NB-1?'أظهر نتيجتي':'التالي'}</button></div></div>`;
