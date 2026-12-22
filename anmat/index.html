@@ -170,6 +170,22 @@ main{padding:22px 0 30px;min-height:70vh}
 .axis .tr{height:18px;border-radius:9px;background:#eef3f0;overflow:hidden;display:flex}
 .axis .tr i{display:block;height:100%;background:var(--c);border-radius:9px;transition:width 1s}
 .axis p{margin:4px 0 0;font-size:16px;color:var(--soft)}
+.more{display:grid;gap:12px}
+.more .mh{font-size:23px;margin:6px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.more .mh small{font-size:15px;color:var(--soft);font-weight:600}
+.dt2{padding:0;overflow:hidden;border-inline-start:6px solid var(--hc)}
+.dt2 summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:21px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.dt2 summary::-webkit-details-marker{display:none}
+.dt2 summary::after{content:"+";font-size:26px;color:var(--hc);transition:transform .25s}
+.dt2[open] summary::after{transform:rotate(45deg)}
+.dt2 .db{padding:0 22px 18px;font-size:18px}
+.dt2 .db p{margin:0 0 10px}.dt2 .db p:last-child{margin:0}
+.mjl{list-style:none;padding:0!important;margin:0 0 12px!important;display:grid;gap:8px}
+.mjl li{background:#eef8fd;border-radius:14px;padding:10px 14px;margin:0!important}
+.mjl b{display:block;font-size:18px}.mjl span{color:var(--soft);font-size:16px}
+.msg4u{background:linear-gradient(135deg,#fff7e8,#eef9f2);border-radius:22px;padding:22px;text-align:center;border:2px dashed #f2c46d}
+.msg4u small{color:var(--or);font-weight:800;font-size:16px}
+.msg4u p{margin:6px 0 0;font-size:21px;font-weight:700;line-height:1.7}
 .majors{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .majors span{background:#e8f6fd;border-radius:12px;padding:4px 12px;font-weight:600}
 .share{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center}
@@ -207,6 +223,7 @@ footer b{color:var(--ink)}
 <footer>إعداد: <b>أحمد بن سالم</b><br><a href="https://ahmedchoices.com/#tests" style="color:#cf7b14;font-weight:700">العودة إلى الموقع</a></footer>
 <div class="toast" id="toast"></div>
 
+<script src="more.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -427,7 +444,8 @@ function rBreak(){
 }
 
 function rResult(){
-  const r=compute(S.a),t=T[r.code],nm=S.name.trim();
+  const r=compute(S.a),t=T[r.code],x=X[r.code],nm=S.name.trim();
+  const det=(h,c,body)=>`<details class="card dt2" style="--hc:${c}"><summary>${h}</summary><div class="db">${body}</div></details>`;
   const sec=(h,c,body,cls='')=>`<section class="card ${cls}" style="--hc:${c}"><h3>${h}</h3>${body}</section>`;
   const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   const axes=DK.map(d=>{const D=DIMS[d],p=r.pct[d],A=p>=50;return `<div class="axis" style="--c:${D.c}">
@@ -441,13 +459,20 @@ function rResult(){
    <div class="tname" id="tname">${t.n}</div>
    <div class="chips">${t.tr.map(x=>`<span>${x}</span>`).join('')}</div>
    <div class="rgrid">
-    ${sec('من أنت؟','var(--gr)',`<p style="margin:0;font-size:20px">${t.d}</p>`,'full')}
+    ${sec('من أنت؟','var(--gr)',`<p style="margin:0 0 10px;font-size:20px">${t.d}</p><p style="margin:0;font-size:18px">${x.deep}</p>`,'full')}
     ${sec('قنواتك الأربع بالتفصيل','var(--sky)',axes,'full')}
     ${sec('نقاط قوتك','var(--gr)',ul(t.st))}
     ${sec('ما يمكنك تطويره','var(--or)',ul(t.gw))}
     ${sec('كيف تذاكر بذكاء؟','var(--sky)',ul(t.sd))}
     ${sec('كيف تتعامل معي؟','var(--sun)',`<p class="note" style="margin:0 0 4px">نصائح لزملائك ومعلميك حتى يفهموك:</p>${ul(t.dl)}`)}
-    ${sec('تخصصات ومهن تناسبك','var(--or)',`<div class="majors">${t.mj.map(x=>`<span>${x}</span>`).join('')}</div><p style="margin:0">هل تريد أن تتعمق أكثر؟ <a href="../bosla/">اكتشف ميولك المهنية في «بوصلة المسار»</a> وتعرّف على الجامعات والتخصصات المناسبة لك.</p>`,'full')}
+    <div class="full more"><h3 class="mh">اعرف نفسك أكثر <small>اضغط على أي بطاقة لتفتحها</small></h3>
+     ${det('في الفصل','var(--sky)',`<p><b>أين تبدع؟</b> ${x.cls[0]}</p><p><b>ما الذي قد يملّك؟</b> ${x.cls[1]}</p>`)}
+     ${det('مع أصدقائك وفي الفريق','var(--gr)',`<p><b>كيف أنت صديقاً؟</b> ${x.frd}</p><p><b>دورك في العمل الجماعي:</b> ${x.role}</p>`)}
+     ${det('تحت الضغط','var(--or)',`<p><b>ماذا يحدث لك؟</b> ${x.prs}</p><p><b>ما الذي يهدّئك؟</b> ${x.calm}</p>`)}
+     ${det('فخّ قد تقع فيه','var(--sun)',`<p><b>الفخّ:</b> ${x.trap}</p><p><b>طريق الخروج:</b> ${x.fix}</p>`)}
+    </div>
+    ${sec('تخصصات ومهن تناسبك','var(--or)',`<ul class="mjl">${t.mj.map((m,i)=>`<li><b>${m}</b><span>${x.why[i]}</span></li>`).join('')}</ul><p style="margin:0">هل تريد أن تتعمق أكثر؟ <a href="../bosla/">اكتشف ميولك المهنية في «بوصلة المسار»</a> وتعرّف على الجامعات والتخصصات المناسبة لك.</p>`,'full')}
+    <div class="full msg4u"><small>رسالة لك</small><p>${x.msg}</p></div>
     ${sec('بطاقتك الشخصية','var(--gr)',`<div class="share"><img id="cardImg" alt="بطاقة نمطك الشخصي"><div class="acts"><p style="margin:0">احفظ بطاقتك أو أرسلها لأصدقائك.</p><button class="btn" id="dl">حفظ البطاقة</button><button class="btn ghost" id="sh">مشاركة</button><p class="note" style="margin:0">إن لم يبدأ الحفظ، اضغط مطولاً على البطاقة واختر «حفظ الصورة».</p></div></div>`,'full')}
     ${sec('رمز نتيجتك للمعلم','var(--sky)',`<p style="margin:0 0 8px">إن طلب منك معلمك نتيجتك، انسخ هذا الرمز وأرسله له:</p><div class="rcode" id="rc">${esc(rc)}</div><div class="trow"><button class="btn ghost" id="cp">نسخ الرمز</button></div>`,'full')}
    </div>
