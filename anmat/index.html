@@ -212,6 +212,28 @@ select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:4
 .groups ol{margin:0;padding-inline-start:20px}
 .groups li span{direction:ltr;display:inline-block;font-weight:700;color:var(--sky);margin-inline-start:6px;font-size:16px}
 .tips li{margin:6px 0}
+.ttabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.ttabs button{min-height:42px;padding:4px 16px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink);font-size:16px;font-weight:700}
+.ttabs button.on{background:var(--gr);border-color:var(--gr);color:#fff}
+.tbtn{cursor:pointer;font:inherit;color:var(--ink);background:#fff;transition:transform .15s}
+.tbtn:active{transform:scale(.97)}
+.fam{margin-top:14px}.fam h3{font-size:23px;display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.fam h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--hc)}
+.fam .tbtn{border-color:var(--hc)}
+.ghead{display:flex;gap:16px;align-items:center;margin-bottom:4px;border-top:6px solid var(--hc)}
+.ghead small{color:var(--soft);font-size:16px}
+.gcode{direction:ltr;font-size:38px;font-weight:800;color:var(--hc);flex:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair h4{font-size:20px;margin:0 0 6px}.pair h4 span{direction:ltr;display:inline-block}
+.pair .tip{background:#f6faf8;border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.tl{display:inline-block;margin:4px 0 4px 6px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.stu{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.srow{border:2px solid var(--line);border-radius:14px;padding:12px}
+.srow .sn{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.srow p{margin:6px 0 0;font-size:16px}
+.eth{border:2px dashed #f2c46d;background:#fffaf0}.eth h3{margin-top:0}
+@media(max-width:520px){.pair{grid-template-columns:1fr}.ghead{flex-direction:column;align-items:flex-start}}
+
 @media(max-width:520px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
@@ -225,6 +247,7 @@ footer b{color:var(--ink)}
 <div class="toast" id="toast"></div>
 
 <script src="more.js"></script>
+<script src="teacher.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -543,21 +566,64 @@ function parse(txt){
     out.push({name:name||('طالب '+(out.length+1)),code})});
   return out;
 }
+const nStu=n=>n===1?'طالب واحد':n===2?'طالبان':n<=10?n+' طلاب':n+' طالباً';
+function tTabs(){const tabs=[['class','تحليل فصلي'],['guide','دليل الأنماط'],['dims','الجوانب الأربعة'],['scen','مواقف صفية']];
+  return `<div class="ttabs">${tabs.map(([k,n])=>`<button class="${(S.tt||'class')===k?'on':''}" data-tt="${k}">${n}</button>`).join('')}</div>`}
 function rTeacher(){
-  app.innerHTML=`<div class="wrap"><div class="card">
-   <h2>تحليل أنماط الفصل</h2>
+  const tt=S.tt||'class';
+  let body='';
+  if(tt==='class') body=`<div class="card">
+   <h2>تحليل أنماط فصلك</h2>
    <p style="margin:0 0 6px">اطلب من كل طالب نسخ «رمز نتيجته» من صفحة النتيجة وإرساله لك، ثم الصق الرموز هنا، كل طالب في سطر.</p>
    <textarea id="tin" placeholder="مثال: محمد — ENFP — E64 N70 F58 P61">${esc(S.tin||'')}</textarea>
    <div class="trow"><button class="btn" id="run">حلّل الفصل</button><button class="btn ghost" id="smp">جرّب ببيانات تجريبية</button>
-    <label>حجم المجموعة <select id="gs">${[2,3,4,5,6].map(n=>`<option ${n==S.gs?'selected':''}>${n}</option>`).join('')}</select></label>
-    <button class="btn ghost" id="toIntro">العودة للاختبار</button></div></div>
-   <div id="tout"></div></div>`;
-  $('#tin').oninput=e=>{S.tin=e.target.value;save()};
-  $('#gs').onchange=e=>{S.gs=+e.target.value;save();if(S.tin)analyze()};
-  $('#run').onclick=analyze;
-  $('#smp').onclick=()=>{S.tin=SAMPLE;$('#tin').value=SAMPLE;analyze(true)};
+    <label>عدد الطلاب في كل مجموعة <select id="gs">${[2,3,4,5,6].map(n=>`<option ${n==S.gs?'selected':''}>${n}</option>`).join('')}</select></label></div></div>
+   <div id="tout"></div>`;
+  else if(tt==='guide') body=S.tg&&TE[S.tg]?guideType(S.tg):guideAll();
+  else if(tt==='dims') body=`<div class="card"><h2>الجوانب الأربعة في الفصل</h2><p class="note" style="margin:0">كل نمط يتكون من أربعة حروف، وكل حرف يمثل جانباً. هذه علامات تساعدك على ملاحظة كل جانب عند طلابك، وطريقة التعامل معه.</p></div>
+    <div class="rgrid">${DK.map(d=>{const D=DIMS[d],M=DIMT[d];return `<section class="card full" style="--hc:${D.c}"><h3>${D.q}</h3>
+     <div class="pair"><div><h4 style="color:${D.c}">${D.an} <span>${D.a}</span></h4><ul>${M.a.map(x=>`<li>${x}</li>`).join('')}</ul><p class="tip"><b>كيف تتعامل معه؟</b> ${M.at}</p></div>
+     <div><h4 style="color:${D.c}">${D.bn} <span>${D.b}</span></h4><ul>${M.b.map(x=>`<li>${x}</li>`).join('')}</ul><p class="tip"><b>كيف تتعامل معه؟</b> ${M.bt}</p></div></div></section>`}).join('')}</div>`;
+  else body=`<div class="card"><h2>مواقف صفية</h2><p class="note" style="margin:0">مواقف يواجهها كل معلم، مع الأنماط التي يكثر فيها الموقف وطريقة التعامل معه. اضغط على أي نمط لتعرف عنه أكثر.</p></div>
+    <div class="more" style="margin-top:14px">${SCEN.map(c=>`<details class="card dt2" style="--hc:var(--or)"><summary>${c.q}</summary><div class="db"><p>${c.a}</p><p class="tlinks"><b>يكثر عند:</b> ${c.t.map(k=>`<button class="tl" data-ty="${k}">${k} · ${T[k].n}</button>`).join('')}</p></div></details>`).join('')}</div>
+    <section class="card eth" style="margin-top:16px"><h3>قبل أن تستعمل النتائج</h3><ul>${ETH.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
+  app.innerHTML=`<div class="wrap">${tTabs()}${body}
+   <div class="trow" style="justify-content:center;margin-top:18px"><button class="btn ghost" id="toIntro">العودة للاختبار</button></div></div>`;
+  app.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{S.tt=b.dataset.tt;S.tg='';go('teacher')});
+  app.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>openType(b.dataset.ty));
+  const bk=$('#gback');if(bk)bk.onclick=()=>{S.tg='';go('teacher')};
   $('#toIntro').onclick=()=>go('intro');
-  if(S.tin)analyze();
+  if(tt==='class'){
+    $('#tin').oninput=e=>{S.tin=e.target.value;save()};
+    $('#gs').onchange=e=>{S.gs=+e.target.value;save();if(S.tin)analyze()};
+    $('#run').onclick=()=>analyze();
+    $('#smp').onclick=()=>{S.tin=SAMPLE;$('#tin').value=SAMPLE;analyze(true)};
+    if(S.tin)analyze();
+  }
+}
+function openType(k){S.tt='guide';S.tg=k;go('teacher')}
+function guideAll(){
+  return `<div class="card"><h2>دليل الأنماط للمعلم</h2><p class="note" style="margin:0">الأنماط الستة عشر في أربع عائلات. اضغط على أي نمط لتعرف كيف تعرفه في الفصل، وكيف تدرّسه وتحفّزه، وما تتجنبه معه.</p></div>
+   ${FAM.map(f=>`<section class="card fam" style="--hc:${f.c}"><h3>${f.n}</h3><p class="note">${f.d}</p>
+    <div class="tgrid">${f.k.map(k=>`<button class="tcell tbtn" data-ty="${k}"><b>${k}</b><small>${T[k].n}</small></button>`).join('')}</div></section>`).join('')}`;
+}
+function guideType(k){
+  const t=T[k],e=TE[k],f=FAM.find(f=>f.k.includes(k));
+  const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const sec=(h,c,b,cls='')=>`<section class="card ${cls}" style="--hc:${c}"><h3>${h}</h3>${b}</section>`;
+  return `<div class="trow"><button class="btn ghost" id="gback">← كل الأنماط</button></div>
+   <div class="card ghead" style="--hc:${f.c}"><div class="gcode">${k}</div><div><h2 style="margin:0">${t.n}</h2><small>من عائلة ${f.n}</small><p style="margin:8px 0 0">${t.d}</p></div></div>
+   <div class="rgrid">
+    ${sec('كيف تعرفه في الفصل؟','var(--sky)',`<p style="margin:0">${e.signs}</p>`,'full')}
+    ${sec('كيف تدرّسه؟','var(--gr)',ul(e.teach))}
+    ${sec('ما الذي يحفّزه؟','var(--sun)',`<p style="margin:0">${e.motivate}</p>`)}
+    ${sec('ما الذي تتجنبه معه؟','var(--or)',`<p style="margin:0">${e.avoid}</p>`)}
+    ${sec('دوره في المجموعة','var(--gr)',`<p style="margin:0">${e.team}</p>`)}
+    ${sec('حين يكون تحت ضغط','var(--sky)',`<p style="margin:0 0 8px"><b>العلامات:</b> ${e.stress}</p><p style="margin:0"><b>كيف تدعمه؟</b> ${e.support}</p>`,'full')}
+    ${sec('نقاط قوته','var(--gr)',ul(t.st))}
+    ${sec('ما يحتاج إلى تطويره','var(--or)',ul(t.gw))}
+    ${sec('تخصصات تناسبه','var(--sky)',`<div class="majors">${t.mj.map(x=>`<span>${x}</span>`).join('')}</div>`,'full')}
+   </div>`;
 }
 function analyze(sample){
   const L=parse(S.tin||''),o=$('#tout');
@@ -579,12 +645,15 @@ function analyze(sample){
   const gtxt=G.map((x,i)=>`المجموعة ${i+1}: `+x.map(s=>`${s.name} (${s.code})`).join('، ')).join('\n');
   o.innerHTML=`${sample?'<p class="note" style="margin:12px 0 0">بيانات تجريبية للتوضيح.</p>':''}
    <div class="rgrid">
-   <section class="card full" style="--hc:var(--gr)"><h3>توزيع الأنماط (${L.length} طالباً)</h3><div class="tgrid">${GRID.map(c=>{const n=cnt[c]||0;return `<div class="tcell" style="background:${n?`rgba(40,169,111,${.12+.5*n/mx})`:'#fff'}"><b>${c}</b><small>${T[c].n}</small><span class="n">${n}</span></div>`}).join('')}</div></section>
+   <section class="card full" style="--hc:var(--gr)"><h3>توزيع الأنماط (${nStu(L.length)})</h3><p class="note" style="margin:0 0 10px">اضغط على أي نمط لتعرف عنه أكثر.</p><div class="tgrid">${GRID.map(c=>{const n=cnt[c]||0;return `<button class="tcell tbtn" data-ty="${c}" style="background:${n?`rgba(40,169,111,${.12+.5*n/mx})`:'#fff'}"><b>${c}</b><small>${T[c].n}</small><span class="n">${n}</span></button>`}).join('')}</div></section>
    <section class="card full" style="--hc:var(--sky)"><h3>الجوانب الأربعة في فصلك</h3>${ax.map(({d,A,B})=>{const D=DIMS[d],p=Math.round(A/L.length*100);return `<div class="axis" style="--c:${D.c}"><div class="lab"><span>${D.an} ${A}</span><span>${B} ${D.bn}</span></div><div class="tr"><i style="width:${p}%"></i></div></div>`}).join('')}</section>
    <section class="card full" style="--hc:var(--or)"><h3>نصائح لتدريس فصلك</h3><ul class="tips">${ax.map(({d,A,B})=>A===B?`<li>فصلك متوازن في ${DIMS[d].q.replace('؟','')}: نوّع أساليبك.</li>`:`<li>${TIPS[d][A>B?0:1]}</li>`).join('')}</ul></section>
+   <section class="card full" style="--hc:var(--gr)"><h3>طلابك واحداً واحداً</h3><p class="note" style="margin:0 0 10px">لكل طالب نمطه، ونصيحة سريعة لتدريسه، ودوره المناسب في المجموعة.</p>
+    <div class="stu">${L.map(s=>`<div class="srow"><div class="sn"><b>${esc(s.name)}</b><button class="tl" data-ty="${s.code}">${s.code} · ${T[s.code].n}</button></div><p><b>تدريسه:</b> ${TE[s.code].teach[0]}</p><p><b>تحفيزه:</b> ${TE[s.code].motivate}</p></div>`).join('')}</div></section>
    <section class="card full" style="--hc:var(--sun)"><h3>مجموعات متنوعة الأنماط</h3><p class="note" style="margin:0 0 10px">وُزّع الطلاب بحيث تجمع كل مجموعة أنماطاً مختلفة قدر الإمكان.</p>
     <div class="groups">${G.map((x,i)=>`<div class="card"><b>المجموعة ${i+1}</b><ol>${x.map(s=>`<li>${esc(s.name)}<span>${s.code}</span></li>`).join('')}</ol></div>`).join('')}</div>
     <div class="trow"><button class="btn ghost" id="cpg">نسخ المجموعات</button><button class="btn ghost" id="prt">طباعة</button></div></section></div>`;
+  o.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>openType(b.dataset.ty));
   $('#cpg').onclick=()=>copy(gtxt);
   $('#prt').onclick=()=>{try{window.print()}catch(e){toast('الطباعة غير متاحة هنا')}};
 }
