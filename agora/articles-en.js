@@ -15,14 +15,14 @@ Yellow and crimson crowd the edges of the clouds, like the letters of a testamen
 
 In that moment neither fear nor unease came upon me, but a peace like that of one who has laid down his arms after a long struggle; a surrender, it seemed, with no defeat in it. And then a strange longing washed over me, a longing ahead of its time: shall I yearn for this scene when I am laid beneath the soil?
 
-But have we the right to count the soil an ending? And if it is an ending, then the ending of what, precisely? It is this body alone that wearies of carrying names. As for the atoms that came together to make my hand and my eye, they were, millions of years ago, dust scattered through space, and they had crossed ages beyond counting before they borrowed this fleeting shape. What we see today as a body is but a passing form in which ancient elements have met. One day they will part, to enter into other forms, and some of them will return once more to the soil of the earth: that fragment of space we take to be the close of our journey.
+But have we the right to count the soil an ending? And if it is an ending, then the ending of what, precisely? It is this body alone that wearies of carrying names. As for the atoms that came together to make my hand and my eye, they were, billions of years ago, dust scattered through space, and they had crossed ages beyond counting before they borrowed this fleeting shape. What we see today as a body is but a passing form in which ancient elements have met. One day they will part, to enter into other forms, and then return to settle in a vessel wider than this body: in a soil that is itself a fragment of that same space, though we take it to be the close of our journey.
 
 Here the voice of Abu al-Ala al-Ma‘arri comes to me, as though opening a window in the wall of time:
 
 >> “Many a grave has become a grave time and again,
 laughing at the crowding together of opposites.”
 
-Perhaps the grave was not laughing at old enmities alone, but also at the vanity of the moment: the moment that believes itself the first and the last, and has forgotten that the soil which enfolds it has embraced other forms before it, and will embrace others after.
+Perhaps the grave was not laughing at old enmities alone, but also at the vanity of the moment: the moment that believes itself the first and the last, and forgets that the soil which enfolds it has embraced other forms before it, and will embrace others after.
 
 And were this existence permitted to tell its own story, it would say: many a being, too, has become a being time and again, crossing from form to form, dwelling in a cloud, then a root, then a pulse. It does not return as it was, nor does it repeat its tale; rather, its elements travel on, in a journey whose beginning we do not know and whose end it is not ours to see.
 
