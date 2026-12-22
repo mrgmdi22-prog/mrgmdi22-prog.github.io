@@ -1201,7 +1201,7 @@ const RT_EX = [
 
 </script>
 <script>
-{
+(function(){ /* دالة لا قوسان فقط: سفاري القديم (iOS 16) لا يرى متغيرات القوسين */
 const $=s=>document.querySelector(s);
 const UNIT_NAMES={1:'Connected by Technology',2:'Crime Doesn’t Pay',3:'Far and Away',4:'TV Around the World',5:'Working 9 to 5',6:'Going Green'};
 const TABS=[['vocab','المفردات'],['grammar','القواعد'],['reading','القراءة'],['writing','الكتابة'],['realtalk','Real Talk']];
@@ -1922,7 +1922,7 @@ document.addEventListener('change',e=>{if(e.target.name==='wpick'&&MOCK){MOCK.wr
 
 function sndLabel(){$('#sndBtn .si').textContent=SND?'🔔':'🔕';$('#sndBtn .sl').textContent=SND?'الأصوات تعمل':'الأصوات مغلقة';$('#sndBtn').title=SND?'إغلاق الأصوات':'تشغيل الأصوات';$('#sndBtn').classList.toggle('off',!SND)}
 sndLabel();fromHash();updScore();
-}
+})();
 
 </script>
 <style>

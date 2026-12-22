@@ -264,7 +264,7 @@ footer b{color:var(--ink)}
 <script src="more.js"></script>
 <script src="teacher.js"></script>
 <script>
-{
+(function(){ /* دالة لا قوسان فقط: سفاري القديم (iOS 16) لا يرى متغيرات القوسين */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -698,7 +698,7 @@ mqH.addEventListener?.('change',()=>{if(S.screen==='test')rTest()});
 const boot=d=>{if(d&&Array.isArray(d.a)&&d.a.length===NQ)S=Object.assign(S,d);else load();if(S.screen==='break'&&!S.brk)S.screen='test';render()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
-}
+})();
 </script>
 </body>
 </html>

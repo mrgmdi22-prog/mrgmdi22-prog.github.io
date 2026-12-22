@@ -308,7 +308,7 @@ footer .sig{font-size:22px;color:var(--acc);font-weight:800;margin-top:10px}
 </footer>
 
 <script>
-{
+(function(){ /* دالة لا قوسان فقط: سفاري القديم (iOS 16) لا يرى متغيرات القوسين */
 const T={
 R:{n:'الواقعي',s:'العملي',c:'#ef9f76',
  d:'يحب العمل بيديه مع الأدوات والآلات والأشياء الملموسة، ويميل إلى المهام العملية الواضحة والنشاط في الميدان أكثر من الجلوس الطويل خلف المكاتب.',
@@ -470,7 +470,7 @@ document.querySelectorAll('.num').forEach((n,i)=>n.style.background=T[K[i%6]].c)
 function save(){var h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(()=>S)}
 function start(d){if(d&&Array.isArray(d.a)&&d.a.length===ITEMS.length){S=d;$('sname').value=S.name||'';if(S.v==='quiz')drawPage();if(S.v==='res')results();show(S.v)}}
 (function(){var h=window.claude&&window.claude.hot;if(h&&h.ready)h.ready(start);else start((h&&h.data)||{})})();
-}
+})();
 </script>
 </body>
 </html>
