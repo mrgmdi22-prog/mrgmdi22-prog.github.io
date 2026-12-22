@@ -24,7 +24,7 @@ laughing at the crowding together of opposites.”
 
 Perhaps the grave was not laughing at old enmities alone, but also at the vanity of the moment: the moment that believes itself the first and the last, and forgets that the soil which enfolds it has embraced other forms before it, and will embrace others after.
 
-And were this existence permitted to tell its own story, it would say: many a being, too, has become a being time and again, crossing from form to form, dwelling in a cloud, then a root, then a pulse. It does not return as it was, nor does it repeat its tale; rather, its elements travel on, in a journey whose beginning we do not know and whose end it is not ours to see.
+And were this existence permitted to tell its own story, it would say: many a being, too, has become a being time and again, crossing from form to form, dwelling in a cloud, then a root, then a pulse; and then it does not return as it was, nor does it repeat its tale; rather, its elements travel on, in a journey whose beginning we do not know and whose end it is not ours to see.
 
 Perhaps longing, in the end, is no property of atoms, nor of anything buried beneath the stones. It is the trace of consciousness in the body, so long as there is breath in it to catch the sunset, and an eye to perceive its beauty and dread its parting. And when the atoms dissolve into the earth, the question that once dwelt in us goes out; there is no longer an eye to grieve for what has passed, nor a heart to long for a scene that has vanished.
 
