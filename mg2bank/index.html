@@ -4,8 +4,8 @@
 <script>
 /* يُظهر سبب العطل على الشاشة إن لم تعمل الصفحة في جوال الطالب */
 (function(){var shown=0;function box(t){if(shown)return;shown=1;var go=function(){var d=document.createElement('div');d.setAttribute('dir','rtl');d.style.cssText='margin:16px;padding:16px;border:2px solid #e0a040;background:#fff8ec;border-radius:14px;font:17px/1.7 Tajawal,Cairo,sans-serif;color:#333';d.innerHTML='<b>لم تعمل الصفحة على هذا الجوال.</b><br>صوّر هذه الرسالة وأرسلها لمعلمك.<div dir="ltr" style="margin-top:8px;font:13px/1.5 monospace;color:#a33;word-break:break-all">'+String(t).replace(/</g,'&lt;')+'<br>'+String(navigator.userAgent).replace(/</g,'&lt;')+'</div>';var m=document.getElementById('main')||document.body;m.insertBefore(d,m.firstChild)};if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}
-window.addEventListener('error',function(e){box((e.message||'error')+' @'+(e.lineno||'?')+':'+(e.colno||'?'))});
-window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('main');if(m&&!m.children.length)box('empty main')},1500)});})();
+var last='';window.addEventListener('error',function(e){if(!last&&e.message)last=e.message+' @'+(e.lineno||'?')+':'+(e.colno||'?')});
+window.addEventListener('load',function(){setTimeout(function(){var m=document.getElementById('main');if(m&&!m.children.length)box(last||'empty main')},1500)});})();
 </script>
 
 <meta charset="utf-8">
@@ -1863,13 +1863,16 @@ function resultHTML(){
   <div class="rfoot">إعداد: أحمد بن سالم</div>
  </div>${sendBox('bottom')}`;
 }
-function loadLib(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function loadLib(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('lib'))};document.head.appendChild(s)})}
 const TEACHER_WA='966550769242';
 function waText(){const s=MOCK.result;return `السلام عليكم أستاذ أحمد،\nأرسل لكم نتيجة الاختبار التجريبي / التعويضي (Mega Goal 2).\nالاسم: ${MOCK.name}\nالشعبة: ${MOCK.sec}\nرقم النموذج: ${MOCK.id}\nالدرجة دون الكتابة: ${s.total} من 32\nمحاولات اللصق: ${integ().paste} — الخروج من الصفحة: ${integ().away}\n(ملف PDF مرفق)`}
+let SHARE=null;
 async function sendPDF(pdf,fname){
  const blob=pdf.output('blob');let file=null;try{file=new File([blob],fname,{type:'application/pdf'})}catch(e){}
  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file],text:waText()});toast('اختر الواتساب ثم محادثة المعلم وأرسل ✔');return}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.share({files:[file],text:waText()});toast('اختر الواتساب ثم محادثة المعلم وأرسل ✔');return}catch(e){if(e&&e.name==='AbortError')return;
+   /* آيفون يرفض المشاركة إن طال تجهيز الملف: نعرض زراً بضغطة جديدة */
+   if(e&&e.name==='NotAllowedError'){SHARE=file;document.querySelectorAll('.sendbox .sbhelp').forEach(x=>x.remove());document.querySelectorAll('.sendbox').forEach(b=>b.insertAdjacentHTML('beforeend','<div class="sbhelp">✔ الملف جاهز. اضغط الزر ثم اختر الواتساب ومحادثة المعلم.<button class="btn solid" data-mshare="1" style="display:block;margin:10px auto 0">📤 أرسل الملف الآن</button></div>'));return}}
  }
  pdf.save(fname);
  const box=document.querySelector('.sendbox.top')||document.querySelector('.sendbox');
@@ -1884,13 +1887,25 @@ async function mockPDF(btn){
   await loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   await loadLib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   const el=document.getElementById('mres');el.classList.add('cap');
-  const cv=await html2canvas(el,{scale:2,backgroundColor:'#ffffff',windowWidth:900});
-  el.classList.remove('cap');
-  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});const pw=210,ph=297,m=8,iw=pw-2*m;
-  const pxPerMm=cv.width/iw, pageH=Math.floor((ph-2*m)*pxPerMm);
-  for(let y=0,p=0;y<cv.height;y+=pageH,p++){
-   const h=Math.min(pageH,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=h;c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
-   if(p)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',m,m,iw,h/pxPerMm);
+  const pw=210,ph=297,m=8,iw=pw-2*m;let cv,W,H,blocks;
+  try{
+   /* نقيس من النسخة التي تُرسم فعلاً، لأن عرضها يختلف عن عرض الجوال */
+   const measure=el=>{const R=el.getBoundingClientRect();W=R.width;H=R.height;
+   blocks=[...el.children].map(c=>{const b=c.getBoundingClientRect();return {t:b.top-R.top,b:b.bottom-R.top,head:c.matches('.rsec,.rins,h3')}})};measure(el);
+   /* سفاري آيفون لا يرسم لوحة أكبر من 16.7 مليون نقطة، فنخفّض الدقة عند الحاجة */
+   cv=await html2canvas(el,{scale:Math.min(2,Math.sqrt(15e6/(W*H))),backgroundColor:'#ffffff',windowWidth:900,onclone:(_,c)=>measure(c)});
+  }finally{el.classList.remove('cap')}
+  const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'}),k=cv.width/W,pageH=W*(ph-2*m)/iw;
+  for(let y=0,p=0;y<H-1;p++){
+   let end=Math.min(H,y+pageH);
+   if(end<H){ /* لا نقسم السؤال بين صفحتين، ولا نترك عنواناً وحيداً آخر الصفحة */
+    let i=blocks.findIndex(b=>b.b>end);while(i>0&&blocks[i-1].head)i--;
+    if(i>0&&blocks[i].t-3>y+pageH*.4)end=blocks[i].t-3;
+   }
+   const sy=Math.round(y*k),h=Math.min(cv.height,Math.round(end*k))-sy;if(h<1)break;
+   const c=document.createElement('canvas');c.width=cv.width;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,h);g.drawImage(cv,0,sy,cv.width,h,0,0,cv.width,h);
+   if(p)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',m,m,iw,h*iw/cv.width);
+   y=end;
   }
   const fname=`نتيجة_${MOCK.name.replace(/\s+/g,'_')}_ش${MOCK.sec}.pdf`;
   if(btn.dataset.msend){await sendPDF(pdf,fname)}else pdf.save(fname);
@@ -1906,6 +1921,7 @@ function mockEvents(e){
  if(d.mcancel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد';return true}MOCK=null;saveMock();render();return true}
  if(d.mnew){MOCK=null;saveMock();render();scrollTo({top:0});return true}
  if(d.mpdf||d.msend){mockPDF(b);return true}
+ if(d.mshare){if(SHARE)navigator.share({files:[SHARE],text:waText()}).catch(()=>{});return true}
  if(d.mprint){const el=$('#mres');openPrint('نتيجة الاختبار التجريبي / التعويضي',el.innerHTML);return true}
  return false;
 }
@@ -2036,7 +2052,8 @@ header.top{background:linear-gradient(135deg,#d9edfb 0%,#eaf6ff 55%,#fff1df 100%
 .res:empty{display:none}
 .opt{transition:transform .12s,background .2s,border-color .2s}
 .opt:active{transform:scale(.95)}
-.opt:hover:not(:disabled){border-color:var(--pri);background:#f5faff}
+@media(hover:hover){.opt:hover:not(:disabled){border-color:var(--pri);background:#f5faff}}
+.opt[aria-pressed=true]:not(.right):not(.wrong){background-color:#cfe6f7!important;border-color:var(--pri)!important;font-weight:700}
 .opt:disabled{cursor:default;color:inherit;opacity:1}
 .opt.right{background:var(--ok2)!important;border-color:var(--ok)!important;color:#145c39;font-weight:700}
 .opt.right::after{content:" ✔"}
