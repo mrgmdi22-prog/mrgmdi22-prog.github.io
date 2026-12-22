@@ -26,6 +26,8 @@ Perhaps the grave was not laughing at old enmities alone, but also at the vanity
 
 And were this existence permitted to tell its own story, it would say: many a being, too, has become a being time and again, crossing from form to form, dwelling in a cloud, then a root, then a pulse; and then it does not return as it was, nor does it repeat its tale; rather, its elements travel on, in a journey whose beginning we do not know and whose end it is not ours to see.
 
+Nor is this the tale of a soul that migrates, nor a transmigration, but a silent cycle of matter.
+
 Perhaps longing, in the end, is no property of atoms, nor of anything buried beneath the stones. It is the trace of consciousness in the body, so long as there is breath in it to catch the sunset, and an eye to perceive its beauty and dread its parting. And when the atoms dissolve into the earth, the question that once dwelt in us goes out; there is no longer an eye to grieve for what has passed, nor a heart to long for a scene that has vanished.
 
 The dust returns to its ancient home, and the sky, as is its habit, goes on painting a new sunset every day.
