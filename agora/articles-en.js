@@ -9,6 +9,29 @@
    ============================================================ */
 const ARTICLES_EN={
 
+24:{quote:`What we see today as a body is but a passing form in which ancient elements have met.`,title:`Many a Being Has Become a Being Time and Again`,body:`When the sun goes out at the close of day, the sky does not shut its door; it opens one last passage between colour and absence.
+
+Yellow and crimson crowd the edges of the clouds, like the letters of a testament the sky is writing in haste. Then, before long, a grey that leans toward white spreads its quiet majesty over the horizon, and you hear no clamour from the universe, only a silence worthy of farewell.
+
+In that moment neither fear nor unease came upon me, but a peace like that of one who has laid down his arms after a long struggle; a surrender, it seemed, with no defeat in it. And then a strange longing washed over me, a longing ahead of its time: shall I yearn for this scene when I am laid beneath the soil?
+
+But have we the right to count the soil an ending? And if it is an ending, then the ending of what, precisely? It is this body alone that wearies of carrying names. As for the atoms that came together to make my hand and my eye, they were, millions of years ago, dust scattered through space, and they had crossed ages beyond counting before they borrowed this fleeting shape. What we see today as a body is but a passing form in which ancient elements have met. One day they will part, to enter into other forms, and some of them will return once more to the soil of the earth: that fragment of space we take to be the close of our journey.
+
+Here the voice of Abu al-Ala al-Ma‘arri comes to me, as though opening a window in the wall of time:
+
+>> “Many a grave has become a grave time and again,
+laughing at the crowding together of opposites.”
+
+Perhaps the grave was not laughing at old enmities alone, but also at the vanity of the moment: the moment that believes itself the first and the last, and has forgotten that the soil which enfolds it has embraced other forms before it, and will embrace others after.
+
+And were this existence permitted to tell its own story, it would say: many a being, too, has become a being time and again, crossing from form to form, dwelling in a cloud, then a root, then a pulse. It does not return as it was, nor does it repeat its tale; rather, its elements travel on, in a journey whose beginning we do not know and whose end it is not ours to see.
+
+Perhaps longing, in the end, is no property of atoms, nor of anything buried beneath the stones. It is the trace of consciousness in the body, so long as there is breath in it to catch the sunset, and an eye to perceive its beauty and dread its parting. And when the atoms dissolve into the earth, the question that once dwelt in us goes out; there is no longer an eye to grieve for what has passed, nor a heart to long for a scene that has vanished.
+
+The dust returns to its ancient home, and the sky, as is its habit, goes on painting a new sunset every day.
+
+And perhaps, among the elements of that sunset, there is something of a being who has passed, or something of a being not yet born.`},
+
 23:{quote:`Perhaps knowledge is not made complete by our ability to index the world, but by our realising that the world is wider than our indexes.`,title:`Indexing What Cannot Be Indexed`,sub:`(The Human Being and the Qur’an Under the Canopy of Classification)`,body:`We have an old inclination to put things into compartments. We like to know their names, to fix their places, and to set each thing beside what resembles it. Perhaps this belongs to the nature of a mind that seeks to understand the world and put it in order; we are at ease when everything finds its familiar place. The trouble begins when we forget the limits of this tool. Instead of helping us to understand, it becomes a barrier that keeps us from seeing the thing whole: we content ourselves with the name, and demand that reality match what our minds have drawn.
 
 The human being is often subjected to this reduction. We do not see the person before us in all that he is; we look instead for the label to fasten upon him: a sect, a school, a leaning. Then we behave as though knowing where he belongs spared us the need to know him.
