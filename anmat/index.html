@@ -69,6 +69,21 @@ main{padding:22px 0 30px;min-height:70vh}
 <main id="app" aria-live="polite"></main>
 
 <style>
+/* قبل أن تبدأ */
+.guide{max-width:760px;margin:0 auto}
+.guide h1{font-size:clamp(32px,7vw,46px);font-weight:800;text-align:center;margin-bottom:.15em}
+.guide .gsub{text-align:center;font-size:21px;margin:0 0 20px}
+.guide ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.guide li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:18px 16px;border:2px solid var(--line);box-shadow:0 6px 18px rgba(40,90,60,.07)}
+.guide li>i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px}
+.guide li b{display:block;font-size:23px;line-height:1.45;margin-bottom:4px}
+.guide li span{display:block;font-size:20px;line-height:1.7}
+.guide li.key{background:#fff8e8;border-color:#f2c46d}
+.guide .gact{display:grid;gap:12px;margin-top:22px}
+.guide .gact .btn{font-size:21px;min-height:58px}
+</style>
+
+<style>
 /* trail */
 .trail{position:relative;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px 26px 20px;margin:6px 0 18px;box-shadow:0 6px 18px rgba(40,90,60,.07)}
 .trail .rail{position:relative;height:30px}
@@ -343,7 +358,7 @@ function render(){
   cancelAuto();
   $('#snd').textContent=S.muted?'تشغيل الصوت':'إيقاف الصوت';
   $('#snd').setAttribute('aria-pressed',S.muted);
-  ({intro:rIntro,test:rTest,break:rBreak,result:rResult,teacher:rTeacher}[S.screen]||rIntro)();
+  ({intro:rIntro,guide:rGuide,test:rTest,break:rBreak,result:rResult,teacher:rTeacher}[S.screen]||rIntro)();
   save();
 }
 const go=s=>{S.screen=s;render();window.scrollTo({top:0,behavior:'smooth'})};
@@ -365,7 +380,6 @@ function rIntro(){
       ${resume?`<button class="btn" id="resume">أكمل رحلتك (${n} من ${NQ})</button><button class="btn ghost" id="fresh">ابدأ من جديد</button>`:`<button class="btn" id="fresh">ابدأ الرحلة</button>`}
       ${S.done?`<button class="btn or" id="showRes">عرض نتيجتي السابقة</button>`:''}
     </div>
-    <p class="note">لا توجد إجابة صحيحة وأخرى خاطئة. أجب بما يصفك فعلاً، لا بما تتمنى أن تكون. يستغرق نحو 10 دقائق، ويُحفظ تقدمك تلقائياً.</p>
   </div>
   <div class="demo" aria-hidden="true">
     ${DK.map(d=>`<div class="dc" style="--c:${DIMS[d].c}"><div class="dt"><div class="dk"></div></div><div class="dl">${DIMS[d].a}/${DIMS[d].b}</div></div>`).join('')}
@@ -373,9 +387,26 @@ function rIntro(){
   </div>
   </section></div>`;
   $('#nm').oninput=e=>{S.name=e.target.value.slice(0,40);save()};
-  $('#fresh').onclick=()=>{if(answered()>0&&!S.done&&!$('#fresh').dataset.ok){$('#fresh').dataset.ok=1;$('#fresh').textContent='سيُمسح تقدمك، اضغط مرة أخرى';return}S.a=Array(NQ).fill(null);S.b=0;S.done=false;go('test')};
+  $('#fresh').onclick=()=>{if(answered()>0&&!S.done&&!$('#fresh').dataset.ok){$('#fresh').dataset.ok=1;$('#fresh').textContent='سيُمسح تقدمك، اضغط مرة أخرى';return}go('guide')};
   if(resume)$('#resume').onclick=()=>go('test');
   if(S.done)$('#showRes').onclick=()=>go('result');
+}
+
+// شاشة التعليمات: يمر بها الطالب قبل أول عبارة، ولا يُمسح ما سبق إلا حين يضغط «فهمت»
+function rGuide(){
+  app.innerHTML=`<div class="wrap"><section class="guide">
+  <h1>اقرأ هذا قبل أن تبدأ</h1>
+  <p class="gsub">أربع نقاط تجعل نتيجتك أقرب إلى حقيقتك.</p>
+  <ol>
+    <li style="--c:var(--gr)"><i>1</i><div><b>لا توجد إجابة صحيحة وأخرى خاطئة</b><span>هذا ليس اختبار درجات، ولا نجاح فيه ولا رسوب. كل إجابة مقبولة ما دامت تصفك.</span></div></li>
+    <li class="key" style="--c:var(--or)"><i>2</i><div><b>أجب بما يصفك فعلاً، لا بما تتمنى أن تكون</b><span>مثال: إن كنت تؤجل واجباتك غالباً، فأجب بذلك، حتى لو كنت تتمنى أن تكون منظماً.</span></div></li>
+    <li style="--c:var(--sky)"><i>3</i><div><b>خذ وقتك، فالاختبار نحو 10 دقائق</b><span>اختر وقتاً هادئاً، واقرأ كل عبارة حتى آخرها قبل أن تحرّك المفتاح.</span></div></li>
+    <li style="--c:var(--sun)"><i>4</i><div><b>تقدمك يُحفظ تلقائياً</b><span>إن توقفت، فافتح الاختبار لاحقاً من الجهاز والمتصفح نفسيهما، وأكمل من حيث وقفت.</span></div></li>
+  </ol>
+  <div class="gact"><button class="btn" id="gok">فهمت، ابدأ الاختبار</button><button class="btn ghost" id="gback">رجوع</button></div>
+  </section></div>`;
+  $('#gok').onclick=()=>{S.a=Array(NQ).fill(null);S.b=0;S.done=false;go('test')};
+  $('#gback').onclick=()=>go('intro');
 }
 
 function trail(){
@@ -511,7 +542,7 @@ function rResult(){
     app.querySelectorAll('.axis i').forEach(x=>x.style.width=x.dataset.w+'%');
   }));
   $('#cp').onclick=()=>copy(rc);
-  $('#again').onclick=()=>{S.a=Array(NQ).fill(null);S.b=0;S.done=false;go('test')};
+  $('#again').onclick=()=>go('guide');
   drawCard(r,t,nm);
 }
 
