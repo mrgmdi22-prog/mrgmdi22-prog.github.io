@@ -209,6 +209,12 @@ main{padding:22px 0 30px;min-height:70vh}
 .share img{width:100%;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .share .acts{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .rcode{direction:rtl;background:#f6faf8;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-weight:700;word-break:break-word}
+.near{background:#fff8e8;border:2px solid #f2c46d;border-radius:20px;padding:18px;margin:4px 0 0}
+.near h3{font-size:23px;margin-bottom:6px}.near p{margin:0 0 10px;font-size:19px}
+.near .nx{background:#fff;border-radius:14px;padding:14px;margin-top:10px}
+.near .nx b.ltr{direction:ltr;display:inline-block}
+.near details{margin-top:8px}.near summary{cursor:pointer;font-weight:700;color:#a85f08;padding:8px 0;font-size:18px}
+.near details p{font-size:18px}
 .disc{font-size:16px;color:var(--soft);text-align:center;margin-top:18px}
 @media(max-width:760px){.rgrid{grid-template-columns:1fr}.share{grid-template-columns:1fr}.eq{height:320px;gap:8px}.slot small b{min-height:2.6em}}
 </style>
@@ -273,8 +279,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const QRAW={
 EI:['أستمتع بالتعرف على أشخاص جدد.','أشعر بالنشاط بعد قضاء وقت مع مجموعة كبيرة من الأصدقاء.','أبادر بالحديث مع من لا أعرفه.','تتضح أفكاري حين أتكلم بها مع الآخرين.','أحب أن أكون في وسط الحدث والنشاط.','أفضّل العمل في فريق على العمل وحدي.',
 'أحتاج وقتاً وحدي لأستعيد طاقتي بعد يوم مزدحم.','أفضّل الحديث مع صديق واحد مقرّب على الجلوس في مجموعة كبيرة.','أفكر جيداً قبل أن أتكلم.','أستمتع بالهدوء والأنشطة التي أمارسها وحدي.','أتردد في المشاركة أمام الصف حتى لو كنت أعرف الإجابة.','يصعب على الآخرين معرفة ما أشعر به من أول لقاء.'],
-SN:['أهتم بالتفاصيل والحقائق الواضحة.','أفضّل التعليمات العملية خطوة بخطوة.','أثق بما جربته بنفسي أكثر من الأفكار النظرية.','أحب الدروس التي ترتبط بالحياة الواقعية مباشرة.','ألاحظ ما حولي بدقة: الأماكن والأشياء والتغييرات الصغيرة.','أفضّل الطرق المجرَّبة على المغامرة بطرق جديدة.',
-'أتخيل كثيراً كيف سيكون المستقبل.','أستمتع بالأفكار الغريبة والأسئلة من نوع «ماذا لو…؟».','أهتم بالفكرة الكبيرة أكثر من التفاصيل.','أحب ابتكار طرق جديدة لحل المشكلات.','أربط بين أشياء تبدو للآخرين بلا علاقة.','أملّ من تكرار العمل نفسه بالطريقة نفسها.'],
+SN:['أهتم بالتفاصيل والحقائق الواضحة.','أفضّل التعليمات العملية خطوة بخطوة.','أثق بما جربته بنفسي أكثر من الأفكار النظرية.','أحب الدروس التي ترتبط بالحياة الواقعية مباشرة.','ألاحظ ما حولي بدقة: الأماكن والأشياء والتغييرات الصغيرة.','أفضّل الحديث عن أشياء حدثت فعلاً على الحديث عن أفكار خيالية.',
+'أتخيل كثيراً كيف سيكون المستقبل.','أستمتع بالأفكار الغريبة والأسئلة من نوع «ماذا لو…؟».','أهتم بالفكرة الكبيرة أكثر من التفاصيل.','أحب ابتكار طرق جديدة لحل المشكلات.','أربط بين أشياء تبدو للآخرين بلا علاقة.','أبحث عن المعنى الأعمق وراء ما أقرؤه أو أسمعه.'],
 TF:['أتخذ قراراتي بالمنطق أكثر من المشاعر.','أقول رأيي بصراحة حتى لو لم يعجب الآخرين.','يهمني أن يكون القرار عادلاً أكثر من أن يرضي الجميع.','أحب النقاش وتحليل الأفكار لمعرفة الصحيح منها.','ألاحظ الأخطاء في الخطط بسرعة.','أقدّر الإتقان والإنجاز أكثر من المجاملة.',
 'أتأثر كثيراً بمشاعر من حولي.','أفكر في أثر قراري على الآخرين قبل أن أتخذه.','أتجنب الخلاف حفاظاً على العلاقات.','أشعر بالسعادة حين أساعد أحداً.','أختار كلماتي بعناية حتى لا أجرح أحداً.','أتعاطف بسرعة مع من يمر بموقف صعب.'],
 JP:['أحب أن أخطط ليومي مسبقاً.','أنجز واجباتي قبل موعد تسليمها بوقت كافٍ.','أرتاح حين تكون أغراضي مرتبة في أماكنها.','أحب إنهاء المهمة قبل أن أبدأ غيرها.','أنزعج حين تتغير الخطط فجأة.','أكتب قائمة بالمهام التي علي إنجازها.',
@@ -350,6 +356,17 @@ function compute(a){
   DK.forEach(d=>{const max=(cnt[d]||1)*3;pct[d]=Math.round(50+sum[d]/max*50);code+=pct[d]>=50?DIMS[d].a:DIMS[d].b});
   return {code,pct,sum,cnt};
 }
+// قريب من المنتصف: 45% إلى 55%، حيث قد ينقلب الحرف بتغيير إجابات قليلة
+const isNear=p=>Math.abs(p-50)<=5;
+function nearBox(r){
+  const L=DK.filter(d=>isNear(r.pct[d]));if(!L.length)return '';
+  return `<section class="near" id="near"><h3>انتبه: أنت قريب من المنتصف</h3>
+   <p>${L.length===1?'أحد جوانب شخصيتك متقارب':'بعض جوانب شخصيتك متقاربة'}، وقد يتغير الحرف بتغيير إجابات قليلة. اقرأ وصف النمط الآخر أيضاً، واختر الأقرب إليك.</p>
+   ${L.map(d=>{const D=DIMS[d],p=r.pct[d],i=DK.indexOf(d),A=p>=50,o=A?D.b:D.a,c2=r.code.slice(0,i)+o+r.code.slice(i+1);
+     return `<div class="nx"><b>${p===50?`أنت في المنتصف تماماً بين ${D.an} (${D.a}) و${D.bn} (${D.b})`:`أنت بين ${D.an} (${D.a}) بنسبة ${p}% و${D.bn} (${D.b}) بنسبة ${100-p}%`}</b>
+     ${p===50?`<p style="margin:6px 0 0">كتبنا الحرف ${D.a} لإكمال الرمز فقط، والحرفان متساويان عندك.</p>`:''}
+     <details><summary>اقرأ وصف النمط الآخر: ${T[c2].n} (${c2})</summary><p>${T[c2].d}</p><p>${X[c2].deep}</p></details></div>`}).join('')}
+  </section>`}
 const domPct=p=>p>=50?p:100-p;
 const answered=()=>S.a.filter(x=>x!==null).length;
 
@@ -514,6 +531,7 @@ function rResult(){
    <div class="code" id="code">${[...r.code].map((c,i)=>`<span style="color:${DIMS[DK[i]].c};animation-delay:${i*.15}s">${c}</span>`).join('')}</div>
    <div class="tname" id="tname">${t.n}</div>
    <div class="chips">${t.tr.map(x=>`<span>${x}</span>`).join('')}</div>
+   ${nearBox(r)}
    <div class="rgrid">
     ${sec('من أنت؟','var(--gr)',`<p style="margin:0 0 10px;font-size:20px">${t.d}</p><p style="margin:0;font-size:18px">${x.deep}</p>`,'full')}
     ${sec('جوانب شخصيتك الأربعة بالتفصيل','var(--sky)',axes,'full')}
