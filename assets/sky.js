@@ -1,7 +1,8 @@
 /* سماء الباحة اليوم — الحساب الفلكي بمكتبة Astronomy Engine (MIT)، والطقس من MET Norway (CC BY 4.0) */
 (function(){
   var LAT=20.0129, LON=41.4677, ELEV=2150, TZ=3*36e5, DAY=864e5;
-  var box=document.getElementById('skyToday'); if(!box) return; if(!window.Astronomy){box.hidden=true;return;}
+  var box=document.getElementById('skyToday'), wbox=document.getElementById('skyWx'); if(!box||!wbox) return;
+  if(!window.Astronomy){box.hidden=wbox.hidden=true;return;}
   var A=window.Astronomy, obs=new A.Observer(LAT,LON,ELEV);
   var AR='ar-SA-u-ca-gregory-nu-arab', EN='en-GB';
   var $=function(id){return document.getElementById(id);};
@@ -181,9 +182,9 @@
   function weather(j){
     var T=j.properties.timeseries, t0=Date.now(), c=null;
     T.forEach(function(x){if(Date.parse(x.time)<=t0) c=x;}); c=c||T[0];
-    if(Math.abs(Date.parse(c.time)-t0)>3*36e5) return;
+    if(Math.abs(Date.parse(c.time)-t0)>3*36e5) throw 0;
     var n1=c.data.next_1_hours||c.data.next_6_hours, v=c.data.instant.details, n=new Date(), w=look(n1&&n1.summary.symbol_code,n>rise&&n<set);
-    if(!w) return;
+    if(!w) throw 0;
     var day=T.filter(function(x){var t=Date.parse(x.time);return t>=Date.parse(c.time)&&t<t0+DAY;});
     var temps=day.map(function(x){return x.data.instant.details.air_temperature;});
     var rain=day.reduce(function(s,x){return s+((x.data.next_1_hours&&x.data.next_1_hours.details||{}).precipitation_amount||0);},0);
@@ -201,7 +202,7 @@
       note=cl<25?bi('سماء الليلة صافية للرصد.','Clear sky for stargazing tonight.'):cl<60?bi('غيوم متفرقة هذه الليلة.','Scattered clouds tonight.'):bi('سماء الليلة غائمة، والرصد صعب.','Cloudy tonight; stargazing will be hard.');
     }
     $('skNote').innerHTML=note;
-    $('skWeather').hidden=false; $('skCredit').hidden=false;
+    $('skCredit').hidden=false;
   }
   var KEY='skyWx1', old=null;
   try{old=JSON.parse(localStorage.getItem(KEY));}catch(e){}
@@ -214,5 +215,5 @@
       try{localStorage.setItem(KEY,JSON.stringify({exp:Math.max(x,Date.now()+30*6e4),j:j}));}catch(e){}
       weather(j);
     });
-  }).catch(function(){});   // إن تعذر الطقس بقيت معلومات السماء وحدها
+  }).catch(function(){wbox.hidden=true;});   // إن تعذر الطقس اختفى شريطه وبقي شريط الفلك
 })();

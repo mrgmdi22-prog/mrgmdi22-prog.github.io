@@ -147,6 +147,8 @@ html[lang="en"] .cap i svg{transform:scaleX(-1)}
 
 /* ===== سماء الباحة اليوم ===== */
 .sky{max-width:720px;margin:0 auto 20px;border-radius:20px;border:1px solid #D6E6E4;background:#EDF6F5}
+#skyWx{margin-bottom:8px}
+#skyToday .sk-moon{border-top:0;padding-top:0;margin-top:10px}
 .sky [hidden],.sky[hidden]{display:none}
 .sky summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .sky summary::-webkit-details-marker{display:none}
@@ -184,7 +186,7 @@ html[lang="en"] .cap i svg{transform:scaleX(-1)}
 .star .sk-t em{color:#80590E}
 .sk-credit{margin-top:10px;font-size:14px;color:var(--soft);text-align:center}
 .sk-credit a{text-decoration:underline}
-@media (min-width:760px){.sky{margin-bottom:26px}.sky summary{padding:6px 22px}.sk-body{padding:4px 22px 18px}}
+@media (min-width:760px){#skyToday{margin-bottom:26px}.sky summary{padding:6px 22px}.sk-body{padding:4px 22px 18px}}
 
 /* ===== التذييل ===== */
 footer{text-align:center;padding:6px 16px 0;position:relative}
@@ -303,26 +305,30 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
 </section>
 
 <main>
-  <details class="sky" id="skyToday">
-    <summary><h2><span class="ar">سماء الباحة اليوم</span><span class="en">Al-Baha sky today</span></h2><span class="sk-mini"><span id="skIcon"></span><b id="skTemp"></b><span id="skMini"></span></span><svg class="sk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <details class="sky" id="skyWx" name="sky">
+    <summary><h2><span class="ar">طقس الباحة اليوم</span><span class="en">Al-Baha weather today</span></h2><span class="sk-mini"><span id="skIcon"></span><b id="skTemp"></b></span><svg class="sk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="sk-body">
-    <div class="sk-date" id="skDate"></div>
-    <div id="skWeather" hidden>
+      <div class="sk-date" id="skDate"></div>
       <div class="sk-note"><span id="skCond"></span><span id="skNote"></span></div>
       <div class="sk-nums">
         <div><span class="ar">العظمى</span><span class="en">High</span><b id="skHi"></b></div>
         <div><span class="ar">الصغرى</span><span class="en">Low</span><b id="skLo"></b></div>
         <div><span class="ar">الرياح</span><span class="en">Wind</span><b id="skWind"></b></div>
       </div>
+      <div class="sk-date" id="skSun"></div>
+      <div class="sk-credit" id="skCredit" hidden><span class="ar">العظمى والصغرى خلال ٢٤ ساعة. الطقس من </span><span class="en">High and low over 24 hours. Weather: </span><a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</div>
     </div>
-    <div class="sk-moon"><div id="skMoon"></div><div><b id="skMoonName"></b><span id="skMoonSub"></span><br><span id="skSun"></span></div></div>
+  </details>
+  <details class="sky" id="skyToday" name="sky">
+    <summary><h2><span class="ar">الظواهر الفلكية</span><span class="en">Sky events</span></h2><span class="sk-mini"><span id="skMini"></span></span><svg class="sk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="sk-body">
+    <div class="sk-moon"><div id="skMoon"></div><div><b id="skMoonName"></b><span id="skMoonSub"></span></div></div>
     <div id="skPlanetsWrap">
       <h3><span class="ar">كواكب الليلة</span><span class="en">Planets tonight</span></h3>
       <ul class="sk-pl" id="skPlanets"></ul>
     </div>
-    <h3><span class="ar">الأحداث والظواهر الفلكية</span><span class="en">Sky events</span></h3>
+    <h3><span class="ar">الأحداث القادمة</span><span class="en">Coming up</span></h3>
     <ul id="skEvents"></ul>
-    <div class="sk-credit" id="skCredit" hidden><span class="ar">العظمى والصغرى خلال ٢٤ ساعة. الطقس من </span><span class="en">High and low over 24 hours. Weather: </span><a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</div>
     </div>
   </details>
   <h2 class="ask"><span class="ar">اختر وجهتك</span><span class="en">Choose your destination</span></h2>
@@ -504,6 +510,6 @@ var WHATSAPP = "966550769242";
 })();
 </script>
 <script defer src="assets/astronomy.min.js"></script>
-<script defer src="assets/sky.js?v=2"></script>
+<script defer src="assets/sky.js?v=3"></script>
 </body>
 </html>
