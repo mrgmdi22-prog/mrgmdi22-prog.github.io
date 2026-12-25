@@ -145,6 +145,48 @@ html[lang="en"] .cap i svg{transform:scaleX(-1)}
   .pad{padding:0 20px 22px}
 }
 
+/* ===== سماء الباحة اليوم ===== */
+.sky{max-width:720px;margin:4px auto 30px;padding:18px 16px 14px;border-radius:26px;border:1px solid #CFE3E1;
+  background:linear-gradient(to bottom,#E4F3F4,#FFFDF6 70%);box-shadow:0 12px 28px -16px rgba(35,130,124,.45);animation:rise .7s both}
+.sky[hidden],.sky [hidden]{display:none}
+.sky h2{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.3}
+.sk-date{color:var(--soft);font-size:16px}
+.sk-w{display:flex;align-items:center;gap:12px;margin-top:10px}
+.sk-w>svg,#skIcon svg{width:62px;height:62px;display:block}
+.sk-temp{font-family:var(--display);font-weight:700;font-size:46px;line-height:1.1}
+.sk-cond{font-weight:600;font-size:18px;line-height:1.35;flex:1}
+.sk-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+.sk-nums div{background:rgba(255,254,251,.85);border-radius:14px;padding:7px 4px;font-size:16px;color:var(--soft);line-height:1.4}
+.sk-nums b{display:block;color:var(--ink);font-size:19px}
+.sk-note{margin-top:10px;font-weight:600;color:#1C6E69}
+.sk-moon{display:flex;align-items:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1.5px dashed #CFE3E1}
+#skMoon{flex:none;width:54px}
+.sk-moon b{display:block;font-family:var(--display);font-size:20px;line-height:1.35}
+.sk-moon span{font-size:16px;color:var(--soft);line-height:1.5}
+.sk-moon b span{font-size:inherit;color:inherit}
+.sky h3{font-family:var(--display);font-weight:700;font-size:20px;color:#1C6E69;margin:14px 0 6px}
+.sky ul{list-style:none}
+.sk-pl{display:flex;flex-wrap:wrap;gap:8px}
+.sk-pl li{background:var(--card);border:1px solid #E9DDBE;border-radius:999px;padding:4px 14px;font-size:16px;color:var(--soft)}
+.sk-pl b{color:var(--ink)}
+.sk-ev{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #E6EAE0}
+.sk-ev:first-child{border-top:0}
+.sk-d{flex:none;width:70px;text-align:center;border-radius:14px;padding:6px 2px;background:#E3F2EF;color:#1C6E69;font-size:15px;line-height:1.35}
+.sk-d b{display:block;font-family:var(--display);font-size:24px;line-height:1.2}
+.star .sk-d{background:#FBF0D3;color:#80590E}
+.sk-t{flex:1;min-width:0}
+.sk-t>b{display:block;font-size:18px;line-height:1.45}
+.sk-t>span{display:block;color:var(--soft);font-size:16px;line-height:1.6}
+.sk-t em{font-style:normal;font-weight:600;font-size:15.5px;color:#1C6E69}
+.star .sk-t em{color:#80590E}
+.sky details summary{cursor:pointer;list-style:none;text-align:center;font-weight:600;font-size:17px;color:#1C6E69;background:#E3F2EF;border-radius:14px;padding:10px;margin-top:6px}
+.sky summary::-webkit-details-marker{display:none}
+.sky details .less,.sky details[open] .mo{display:none}
+.sky details[open] .less{display:inline}
+.sk-credit{margin-top:10px;font-size:14px;color:var(--soft);text-align:center}
+.sk-credit a{text-decoration:underline}
+@media (min-width:760px){.sky{padding:26px 28px 18px;margin-bottom:42px}.sky h2{font-size:30px}}
+
 /* ===== التذييل ===== */
 footer{text-align:center;padding:6px 16px 0;position:relative}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -262,6 +304,31 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
 </section>
 
 <main>
+  <section class="sky" id="skyToday" aria-labelledby="skTitle" hidden>
+    <h2 id="skTitle"><span class="ar">سماء الباحة اليوم</span><span class="en">Al-Baha sky today</span></h2>
+    <div class="sk-date" id="skDate"></div>
+    <div id="skWeather" hidden>
+      <div class="sk-w"><div id="skIcon"></div><div class="sk-temp" id="skTemp"></div><div class="sk-cond" id="skCond"></div></div>
+      <div class="sk-nums">
+        <div><span class="ar">العظمى</span><span class="en">High</span><b id="skHi"></b></div>
+        <div><span class="ar">الصغرى</span><span class="en">Low</span><b id="skLo"></b></div>
+        <div><span class="ar">الرياح</span><span class="en">Wind</span><b id="skWind"></b></div>
+      </div>
+      <div class="sk-note" id="skNote" hidden></div>
+    </div>
+    <div class="sk-moon"><div id="skMoon"></div><div><b id="skMoonName"></b><span id="skMoonSub"></span><br><span id="skSun"></span></div></div>
+    <h3><span class="ar">الأحداث والظواهر الفلكية</span><span class="en">Sky events</span></h3>
+    <ul id="skFirst"></ul>
+    <details id="skMore">
+      <summary><span class="mo"><span class="ar">بقية الأحداث وكواكب الليلة</span><span class="en">More events and tonight's planets</span></span><span class="less"><span class="ar">إخفاء</span><span class="en">Show less</span></span></summary>
+      <ul id="skRest"></ul>
+    <div id="skPlanetsWrap">
+      <h3><span class="ar">كواكب الليلة</span><span class="en">Planets tonight</span></h3>
+      <ul class="sk-pl" id="skPlanets"></ul>
+    </div>
+    </details>
+    <div class="sk-credit" id="skCredit" hidden><span class="ar">العظمى والصغرى خلال ٢٤ ساعة. الطقس من </span><span class="en">High and low over 24 hours. Weather: </span><a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</div>
+  </section>
   <h2 class="ask"><span class="ar">اختر وجهتك</span><span class="en">Choose your destination</span></h2>
   <nav class="list">
   <div class="row c1">
@@ -440,5 +507,7 @@ var WHATSAPP = "966550769242";
   openHash();window.addEventListener('hashchange',openHash);
 })();
 </script>
+<script defer src="assets/astronomy.min.js"></script>
+<script defer src="assets/sky.js"></script>
 </body>
 </html>
