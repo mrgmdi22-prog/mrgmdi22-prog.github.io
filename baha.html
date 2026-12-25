@@ -509,6 +509,7 @@ footer .copy{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 cal
 
 <a class="wafab order" data-p="استفسار عام | General question" href="#" aria-label="واتساب / WhatsApp"></a>
 
+<script src="assets/astronomy.min.js"></script>
 <script>
 /* ================== الإعدادات: عدّل هنا فقط ================== */
 var WHATSAPP = "966550769242";        // رقم واتساب بالصيغة الدولية بدون + ، مثل 9665XXXXXXXX
@@ -560,10 +561,19 @@ var EVENTS = [
   function moon(){
     var syn=29.530588853, ref=Date.UTC(2000,0,6,18,14);
     var age=((Date.now()-ref)/864e5)%syn; if(age<0)age+=syn;
-    var ill=Math.round((1-Math.cos(2*Math.PI*age/syn))/2*100);
+    var ill=Math.round((1-Math.cos(2*Math.PI*age/syn))/2*100), i=Math.floor(((age/syn)*8)+0.5)%8, next=new Date(Date.now()+(syn-age)*864e5);
+    var A=window.Astronomy;
+    if(A){ /* الحساب الدقيق نفسه المستخدم في الصفحة الرئيسية (assets/sky.js) */
+      var obs=new A.Observer(20.0129,41.4677,2150), now=new Date(), day=Math.floor((+now+108e5)/864e5);
+      var mid=function(n){return new Date(n*864e5-108e5);}, sun=function(d,n){return A.SearchRiseSet('Sun',obs,d,mid(n),1.5).date;};
+      if(now<sun(1,day)) day--;
+      var eve=new Date(+sun(-1,day)+50*6e4), t=now>eve&&now<sun(1,day+1)?now:eve, ph=A.MoonPhase(t);
+      ill=Math.round(A.Illumination('Moon',t).phase_fraction*100);
+      i=ph<7||ph>353?0:ph<83?1:ph<97?2:ph<173?3:ph<187?4:ph<263?5:ph<277?6:7;
+      next=A.SearchMoonPhase(0,now,40).date;
+    }
     var names=[['🌑','محاق','New moon'],['🌒','هلال متزايد','Waxing crescent'],['🌓','تربيع أول','First quarter'],['🌔','أحدب متزايد','Waxing gibbous'],['🌕','بدر','Full moon'],['🌖','أحدب متناقص','Waning gibbous'],['🌗','تربيع أخير','Last quarter'],['🌘','هلال متناقص','Waning crescent']];
-    var i=Math.floor(((age/syn)*8)+0.5)%8, n=names[i];
-    var next=new Date(Date.now()+(syn-age)*864e5);
+    var n=names[i];
     var dateAr=next.toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long'});
     var dateEn=next.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
     document.getElementById('moonEmo').textContent=n[0];
