@@ -1,7 +1,7 @@
 /* سماء الباحة اليوم — الحساب الفلكي بمكتبة Astronomy Engine (MIT)، والطقس من MET Norway (CC BY 4.0) */
 (function(){
   var LAT=20.0129, LON=41.4677, ELEV=2150, TZ=3*36e5, DAY=864e5;
-  var box=document.getElementById('skyToday'); if(!box||!window.Astronomy) return;
+  var box=document.getElementById('skyToday'); if(!box) return; if(!window.Astronomy){box.hidden=true;return;}
   var A=window.Astronomy, obs=new A.Observer(LAT,LON,ELEV);
   var AR='ar-SA-u-ca-gregory-nu-arab', EN='en-GB';
   var $=function(id){return document.getElementById(id);};
@@ -38,7 +38,7 @@
     var r=24, c=Math.cos(ph*Math.PI/180), rx=Math.abs(c)*r, wax=ph<180;
     // نصف مضاء مع حد الظل البيضوي
     var d='M26 2A'+r+' '+r+' 0 0 '+(wax?1:0)+' 26 50A'+rx.toFixed(2)+' '+r+' 0 0 '+((c>0)===wax?0:1)+' 26 2Z';
-    $('skMoon').innerHTML='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#C9D3D3"/><path d="'+d+'" fill="#FFF3CC"/><circle cx="26" cy="26" r="24" fill="none" stroke="#D9C48C" stroke-width="1.5"/></svg>';
+    $('skMini').innerHTML=$('skMoon').innerHTML='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#C9D3D3"/><path d="'+d+'" fill="#FFF3CC"/><circle cx="26" cy="26" r="24" fill="none" stroke="#D9C48C" stroke-width="1.5"/></svg>';
   })();
   $('skMoonName').innerHTML=bi(MN[k][0],MN[k][1]);
   var mr=A.SearchRiseSet('Moon',obs,1,midnight(nightNo+.5),1), ms=A.SearchRiseSet('Moon',obs,-1,midnight(nightNo+.5),1);
@@ -154,11 +154,8 @@
   }
   ev.sort(function(a,b){return a.n-b.n;});
   if(pin) ev=ev.filter(function(e){return e.n<pin.n;});
-  var first=ev.slice(0,2), rest=ev.slice(2,7); if(pin) rest.push(pin);
-  $('skFirst').innerHTML=first.map(row).join('');
-  $('skRest').innerHTML=rest.map(row).join('');
-  $('skMore').hidden=!rest.length&&!seen;
-  box.hidden=false;
+  ev=ev.slice(0,5); if(pin) ev.push(pin);
+  $('skEvents').innerHTML=ev.map(row).join('');
 
   /* ---------- الطقس ---------- */
   var I={
@@ -193,7 +190,7 @@
     var from=Math.max(+tonight.E,t0-36e5), nt=day.filter(function(x){var t=Date.parse(x.time);return t>=from&&t<=+tonight.D;});
     $('skIcon').innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+w[0]+'</svg>';
     $('skTemp').innerHTML=num(Math.round(v.air_temperature))+'°';
-    $('skCond').innerHTML=bi(w[1],w[2]);
+    $('skCond').innerHTML=bi(w[1]+'. ',w[2]+'. ');
     $('skHi').innerHTML=num(Math.round(Math.max.apply(0,temps)))+'°';
     $('skLo').innerHTML=num(Math.round(Math.min.apply(0,temps)))+'°';
     $('skWind').innerHTML=num(Math.round(v.wind_speed*3.6))+' '+bi('كم/س','km/h');
@@ -203,7 +200,7 @@
       var cl=nt.reduce(function(s,x){return s+x.data.instant.details.cloud_area_fraction;},0)/nt.length;
       note=cl<25?bi('سماء الليلة صافية للرصد.','Clear sky for stargazing tonight.'):cl<60?bi('غيوم متفرقة هذه الليلة.','Scattered clouds tonight.'):bi('سماء الليلة غائمة، والرصد صعب.','Cloudy tonight; stargazing will be hard.');
     }
-    $('skNote').innerHTML=note; $('skNote').hidden=!note;
+    $('skNote').innerHTML=note;
     $('skWeather').hidden=false; $('skCredit').hidden=false;
   }
   var KEY='skyWx1', old=null;
