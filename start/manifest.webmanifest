@@ -1,0 +1,1 @@
+{"id": "/start/", "name": "STEP by Step · تدريب سريع", "short_name": "STEP سريع", "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#BFE8F2", "theme_color": "#BFE8F2", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

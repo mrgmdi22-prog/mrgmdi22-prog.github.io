@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEP by Step · تدريب سريع</title>
+<meta name="description" content="تدرّب على الإنجليزية واختبار ستيب: زر واحد، سؤال واحد، وشرح بعد كل إجابة.">
+<meta name="theme-color" content="#BFE8F2">
+<meta name="apple-mobile-web-app-title" content="STEP by Step">
+<meta property="og:title" content="STEP by Step · تدريب سريع">
+<meta property="og:description" content="زر واحد، سؤال واحد، وشرح بعد كل إجابة. إنجليزي وستيب.">
+<meta property="og:image" content="https://ahmedchoices.com/start/icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#BFE8F2;--paper:#FFFDF6;--ink:#23383A;--soft:#54696B;--line:#DCE6E1;--teal:#0C7F78;--orange:#FF8B2C;--ok:#1C8A4B;--okbg:#E4F6E9;--no:#B8480F;--nobg:#FFF0DF}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 19px/1.7 Cairo,Tajawal,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:4px solid #0C7F78;outline-offset:3px}
+[hidden]{display:none!important}
+.en{font-family:Nunito,Cairo,sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--sky);position:relative;overflow:hidden;text-align:center;padding:calc(26px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom))}
+#home .art{position:absolute;inset:auto 0 0 0;height:calc(100% - 165px);width:100%;display:block;overflow:visible}
+#home>*:not(.art){position:relative}
+h1{font-weight:900;font-size:clamp(46px,14vw,72px);line-height:1.15;margin:0;color:var(--ink)}
+h1.en{font-weight:800;font-size:clamp(40px,13.5vw,68px);white-space:nowrap}
+#home p{margin:4px auto 0;font-size:20px;max-width:22em}
+#home .tag{display:table;margin:0 auto 4px;font-size:25px;font-weight:900;line-height:1.5}
+.push{flex:1;min-height:140px}
+.go{align-self:center;width:min(100%,360px);min-height:84px;border-radius:28px;background:var(--orange);color:#2B1500;font-weight:900;font-size:34px;line-height:1.2;box-shadow:0 8px 0 #CF6410;transition:transform .12s,box-shadow .12s}
+.go:active{transform:translateY(6px);box-shadow:0 2px 0 #CF6410}
+#home .note{background:#fffdf6;border-radius:18px;padding:8px 18px;margin:22px auto 0;font-size:17px;line-height:1.6;max-width:100%}
+#home .sig{color:#12382B;margin-top:14px;font-size:16px;font-weight:700;color:#12382B}
+</style>
+<main id="home">
+  <svg class="art" viewBox="0 0 400 680" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <circle cx="318" cy="70" r="34" fill="#FFD84D"/>
+    <path d="M-900 330-760 200-640 290-500 150-350 280-230 170-110 262-40 205 0 250 70 175l45 42 95-125 85 104 42-34 63 66 90-70 120 90 130-130 150 140 130-100 200 120v700H-900Z" fill="#8FCFCB"/>
+    <path d="m210 92-34 45 18-6 14 12 17-14 21 9Z" fill="#fffdf6"/>
+    <path d="M-900 350c200-60 350 40 520 0 150-40 250 30 380-20 60-46 120-40 176-6 70 42 150-46 224-16 140 50 250-40 400 10 150 30 250-20 350 0v700H-900Z" fill="#5DB98C"/>
+    <path d="M-900 430c250-50 400 30 600 0 130-20 200 20 300-10 90-50 170 14 250-8 60-16 110-30 150-12 200 40 400-30 900 10v700H-900Z" fill="#8AD07A"/>
+    <path id="trail" d="M60 445C150 425 330 440 316 384S120 372 116 318 268 288 262 236 208 166 210 100" fill="none" stroke="#fffdf6" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>
+    <g id="trees"></g>
+    <g id="camps"></g>
+  </svg>
+  <h1 class="en">STEP by Step</h1>
+  <p><b class="tag">تدريب سريع</b>إنجليزي وستيب، ومع كل سؤال شرحه</p>
+  <div class="push"></div>
+  <button class="go" id="go">ابدأ</button>
+  <div class="note" id="note" hidden></div>
+  <a class="sig" href="https://ahmedchoices.com/">أحمد بن سالم</a>
+</main>
+
+<style>
+#quiz{max-width:680px;margin:0 auto;min-height:100%;min-height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 18px 130px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{width:46px;height:46px;border-radius:15px;background:#EEF4EF;flex:none;display:grid;place-items:center}
+.dots{flex:1;display:flex;gap:5px}
+.dots i{flex:1;height:12px;border-radius:6px;background:#E3EAE4}
+.dots i.ok{background:#36B36B}.dots i.no{background:#FFAE5C}.dots i.now{background:#7CCFD6}
+.num{font-weight:800;font-size:17px;flex:none}
+.topic{font-size:16px;font-weight:700;color:var(--teal);line-height:1.5}
+h2{font-size:21px;font-weight:800;line-height:1.5;margin:0 0 10px}
+h2.en{font-size:23px;line-height:1.4;text-align:left}
+.stem{font-size:25px;line-height:1.5;margin:0;white-space:pre-line;text-align:left;overflow-wrap:break-word}
+.stem.ar{font-family:Cairo;direction:rtl;text-align:right;font-size:23px}
+.stem.long{font-size:21px}
+.gap{display:inline-block;min-width:74px;border-bottom:4px solid var(--orange);text-align:center;line-height:1.25;padding:0 6px}
+.gap.f{color:var(--ok);border-color:var(--ok)}
+.say{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;background:#DDF3F5;font-size:17px;font-weight:700;margin-top:12px}
+#opts{display:grid;gap:11px;margin-top:20px}
+.o{min-height:62px;border-radius:19px;border:3px solid var(--line);background:#fff;padding:10px 18px;font-size:21px;line-height:1.45;text-align:left;transition:transform .1s,border-color .1s}
+.o.ar{font-family:Cairo;direction:rtl;text-align:right;font-size:20px}
+.o:not(:disabled):hover{border-color:#7CCFD6}.o:active{transform:scale(.985)}
+.o:disabled{cursor:default;color:var(--ink);opacity:1}
+.o.ok{background:var(--okbg);border-color:#36B36B}.o.no{background:var(--nobg);border-color:var(--orange)}.o.dim{color:#6C7D7C}
+#why{margin-top:22px;animation:up .28s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+#why .v{font-weight:900;font-size:27px;line-height:1.4;margin:0 0 8px}
+#why .box{border-radius:20px;padding:14px 18px;margin-bottom:12px}
+#why .box.g{background:var(--okbg)}#why .box.b{background:var(--nobg)}
+#why h3{margin:0 0 2px;font-size:18px;font-weight:800;line-height:1.6}
+#why .g h3{color:#126336}#why .b h3{color:var(--no)}
+#why p{margin:0;font-size:19px;line-height:1.8}
+details{border:3px solid var(--line);border-radius:20px;padding:0 18px}
+summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer;color:var(--teal)}
+details p{padding:8px 0;border-top:2px solid var(--line)}
+.foot{position:fixed;inset:auto 0 0 0;background:linear-gradient(#fffdf600,#fffdf6 26%);padding:26px 18px calc(16px + env(safe-area-inset-bottom));z-index:2}
+.foot button{display:block;width:100%;max-width:644px;margin:0 auto;min-height:62px;border-radius:20px;background:var(--teal);color:#fff;font-weight:800;font-size:22px;box-shadow:0 5px 0 #075D58}
+.foot button:active{transform:translateY(4px);box-shadow:0 1px 0 #075D58}
+</style>
+<main id="quiz" hidden>
+  <div class="bar">
+    <button class="x" id="exit" aria-label="العودة إلى البداية"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button>
+    <div class="dots" id="dots"></div><div class="num" id="num"></div>
+  </div>
+  <div id="card">
+    <div class="topic" id="topic"></div>
+    <h2 id="ask"></h2>
+    <p class="stem en" id="stem"></p>
+    <button class="say" id="say"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="#0C7F78"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg><span>استمع</span></button>
+    <div id="opts"></div>
+    <section id="why" aria-live="polite" hidden></section>
+  </div>
+  <div class="foot" id="foot" hidden><button id="next">التالي</button></div>
+</main>
+
+<style>
+#end{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:#FFE58A;text-align:center;padding:calc(30px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+#score{font-weight:900;font-size:clamp(84px,27vw,136px);line-height:1.1;direction:ltr}
+#score small{font-size:.42em;font-weight:800}
+#end h2{font-size:29px;font-weight:900;margin:0}
+#end .sum{background:#fffdf6;border-radius:24px;padding:16px 22px;margin:20px 0 26px;width:min(100%,460px);text-align:right}
+#end .sum p{margin:6px 0}
+#back{min-height:48px;margin-top:20px;padding:0 24px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+#end .sig{margin-top:auto;padding-top:22px;font-size:16px;font-weight:700}
+</style>
+<main id="end" hidden>
+  <div id="score"></div><h2 id="msg"></h2>
+  <div class="sum" id="sum"></div>
+  <button class="go" id="again">جولة أخرى</button>
+  <button id="back">إنهاء التدريب الآن</button>
+  <div class="sig">أحمد بن سالم</div>
+</main>
+
+<script src="questions.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), Q=window.QUESTIONS, BY=new Map(Q.map(q=>[q[0],q])), N=10, KEY='sual1';
+const LV=['','الأساسيات','ما بعد الأساسيات','مدخل ستيب','تدريب ستيب','تحدي ستيب'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isAr=s=>/[\u0600-\u06FF]/.test(s);
+/* يعزل الكلمات الإنجليزية داخل الشرح العربي حتى لا يختلط الاتجاه */
+const mix=s=>esc(s.replace(/[\u2068\u2069]/g,'')).replace(/[A-Za-z0-9](?:[A-Za-z0-9 '’.,:/+?!…-]*[A-Za-z0-9?!])?/g,m=>/[A-Za-z]/.test(m)?`<bdi class="en">${m}</bdi>`:m);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---- الحفظ على جهاز المتدرب ---- */
+let S={lv:1,up:0,down:0,n:0,rounds:0,seen:[],miss:{},r:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)S=Object.assign(S,s)}catch(e){}
+if(S.r&&(!S.r.res||S.r.cur&&!BY.has(S.r.cur.id)))S.r=null;
+for(const k in S.miss)if(!BY.has(k))delete S.miss[k];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---- اختيار السؤال ---- */
+function pick(){
+  const r=S.r, used=new Set(r.res.map(x=>x[0]));
+  const due=Object.keys(S.miss).filter(k=>S.miss[k]<=S.n&&!used.has(k));
+  if(due.length&&r.back<3&&r.res.length>1&&!r.lastBack){r.back++;r.lastBack=1;return due.sort((a,b)=>S.miss[a]-S.miss[b])[0]}
+  r.lastBack=0;
+  const seen=new Set(S.seen), ok=q=>q[1]===S.lv&&!used.has(q[0])&&!(q[0] in S.miss);
+  let pool=Q.filter(q=>ok(q)&&!seen.has(q[0]));
+  if(!pool.length){S.seen=S.seen.filter(k=>BY.has(k)&&BY.get(k)[1]!==S.lv);pool=Q.filter(ok)}
+  /* الموضوع أولاً ثم السؤال، حتى تتنوع الجولة؛ ومن مستوى ستيب تغلب أسئلة ستيب */
+  if(S.lv>2&&Math.random()<.75){const p=pool.filter(q=>q[8]);if(p.length)pool=p}
+  const last=r.res.slice(-3).map(x=>BY.get(x[0])[2]), fresh=pool.filter(q=>!last.includes(q[2]));
+  if(fresh.length)pool=fresh;
+  const t=[...new Set(pool.map(q=>q[2]))], c=t[Math.random()*t.length|0];
+  pool=pool.filter(q=>q[2]===c);
+  return pool[Math.random()*pool.length|0][0];
+}
+function show(v){for(const i of['home','quiz','end'])$(i).hidden=i!==v;scrollTo(0,0);hush()}
+
+/* ---- البداية ---- */
+const CAMP=[[60,445],[316,384],[116,318],[262,236],[210,100]];
+function home(){
+  $('trees').innerHTML=[[24,408,1],[366,440,1.1],[350,300,.8],[40,300,.8],[204,430,.9],[188,268,.6],[330,345,.8]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v14h-6z" fill="#8A5A33"/><path d="m0-46 17 26h-8l12 20h-42l12-20h-8Z" fill="#2E8F67"/></g>`).join('');
+  $('camps').innerHTML=CAMP.map(([x,y],i)=>i+1===S.lv?`<path d="M${x} ${y}v-46" stroke="#5B3A1C" stroke-width="5" stroke-linecap="round"/><path d="M${x+2} ${y-46}l32 11-32 12Z" fill="#FF8B2C"/><circle cx="${x}" cy="${y}" r="10" fill="#FF8B2C" stroke="#fffdf6" stroke-width="4"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="${i+1<S.lv?'#FFD84D':'#fffdf6'}" stroke="#0C7F78" stroke-width="4"/>`).join('');
+  $('go').textContent=S.r?'أكمل':'ابدأ';
+  const m=Object.keys(S.miss).length;
+  $('note').hidden=!S.n;
+  $('note').innerHTML=`أنت في: <b>${LV[S.lv]}</b>${m?` · للمراجعة: <b>${m}</b>`:''}`;
+  show('home');
+}
+function start(){if(!S.r){S.r={res:[],back:0,lastBack:0,from:S.lv,cur:null}}show('quiz');S.r.cur?draw():ask()}
+function ask(){
+  const r=S.r;if(r.res.length>=N)return finish();
+  const id=pick();r.cur={id,o:shuffle([...BY.get(id)[5].keys()]),a:null,back:id in S.miss};save();draw();
+}
+
+/* ---- السؤال ---- */
+function stemHTML(q,fill){return esc(q[4]).replace(/_{3,}/,`<span class="gap${fill?' f':''}">${fill?esc(q[5][0]):'&nbsp;'}</span>`)}
+function draw(){
+  const r=S.r,c=r.cur,q=BY.get(c.id),done=c.a!==null,k=r.res.length-(done?1:0);
+  $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${r.res[i]?(r.res[i][1]?'ok':'no'):i===k?'now':''}"></i>`).join('');
+  $('num').innerHTML=`<bdi dir="ltr">${k+1} / ${N}</bdi>`;
+  $('topic').textContent=(c.back?'سؤال عاد إليك · ':'')+q[2]+(q[8]?' · ستيب':'');
+  $('ask').textContent=q[3];$('ask').className=isAr(q[3])?'':'en';
+  const st=$('stem');st.innerHTML=stemHTML(q,done);st.className='stem '+(isAr(q[4])?'ar':'en')+(q[4].length>110?' long':'');
+  if(q[2]==='قراءة قصيرة')$('ask').before(st);else $('ask').after(st);
+  $('say').hidden=!voice||(isAr(q[4])&&!done);
+  $('opts').innerHTML=c.o.map(j=>`<button class="o ${isAr(q[5][j])?'ar':'en'} ${done?(j===0?'ok':j===c.a?'no':'dim'):''}" data-j="${j}" ${done?'disabled':''}>${esc(q[5][j])}</button>`).join('');
+  $('why').hidden=$('foot').hidden=!done;
+  if(done){
+    const right=c.a===0,rest=c.o.filter(j=>j!==0&&j!==c.a),line=j=>`<p>${mix(q[7][j-1])}</p>`;
+    const lab=j=>q[5][j].length<34&&!isAr(q[5][j])?`<bdi class="en">${esc(q[5][j])}</bdi>`:null;
+    $('why').innerHTML=`<p class="v" style="color:${right?'var(--ok)':'var(--no)'}">${right?PRAISE[S.n%PRAISE.length]:'ليست هذه، وهذا سببها'}</p>
+      ${right?'':`<div class="box b"><h3>لماذا اختيارك ${lab(c.a)||''} خطأ؟</h3>${line(c.a)}</div>`}
+      <div class="box g"><h3>لماذا ${lab(0)||'هذا الجواب'} هو الصحيح؟</h3><p>${mix(q[6])}</p></div>
+      ${new Set(rest.map(j=>q[7][j-1])).size===1&&q[2]==='قراءة قصيرة'?'':`<details><summary>لماذا بقية الخيارات خطأ؟</summary>${rest.map(j=>`<p>${lab(j)&&!q[7][j-1].toLowerCase().startsWith(q[5][j].toLowerCase())?lab(j)+': ':''}${mix(q[7][j-1])}</p>`).join('')}</details>`}`;
+    $('next').textContent=r.res.length>=N?'النتيجة':'التالي';
+  }
+}
+const PRAISE=['صحيح','أحسنت','إجابة موفقة','ممتاز','نعم، هي هذه'];
+function answer(j){
+  const r=S.r,c=r.cur;if(!c||c.a!==null)return;
+  c.a=j;S.n++;const ok=j===0,id=c.id,q=BY.get(id);
+  r.res.push([id,ok?1:0]);if(!S.seen.includes(id))S.seen.push(id);
+  if(ok)delete S.miss[id];else S.miss[id]=S.n+5;
+  if(!c.back&&q[1]===S.lv){
+    if(ok){S.down=0;if(++S.up>=(S.rounds?4:3)&&S.lv<5){S.lv++;S.up=0}}
+    else{S.up=0;if(++S.down>=2&&S.lv>1){S.lv--;S.down=0}}
+  }
+  save();draw();
+  setTimeout(()=>{const w=$('why').getBoundingClientRect();if(w.top>innerHeight-330)scrollBy({top:w.top-innerHeight*.42,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},60);
+}
+
+/* ---- النتيجة ---- */
+function finish(){
+  const r=S.r,ok=r.res.filter(x=>x[1]).length,bad=[...new Set(r.res.filter(x=>!x[1]).map(x=>BY.get(x[0])[2]))];
+  $('score').innerHTML=`${ok}<small> / ${N}</small>`;
+  $('msg').textContent=ok===N?'جولة كاملة بلا خطأ':ok>=8?'جولة ممتازة':ok>=5?'جولة جيدة':'كل سؤال هنا علّمك شيئاً';
+  $('sum').innerHTML=(S.lv>r.from?`<p>صعدت إلى مستوى: <b>${LV[S.lv]}</b></p>`:`<p>أنت في مستوى: <b>${LV[S.lv]}</b></p>`)+(bad.length?`<p>راجع: <b>${bad.join('، ')}</b></p><p>الأسئلة التي أخطأت فيها ستعود إليك في الجولات القادمة.</p>`:'');
+  S.rounds++;S.r=null;save();show('end');
+}
+
+/* ---- الصوت ---- */
+let voice=null;const syn=window.speechSynthesis;
+function voices(){try{const v=syn.getVoices().filter(x=>/^en/i.test(x.lang));const had=voice;voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/natural|google|samantha|aria/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v[0]||null;if(!had&&voice&&!$('quiz').hidden&&S.r&&S.r.cur)draw()}catch(e){}}
+function hush(){try{syn.cancel()}catch(e){}}
+function say(){
+  const c=S.r.cur,q=BY.get(c.id),done=c.a!==null;let t=isAr(q[4])||done&&!/_{3}/.test(q[4])&&/الجملة/.test(q[3])&&!isAr(q[5][0])?q[5][0]:q[4].replace(/_{3,}/,done?q[5][0]:', blank, ');
+  t=t.replace(/(^|\n)[A-Z][a-z]*: /g,'$1');hush();
+  try{const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.88;syn.speak(u)}catch(e){}
+}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){syn.onvoiceschanged=voices}}
+
+$('go').onclick=start;$('again').onclick=start;$('back').onclick=home;$('exit').onclick=home;$('say').onclick=say;
+$('next').onclick=()=>{hush();S.r.cur=null;scrollTo(0,0);ask()};
+$('opts').onclick=e=>{const b=e.target.closest('.o');if(b&&!b.disabled)answer(+b.dataset.j)};
+addEventListener('keydown',e=>{if($('quiz').hidden||e.ctrlKey||e.metaKey)return;const c=S.r&&S.r.cur;if(!c)return;if(c.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=c.o.length)answer(c.o[e.key-1]);else if(c.a!==null&&e.key==='Enter'&&!/^(BUTTON|SUMMARY)$/.test(document.activeElement.tagName)){e.preventDefault();$('next').click()}});
+/* إن أُغلقت الصفحة بعد آخر إجابة في الجولة تُعرض النتيجة عند العودة */
+home();
+}
+</script>
+</body>
+</html>
