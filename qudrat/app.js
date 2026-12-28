@@ -4,7 +4,7 @@ var $=function(i){return document.getElementById(i)}, L=["أ","ب","ج","د"], R
 var NAME={an:"التناظر اللفظي",co:"إكمال الجمل",er:"الخطأ السياقي",rd:"استيعاب المقروء",od:"المفردة الشاذة",qm:"المسائل الحسابية",cmp:"المقارنات",fig:"أسئلة الرسومات"};
 var HINT={an:"اختر الزوج الذي بين كلمتيه العلاقة نفسها.",co:"اختر ما يكمل الفراغ ويستقيم به المعنى.",er:"في الجملة كلمة تُفسد المعنى. ما هي؟",rd:"اقرأ النص، ثم أجب. وارجع إليه متى شئت.",od:"ثلاث كلمات يجمعها معنى واحد. ما المختلفة؟",qm:"",cmp:"قارن بين القيمتين.",fig:"اضغط على الرسم لتكبيره."};
 var KN={mix:"منوّع",quant:"كمّي",verbal:"لفظي"};
-if(typeof QB==="undefined"||typeof QQ==="undefined"){ $("go").textContent="أعد المحاولة"; $("go").disabled=false; $("go").onclick=function(){location.reload()}; $("prog").textContent="تعذّر تحميل الأسئلة. تأكد من اتصالك بالإنترنت."; return; }
+if(typeof QB==="undefined"||typeof QQ==="undefined"){ $("goT").textContent="أعد المحاولة"; $("go").disabled=false; $("go").onclick=function(){location.reload()}; $("msg").hidden=false; $("msg").textContent="تعذّر تحميل الأسئلة. تأكد من اتصالك بالإنترنت."; return; }
 
 function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
@@ -23,6 +23,15 @@ function fmt(h){
     return t.replace(/\u0004/g,'<span class="rt">').replace(/\u0005/g,'<span>').replace(/\u0006/g,'</span></span>').replace(/\u0001/g,'<span class="fr"><i>').replace(/\u0002/g,'</i><i>').replace(/\u0003/g,'</i></span>');
   }).join("");
 }
+// حلقة دائرية: النسبة من 0 إلى 1، والسماكة، واللون، والنص في الوسط
+function ring(p,w,col,txt){
+  var R=50-w/2, C=2*Math.PI*R, v=p>0?Math.max(p,.015):0;
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r-t" cx="50" cy="50" r="'+R+'" fill="none" stroke-width="'+w+'"/>'+(v?'<circle class="r-v" cx="50" cy="50" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="'+(p>=1?"butt":"round")+'" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(C*(1-Math.min(v,1))).toFixed(2)+'" transform="rotate(-90 50 50)"/>':'')+'</svg>'+(txt!=null?'<span class="ringv">'+txt+'</span>':'');
+}
+function fillIn(el){ // تمتلئ الحلقة بحركة هادئة
+  var c=el.querySelector(".r-v"); if(!c) return; var t=c.getAttribute("stroke-dashoffset"); c.style.transition="none"; c.setAttribute("stroke-dashoffset",c.getAttribute("stroke-dasharray")); c.getBoundingClientRect(); c.style.transition=""; c.setAttribute("stroke-dashoffset",t);
+}
+function dots(end){return list.map(function(q,i){var a=ans[i], c=a==null?"":a===q.a?"y":"n"; return '<i class="'+c+(!end&&i===cur?" cur":"")+'">'+(end?(c==="y"?"✓":"✕"):"")+'</i>'}).join("")}
 function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
 
 // بنك واحد من البنكين
@@ -85,18 +94,23 @@ function enter(){if(!inApp()) history.pushState({in:1},"")}
 function leave(){if(inApp()) history.back(); else home()}
 window.addEventListener("popstate",function(){ $("zoom").hidden=true; if(inApp()&&list.length&&S.last) resume(); else home()});
 
+var skip=false;
 function home(){
   view("home");
   [].forEach.call(document.querySelectorAll(".seg button"),function(b){b.setAttribute("aria-pressed",b.dataset.k===S.kind)});
-  $("go").textContent="ابدأ"; $("go").disabled=false;
-  var w=wrongList().length, d=ALL.filter(function(q){return S.a[q.id]!==undefined}).length;
-  $("wrongs").hidden=!w; $("wrongs").textContent="🔁 أخطائي: "+qs(w);
-  $("prog").textContent=d?"حللت "+ar(d)+" من "+ar(ALL.length)+" سؤالاً":"";
-  var l=S.last; $("cont").hidden=!l; if(l) $("cont").textContent="أكمل جولتك: السؤال "+ar(l.cur+1)+" من "+ar(l.ids.length);
+  var w=wrongList().length, d=0, by={}, l=skip?null:S.last;
+  ALL.forEach(function(q){var g=by[q.t]=by[q.t]||{n:0,c:0,d:0}, v=S.a[q.id]; g.n++; if(v!==undefined){d++;g.d++} if(v===1)g.c++});
+  var got=l?l.ans.filter(function(x){return x!==null}).length:0;
+  $("go").disabled=false; $("goT").textContent=l?"أكمل":"ابدأ"; $("goS").textContent=l?"السؤال "+ar(l.cur+1)+" من "+ar(l.ids.length):ar(ROUND)+" أسئلة";
+  $("dring").innerHTML=ring(l?got/l.ids.length:1,5.5,l?"#F2AE3C":"#F6CE82"); fillIn($("dring"));
+  $("fresh").hidden=!l;
+  $("c1").innerHTML=ring(d/ALL.length,9,"#2C9C8B",ar(d)); $("c2").innerHTML=S.r&&S.r.n?ring(S.r.c/S.r.n,9,"#3FA66B",ar(Math.round(S.r.c/S.r.n*100))+"٪"):ring(0,9,"","—");
+  $("c3").innerHTML=ring(w?1:0,9,"#F0A35A",ar(w)); $("wrongs").disabled=!w; $("wl").textContent=w?"راجع أخطائي":"أخطائي";
+  $("chips").innerHTML=["qm","cmp","fig","an","co","er","rd"].map(function(t){var g=by[t],p=g.c/g.n; return '<button class="c-'+t+'" data-t="'+t+'"><span class="circ">'+ring(p,10,"var(--tc)",g.d?ar(g.c&&p<.01?1:Math.floor(p*100))+"٪":"جديد")+'</span><span>'+NAME[t]+'</span></button>'}).join("");
 }
 function start(qs,k,rev){
   if(!qs.length) return;
-  list=qs;ans=qs.map(function(){return null});cur=0;kind=k;review=!!rev;enter();remember();show();
+  list=qs;ans=qs.map(function(){return null});cur=0;kind=k;review=!!rev;skip=false;enter();remember();show();
 }
 function remember(){S.last={ids:list.map(function(q){return q.id}),ans:ans,cur:cur,kind:kind,rev:review};save()}
 function resume(){
@@ -108,15 +122,18 @@ var shownP=null;
 function show(){
   var q=list[cur], done=ans[cur]!==null; view("quiz");
   $("quiz").className="screen quiz c-"+q.t+(done?" ans":"");
-  $("count").textContent=ar(cur+1)+" من "+ar(list.length);
-  $("fill").style.width=((cur+(done?1:0))/list.length*100)+"%";
-  $("track").setAttribute("aria-valuemax",list.length);$("track").setAttribute("aria-valuenow",cur+1);
+  meter();
   $("sec").textContent=NAME[q.t]; $("hint").textContent=HINT[q.t]; $("hint").hidden=!HINT[q.t];
   $("passage").hidden=!q.p; if(q.p){$("passage").textContent=QB.P[q.p]; if(shownP!==q.p)$("passage").scrollTop=0} shownP=q.p;
   $("q").className="q"+(q.t==="an"?" an":""); $("q").innerHTML=q.q;
   $("fig").hidden=!q.img; if(q.img) $("figi").src=q.img; else $("figi").removeAttribute("src");
   paint();
   var n=list[cur+1]; if(n&&n.img){new Image().src=n.img}
+}
+function meter(){
+  var n=ans.filter(function(x){return x!==null}).length;
+  $("dots").innerHTML=dots(); $("count").innerHTML=ring(n/list.length,9,"var(--tc)",ar(cur+1));
+  $("count").setAttribute("aria-label","السؤال "+ar(cur+1)+" من "+ar(list.length));
 }
 function paint(){
   var q=list[cur], a=ans[cur], done=a!==null;
@@ -133,11 +150,11 @@ function paint(){
 }
 $("opts").onclick=function(e){
   var b=e.target.closest(".opt"); if(!b||ans[cur]!==null) return;
-  var q=list[cur], i=+b.dataset.i, ok=i===q.a; ans[cur]=i; S.a[q.id]=ok?1:0;
+  var q=list[cur], i=+b.dataset.i, ok=i===q.a; ans[cur]=i; S.a[q.id]=ok?1:0; S.r=S.r||{n:0,c:0}; S.r.n++; if(ok) S.r.c++;
   // إبقاء الصفحات السابقة على علم بما حُلّ هنا
   if(q.k==="quant"){var o=get("qquant-v2")||{a:{},p:{},last:null}; o.a=o.a||{}; o.a[q.old]={ok:ok,c:i}; put("qquant-v2",o)}
   else {var s=get("qudrat-seen")||{}; s[q.old]=1; put("qudrat-seen",s)}
-  remember(); $("quiz").classList.add("ans"); $("fill").style.width=((cur+1)/list.length*100)+"%"; paint();
+  remember(); $("quiz").classList.add("ans"); meter(); paint();
   setTimeout(function(){var x=document.querySelector(".exp"); if(x&&x.getBoundingClientRect().top>innerHeight*.45) x.scrollIntoView({behavior:"smooth",block:"start"})},350);
 };
 $("next").onclick=function(){
@@ -147,13 +164,12 @@ $("next").onclick=function(){
 function result(){
   var c=0,by={}; list.forEach(function(q,i){var g=by[q.t]=by[q.t]||{n:0,c:0}; g.n++; if(ans[i]===q.a){c++;g.c++}});
   S.last=null;save();view("res");
-  var n=list.length,p=Math.round(c/n*100),col=p>=65?"var(--ok)":"#C08A2E";
-  $("ring").style.background="conic-gradient("+col+" "+p+"%,#E9ECE6 0)";
-  $("ring").innerHTML="<span>"+ar(c)+" من "+ar(n)+"</span>";
+  var n=list.length,p=Math.round(c/n*100);
+  $("ring").innerHTML=ring(c/n,9,p>=65?"#3FA66B":"#F0A53A",ar(c)+" من "+ar(n)); fillIn($("ring")); $("rdots").innerHTML=dots(true);
   $("rt").textContent=p===100?"ممتاز! كلها صحيحة":p>=80?"ممتاز":p>=60?"جيد، واصل":"بداية طيبة، واصل";
   var ks=Object.keys(by), weak=ks.filter(function(t){return by[t].c<by[t].n}).sort(function(a,b){return by[a].c/by[a].n-by[b].c/by[b].n||(by[b].n-by[b].c)-(by[a].n-by[a].c)})[0];
   $("rl").textContent=weak&&ks.length>1?"ركّز على: "+NAME[weak]:weak?"أعد أخطاءك حتى تتقنها.":"انتقل إلى جولة جديدة.";
-  $("rows").innerHTML=ks.length>1?ks.map(function(t){return '<div class="'+(t===weak?"weak":"")+'"><span>'+NAME[t]+'</span><span>'+ar(by[t].c)+' من '+ar(by[t].n)+'</span></div>'}).join(""):"";
+  $("rows").innerHTML=ks.length>1?ks.map(function(t){return '<div class="s c-'+t+'"><span class="circ">'+ring(by[t].c/by[t].n,10,"var(--tc)",ar(by[t].c)+" من "+ar(by[t].n))+'</span><span>'+NAME[t]+'</span></div>'}).join(""):"";
   var bad=list.filter(function(q,i){return ans[i]!==q.a}), k=kind, left=wrongList();
   var more=function(){if(review){if(left.length) start(shuffle(left).slice(0,ROUND),k,true); else start(build(S.kind),S.kind)} else start(build(k),k)};
   $("r1").textContent=review?(left.length?"تابع أخطائي ("+ar(left.length)+")":"جولة جديدة"):"جولة جديدة"; $("r1").onclick=more;
@@ -162,11 +178,11 @@ function result(){
   $("share").href="https://wa.me/?text="+encodeURIComponent("أجبت عن "+ar(c)+" من "+ar(n)+" في تطبيق القدرات. جرّب جولة: https://ahmedchoices.com/qudrat/");
 }
 $("r3").onclick=leave; $("quit").onclick=leave;
-$("go").onclick=function(){start(build(S.kind),S.kind)};
-$("cont").onclick=resume;
+function fresh(){start(build(S.kind),S.kind)}
+$("go").onclick=function(){if(S.last&&!skip) resume(); else fresh()};
+$("fresh").onclick=fresh;
 $("wrongs").onclick=function(){start(shuffle(wrongList()).slice(0,ROUND),S.kind,true)};
-document.querySelector(".seg").onclick=function(e){var b=e.target.closest("button"); if(!b) return; S.kind=b.dataset.k; save(); home()};
-$("chips").innerHTML=["qm","cmp","fig","an","co","er","rd"].map(function(t){return '<button class="c-'+t+'" data-t="'+t+'">'+NAME[t]+'</button>'}).join("");
+document.querySelector(".seg").onclick=function(e){var b=e.target.closest("button"); if(!b) return; S.kind=b.dataset.k; skip=true; save(); home()};
 $("chips").onclick=function(e){var b=e.target.closest("button"); if(b) start(build(b.dataset.t),b.dataset.t)};
 $("fig").onclick=function(){$("zimg").src=$("figi").src;$("zoom").hidden=false;$("zx").focus()};
 $("zoom").onclick=function(){$("zoom").hidden=true};
