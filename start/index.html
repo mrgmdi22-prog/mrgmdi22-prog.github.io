@@ -18,7 +18,7 @@
 :root{color-scheme:light;--sky:#BFE8F2;--paper:#FFFDF6;--ink:#23383A;--soft:#54696B;--line:#DCE6E1;--teal:#0C7F78;--orange:#FF8B2C;--ok:#1C8A4B;--okbg:#E4F6E9;--no:#B8480F;--nobg:#FFF0DF}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:600 19px/1.7 Cairo,Tajawal,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 19px/1.7 Nunito,Cairo,Tajawal,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:focus-visible{outline:4px solid #0C7F78;outline-offset:3px}
 [hidden]{display:none!important}
@@ -37,7 +37,7 @@ h1{font-size:clamp(38px,12vw,64px);font-weight:900;line-height:1.1;margin:0;whit
 .go{position:relative;width:168px;height:168px;border-radius:50%;background:#fffdf6;padding:0;display:grid;place-items:center;flex:none;box-shadow:0 12px 26px -8px #7a4a1680;transition:transform .14s}
 .go svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .go .in{position:relative;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#FFB163,var(--orange) 58%);color:#2B1500;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:33px;line-height:1.15;box-shadow:inset 0 -6px 0 #0000001a}
-.go .in small{font-size:16px;font-weight:700;margin-top:3px}
+.go .in small{font-size:17px;font-weight:800;margin-top:2px;white-space:nowrap}.go .in small b{font-size:23px;font-weight:900}
 .go:active{transform:scale(.95)}
 #home .go{margin:-88px auto 0;animation:beat 2.6s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.035)}}
@@ -48,9 +48,16 @@ h1{font-size:clamp(38px,12vw,64px);font-weight:900;line-height:1.1;margin:0;whit
 .sheet h2{font-size:20px;margin:8px 0 10px}
 .pick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .pick button{grid-column:span 2;min-height:54px;border-radius:27px;border:3px solid var(--line);background:#fff;font-size:19px;font-weight:700;line-height:1.3;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s}
-.pick button.w{grid-column:span 3}
+.pick button{white-space:nowrap}.pick button.w{grid-column:span 3}
+@media(max-width:400px){.pick button.w{font-size:17px}}
 .pick button[aria-pressed=true]{background:#D5F1EC;border-color:var(--teal);color:#07544F;font-weight:800}
 .pick svg{width:19px;height:19px;flex:none;display:none}.pick [aria-pressed=true] svg{display:block}
+@media(max-height:690px){
+#home{padding-top:calc(12px + env(safe-area-inset-top))}#home h1{font-size:clamp(34px,10.5vw,50px)}.tag{font-size:19px;margin:0}
+.view{min-height:158px}.view svg{inset:0 0 40px;height:calc(100% - 40px)}
+#home .go{width:150px;height:150px;margin-top:-80px}#home .go .in{width:120px;height:120px;font-size:29px}#home .go .in small{font-size:15px}#home .go .in small b{font-size:20px}
+#note{margin-top:6px;font-size:16px}.sheet h2{margin:2px 0 7px;font-size:19px}.pick{gap:8px}.pick button{min-height:49px}#home .sig{margin-top:4px;padding-block:3px}.sheet{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+}
 .sig{display:inline-block;margin-top:10px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--soft);text-decoration:none}
 </style>
 <main id="home">
@@ -94,14 +101,14 @@ h1{font-size:clamp(38px,12vw,64px);font-weight:900;line-height:1.1;margin:0;whit
 h2{font-size:21px;font-weight:800;line-height:1.5;margin:0 0 10px}
 h2.en{font-size:23px;line-height:1.4;text-align:left}
 .stem{font-size:25px;line-height:1.5;margin:0;white-space:pre-line;text-align:left;overflow-wrap:break-word}
-.stem.ar{font-family:Cairo;direction:rtl;text-align:right;font-size:23px}
+.stem.ar{font-family:Nunito,Cairo,sans-serif;direction:rtl;text-align:right;font-size:23px}
 .stem.long{font-size:21px}.stem.read{font-size:19px;line-height:1.65;font-weight:600;margin-bottom:14px}
 .gap{display:inline-block;min-width:74px;border-bottom:4px solid var(--orange);text-align:center;line-height:1.25;padding:0 6px}
 .gap.f{color:var(--ok);border-color:var(--ok)}
 .say{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:23px;background:#FFF0C9;font-size:17px;font-weight:700;margin-top:12px}
 #opts{display:grid;gap:11px;margin-top:16px}
 .o{display:flex;align-items:center;gap:13px;min-height:64px;border-radius:32px;border:3px solid var(--line);background:#fff;padding:8px 10px;font-size:21px;line-height:1.4;text-align:left;transition:transform .1s,border-color .1s}
-.o.ar{font-family:Cairo;direction:rtl;text-align:right;font-size:20px}
+.o.ar{font-family:Nunito,Cairo,sans-serif;direction:rtl;text-align:right;font-size:20px}
 .o i{flex:none;width:42px;height:42px;border-radius:50%;background:#E6F3F1;color:#07544F;display:grid;place-items:center;font:800 19px/1 Nunito,sans-serif}
 .o span{flex:1;padding-inline-end:8px}
 .o.ok i{background:#1C8A4B;color:#fff}.o.no i{background:#C9540F;color:#fff}.o i svg{width:22px;height:22px}
@@ -271,11 +278,12 @@ function show(v){for(const i of['home','quiz','end'])$(i).hidden=i!==v;scrollTo(
 
 /* ---- البداية ---- */
 const CAMP=[[60,445],[316,384],[116,318],[262,236],[210,100]];
+const left=(n,d)=>(d?'باقي ':'')+(n===1?'سؤال':n===2?'سؤالان':`<b>${n}</b> أسئلة`);
 function home(){
   $('trees').innerHTML=[[24,408,1],[366,440,1.1],[350,300,.8],[40,300,.8],[204,430,.9],[188,268,.6],[330,345,.8]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v14h-6z" fill="#8A5A33"/><path d="m0-46 17 26h-8l12 20h-42l12-20h-8Z" fill="#2E8F67"/></g>`).join('');
   $('camps').innerHTML=CAMP.map(([x,y],i)=>i+1===S.lv?`<path d="M${x} ${y}v-46" stroke="#5B3A1C" stroke-width="5" stroke-linecap="round"/><path d="M${x+2} ${y-46}l32 11-32 12Z" fill="#FF8B2C"/><circle cx="${x}" cy="${y}" r="10" fill="#FF8B2C" stroke="#fffdf6" stroke-width="4"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="${i+1<S.lv?'#FFD84D':'#fffdf6'}" stroke="#0C7F78" stroke-width="4"/>`).join('');
   const d=S.r?S.r.res.length:0,m=Object.keys(S.miss).filter(k=>inSel(BY.get(k))).length;
-  $('goT').textContent=d?'أكمل':'ابدأ';$('goS').textContent=d?`بقي ${N-d}`:`${N} أسئلة`;$('goS').hidden=d>=N;
+  $('goT').textContent=d?'أكمل':'ابدأ';$('goS').innerHTML=left(d?N-d:N,d);$('goS').hidden=d>=N;
   $('ring').style.strokeDasharray=`${d*100/N} 100`;$('ring').style.opacity=d?1:0;
   $('note').innerHTML=`مستواك: <b>${LV[S.lv]}</b>${m?` · للمراجعة: <b>${m}</b>`:''}`;
   $('pick').innerHTML=SEC.map(([k,t,w])=>`<button data-k="${k}" class="${w?'w':''}" aria-pressed="${S.sel.includes(k)}"><svg viewBox="0 0 20 20" fill="none" stroke="#0C7F78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 4.500 4.500 8.500-10"/></svg>${t}</button>`.replace('4.500 4.500 8.500','4.5 4.5 8.5')).join('');
