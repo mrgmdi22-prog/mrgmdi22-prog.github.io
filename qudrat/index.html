@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تطبيق القدرات: كمّي ولفظي، سؤالاً سؤالاً | أحمد بن سالم</title>
+<meta name="description" content="تدرّب على اختبار القدرات العامة، الكمّي واللفظي: عشرة أسئلة في كل جولة، وبعد كل إجابة شرح مبسط لكل خيار.">
+<meta property="og:title" content="تطبيق القدرات: كمّي ولفظي">
+<meta property="og:description" content="اضغط «ابدأ»، وأجب عن عشرة أسئلة، سؤالاً سؤالاً، مع شرح كل خيار.">
+<meta property="og:image" content="https://ahmedchoices.com/qudrat/icon.png">
+<meta name="theme-color" content="#FBF8F1">
+<meta name="apple-mobile-web-app-title" content="القدرات">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<main id="home" class="screen home">
+  <div class="mid">
+    <img class="logo" src="icon.png" alt="" width="104" height="104">
+    <h1>القدرات</h1>
+    <p class="lead">عشرة أسئلة، سؤالاً سؤالاً، مع الشرح.</p>
+    <div class="seg" role="group" aria-label="نوع الأسئلة">
+      <button data-k="mix">منوّع</button><button data-k="quant">كمّي</button><button data-k="verbal">لفظي</button>
+    </div>
+    <button class="go" id="go" disabled>لحظة…</button>
+    <button class="line" id="cont" hidden></button>
+    <button class="line warm" id="wrongs" hidden></button>
+    <p class="prog" id="prog"></p>
+  </div>
+  <div class="low">
+    <details id="secs"><summary>أريد قسماً محدداً</summary><div class="chips" id="chips"></div></details>
+    <a class="link" href="../qudrat-mock.html">⏱️ اختبار تجريبي كامل بوقت محدد</a>
+    <button class="link" id="inst" hidden>📲 أضف التطبيق إلى شاشة جوالك</button>
+    <p class="tip" id="instTip" hidden></p>
+    <p class="sign">أحمد بن سالم</p>
+  </div>
+</main>
+
+<main id="quiz" class="screen quiz" hidden>
+  <header class="bar">
+    <button class="x" id="quit" aria-label="الخروج إلى البداية">✕</button>
+    <div class="track" role="progressbar" aria-label="التقدّم" aria-valuemin="0" id="track"><i id="fill"></i></div>
+    <span class="n" id="count"></span>
+  </header>
+  <div class="body">
+    <span class="tag" id="sec"></span>
+    <p class="hint" id="hint"></p>
+    <section class="passage" id="passage" aria-label="النص" tabindex="0" hidden></section>
+    <h2 class="q" id="q" tabindex="-1"></h2>
+    <button class="fig" id="fig" hidden aria-label="تكبير الرسم"><img id="figi" alt="رسم السؤال"></button>
+    <div class="opts" id="opts"></div>
+    <div id="exp" aria-live="polite"></div>
+  </div>
+  <footer class="foot" id="foot" hidden><button class="go" id="next">التالي</button></footer>
+</main>
+
+<main id="res" class="screen home" hidden>
+  <div class="mid">
+    <div class="ring" id="ring"></div>
+    <h1 id="rt"></h1>
+    <p class="lead" id="rl"></p>
+    <button class="go" id="r1"></button>
+    <button class="line" id="r2"></button>
+    <button class="line" id="r3">العودة إلى البداية</button>
+    <a class="link" id="share" target="_blank" rel="noopener">شارك نتيجتك بالواتساب</a>
+    <div class="secrows" id="rows"></div>
+  </div>
+  <div class="low"><p class="sign">أحمد بن سالم</p></div>
+</main>
+
+<div class="zoom" id="zoom" role="dialog" aria-label="الرسم مكبّراً" hidden><img id="zimg" alt="الرسم مكبّراً"><button class="line" id="zx">إغلاق</button></div>
+<noscript><p style="padding:24px;font-size:20px">يحتاج التطبيق إلى تفعيل JavaScript في المتصفح.</p></noscript>
+
+<script src="../qudrat-bank.js" defer></script>
+<script src="../qudrat-quant-bank.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
