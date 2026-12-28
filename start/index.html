@@ -88,7 +88,9 @@ h1{font-size:clamp(38px,12vw,64px);font-weight:900;line-height:1.1;margin:0;whit
 .dots i{flex:1;height:12px;border-radius:6px;background:#fffdf6}
 .dots i.ok{background:#36B36B}.dots i.no{background:#FFAE5C}.dots i.now{background:var(--teal)}
 .num{font-weight:800;font-size:17px;flex:none}
-.topic{display:inline-block;font-size:16px;font-weight:700;color:#07544F;background:#DDF3EF;border-radius:20px;padding:3px 14px;line-height:1.6;margin-bottom:8px}
+.topic{display:inline-block;font-size:16px;font-weight:700;color:#07544F;background:#DDF3EF;border-radius:20px;padding:3px 14px;line-height:1.6}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+.learn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:23px;background:var(--teal);color:#fff;font-size:17px;font-weight:800}.learn svg{width:23px;height:23px;flex:none}
 h2{font-size:21px;font-weight:800;line-height:1.5;margin:0 0 10px}
 h2.en{font-size:23px;line-height:1.4;text-align:left}
 .stem{font-size:25px;line-height:1.5;margin:0;white-space:pre-line;text-align:left;overflow-wrap:break-word}
@@ -131,7 +133,8 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
   </div>
   <div id="card">
     <div class="qb">
-    <div class="topic" id="topic"></div>
+    <div class="top"><div class="topic" id="topic"></div>
+    <button class="learn" id="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.800v13.700c3.5-.3 6.5.2 8.5 1.700 2-1.5 5-2 8.5-1.700V4.800C17 4.5 14 5 12 6.5ZM12 6.5v13.700"/></svg><span id="learnT"></span></button></div>
     <h2 id="ask"></h2>
     <p class="stem en" id="stem"></p>
     <button class="say" id="say"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="#0C7F78"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg><span>استمع</span></button>
@@ -141,6 +144,37 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
   </div>
   <div class="foot" id="foot" hidden><button id="next">التالي</button></div>
 </main>
+
+<style>
+#les{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:none;height:calc(100% - 26px);height:calc(100dvh - 26px);border-radius:32px 32px 0 0;background:var(--paper);color:var(--ink);overflow:hidden}
+#les[open]{display:flex;flex-direction:column;animation:up .26s}
+#les::backdrop{background:#23383a73}
+.lh{flex:none;display:flex;align-items:center;gap:12px;background:var(--sky);padding:14px 16px}
+.lh h2{flex:1;margin:0;font-size:24px;font-weight:900;line-height:1.35}
+.lb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px}
+.lb:focus{outline:0}
+.lb>p{margin:0 0 14px;font-size:19px;line-height:1.8}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.keys span{background:#FFF0C9;border-radius:18px;padding:3px 13px;font-size:16px;line-height:1.7}
+.part{background:#fff;border:3px solid var(--line);border-radius:24px;padding:12px 16px 14px;margin-bottom:12px}
+.part h3{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.55;color:#07544F}
+.part p{margin:0;font-size:19px;line-height:1.8}
+details.part{padding-block:0}details.part summary{min-height:58px;font-size:20px;font-weight:800;color:#07544F}details.part[open]{padding-bottom:14px}details.part summary{justify-content:space-between;gap:10px;list-style:none}details.part summary::-webkit-details-marker{display:none}details.part[open] summary svg{transform:rotate(180deg)}
+.part .rule{margin-inline:0}
+.ex{display:flex;align-items:center;gap:10px;margin-top:10px;background:#EAF7F5;border-radius:18px;padding:9px 12px;direction:ltr;text-align:left}
+.ex div{flex:1}
+.ex .en{display:block;font-size:20px;line-height:1.45}.ex .en b{color:#B8480F;font-weight:900}
+.ex .tr{display:block;direction:rtl;text-align:right;font-size:17px;line-height:1.7;color:var(--soft)}
+.ex button{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.warn{background:var(--nobg);border-radius:24px;padding:12px 16px}.warn h3{margin:0;font-size:19px;font-weight:800;color:var(--no)}.warn p{margin:0;font-size:19px;line-height:1.8}
+.lf{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--line)}
+.lf button{width:100%;min-height:62px;border-radius:31px;background:var(--orange);color:#2B1500;font-weight:900;font-size:21px;box-shadow:0 5px 0 #CF6410}
+</style>
+<dialog id="les" aria-labelledby="lesT">
+  <div class="lh"><h2 id="lesT"></h2><button class="x" id="lesX" aria-label="إغلاق الشرح"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+  <div class="lb" id="lesB" tabindex="-1"></div>
+  <div class="lf"><button id="lesOk"></button></div>
+</dialog>
 
 <style>
 #end{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:var(--sky);text-align:center;padding:calc(28px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
@@ -163,6 +197,7 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
 </main>
 
 <script src="questions.js?v=3"></script>
+<script src="lessons.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i), Q=window.QUESTIONS, BY=new Map(Q.map(q=>[q[0],q])), N=10, KEY='sual1';
@@ -259,6 +294,7 @@ function draw(){
   $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i class="${r.res[i]?(r.res[i][1]?'ok':'no'):i===k?'now':''}"></i>`).join('');
   $('num').innerHTML=`<bdi dir="ltr">${k+1} / ${N}</bdi>`;
   $('topic').textContent=(c.back?'سؤال عاد إليك · ':'')+q[2]+(q[8]?' · ستيب':'');
+  $('learn').hidden=!LES[q[2]];$('learnT').textContent=TIPS.includes(q[2])?'كيف أحل هذا النوع؟':'اقرأ القاعدة أولاً';
   $('ask').textContent=q[3];$('ask').className=isAr(q[3])?'':'en';
   const st=$('stem');st.innerHTML=stemHTML(q,done);st.className='stem '+(isAr(q[4])?'ar':'en')+(q[2]==='قراءة قصيرة'?' read':q[4].length>110?' long':'');
   if(q[2]==='قراءة قصيرة')$('ask').before(st);else $('ask').after(st);
@@ -291,6 +327,26 @@ function answer(j){
   setTimeout(()=>{const w=$('why').getBoundingClientRect();if(w.top>innerHeight-330)scrollBy({top:w.top-innerHeight*.42,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},60);
 }
 
+/* ---- شرح القاعدة ---- */
+const LES=window.LESSONS||{},TIPS=['قراءة قصيرة','كلمات في جملة','الكلمة المناسبة'],SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="#0C7F78"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg>';
+function lesson(){
+  const c=S.r.cur,t=BY.get(c.id)[2],L=LES[t],all=JSON.stringify(L);if(!L)return;
+  hush();$('lesT').textContent=t;
+  const ex=([e,a])=>`<div class="ex"><div><span class="en">${esc(e).replace(/\*([^*]+)\*/g,'<b>$1</b>')}</span><span class="tr">${words(a)}</span></div>${voice?`<button data-say="${esc(e.replace(/\*/g,''))}" aria-label="استمع إلى المثال">${SPK}</button>`:''}</div>`;
+  $('lesB').innerHTML=`<p>${mix(L.i)}</p>${/V[123]|adj/.test(all)?`<div class="keys">${[['V1','المصدر: go'],['V2','الماضي: went'],['V3','التصريف الثالث: gone'],['adj','صفة: big']].filter(k=>all.includes(k[0])).map(k=>`<span>${words(k[0]+' = '+k[1]).replace('</bdi> = ','</bdi>\u200f = ')}</span>`).join('')}</div>`:''}`+
+   L.p.map(([h,x,es])=>{const b=`<p>${mix(x)}</p>${es.map(ex).join('')}`;return L.fold?`<details class="part"><summary><span>${words(h)}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>${b}</details>`:`<section class="part"><h3>${words(h)}</h3>${b}</section>`}).join('')+`<div class="warn"><h3>انتبه</h3><p>${mix(L.t)}</p></div>`;
+  $('lesB').querySelectorAll('details').forEach(d=>d.ontoggle=fit);
+  $('lesOk').textContent=c.a===null?'فهمت، أعود إلى السؤال':'رجوع إلى الشرح';
+  $('les').showModal();$('lesB').scrollTop=0;$('lesB').focus({preventScroll:true});fit();
+  /* زر الرجوع في الجوال يغلق الشرح ولا يخرج من الصفحة */
+  try{history.pushState({les:1},'')}catch(e){}
+}
+function shut(){if(!$('les').open)return;hush();$('les').close();$('learn').focus({preventScroll:true});try{if(history.state&&history.state.les)history.back()}catch(e){}}
+addEventListener('popstate',()=>{if($('les').open){hush();$('les').close()}});
+$('learn').onclick=$('topic').onclick=lesson;$('lesX').onclick=$('lesOk').onclick=shut;
+$('les').oncancel=e=>{e.preventDefault();shut()};
+$('les').onclick=e=>{if(e.target===$('les'))return shut();const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)};
+
 /* ---- النتيجة ---- */
 function finish(){
   const r=S.r,ok=r.res.filter(x=>x[1]).length,bad=[...new Set(r.res.filter(x=>!x[1]).map(x=>BY.get(x[0])[2]))];
@@ -306,7 +362,10 @@ function voices(){try{const v=syn.getVoices().filter(x=>/^en/i.test(x.lang));con
 function hush(){try{syn.cancel()}catch(e){}}
 function say(){
   const c=S.r.cur,q=BY.get(c.id),done=c.a!==null;let t=isAr(q[4])||done&&!/_{3}/.test(q[4])&&/الجملة/.test(q[3])&&!isAr(q[5][0])?q[5][0]:q[4].replace(/_{3,}/,done?q[5][0]:', blank, ');
-  t=t.replace(/(^|\n)[A-Z][a-z]*: /g,'$1');hush();
+  speak(t.replace(/(^|\n)[A-Z][a-z]*: /g,'$1'));
+}
+function speak(t){
+  hush();
   try{const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.88;syn.speak(u)}catch(e){}
 }
 if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){syn.onvoiceschanged=voices}}
@@ -315,7 +374,7 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset
 $('go').onclick=start;$('again').onclick=start;$('back').onclick=home;$('exit').onclick=home;$('say').onclick=say;
 $('next').onclick=()=>{hush();S.r.cur=null;scrollTo(0,0);ask()};
 $('opts').onclick=e=>{const b=e.target.closest('.o');if(b&&!b.disabled)answer(+b.dataset.j)};
-addEventListener('keydown',e=>{if($('quiz').hidden||e.ctrlKey||e.metaKey)return;const c=S.r&&S.r.cur;if(!c)return;if(c.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=c.o.length)answer(c.o[e.key-1]);else if(c.a!==null&&e.key==='Enter'&&!/^(BUTTON|SUMMARY)$/.test(document.activeElement.tagName)){e.preventDefault();$('next').click()}});
+addEventListener('keydown',e=>{if($('quiz').hidden||$('les').open||e.ctrlKey||e.metaKey)return;const c=S.r&&S.r.cur;if(!c)return;if(c.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=c.o.length)answer(c.o[e.key-1]);else if(c.a!==null&&e.key==='Enter'&&!/^(BUTTON|SUMMARY)$/.test(document.activeElement.tagName)){e.preventDefault();$('next').click()}});
 /* إن أُغلقت الصفحة بعد آخر إجابة في الجولة تُعرض النتيجة عند العودة */
 addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 home();
