@@ -92,6 +92,9 @@ h2.en{font-size:23px;line-height:1.4;text-align:left}
 #why h3{margin:0 0 2px;font-size:18px;font-weight:800;line-height:1.6}
 #why .g h3{color:#126336}#why .b h3{color:var(--no)}
 #why p{margin:0;font-size:19px;line-height:1.8}
+bdi.one{white-space:nowrap}
+.rule{display:block;margin:8px -8px;padding:9px 8px;border-radius:14px;background:#fffdf6;border:2px solid #F3C37F;text-align:center;line-height:1.5}
+.rule bdi{white-space:nowrap;font-size:22px;font-weight:800}
 details{border:3px solid var(--line);border-radius:20px;padding:0 18px}
 summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer;color:var(--teal)}
 details p{padding:8px 0;border-top:2px solid var(--line)}
@@ -133,7 +136,7 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
   <div class="sig">أحمد بن سالم</div>
 </main>
 
-<script src="questions.js"></script>
+<script src="questions.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i), Q=window.QUESTIONS, BY=new Map(Q.map(q=>[q[0],q])), N=10, KEY='sual1';
@@ -141,7 +144,11 @@ const LV=['','الأساسيات','ما بعد الأساسيات','مدخل س�
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isAr=s=>/[\u0600-\u06FF]/.test(s);
 /* يعزل الكلمات الإنجليزية داخل الشرح العربي حتى لا يختلط الاتجاه */
-const mix=s=>esc(s.replace(/[\u2068\u2069]/g,'')).replace(/[A-Za-z0-9](?:[A-Za-z0-9 '’.,:/+?!…-]*[A-Za-z0-9?!])?/g,m=>/[A-Za-z]/.test(m)?`<bdi class="en">${m}</bdi>`:m);
+const words=s=>esc(s.replace(/[\u2068\u2069]/g,'')).replace(/[A-Za-z0-9](?:[A-Za-z0-9 '’.,:/+?!…-]*[A-Za-z0-9?!])?/g,m=>/[A-Za-z]/.test(m)?`<bdi class="en${m.length<24?' one':''}">${m}</bdi>`:m);
+/* القاعدة بين ⟦ ⟧ في سطر مستقل */
+const mix=s=>s.split(/\s*(⟦[^⟧]*⟧)\s*/).filter(Boolean).map(t=>t[0]==='⟦'?`<span class="rule"><bdi class="en" dir="ltr">${esc(t.slice(1,-1))}</bdi></span>`:words(t)).join('');
+/* تصغير بسيط إن كانت القاعدة أعرض من الشاشة، لتبقى سطراً واحداً */
+function fit(){for(const r of document.querySelectorAll('.rule')){const b=r.firstChild;b.style.fontSize='';const w=r.clientWidth-16,n=b.getBoundingClientRect().width;if(w>0&&n>w)b.style.fontSize=Math.floor(parseFloat(getComputedStyle(b).fontSize)*w/n*10)/10+'px'}}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---- الحفظ على جهاز المتدرب ---- */
@@ -208,6 +215,7 @@ function draw(){
       <div class="box g"><h3>لماذا ${lab(0)||'هذا الجواب'} هو الصحيح؟</h3><p>${mix(q[6])}</p></div>
       ${new Set(rest.map(j=>q[7][j-1])).size===1&&q[2]==='قراءة قصيرة'?'':`<details><summary>لماذا بقية الخيارات خطأ؟</summary>${rest.map(j=>`<p>${lab(j)&&!q[7][j-1].toLowerCase().startsWith(q[5][j].toLowerCase())?lab(j)+': ':''}${mix(q[7][j-1])}</p>`).join('')}</details>`}`;
     $('next').textContent=r.res.length>=N?'النتيجة':'التالي';
+    fit();const d=$('why').querySelector('details');if(d)d.ontoggle=fit;
   }
 }
 const PRAISE=['صحيح','أحسنت','إجابة موفقة','ممتاز','نعم، هي هذه'];
@@ -249,6 +257,7 @@ $('next').onclick=()=>{hush();S.r.cur=null;scrollTo(0,0);ask()};
 $('opts').onclick=e=>{const b=e.target.closest('.o');if(b&&!b.disabled)answer(+b.dataset.j)};
 addEventListener('keydown',e=>{if($('quiz').hidden||e.ctrlKey||e.metaKey)return;const c=S.r&&S.r.cur;if(!c)return;if(c.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=c.o.length)answer(c.o[e.key-1]);else if(c.a!==null&&e.key==='Enter'&&!/^(BUTTON|SUMMARY)$/.test(document.activeElement.tagName)){e.preventDefault();$('next').click()}});
 /* إن أُغلقت الصفحة بعد آخر إجابة في الجولة تُعرض النتيجة عند العودة */
+addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 home();
 }
 </script>
