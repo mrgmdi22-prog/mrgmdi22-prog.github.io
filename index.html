@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://ahmedchoices.com/assets/art/peak-1600.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Nunito:wght@900&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/art/peak-800.jpg" media="(max-width:759px)">
 <link rel="preload" as="image" href="assets/art/peak-1600.jpg" media="(min-width:760px)">
 <style>
@@ -84,6 +84,16 @@ main{position:relative;max-width:1180px;margin:0 auto;padding:4px 16px 34px}
 
 /* ===== القائمة المتمددة ===== */
 .list{display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto}
+/* الخانة البارزة: STEP by Step */
+.feat{position:relative;display:flex;align-items:center;gap:16px;min-height:246px;padding:18px 20px 74px;margin:0 auto 20px;max-width:720px;border-radius:28px;overflow:hidden;background:#BFE8F2;color:#23383A;text-decoration:none;box-shadow:0 16px 34px -16px rgba(12,127,120,.55);border:3px solid #fff;transition:transform .15s}
+.feat:active{transform:scale(.985)}.feat:focus-visible{outline:4px solid #0C7F78;outline-offset:3px}
+.feat .fa{position:absolute;inset:0;width:100%;height:100%}
+.feat .ft{position:relative;flex:1;align-self:flex-start}.feat .ft b{display:block;font-family:Nunito,var(--body);font-weight:900;font-size:35px;line-height:1.15;text-align:right}
+html[lang="en"] .feat .ft b{text-align:left}
+.feat .ft>span{display:block;font-size:18px;font-weight:600;line-height:1.55;margin-top:4px}
+.feat .fg{position:absolute;bottom:16px;inset-inline-end:18px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#FFB163,#FF8B2C 60%);border:6px solid #FFE08A;color:#2B1500;font-weight:700;font-size:24px;box-shadow:0 8px 18px -6px rgba(90,50,10,.6)}
+html[lang="en"] .feat .fa{transform:scaleX(-1)}
+@media(min-width:700px){.feat{min-height:290px;padding:26px 30px 80px}.feat .ft b{font-size:46px}.feat .ft>span{font-size:21px}.feat .fg{width:112px;height:112px;font-size:29px;bottom:26px;inset-inline-end:30px}}
 .row{position:relative;background:var(--card);border-radius:24px;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--c) 16%,var(--line));
   box-shadow:0 8px 22px -12px color-mix(in srgb,var(--c) 45%,transparent);
@@ -306,6 +316,18 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
 </section>
 
 <main>
+  <a class="feat" href="start/">
+    <svg class="fa" viewBox="0 0 720 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="196" cy="42" r="19" fill="#FFD84D"/>
+      <path d="M0 176 60 146l54 30 70-44 62 42 84-48 62 48 46-22 60 30 66-40 62 36 94-38v90H0Z" fill="#8FCFCB"/>
+      <path d="m330 126-22 13 11 1 9 7 11-7 13 3Z" fill="#fffdf6"/><path d="M330 128v-26" stroke="#5B3A1C" stroke-width="3.5" stroke-linecap="round"/><path d="m332 101 19 7-19 7Z" fill="#FF8B2C"/>
+      <path d="M0 190c110-22 210 10 340-4s250-16 380 3v41H0Z" fill="#5DB98C"/>
+      <path d="M0 212c150-16 290 7 430-4s210-4 290 0v22H0Z" fill="#8AD07A"/>
+      <path d="M540 220c-60-16-170 0-164-26s-46-14-40-36 6-10-6-26" fill="none" stroke="#fffdf6" stroke-width="4" stroke-dasharray=".5 9" stroke-linecap="round"/>
+    </svg>
+    <span class="ft"><b dir="ltr">STEP by Step</b><span><span class="ar">الإنجليزية خطوة خطوة، واختبار ستيب</span><span class="en">English one step at a time, plus STEP test practice</span></span></span>
+    <span class="fg"><span class="ar">ابدأ</span><span class="en">Start</span></span>
+  </a>
   <details class="sky" id="skyWx" name="sky">
     <summary><h2><span class="ar">طقس الباحة اليوم</span><span class="en">Al-Baha weather today</span></h2><span class="sk-mini"><span id="skIcon"></span><b id="skTemp"></b></span><svg class="sk-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
     <div class="sk-body">
@@ -446,11 +468,6 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
   </a>
 
   <h3 class="grp c4"><span class="ar">اللغة الإنجليزية</span><span class="en">English</span><small><span class="ar">ستيب وآيلتس ومنهج المدرسة</span><span class="en">STEP, IELTS and the school course</span></small></h3>
-  <a class="choice c4" href="start/">
-    <div class="chip"><svg><use href="#i-peak"/></svg></div>
-    <div class="t"><b><span class="ar">STEP by Step · تدريب سريع</span><span class="en">STEP by Step · Quick practice</span></b>
-      <span><span class="ar">اضغط «ابدأ»: سؤال سؤال مع الشرح</span><span class="en">Press start: one question at a time, explained</span></span></div>
-  </a>
   <a class="choice c4" href="https://step.ahmedchoices.com/">
     <div class="chip"><svg><use href="#i-step"/></svg></div>
     <div class="t"><b><span class="ar">ستيب STEP</span><span class="en">STEP</span></b>
