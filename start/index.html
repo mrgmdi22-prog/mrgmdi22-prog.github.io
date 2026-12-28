@@ -29,58 +29,80 @@ button:focus-visible{outline:4px solid #0C7F78;outline-offset:3px}
 <body>
 
 <style>
-#home{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--sky);position:relative;overflow:hidden;text-align:center;padding:calc(26px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom))}
-#home .art{position:absolute;inset:auto 0 0 0;height:calc(100% - 165px);width:100%;display:block;overflow:visible}
-#home>*:not(.art){position:relative}
-h1{font-weight:900;font-size:clamp(46px,14vw,72px);line-height:1.15;margin:0;color:var(--ink)}
-h1.en{font-weight:800;font-size:clamp(40px,13.5vw,68px);white-space:nowrap}
-#home p{margin:4px auto 0;font-size:20px;max-width:22em}
-#home .tag{display:table;margin:0 auto 4px;font-size:25px;font-weight:900;line-height:1.5}
-.push{flex:1;min-height:140px}
-.go{align-self:center;width:min(100%,360px);min-height:84px;border-radius:28px;background:var(--orange);color:#2B1500;font-weight:900;font-size:34px;line-height:1.2;box-shadow:0 8px 0 #CF6410;transition:transform .12s,box-shadow .12s}
-.go:active{transform:translateY(6px);box-shadow:0 2px 0 #CF6410}
-#home .note{background:#fffdf6;border-radius:18px;padding:8px 18px;margin:22px auto 0;font-size:17px;line-height:1.6;max-width:100%}
-#home .sig{color:#12382B;margin-top:14px;font-size:16px;font-weight:700;color:#12382B}
+#home{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--sky);overflow:hidden;text-align:center;padding-top:calc(22px + env(safe-area-inset-top))}
+h1{font-size:clamp(38px,12vw,64px);font-weight:900;line-height:1.1;margin:0;white-space:nowrap}
+.tag{margin:2px 0 0;font-size:22px;font-weight:800;line-height:1.5}
+.view{flex:1;min-height:210px;position:relative}h1,.tag{position:relative;z-index:1}
+.view svg{position:absolute;inset:0 0 62px;width:100%;height:calc(100% - 62px);overflow:visible}
+.go{position:relative;width:168px;height:168px;border-radius:50%;background:#fffdf6;padding:0;display:grid;place-items:center;flex:none;box-shadow:0 12px 26px -8px #7a4a1680;transition:transform .14s}
+.go svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.go .in{position:relative;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#FFB163,var(--orange) 58%);color:#2B1500;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:33px;line-height:1.15;box-shadow:inset 0 -6px 0 #0000001a}
+.go .in small{font-size:16px;font-weight:700;margin-top:3px}
+.go:active{transform:scale(.95)}
+#home .go{margin:-88px auto 0;animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.035)}}
+.panel{position:relative;z-index:1;flex:none}
+.sheet{display:flow-root;background:var(--paper);border-radius:36px 36px 0 0;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+.wrap{max-width:520px;margin:0 auto}
+#note{margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--soft)}#note b{color:var(--ink)}
+.sheet h2{font-size:20px;margin:8px 0 10px}
+.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pick button{grid-column:span 2;min-height:54px;border-radius:27px;border:3px solid var(--line);background:#fff;font-size:19px;font-weight:700;line-height:1.3;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s}
+.pick button.w{grid-column:span 3}
+.pick button[aria-pressed=true]{background:#D5F1EC;border-color:var(--teal);color:#07544F;font-weight:800}
+.pick svg{width:19px;height:19px;flex:none;display:none}.pick [aria-pressed=true] svg{display:block}
+.sig{display:inline-block;margin-top:10px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--soft);text-decoration:none}
 </style>
 <main id="home">
-  <svg class="art" viewBox="0 0 400 680" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <h1 class="en">STEP by Step</h1>
+  <p class="tag">تدريب سريع: سؤال وشرحه</p>
+  <div class="view"><svg class="art" viewBox="0 30 400 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <circle cx="318" cy="70" r="34" fill="#FFD84D"/>
-    <path d="M-900 330-760 200-640 290-500 150-350 280-230 170-110 262-40 205 0 250 70 175l45 42 95-125 85 104 42-34 63 66 90-70 120 90 130-130 150 140 130-100 200 120v700H-900Z" fill="#8FCFCB"/>
+    <path d="M-2600 330-2100 180-1650 300-1250 170-900 330-760 200-640 290-500 150-350 280-230 170-110 262-40 205 0 250 70 175l45 42 95-125 85 104 42-34 63 66 90-70 120 90 130-130 150 140 130-100 200 120 400-120 400 120 500-90 400 100v700H-2600Z" fill="#8FCFCB"/>
     <path d="m210 92-34 45 18-6 14 12 17-14 21 9Z" fill="#fffdf6"/>
-    <path d="M-900 350c200-60 350 40 520 0 150-40 250 30 380-20 60-46 120-40 176-6 70 42 150-46 224-16 140 50 250-40 400 10 150 30 250-20 350 0v700H-900Z" fill="#5DB98C"/>
-    <path d="M-900 430c250-50 400 30 600 0 130-20 200 20 300-10 90-50 170 14 250-8 60-16 110-30 150-12 200 40 400-30 900 10v700H-900Z" fill="#8AD07A"/>
+    <path d="M-2600 350H-900c200-60 350 40 520 0 150-40 250 30 380-20 60-46 120-40 176-6 70 42 150-46 224-16 140 50 250-40 400 10 150 30 250-20 350 0h1700v700H-2600Z" fill="#5DB98C"/>
+    <path d="M-2600 430H-900c250-50 400 30 600 0 130-20 200 20 300-10 90-50 170 14 250-8 60-16 110-30 150-12 200 40 400-30 900 10h1300v700H-2600Z" fill="#8AD07A"/>
     <path id="trail" d="M60 445C150 425 330 440 316 384S120 372 116 318 268 288 262 236 208 166 210 100" fill="none" stroke="#fffdf6" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>
     <g id="trees"></g>
     <g id="camps"></g>
-  </svg>
-  <h1 class="en">STEP by Step</h1>
-  <p><b class="tag">تدريب سريع</b>إنجليزي وستيب، ومع كل سؤال شرحه</p>
-  <div class="push"></div>
-  <button class="go" id="go">ابدأ</button>
-  <div class="note" id="note" hidden></div>
-  <a class="sig" href="https://ahmedchoices.com/">أحمد بن سالم</a>
+  </svg></div>
+  <div class="panel"><div class="sheet">
+    <button class="go" id="go"><svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="75" fill="none" stroke="#FFE08A" stroke-width="10"/><circle id="ring" cx="84" cy="84" r="75" fill="none" stroke="#0C7F78" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><span class="in"><span id="goT">ابدأ</span><small id="goS"></small></span></button>
+    <div class="wrap">
+      <p id="note"></p>
+      <h2 id="pickT">على ماذا تتدرّب؟</h2>
+      <div class="pick" id="pick" role="group" aria-labelledby="pickT"></div>
+      <a class="sig" href="https://ahmedchoices.com/">أحمد بن سالم</a>
+    </div>
+  </div></div>
 </main>
 
 <style>
-#quiz{max-width:680px;margin:0 auto;min-height:100%;min-height:100dvh;padding:calc(12px + env(safe-area-inset-top)) 18px 130px}
-.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.x{width:46px;height:46px;border-radius:15px;background:#EEF4EF;flex:none;display:grid;place-items:center}
+#quiz{min-height:100%;min-height:100dvh;padding-bottom:130px;background:linear-gradient(var(--sky) 0 190px,var(--paper) 190px)}
+#quiz>.bar,#card{max-width:680px;margin-inline:auto}
+.bar{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+#card{padding:0 14px}
+.qb{background:#fff;border-radius:28px;padding:18px 18px 20px;box-shadow:0 10px 26px -14px #23383a66}
+.x{width:48px;height:48px;border-radius:50%;background:#fffdf6;flex:none;display:grid;place-items:center}
 .dots{flex:1;display:flex;gap:5px}
-.dots i{flex:1;height:12px;border-radius:6px;background:#E3EAE4}
-.dots i.ok{background:#36B36B}.dots i.no{background:#FFAE5C}.dots i.now{background:#7CCFD6}
+.dots i{flex:1;height:12px;border-radius:6px;background:#fffdf6}
+.dots i.ok{background:#36B36B}.dots i.no{background:#FFAE5C}.dots i.now{background:var(--teal)}
 .num{font-weight:800;font-size:17px;flex:none}
-.topic{font-size:16px;font-weight:700;color:var(--teal);line-height:1.5}
+.topic{display:inline-block;font-size:16px;font-weight:700;color:#07544F;background:#DDF3EF;border-radius:20px;padding:3px 14px;line-height:1.6;margin-bottom:8px}
 h2{font-size:21px;font-weight:800;line-height:1.5;margin:0 0 10px}
 h2.en{font-size:23px;line-height:1.4;text-align:left}
 .stem{font-size:25px;line-height:1.5;margin:0;white-space:pre-line;text-align:left;overflow-wrap:break-word}
 .stem.ar{font-family:Cairo;direction:rtl;text-align:right;font-size:23px}
-.stem.long{font-size:21px}
+.stem.long{font-size:21px}.stem.read{font-size:19px;line-height:1.65;font-weight:600;margin-bottom:14px}
 .gap{display:inline-block;min-width:74px;border-bottom:4px solid var(--orange);text-align:center;line-height:1.25;padding:0 6px}
 .gap.f{color:var(--ok);border-color:var(--ok)}
-.say{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:14px;background:#DDF3F5;font-size:17px;font-weight:700;margin-top:12px}
-#opts{display:grid;gap:11px;margin-top:20px}
-.o{min-height:62px;border-radius:19px;border:3px solid var(--line);background:#fff;padding:10px 18px;font-size:21px;line-height:1.45;text-align:left;transition:transform .1s,border-color .1s}
+.say{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:23px;background:#FFF0C9;font-size:17px;font-weight:700;margin-top:12px}
+#opts{display:grid;gap:11px;margin-top:16px}
+.o{display:flex;align-items:center;gap:13px;min-height:64px;border-radius:32px;border:3px solid var(--line);background:#fff;padding:8px 10px;font-size:21px;line-height:1.4;text-align:left;transition:transform .1s,border-color .1s}
 .o.ar{font-family:Cairo;direction:rtl;text-align:right;font-size:20px}
+.o i{flex:none;width:42px;height:42px;border-radius:50%;background:#E6F3F1;color:#07544F;display:grid;place-items:center;font:800 19px/1 Nunito,sans-serif}
+.o span{flex:1;padding-inline-end:8px}
+.o.ok i{background:#1C8A4B;color:#fff}.o.no i{background:#C9540F;color:#fff}.o i svg{width:22px;height:22px}
 .o:not(:disabled):hover{border-color:#7CCFD6}.o:active{transform:scale(.985)}
 .o:disabled{cursor:default;color:var(--ink);opacity:1}
 .o.ok{background:var(--okbg);border-color:#36B36B}.o.no{background:var(--nobg);border-color:var(--orange)}.o.dim{color:#6C7D7C}
@@ -99,7 +121,7 @@ details{border:3px solid var(--line);border-radius:20px;padding:0 18px}
 summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer;color:var(--teal)}
 details p{padding:8px 0;border-top:2px solid var(--line)}
 .foot{position:fixed;inset:auto 0 0 0;background:linear-gradient(#fffdf600,#fffdf6 26%);padding:26px 18px calc(16px + env(safe-area-inset-bottom));z-index:2}
-.foot button{display:block;width:100%;max-width:644px;margin:0 auto;min-height:62px;border-radius:20px;background:var(--teal);color:#fff;font-weight:800;font-size:22px;box-shadow:0 5px 0 #075D58}
+.foot button{display:block;width:100%;max-width:644px;margin:0 auto;min-height:62px;border-radius:31px;background:var(--teal);color:#fff;font-weight:800;font-size:22px;box-shadow:0 5px 0 #075D58}
 .foot button:active{transform:translateY(4px);box-shadow:0 1px 0 #075D58}
 </style>
 <main id="quiz" hidden>
@@ -108,10 +130,12 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
     <div class="dots" id="dots"></div><div class="num" id="num"></div>
   </div>
   <div id="card">
+    <div class="qb">
     <div class="topic" id="topic"></div>
     <h2 id="ask"></h2>
     <p class="stem en" id="stem"></p>
     <button class="say" id="say"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="#0C7F78"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg><span>استمع</span></button>
+    </div>
     <div id="opts"></div>
     <section id="why" aria-live="polite" hidden></section>
   </div>
@@ -119,24 +143,26 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
 </main>
 
 <style>
-#end{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:#FFE58A;text-align:center;padding:calc(30px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
-#score{font-weight:900;font-size:clamp(84px,27vw,136px);line-height:1.1;direction:ltr}
-#score small{font-size:.42em;font-weight:800}
-#end h2{font-size:29px;font-weight:900;margin:0}
-#end .sum{background:#fffdf6;border-radius:24px;padding:16px 22px;margin:20px 0 26px;width:min(100%,460px);text-align:right}
+#end{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:var(--sky);text-align:center;padding:calc(28px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
+.score{position:relative;width:190px;height:190px;border-radius:50%;background:#fffdf6;display:grid;place-items:center;flex:none}
+.score svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#score{font-weight:900;font-size:76px;line-height:1;direction:ltr}#score small{display:block;font-size:22px;font-weight:700;margin-top:2px}
+#end h2{font-size:28px;font-weight:900;margin:14px 0 0}
+#end .sum{background:#fffdf6;border-radius:26px;padding:12px 22px;margin:16px 0 24px;width:min(100%,460px);text-align:right}
 #end .sum p{margin:6px 0}
-#back{min-height:48px;margin-top:20px;padding:0 24px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
-#end .sig{margin-top:auto;padding-top:22px;font-size:16px;font-weight:700}
+#back{min-height:48px;margin-top:14px;padding:0 24px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+#end .sig{margin-top:auto;color:var(--ink)}
 </style>
 <main id="end" hidden>
-  <div id="score"></div><h2 id="msg"></h2>
+  <div class="score"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84" fill="none" stroke="#FFD9AE" stroke-width="14"/><circle id="arc" cx="95" cy="95" r="84" fill="none" stroke="#36B36B" stroke-width="14" stroke-linecap="round" pathLength="100"/></svg><div id="score"></div></div>
+  <h2 id="msg"></h2>
   <div class="sum" id="sum"></div>
-  <button class="go" id="again">جولة أخرى</button>
-  <button id="back">إنهاء التدريب الآن</button>
+  <button class="go" id="again"><svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="75" fill="none" stroke="#FFE08A" stroke-width="10"/></svg><span class="in" style="font-size:25px">جولة<br>أخرى</span></button>
+  <button id="back">تغيير الأقسام أو الإنهاء</button>
   <div class="sig">أحمد بن سالم</div>
 </main>
 
-<script src="questions.js?v=2"></script>
+<script src="questions.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i), Q=window.QUESTIONS, BY=new Map(Q.map(q=>[q[0],q])), N=10, KEY='sual1';
@@ -154,19 +180,50 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 /* ---- الحفظ على جهاز المتدرب ---- */
 let S={lv:1,up:0,down:0,n:0,rounds:0,seen:[],miss:{},r:null};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)S=Object.assign(S,s)}catch(e){}
+if(!Array.isArray(S.sel)||!S.sel.length)S.sel=['all'];if(!S.L)S.L={};
 if(S.r&&(!S.r.res||S.r.cur&&!BY.has(S.r.cur.id)))S.r=null;
 for(const k in S.miss)if(!BY.has(k))delete S.miss[k];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
+/* ---- الأقسام ---- */
+const SEC=[['all','الجميع',1],['step','أسئلة ستيب فقط',1],['read','قراءة'],['gram','قواعد'],['word','كلمات']];
+const secOf=q=>q[2]==='قراءة قصيرة'?'read':q[2]==='كلمات في جملة'||q[2]==='الكلمة المناسبة'?'word':'gram';
+const inSel=q=>S.sel[0]==='all'||(S.sel[0]==='step'?!!q[8]:S.sel.includes(secOf(q)));
+let MIN=1,MAX=5;
+/* لكل اختيار مستواه الخاص، ضمن المستويات الموجودة فيه */
+function setSel(sel,keep){
+  if(!keep){S.L[S.sel.join('+')]=S.lv;S.r=null;S.up=S.down=0}
+  const from=S.lv;S.sel=SEC.map(x=>x[0]).filter(k=>sel.includes(k));
+  const l=Q.filter(inSel).map(q=>q[1]);MIN=Math.min(...l);MAX=Math.max(...l);
+  if(!keep)S.lv=S.L[S.sel.join('+')]||from;
+  S.lv=Math.max(MIN,Math.min(MAX,S.lv));
+}
+function choose(k){
+  let s=S.sel.slice();
+  if(k==='all'||k==='step')s=[k];
+  else{s=s.filter(x=>x!=='all'&&x!=='step');s=s.includes(k)?s.filter(x=>x!==k):[...s,k];if(!s.length||s.length===3)s=['all']}
+  if(s.slice().sort().join()!==S.sel.slice().sort().join())setSel(s);
+  save();home();
+}
+setSel(S.sel,1);
+
 /* ---- اختيار السؤال ---- */
 function pick(){
   const r=S.r, used=new Set(r.res.map(x=>x[0]));
-  const due=Object.keys(S.miss).filter(k=>S.miss[k]<=S.n&&!used.has(k));
+  const due=Object.keys(S.miss).filter(k=>S.miss[k]<=S.n&&!used.has(k)&&inSel(BY.get(k)));
   if(due.length&&r.back<3&&r.res.length>1&&!r.lastBack){r.back++;r.lastBack=1;return due.sort((a,b)=>S.miss[a]-S.miss[b])[0]}
   r.lastBack=0;
-  const seen=new Set(S.seen), ok=q=>q[1]===S.lv&&!used.has(q[0])&&!(q[0] in S.miss);
+  const seen=new Set(S.seen), ok=q=>q[1]===S.lv&&inSel(q)&&!used.has(q[0])&&!(q[0] in S.miss);
   let pool=Q.filter(q=>ok(q)&&!seen.has(q[0]));
-  if(!pool.length){S.seen=S.seen.filter(k=>BY.has(k)&&BY.get(k)[1]!==S.lv);pool=Q.filter(ok)}
+  /* إن انتهى جديد هذا المستوى نأخذ الجديد من أقرب مستوى، ولا نعيد القديم إلا بعد انتهاء القسم كله */
+  if(!pool.length){
+    const any=q=>inSel(q)&&!used.has(q[0])&&!(q[0] in S.miss),near=l=>{const d=Math.min(...l.map(q=>Math.abs(q[1]-S.lv)));return l.filter(q=>Math.abs(q[1]-S.lv)===d)};
+    pool=near(Q.filter(q=>any(q)&&!seen.has(q[0])));
+    if(!pool.length){S.seen=S.seen.filter(k=>BY.has(k)&&!inSel(BY.get(k)));pool=near(Q.filter(any))}
+    if(!pool.length)pool=Q.filter(q=>inSel(q)&&!used.has(q[0]));
+  }
+  /* نختار القسم أولاً حتى تتوزع الجولة على الأقسام المختارة */
+  if(S.sel[0]!=='step'){const w=[...new Set(pool.map(secOf))].flatMap(k=>k==='gram'&&S.sel[0]==='all'?[k,k,k]:k==='word'&&S.sel[0]==='all'?[k,k]:[k]),k=w[Math.random()*w.length|0];pool=pool.filter(q=>secOf(q)===k)}
   /* الموضوع أولاً ثم السؤال، حتى تتنوع الجولة؛ ومن مستوى ستيب تغلب أسئلة ستيب */
   if(S.lv>2&&Math.random()<.75){const p=pool.filter(q=>q[8]);if(p.length)pool=p}
   const last=r.res.slice(-3).map(x=>BY.get(x[0])[2]), fresh=pool.filter(q=>!last.includes(q[2]));
@@ -182,10 +239,11 @@ const CAMP=[[60,445],[316,384],[116,318],[262,236],[210,100]];
 function home(){
   $('trees').innerHTML=[[24,408,1],[366,440,1.1],[350,300,.8],[40,300,.8],[204,430,.9],[188,268,.6],[330,345,.8]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v14h-6z" fill="#8A5A33"/><path d="m0-46 17 26h-8l12 20h-42l12-20h-8Z" fill="#2E8F67"/></g>`).join('');
   $('camps').innerHTML=CAMP.map(([x,y],i)=>i+1===S.lv?`<path d="M${x} ${y}v-46" stroke="#5B3A1C" stroke-width="5" stroke-linecap="round"/><path d="M${x+2} ${y-46}l32 11-32 12Z" fill="#FF8B2C"/><circle cx="${x}" cy="${y}" r="10" fill="#FF8B2C" stroke="#fffdf6" stroke-width="4"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="${i+1<S.lv?'#FFD84D':'#fffdf6'}" stroke="#0C7F78" stroke-width="4"/>`).join('');
-  $('go').textContent=S.r?'أكمل':'ابدأ';
-  const m=Object.keys(S.miss).length;
-  $('note').hidden=!S.n;
-  $('note').innerHTML=`أنت في: <b>${LV[S.lv]}</b>${m?` · للمراجعة: <b>${m}</b>`:''}`;
+  const d=S.r?S.r.res.length:0,m=Object.keys(S.miss).filter(k=>inSel(BY.get(k))).length;
+  $('goT').textContent=d?'أكمل':'ابدأ';$('goS').textContent=d?`بقي ${N-d}`:`${N} أسئلة`;$('goS').hidden=d>=N;
+  $('ring').style.strokeDasharray=`${d*100/N} 100`;$('ring').style.opacity=d?1:0;
+  $('note').innerHTML=`مستواك: <b>${LV[S.lv]}</b>${m?` · للمراجعة: <b>${m}</b>`:''}`;
+  $('pick').innerHTML=SEC.map(([k,t,w])=>`<button data-k="${k}" class="${w?'w':''}" aria-pressed="${S.sel.includes(k)}"><svg viewBox="0 0 20 20" fill="none" stroke="#0C7F78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 4.500 4.500 8.500-10"/></svg>${t}</button>`.replace('4.500 4.500 8.500','4.5 4.5 8.5')).join('');
   show('home');
 }
 function start(){if(!S.r){S.r={res:[],back:0,lastBack:0,from:S.lv,cur:null}}show('quiz');S.r.cur?draw():ask()}
@@ -202,10 +260,11 @@ function draw(){
   $('num').innerHTML=`<bdi dir="ltr">${k+1} / ${N}</bdi>`;
   $('topic').textContent=(c.back?'سؤال عاد إليك · ':'')+q[2]+(q[8]?' · ستيب':'');
   $('ask').textContent=q[3];$('ask').className=isAr(q[3])?'':'en';
-  const st=$('stem');st.innerHTML=stemHTML(q,done);st.className='stem '+(isAr(q[4])?'ar':'en')+(q[4].length>110?' long':'');
+  const st=$('stem');st.innerHTML=stemHTML(q,done);st.className='stem '+(isAr(q[4])?'ar':'en')+(q[2]==='قراءة قصيرة'?' read':q[4].length>110?' long':'');
   if(q[2]==='قراءة قصيرة')$('ask').before(st);else $('ask').after(st);
   $('say').hidden=!voice||(isAr(q[4])&&!done);
-  $('opts').innerHTML=c.o.map(j=>`<button class="o ${isAr(q[5][j])?'ar':'en'} ${done?(j===0?'ok':j===c.a?'no':'dim'):''}" data-j="${j}" ${done?'disabled':''}>${esc(q[5][j])}</button>`).join('');
+  const OK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10.5 4 4 8-9"/></svg>',NO='<svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg>';
+  $('opts').innerHTML=c.o.map((j,n)=>`<button class="o ${isAr(q[5][j])?'ar':'en'} ${done?(j===0?'ok':j===c.a?'no':'dim'):''}" data-j="${j}" ${done?'disabled':''}><i aria-hidden="true">${done&&j===0?OK:done&&j===c.a?NO:'ABCD'[n]}</i><span>${esc(q[5][j])}</span></button>`).join('');
   $('why').hidden=$('foot').hidden=!done;
   if(done){
     const right=c.a===0,rest=c.o.filter(j=>j!==0&&j!==c.a),line=j=>`<p>${mix(q[7][j-1])}</p>`;
@@ -225,8 +284,8 @@ function answer(j){
   r.res.push([id,ok?1:0]);if(!S.seen.includes(id))S.seen.push(id);
   if(ok)delete S.miss[id];else S.miss[id]=S.n+5;
   if(!c.back&&q[1]===S.lv){
-    if(ok){S.down=0;if(++S.up>=(S.rounds?4:3)&&S.lv<5){S.lv++;S.up=0}}
-    else{S.up=0;if(++S.down>=2&&S.lv>1){S.lv--;S.down=0}}
+    if(ok){S.down=0;if(++S.up>=(S.rounds?4:3)&&S.lv<MAX){S.lv++;S.up=0}}
+    else{S.up=0;if(++S.down>=2&&S.lv>MIN){S.lv--;S.down=0}}
   }
   save();draw();
   setTimeout(()=>{const w=$('why').getBoundingClientRect();if(w.top>innerHeight-330)scrollBy({top:w.top-innerHeight*.42,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},60);
@@ -235,7 +294,7 @@ function answer(j){
 /* ---- النتيجة ---- */
 function finish(){
   const r=S.r,ok=r.res.filter(x=>x[1]).length,bad=[...new Set(r.res.filter(x=>!x[1]).map(x=>BY.get(x[0])[2]))];
-  $('score').innerHTML=`${ok}<small> / ${N}</small>`;
+  $('score').innerHTML=`${ok}<small>${'/ '+N}</small>`;$('arc').style.strokeDasharray=`${ok*100/N} 100`;$('arc').style.opacity=ok?1:0;
   $('msg').textContent=ok===N?'جولة كاملة بلا خطأ':ok>=8?'جولة ممتازة':ok>=5?'جولة جيدة':'كل سؤال هنا علّمك شيئاً';
   $('sum').innerHTML=(S.lv>r.from?`<p>صعدت إلى مستوى: <b>${LV[S.lv]}</b></p>`:`<p>أنت في مستوى: <b>${LV[S.lv]}</b></p>`)+(bad.length?`<p>راجع: <b>${bad.join('، ')}</b></p><p>الأسئلة التي أخطأت فيها ستعود إليك في الجولات القادمة.</p>`:'');
   S.rounds++;S.r=null;save();show('end');
@@ -252,6 +311,7 @@ function say(){
 }
 if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){syn.onvoiceschanged=voices}}
 
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;choose(k);$('pick').querySelector(`[data-k=${k}]`).focus({preventScroll:true})}};
 $('go').onclick=start;$('again').onclick=start;$('back').onclick=home;$('exit').onclick=home;$('say').onclick=say;
 $('next').onclick=()=>{hush();S.r.cur=null;scrollTo(0,0);ask()};
 $('opts').onclick=e=>{const b=e.target.closest('.o');if(b&&!b.disabled)answer(+b.dataset.j)};
