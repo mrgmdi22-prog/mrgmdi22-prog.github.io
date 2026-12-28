@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="القدرات">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2FBF6"/><stop offset="1" stop-color="#C3E8DD"/></linearGradient>
+<linearGradient id="q" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BA396"/><stop offset="1" stop-color="#1A7F77"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#b)"/>
+<g id="m"><path transform="translate(0 18)" d="M378 256a57 57 0 1 0-57 57h50M378 256v40c0 74-50 118-124 118-78 0-126-46-126-112 0-14 2-27 7-40" fill="none" stroke="url(#q)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(5 -8)" d="M378 98v72M342 134h72" stroke="#F2A93B" stroke-width="27" stroke-linecap="round"/>
+<g transform="translate(-9 -10)"><path d="M238 92h60a24 24 0 0 1 24 24v32a24 24 0 0 1-24 24h-22l-25 24v-24h-13a24 24 0 0 1-24-24v-32a24 24 0 0 1 24-24z" fill="#EE7B4D"/>
+<g fill="#fff"><circle cx="246" cy="132" r="7.5"/><circle cx="268" cy="132" r="7.5"/><circle cx="290" cy="132" r="7.5"/></g></g></g>
+</svg>
