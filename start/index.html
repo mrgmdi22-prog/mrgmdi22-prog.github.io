@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>STEP by Step · الإنجليزية خطوة خطوة</title>
+<title>STEP by Step: الإنجليزية خطوة خطوة</title>
 <meta name="description" content="تعلّم الإنجليزية خطوة خطوة، واستعد لاختبار ستيب: خريطة طريق، وسؤال بعد سؤال مع الشرح.">
-<meta name="theme-color" content="#BFE8F2">
-<meta property="og:title" content="STEP by Step · الإنجليزية خطوة خطوة">
+<meta name="theme-color" content="#FBF8F1">
+<meta property="og:title" content="STEP by Step: الإنجليزية خطوة خطوة">
 <meta property="og:description" content="خريطة طريق، وسؤال بعد سؤال مع الشرح. إنجليزي وستيب.">
 <meta property="og:image" content="https://ahmedchoices.com/start/icon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -14,138 +14,213 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--sky:#BFE8F2;--paper:#FFFDF6;--ink:#23383A;--soft:#54696B;--line:#DCE6E1;--teal:#0C7F78;--orange:#FF8B2C;--ok:#1C8A4B;--okbg:#E4F6E9;--no:#B8480F;--nobg:#FFF0DF}
+:root{color-scheme:light;--paper:#FBF8F1;--card:#FFFEFB;--ink:#28343A;--soft:#59666A;--line:#E3DCCB;--edge:#CFC7B4;--teal:#1F7771;--wash:#E3F2EF;--sun:#F3AE45;--ok:#1F7A4A;--okbg:#E6F3E8;--no:#A4481B;--nobg:#FBEEDF;
+--body:"IBM Plex Sans","IBM Plex Sans Arabic",Tajawal,sans-serif;--head:"IBM Plex Sans","El Messiri","IBM Plex Sans Arabic",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:600 19px/1.7 Nunito,Cairo,Tajawal,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:focus-visible{outline:4px solid #0C7F78;outline-offset:3px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.75 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:is(button,a,summary):focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 [hidden]{display:none!important}
-.en{font-family:Nunito,Cairo,sans-serif;font-weight:700;direction:ltr;unicode-bidi:isolate}
+b{font-weight:600}
+.en{font-family:var(--body);font-weight:500;direction:ltr;unicode-bidi:isolate}
+bdi.one{white-space:nowrap}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.4}
+h2{font-size:23px}
+.sig,.sig2{display:block;width:fit-content;margin:26px auto 0;padding:6px 14px;min-height:44px;color:var(--soft);font-size:17px;text-align:center;text-decoration:none}
+
+/* الأزرار: أساسي واحد، وثانوي واحد */
+.unlock,.teal,.foot button,.lf button,#again,.nd .bt button:first-child{display:block;width:100%;min-height:56px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:20px;line-height:1.4;padding:8px 16px}
+.say,.learn,.nd .bt button+button,.tp .bt button,.sayr .bt button,.lnk,.foot .mv .b2{min-height:48px;border-radius:12px;border:1.5px solid var(--edge);background:var(--card);color:var(--teal);font-weight:600;font-size:18px;line-height:1.4;padding:6px 14px}
+:is(.unlock,.teal,.foot button,.lf button,#again,.nd .bt button):active{filter:brightness(.94)}
+
+/* الرئيسية */
+#home{min-height:100%;min-height:100dvh;text-align:center}
+.art{height:clamp(190px,37dvh,340px);background:url(hazna.webp) 64% 60%/cover;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px calc(16px + env(safe-area-inset-bottom))}
+#home h1{font-family:var(--body);font-weight:700;font-size:clamp(38px,11vw,52px);line-height:1.15;letter-spacing:-.02em;margin-top:-30px;position:relative;white-space:nowrap}
+.tag{margin:2px 0 0;font-family:var(--head);font-size:21px;font-weight:500;color:var(--soft)}
+.go{position:relative;display:grid;place-items:center;width:148px;height:148px;margin:20px auto 0;border-radius:50%;background:var(--sun);color:#2D1D05;transition:transform .14s}
+.go:active{transform:scale(.96)}
+.go svg{position:absolute;inset:-9px;width:166px;height:166px;transform:rotate(-90deg)}
+.go .in{display:flex;flex-direction:column;align-items:center;font-family:var(--head);font-weight:700;font-size:34px;line-height:1.25}
+.go small{font-family:var(--body);font-size:17px;font-weight:500;white-space:nowrap}.go small b{font-size:22px;font-weight:700}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 8px;text-align:right}.ph h2{font-size:20px}
+#note{font-size:17px;color:var(--soft)}
+.pick{display:flex;border:1.5px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--card)}
+.pick button{flex:1 1 auto;min-height:52px;padding:4px;font-size:17px;font-weight:500;white-space:nowrap}
+.pick button+button{border-right:1.5px solid var(--line)}
+.pick button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:600}
+.pick button:focus-visible{outline-offset:-5px;outline-color:var(--sun)}
+.rows{margin-top:22px;border-top:1.5px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 2px;border-bottom:1.5px solid var(--line);text-align:right;line-height:1.5}
+.row span{flex:1}.row b{display:block;font-family:var(--head);font-weight:700;font-size:20px}.row small{display:block;font-size:17px;color:var(--soft)}
+.row em{font-style:normal;font-size:17px;color:var(--soft)}
+.row>svg{flex:none;width:20px;height:20px;color:var(--teal)}
+#full .unlock{margin-top:18px}.relock{display:block;margin:12px auto 0;min-height:44px;font-size:16px;color:var(--soft);text-decoration:underline;text-underline-offset:5px}
+@media(max-height:690px){.art{height:170px}.go{width:128px;height:128px;margin-top:16px}.go svg{width:146px;height:146px}.go .in{font-size:30px}.go small{font-size:16px}.ph{margin-top:20px}}
+@media(min-width:800px){.art{height:44dvh;max-height:420px;background-position:50% 62%}#home h1{font-size:60px;margin-top:-44px}}
+
+/* رأس الصفحات */
+.x{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;margin-inline-end:-10px}
+.pgh .x,.bar .x{order:9}
+.pgh,.bar{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
+.pgh h1{flex:1;font-size:27px}
+.pg{min-height:100%;min-height:100dvh;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.in2{max-width:640px;margin:0 auto;padding:0 18px}
+
+/* السؤال */
+#quiz{min-height:100%;min-height:100dvh;padding-bottom:120px}
+#card{max-width:640px;margin:0 auto;padding:6px 18px 0}
+.dots{flex:1;display:flex;gap:4px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots .ok{background:var(--ok)}.dots .no{background:#D98A3D}.dots .now{background:var(--ink)}
+.num{font-size:18px;font-weight:600;flex:none}
+.topic{color:var(--teal);font-weight:600;font-size:18px}
+#card h2,#mQ h2{font-size:21px;line-height:1.5;margin:2px 0 12px}
+h2.en{text-align:left;font-weight:600}
+.stem{font-size:25px;line-height:1.5;margin:0;white-space:pre-line;text-align:left;overflow-wrap:break-word}
+.stem.ar{direction:rtl;text-align:right;font-size:23px}
+.stem.long{font-size:21px}.stem.read{font-size:19px;line-height:1.7;font-weight:400;margin:4px 0 14px;padding-bottom:14px;border-bottom:1.5px solid var(--line)}
+.gap{display:inline-block;min-width:74px;border-bottom:3px solid var(--sun);text-align:center;line-height:1.25;padding:0 6px}
+.gap.f{color:var(--ok);border-color:var(--ok);font-weight:600}
+.acts{display:flex;gap:10px;margin-top:18px}
+.acts button{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.acts svg{width:22px;height:22px;flex:none}
+#opts,#mO{display:grid;gap:10px;margin-top:20px}
+.o{display:flex;align-items:center;gap:14px;min-height:60px;border-radius:12px;border:1.5px solid var(--edge);background:var(--card);padding:9px 16px;font-size:20px;line-height:1.45;text-align:left}
+.o.ar{direction:rtl;text-align:right}
+.o i{flex:none;width:22px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:18px;color:var(--teal)}.o i svg{width:22px;height:22px}
+.o span{flex:1}
+@media(hover:hover){.o:not(:disabled):hover{border-color:var(--teal)}}
+.o:active:not(:disabled){background:var(--wash)}
+.o:disabled{cursor:default;color:var(--ink);opacity:1}
+.o.ok{background:var(--okbg);border-color:var(--ok);font-weight:600}.o.ok i{color:var(--ok)}
+.o.no{background:var(--nobg);border-color:var(--no)}.o.no i{color:var(--no)}
+.o.dim{background:none;border-color:var(--line);color:#6A7577}.o.dim i{color:inherit}
+.o.sel{background:var(--wash);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+#why{margin-top:28px;animation:up .24s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+#why .v{font-family:var(--head);font-weight:700;font-size:27px;line-height:1.4;margin:0 0 10px}
+#why p,.rv p,.part p,.warn p,.lb>p{margin:0;line-height:1.85}
+#why .box{margin-bottom:20px}
+#why h3{font-family:var(--body);font-size:19px;font-weight:600;line-height:1.7}
+.box.g h3{color:var(--ok)}.box.b h3{color:var(--no)}
+.rule{display:block;margin:10px 0;padding:10px 8px;border-radius:8px;background:#FBEFD3;text-align:center;line-height:1.5}
+.rule bdi{white-space:nowrap;font-size:21px;font-weight:600}
+details{border-block:1.5px solid var(--line)}
+summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;cursor:pointer;color:var(--teal);list-style:none}
+summary::-webkit-details-marker{display:none}
+#why details::after,summary>svg{flex:none}
+details[open] summary svg{transform:rotate(180deg)}
+#why details p{padding:0 0 14px}
+.foot{position:fixed;inset:auto 0 0;z-index:2;background:var(--paper);border-top:1.5px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.foot>button,.mv{max-width:604px;margin:0 auto}
+.mv{display:flex;gap:10px}.foot .mv button{flex:1}.foot .mv .b2{flex:0 0 34%;min-height:56px}
+
+/* شرح القاعدة */
+#les{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:none;height:calc(100% - 26px);height:calc(100dvh - 26px);border-radius:20px 20px 0 0;background:var(--paper);color:var(--ink);overflow:hidden}
+#les[open]{display:flex;flex-direction:column;animation:up .24s}
+#les::backdrop{background:#28343a66}
+.lh{flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px 8px;border-bottom:1.5px solid var(--line)}
+.lh h2{flex:1;font-size:26px}
+.lb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 24px}.lb:focus{outline:0}
+.keys{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:8px;color:var(--soft);font-size:17px}
+.part{margin-top:22px}.part h3,.warn h3{font-size:21px;margin-bottom:2px}
+details.part{margin:0;border-top:0}details.part:first-of-type{margin-top:14px;border-top:1.5px solid var(--line)}
+details.part summary{font-family:var(--head);font-size:20px;font-weight:700;color:var(--ink);min-height:60px}details.part[open]{padding-bottom:16px}
+.ex{display:flex;align-items:center;gap:10px;direction:ltr;text-align:left;padding:10px 0}.ex+.ex{border-top:1.5px solid var(--line)}
+.ex div{flex:1}.ex .en{display:block;font-size:20px;line-height:1.5}.ex .en b{color:var(--no);font-weight:700}
+.ex .tr{display:block;direction:rtl;text-align:right;font-size:17px;line-height:1.7;color:var(--soft)}
+.ex button{flex:none;width:46px;height:46px;display:grid;place-items:center}
+.warn{margin-top:22px;padding:12px 16px 14px;border-radius:8px;background:var(--nobg)}.warn h3{color:var(--no)}
+.lf{flex:none;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1.5px solid var(--line)}
+
+/* نتيجة الجولة */
+#end{min-height:100%;min-height:100dvh;max-width:560px;margin:0 auto;padding:calc(12vh + env(safe-area-inset-top)) 22px 20px;display:flex;flex-direction:column}
+.big{font-weight:700;font-size:88px;line-height:1;letter-spacing:-.03em}.big small{font-weight:400;font-size:26px;letter-spacing:0;color:var(--soft);margin-inline-start:12px}
+#end h2{font-size:28px;margin-top:14px}
+#sum{margin:14px 0 28px;padding-top:14px;border-top:1.5px solid var(--line)}#sum p{margin:0 0 6px}
+#back{align-self:center;min-height:48px;margin-top:10px;padding:0 16px;color:var(--teal);font-weight:600}
+#end .sig{margin-top:auto}
+
+/* الصفحات */
+.cardw{padding:18px 0 22px;border-bottom:1.5px solid var(--line)}.cardw:first-child{padding-top:4px}.cardw:last-of-type{border:0}
+.cardw h2{margin-bottom:6px}.cardw p{margin:0 0 10px}
+.li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;line-height:1.65}
+.li svg{flex:none;width:24px;height:24px;margin-top:4px;color:var(--teal)}.li b{display:block;font-size:20px}
+.price .n{font-size:58px;font-weight:700;line-height:1.2}.price .n small{font-size:24px}
+.demo{background:var(--nobg);border-radius:8px;padding:8px 14px;font-size:17px;margin:0 0 12px}
+#code{width:100%;min-height:56px;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);font:600 22px/1.2 var(--body);text-align:center;direction:ltr;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+#code:focus{outline:3px solid var(--teal);outline-offset:1px}#codeM{min-height:32px;margin:8px 0 0;font-weight:600}
+.bar2{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 8px}.bar2 i{display:block;height:100%}
+.tp{padding:16px 0}.tp+.tp{border-top:1.5px solid var(--line)}
+.tp .l{display:flex;justify-content:space-between;gap:10px;font-size:20px;font-weight:600}
+.tp .bt,.sayr .bt{display:flex;gap:10px}.tp .bt button,.sayr .bt button{flex:1}
+.clock{font-weight:600;font-size:22px;direction:ltr;font-variant-numeric:tabular-nums}.clock.lo{color:var(--no)}
+.thin{height:6px;background:var(--line);max-width:604px;margin:0 18px 14px;border-radius:3px;overflow:hidden}.thin i{display:block;height:100%;background:var(--ink)}
+@media(min-width:640px){.thin{margin-inline:auto}}
+.rv{padding:18px 0}.rv+.rv{border-top:1.5px solid var(--line)}.rv .en{white-space:pre-line}.rv>.en,.rv details .en{display:block;text-align:left;font-size:19px;line-height:1.6}.rv>.en{font-weight:600}.rv details{margin:6px 0 10px}.rv details .en{padding-bottom:12px}
+.rv p{margin-top:8px}
+.sayr{padding:14px 0;border-top:1.5px solid var(--line)}.sayr .en{display:block;font-size:22px;text-align:left;margin-bottom:8px}
+.sayr .bt [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* الخريطة: خط واحد متصل */
+.dy{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:right;font-weight:600;line-height:1.5;border-bottom:1.5px solid var(--line)}
+.dy small{display:block;font-size:17px;font-weight:400;color:var(--soft)}
+.dy i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;color:#fff}.dy i svg{width:16px;height:16px}
+.dy.d{color:var(--soft)}.dy.d i{background:var(--teal);border-color:var(--teal)}
+.st{padding-top:28px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sh h2{flex:1;font-size:25px}.sh small{display:block;font-family:var(--body);font-weight:400;font-size:17px;color:var(--soft)}
+.sh>span{font-size:17px;color:var(--soft)}
+.nd{position:relative;padding-inline-start:42px}
+.nd::before{content:"";position:absolute;top:0;bottom:0;right:12px;width:2px;background:var(--edge)}
+.nd.f::before{top:32px}.nd.z::before{bottom:calc(100% - 32px)}.nd.f.z::before{display:none}
+.nd>button{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:right;line-height:1.5}
+.nd>button>i{position:absolute;right:0;width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--edge);display:grid;place-items:center;color:var(--soft)}
+.nd>button>i svg{width:15px;height:15px}
+.nd.go1>button>i{background:var(--sun);border-color:var(--sun)}
+.nd.on>button>i{border-color:var(--teal);background:linear-gradient(90deg,var(--paper) 50%,var(--teal) 50%)}
+.nd.ok>button>i{background:var(--teal);border-color:var(--teal);color:#fff}
+.nd b{display:block;font-size:20px}.nd small{display:block;font-size:17px;color:var(--soft)}.nd.go1 small{color:var(--no)}
+.nd span{flex:1}.kind{font-style:normal;font-size:17px;color:var(--soft)}
+.nd .bt{display:flex;gap:10px;padding:2px 0 14px}.nd .bt button{flex:1;min-height:50px;font-size:18px}
+.lnk{display:grid;place-items:center;text-decoration:none;margin-top:10px}
+.hint{margin:26px 0 0;font-size:17px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<style>
-#home{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;background:var(--sky);overflow:hidden;text-align:center;padding-top:calc(22px + env(safe-area-inset-top))}
-h1{font-size:clamp(38px,12vw,64px);font-weight:900;line-height:1.1;margin:0;white-space:nowrap}
-.tag{margin:2px 0 0;font-size:22px;font-weight:800;line-height:1.5}
-.view{flex:1;min-height:210px;position:relative}h1,.tag{position:relative;z-index:1}
-.view>svg{position:absolute;inset:0 0 62px;width:100%;height:calc(100% - 62px);overflow:visible}
-.go{position:relative;width:168px;height:168px;border-radius:50%;background:#fffdf6;padding:0;display:grid;place-items:center;flex:none;box-shadow:0 12px 26px -8px #7a4a1680;transition:transform .14s}
-.go svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.go .in{position:relative;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#FFB163,var(--orange) 58%);color:#2B1500;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:33px;line-height:1.15;box-shadow:inset 0 -6px 0 #0000001a}
-.go .in small{font-size:17px;font-weight:800;margin-top:2px;white-space:nowrap}.go .in small b{font-size:23px;font-weight:900}
-.go:active{transform:scale(.95)}
-#home .go{margin:-88px auto 0;animation:beat 2.6s ease-in-out infinite}
-@keyframes beat{50%{transform:scale(1.035)}}
-.panel{position:relative;z-index:1;flex:none}
-.sheet{display:flow-root;background:var(--paper);border-radius:36px 36px 0 0;padding:0 16px calc(14px + env(safe-area-inset-bottom))}
-.wrap{max-width:520px;margin:0 auto}
-#note{margin:10px 0 0;font-size:17px;line-height:1.6;color:var(--soft)}#note b{color:var(--ink)}
-.sheet h2{font-size:20px;margin:8px 0 10px}
-.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.pick button{grid-column:span 2;min-height:54px;border-radius:27px;border:3px solid var(--line);background:#fff;font-size:19px;font-weight:700;line-height:1.3;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s}
-.pick button{white-space:nowrap}.pick button.w{grid-column:span 3}
-@media(max-width:400px){.pick button.w{font-size:17px;gap:4px}.pick .w svg{width:16px;height:16px}}
-.pick button[aria-pressed=true]{background:#D5F1EC;border-color:var(--teal);color:#07544F;font-weight:800}
-.pick svg{width:19px;height:19px;flex:none;display:none}.pick [aria-pressed=true] svg{display:block}
-@media(max-height:690px){
-#home{padding-top:calc(12px + env(safe-area-inset-top))}#home h1{font-size:clamp(34px,10.5vw,50px)}.tag{font-size:19px;margin:0}
-.view{min-height:158px}.view>svg{inset:0 0 40px;height:calc(100% - 40px)}
-#home .go{width:150px;height:150px;margin-top:-80px}#home .go .in{width:120px;height:120px;font-size:29px}#home .go .in small{font-size:15px}#home .go .in small b{font-size:20px}
-#note{margin-top:6px;font-size:16px}.sheet h2{margin:2px 0 7px;font-size:19px}.pick{gap:8px}.pick button{min-height:49px}#home .sig{margin-top:4px;padding-block:3px}.sheet{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-}
-.sig{display:inline-block;margin-top:10px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--soft);text-decoration:none}
-</style>
 <main id="home">
-  <h1 class="en">STEP by Step</h1>
-  <p class="tag">الإنجليزية خطوة خطوة</p>
-  <div class="view"><svg class="art" viewBox="0 30 400 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-    <circle cx="318" cy="70" r="34" fill="#FFD84D"/>
-    <path d="M-2600 330-2100 180-1650 300-1250 170-900 330-760 200-640 290-500 150-350 280-230 170-110 262-40 205 0 250 70 175l45 42 95-125 85 104 42-34 63 66 90-70 120 90 130-130 150 140 130-100 200 120 400-120 400 120 500-90 400 100v700H-2600Z" fill="#8FCFCB"/>
-    <path d="m210 92-34 45 18-6 14 12 17-14 21 9Z" fill="#fffdf6"/>
-    <path d="M-2600 350H-900c200-60 350 40 520 0 150-40 250 30 380-20 60-46 120-40 176-6 70 42 150-46 224-16 140 50 250-40 400 10 150 30 250-20 350 0h1700v700H-2600Z" fill="#5DB98C"/>
-    <path d="M-2600 430H-900c250-50 400 30 600 0 130-20 200 20 300-10 90-50 170 14 250-8 60-16 110-30 150-12 200 40 400-30 900 10h1300v700H-2600Z" fill="#8AD07A"/>
-    <path id="trail" d="M60 445C150 425 330 440 316 384S120 372 116 318 268 288 262 236 208 166 210 100" fill="none" stroke="#fffdf6" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>
-    <g id="trees"></g>
-    <g id="camps"></g>
-  </svg></div>
-  <div class="panel"><div class="sheet">
-    <button class="go" id="go"><svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="75" fill="none" stroke="#FFE08A" stroke-width="10"/><circle id="ring" cx="84" cy="84" r="75" fill="none" stroke="#0C7F78" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><span class="in"><span id="goT">ابدأ</span><small id="goS"></small></span></button>
-    <div class="wrap">
-      <button class="mapc" id="toMap"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-2.5 6 2.5 6-2.5V18l-6 2.5-6-2.5-6 2.5ZM9 3.5V18M15 6v14.5"/></svg></i><span><b>خريطة طريقي</b><small id="mapS"></small><em class="mp"><u id="mapP"></u></em></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-      <div class="ph"><h2 id="pickT">على ماذا تتدرّب؟</h2><span class="pill lv" id="note"></span></div>
-      <div class="pick" id="pick" role="group" aria-labelledby="pickT"></div>
-      <section id="full"></section>
-      <a class="sig" href="https://ahmedchoices.com/">أحمد بن سالم</a>
+  <div class="art" role="img" aria-label="لوحة مائية لجبال الباحة وحصن على القمة"></div>
+  <div class="wrap">
+    <h1 class="en">STEP by Step</h1>
+    <p class="tag">الإنجليزية خطوة خطوة</p>
+    <button class="go" id="go"><svg viewBox="0 0 166 166" aria-hidden="true"><circle id="ring" cx="83" cy="83" r="80" fill="none" stroke="#1F7771" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><span class="in"><span id="goT">ابدأ</span><small id="goS"></small></span></button>
+    <div class="ph"><h2 id="pickT">اختر ما تتدرّب عليه</h2><span id="note"></span></div>
+    <div class="pick" id="pick" role="group" aria-labelledby="pickT"></div>
+    <div class="rows">
+      <button class="row" id="toMap"><span><b>خريطة طريقي</b><small id="mapS"></small></span><em id="mapP"></em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div id="full"></div>
     </div>
-  </div></div>
+    <a class="sig" href="https://ahmedchoices.com/">أحمد بن سالم</a>
+  </div>
 </main>
 
-<style>
-#quiz{min-height:100%;min-height:100dvh;padding-bottom:130px;background:linear-gradient(var(--sky) 0 190px,var(--paper) 190px)}
-#quiz>.bar,#card{max-width:680px;margin-inline:auto}
-.bar{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
-#card{padding:0 14px}
-.qb{background:#fff;border-radius:28px;padding:18px 18px 20px;box-shadow:0 10px 26px -14px #23383a66}
-.x{width:48px;height:48px;border-radius:50%;background:#fffdf6;flex:none;display:grid;place-items:center}
-.dots{flex:1;display:flex;gap:5px}
-.dots i{flex:1;height:12px;border-radius:6px;background:#fffdf6}
-.dots i.ok{background:#36B36B}.dots i.no{background:#FFAE5C}.dots i.now{background:var(--teal)}
-.num{font-weight:800;font-size:17px;flex:none}
-.topic{display:inline-block;font-size:16px;font-weight:700;color:#07544F;background:#DDF3EF;border-radius:20px;padding:3px 14px;line-height:1.6}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
-.learn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:23px;background:var(--teal);color:#fff;font-size:17px;font-weight:800}.learn svg{width:23px;height:23px;flex:none}
-h2{font-size:21px;font-weight:800;line-height:1.5;margin:0 0 10px}
-h2.en{font-size:23px;line-height:1.4;text-align:left}
-.stem{font-size:25px;line-height:1.5;margin:0;white-space:pre-line;text-align:left;overflow-wrap:break-word}
-.stem.ar{font-family:Nunito,Cairo,sans-serif;direction:rtl;text-align:right;font-size:23px}
-.stem.long{font-size:21px}.stem.read{font-size:19px;line-height:1.65;font-weight:600;margin-bottom:14px}
-.gap{display:inline-block;min-width:74px;border-bottom:4px solid var(--orange);text-align:center;line-height:1.25;padding:0 6px}
-.gap.f{color:var(--ok);border-color:var(--ok)}
-.say{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:23px;background:#FFF0C9;font-size:17px;font-weight:700;margin-top:12px}
-#opts{display:grid;gap:11px;margin-top:16px}
-.o{display:flex;align-items:center;gap:13px;min-height:64px;border-radius:32px;border:3px solid var(--line);background:#fff;padding:8px 10px;font-size:21px;line-height:1.4;text-align:left;transition:transform .1s,border-color .1s}
-.o.ar{font-family:Nunito,Cairo,sans-serif;direction:rtl;text-align:right;font-size:20px}
-.o i{flex:none;width:42px;height:42px;border-radius:50%;background:#E6F3F1;color:#07544F;display:grid;place-items:center;font:800 19px/1 Nunito,sans-serif}
-.o span{flex:1;padding-inline-end:8px}
-.o.ok i{background:#1C8A4B;color:#fff}.o.no i{background:#C9540F;color:#fff}.o i svg{width:22px;height:22px}
-.o:not(:disabled):hover{border-color:#7CCFD6}.o:active{transform:scale(.985)}
-.o:disabled{cursor:default;color:var(--ink);opacity:1}
-.o.ok{background:var(--okbg);border-color:#36B36B}.o.no{background:var(--nobg);border-color:var(--orange)}.o.dim{color:#6C7D7C}
-#why{margin-top:22px;animation:up .28s}
-@keyframes up{from{opacity:0;transform:translateY(16px)}}
-#why .v{font-weight:900;font-size:27px;line-height:1.4;margin:0 0 8px}
-#why .box{border-radius:20px;padding:14px 18px;margin-bottom:12px}
-#why .box.g{background:var(--okbg)}#why .box.b{background:var(--nobg)}
-#why h3{margin:0 0 2px;font-size:18px;font-weight:800;line-height:1.6}
-#why .g h3{color:#126336}#why .b h3{color:var(--no)}
-#why p{margin:0;font-size:19px;line-height:1.8}
-bdi.one{white-space:nowrap}
-.rule{display:block;margin:8px -8px;padding:9px 8px;border-radius:14px;background:#fffdf6;border:2px solid #F3C37F;text-align:center;line-height:1.5}
-.rule bdi{white-space:nowrap;font-size:22px;font-weight:800}
-details{border:3px solid var(--line);border-radius:20px;padding:0 18px}
-summary{min-height:52px;display:flex;align-items:center;font-size:18px;font-weight:700;cursor:pointer;color:var(--teal)}
-details p{padding:8px 0;border-top:2px solid var(--line)}
-.foot{position:fixed;inset:auto 0 0 0;background:linear-gradient(#fffdf600,#fffdf6 26%);padding:26px 18px calc(16px + env(safe-area-inset-bottom));z-index:2}
-.foot button{display:block;width:100%;max-width:644px;margin:0 auto;min-height:62px;border-radius:31px;background:var(--teal);color:#fff;font-weight:800;font-size:22px;box-shadow:0 5px 0 #075D58}
-.foot button:active{transform:translateY(4px);box-shadow:0 1px 0 #075D58}
-</style>
 <main id="quiz" hidden>
   <div class="bar">
-    <button class="x" id="exit" aria-label="العودة إلى البداية"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button>
+    <button class="x" id="exit" aria-label="العودة إلى البداية"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button>
     <div class="dots" id="dots"></div><div class="num" id="num"></div>
   </div>
   <div id="card">
-    <div class="qb">
-    <div class="top"><div class="topic" id="topic"></div></div>
+    <div>
+    <div class="topic" id="topic"></div>
     <h2 id="ask"></h2>
     <p class="stem en" id="stem"></p>
-    <div class="acts"><button class="learn" id="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.800v13.700c3.5-.3 6.5.2 8.5 1.700 2-1.5 5-2 8.5-1.700V4.800C17 4.5 14 5 12 6.5ZM12 6.5v13.700"/></svg><span id="learnT"></span></button><button class="say" id="say"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="#0C7F78"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg><span>استمع</span></button></div>
+    <div class="acts"><button class="learn" id="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.800v13.700c3.5-.3 6.5.2 8.5 1.700 2-1.5 5-2 8.5-1.700V4.800C17 4.5 14 5 12 6.5ZM12 6.5v13.700"/></svg><span id="learnT"></span></button><button class="say" id="say"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="currentColor"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg><span>استمع</span></button></div>
     </div>
     <div id="opts"></div>
     <section id="why" aria-live="polite" hidden></section>
@@ -153,168 +228,41 @@ details p{padding:8px 0;border-top:2px solid var(--line)}
   <div class="foot" id="foot" hidden><button id="next">التالي</button></div>
 </main>
 
-<style>
-#les{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:none;height:calc(100% - 26px);height:calc(100dvh - 26px);border-radius:32px 32px 0 0;background:var(--paper);color:var(--ink);overflow:hidden}
-#les[open]{display:flex;flex-direction:column;animation:up .26s}
-#les::backdrop{background:#23383a73}
-.lh{flex:none;display:flex;align-items:center;gap:12px;background:var(--sky);padding:14px 16px}
-.lh h2{flex:1;margin:0;font-size:24px;font-weight:900;line-height:1.35}
-.lb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px}
-.lb:focus{outline:0}
-.lb>p{margin:0 0 14px;font-size:19px;line-height:1.8}
-.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.keys span{background:#FFF0C9;border-radius:18px;padding:3px 13px;font-size:16px;line-height:1.7}
-.part{background:#fff;border:3px solid var(--line);border-radius:24px;padding:12px 16px 14px;margin-bottom:12px}
-.part h3{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.55;color:#07544F}
-.part p{margin:0;font-size:19px;line-height:1.8}
-details.part{padding-block:0}details.part summary{min-height:58px;font-size:20px;font-weight:800;color:#07544F}details.part[open]{padding-bottom:14px}details.part summary{justify-content:space-between;gap:10px;list-style:none}details.part summary::-webkit-details-marker{display:none}details.part[open] summary svg{transform:rotate(180deg)}
-.part .rule{margin-inline:0}
-.ex{display:flex;align-items:center;gap:10px;margin-top:10px;background:#EAF7F5;border-radius:18px;padding:9px 12px;direction:ltr;text-align:left}
-.ex div{flex:1}
-.ex .en{display:block;font-size:20px;line-height:1.45}.ex .en b{color:#B8480F;font-weight:900}
-.ex .tr{display:block;direction:rtl;text-align:right;font-size:17px;line-height:1.7;color:var(--soft)}
-.ex button{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.warn{background:var(--nobg);border-radius:24px;padding:12px 16px}.warn h3{margin:0;font-size:19px;font-weight:800;color:var(--no)}.warn p{margin:0;font-size:19px;line-height:1.8}
-.lf{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--line)}
-.lf button{width:100%;min-height:62px;border-radius:31px;background:var(--orange);color:#2B1500;font-weight:900;font-size:21px;box-shadow:0 5px 0 #CF6410}
-</style>
 <dialog id="les" aria-labelledby="lesT">
-  <div class="lh"><h2 id="lesT"></h2><button class="x" id="lesX" aria-label="إغلاق الشرح"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+  <div class="lh"><h2 id="lesT"></h2><button class="x" id="lesX" aria-label="إغلاق الشرح"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
   <div class="lb" id="lesB" tabindex="-1"></div>
   <div class="lf"><button id="lesOk"></button></div>
 </dialog>
 
-<style>
-#end{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;background:var(--sky);text-align:center;padding:calc(28px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
-.score{position:relative;width:190px;height:190px;border-radius:50%;background:#fffdf6;display:grid;place-items:center;flex:none}
-.score svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-#score{font-weight:900;font-size:76px;line-height:1;direction:ltr}#score small,.big small{display:block;font-size:22px;font-weight:700;margin-top:2px}
-.big{font-weight:900;font-size:76px;line-height:1;direction:ltr}.rv .box{border-radius:18px;padding:8px 14px;margin-top:8px}.rv .box.g{background:var(--okbg)}.rv .box.b{background:var(--nobg)}.rv .box p{margin:0;font-size:18px;line-height:1.8}
-#end h2{font-size:28px;font-weight:900;margin:14px 0 0}
-#end .sum{background:#fffdf6;border-radius:26px;padding:12px 22px;margin:16px 0 24px;width:min(100%,460px);text-align:right}
-#end .sum p{margin:6px 0}
-#back{min-height:48px;margin-top:14px;padding:0 24px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
-#end .sig{margin-top:auto;color:var(--ink)}
-</style>
 <main id="end" hidden>
-  <div class="score"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84" fill="none" stroke="#FFD9AE" stroke-width="14"/><circle id="arc" cx="95" cy="95" r="84" fill="none" stroke="#36B36B" stroke-width="14" stroke-linecap="round" pathLength="100"/></svg><div id="score"></div></div>
+  <div class="big" id="score"></div>
   <h2 id="msg"></h2>
   <div class="sum" id="sum"></div>
-  <button class="go" id="again"><svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="75" fill="none" stroke="#FFE08A" stroke-width="10"/></svg><span class="in" style="font-size:25px">جولة<br>أخرى</span></button>
+  <button id="again">جولة أخرى</button>
   <button id="back">تغيير الأقسام أو الإنهاء</button>
   <div class="sig">أحمد بن سالم</div>
 </main>
 
-<style>
-#full{margin-top:18px;text-align:right}
-#full .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-#full h2{margin:0;font-size:21px;font-weight:900}
-.pill{border-radius:18px;padding:3px 14px;font-size:16px;font-weight:800;background:#FFE58A;color:#4A3300}.pill.on{background:#D5F1EC;color:#07544F}
-.fc{display:flex;align-items:center;gap:14px;width:100%;min-height:82px;text-align:right;background:#fff;border:3px solid var(--line);border-radius:26px;padding:10px 14px;margin-bottom:10px;line-height:1.45}
-.fc>i{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#FFF0C9;color:#7A4A00}.fc>i svg{width:26px;height:26px}
-.fc.on>i{background:#D5F1EC;color:#07544F}
-.fc span{flex:1}.fc b{display:block;font-size:20px;font-weight:800}.fc small{display:block;font-size:17px;font-weight:600;color:var(--soft)}
-.unlock{width:100%;min-height:62px;border-radius:31px;background:var(--orange);color:#2B1500;font-weight:900;font-size:21px;box-shadow:0 5px 0 #CF6410;margin:4px 0 12px}
-.relock{display:block;margin:4px auto;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:5px;color:var(--soft)}
-.demo{background:#FFF0C9;border-radius:18px;padding:8px 16px;font-size:16px;line-height:1.7;margin:0 0 12px;text-align:center}
-/* صفحة عامة: العرض والتقرير والمحاكي */
-.pg{min-height:100%;min-height:100dvh;background:linear-gradient(var(--sky) 0 230px,var(--paper) 230px);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
-.pg .in2{max-width:640px;margin:0 auto;padding:0 16px}
-.pgh{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
-.pgh h1{flex:1;font-size:27px;line-height:1.35;white-space:normal;font-weight:900}
-.cardw{background:#fff;border-radius:28px;padding:18px;box-shadow:0 10px 26px -14px #23383a66;margin-bottom:14px}
-.cardw h2{font-size:21px;margin:0 0 6px}.cardw p{margin:0 0 8px}
-.li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:2px solid var(--line);line-height:1.6}.li:first-of-type{border:0}
-.li svg{flex:none;width:28px;height:28px;margin-top:2px;color:var(--ok)}.li b{display:block;font-weight:800;font-size:20px}.li span{font-size:18px}
-.price{text-align:center}.price .n{font-size:64px;font-weight:900;line-height:1.1}.price .n small{font-size:24px;font-weight:800}
-#code{width:100%;min-height:60px;border:3px solid var(--line);border-radius:30px;background:#fff;color:var(--ink);font:800 23px/1.2 Nunito,Cairo,sans-serif;text-align:center;direction:ltr;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-#code:focus{outline:4px solid #0C7F78;outline-offset:1px}
-.teal{width:100%;min-height:58px;border-radius:29px;background:var(--teal);color:#fff;font-weight:800;font-size:20px}
-#codeM{min-height:32px;margin:8px 0 0;font-weight:700;text-align:center}
-.bar2{height:16px;border-radius:8px;background:#E8EEEA;overflow:hidden;margin:6px 0 10px}.bar2 i{display:block;height:100%;border-radius:8px}
-.tp{border-top:2px solid var(--line);padding:14px 0 10px}.tp:first-of-type{border:0}
-.tp .l{display:flex;justify-content:space-between;gap:10px;font-size:20px;font-weight:800;line-height:1.5}
-.tp .bt{display:flex;gap:9px;flex-wrap:wrap}.tp .bt button{flex:1 1 130px;min-height:48px;border-radius:24px;font-size:17px;font-weight:800;background:#DDF3EF;color:#07544F}.tp .bt button+button{background:#FFF0C9;color:#4A3300}
-.clock{font:900 24px/1 Nunito,sans-serif;background:#fffdf6;border-radius:24px;padding:12px 18px;direction:ltr}.clock.lo{background:#FFD9AE}
-#mock .o.sel{border-color:var(--teal);background:#E0F4F1}#mock .o.sel i{background:var(--teal);color:#fff}
-.mv{display:flex;gap:10px;max-width:644px;margin:0 auto}.foot .mv button{flex:1}.foot .mv button.b2{flex:0 0 34%;background:#fff;color:var(--teal);box-shadow:inset 0 0 0 3px var(--line)}
-.thin{height:10px;border-radius:5px;background:#fffdf6;overflow:hidden;max-width:608px;margin:0 16px 14px}.thin i{display:block;height:100%;background:var(--teal);border-radius:5px}@media(min-width:640px){.thin{margin-inline:auto}}
-.rv{border-top:2px solid var(--line);padding:14px 0}.rv:first-of-type{border:0}.rv .en{font-size:19px;line-height:1.55;white-space:pre-line;display:block;text-align:left}.rv p{margin:6px 0 0;font-size:18px}
-</style>
-<style>
-.st{position:relative;background:#fff;border-radius:28px;padding:16px 16px 8px;margin-bottom:26px;box-shadow:0 10px 26px -14px #23383a66}
-.st:not(:last-of-type)::after{content:"";position:absolute;bottom:-26px;right:38px;height:26px;border-right:6px dotted #5DB98C}
-.sh{display:flex;align-items:center;gap:12px;margin-bottom:4px}.sh i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 22px/1 Nunito,sans-serif;background:#FFD84D;color:#4A3300}
-.sh h2{margin:0;font-size:22px;font-weight:900;flex:1;line-height:1.35}.sh small{display:block;font-size:16px;font-weight:600;color:var(--soft)}
-.nd{border-top:2px solid var(--line)}
-.nd>button{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;text-align:right;padding:8px 0;line-height:1.4}
-.nd>button>i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#EEF3EF;color:#5B6F6E}.nd>button>i svg{width:23px;height:23px}
-.nd.go1>button>i{background:var(--orange);color:#2B1500}.nd.on>button>i{background:#FFE58A;color:#4A3300}.nd.ok>button>i{background:#36B36B;color:#fff}
-.nd b{display:block;font-size:19px;font-weight:800}.nd small{display:block;font-size:16px;font-weight:600;color:var(--soft)}
-.nd span{flex:1}.nd .bt{display:flex;gap:9px;padding:2px 0 14px}.nd .bt button{flex:1;min-height:52px;border-radius:26px;font-weight:800;font-size:18px;background:var(--orange);color:#2B1500}.nd .bt button+button{background:#DDF3EF;color:#07544F}
-.cef{display:inline-block;border-radius:12px;padding:0 9px;font:800 16px/1.6 Nunito,sans-serif;background:#DDF3EF;color:#07544F;vertical-align:middle}
-.kind{display:inline-block;border-radius:12px;padding:0 9px;font-size:15px;font-weight:700;background:#E6F3F1;color:#07544F;margin-inline-start:6px}
-.dy{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;border-top:2px solid var(--line);text-align:right;font-size:19px;font-weight:700;line-height:1.4}.dy:first-of-type{border:0}
-.dy i{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;color:#fff}.dy.d i{background:#36B36B;border-color:#36B36B}.dy i svg{width:20px;height:20px}.dy.d{color:var(--soft)}
-.dy small{display:block;font-size:16px;font-weight:600;color:var(--soft)}
-.sayr{border-top:2px solid var(--line);padding:12px 0}.sayr:first-of-type{border:0}.sayr .en{display:block;font-size:21px;line-height:1.5;text-align:left}.sayr .bt{display:flex;gap:9px;margin-top:8px}.sayr .bt button{flex:1;min-height:50px;border-radius:25px;font-weight:800;font-size:17px;background:#FFF0C9}.sayr .bt button[aria-pressed=true]{background:#36B36B;color:#fff}
-.lnk{flex:1;display:grid;place-items:center;min-height:52px;border-radius:26px;background:#DDF3EF;color:#07544F;font-weight:800;font-size:18px;text-decoration:none}.kind{font-style:normal}
-
-/* ===== توحيد المسافات والأزرار ===== */
-.mapc{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 0;padding:12px 14px;border-radius:26px;background:#DDF3EF;text-align:right;line-height:1.4;box-shadow:0 5px 0 #B5DDD6;transition:transform .12s,box-shadow .12s}
-.mapc:active{transform:translateY(4px);box-shadow:0 1px 0 #B5DDD6}
-.mapc>i{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff}.mapc>i svg{width:27px;height:27px}
-.mapc>span{flex:1}.mapc b{display:block;font-size:20px;font-weight:900;color:#07443F}.mapc small{display:block;font-size:16px;font-weight:700;color:#2F5E5A}
-.mapc .mp{display:block;height:8px;border-radius:4px;background:#fffdf6;margin-top:6px;overflow:hidden}.mapc u{display:block;height:100%;border-radius:4px;background:#36B36B}
-.mapc .ar{flex:none;width:24px;height:24px;color:#07544F}
-.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 10px}#home .ph h2{margin:0;font-size:20px;font-weight:900}
-.pill{white-space:nowrap}.pill.lv{background:#FFF0C9;font-size:16px;margin:0;line-height:1.7}
-.pick{gap:10px}
-#full{margin-top:22px}#full .hd{margin-bottom:10px}#home #full h2{margin:0;font-size:20px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tl{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:150px;padding:14px;border-radius:26px;background:#fff;border:3px solid var(--line);text-align:right;line-height:1.45}
-.tl i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#D5F1EC;color:#07544F}.tl i svg{width:25px;height:25px}.tl.lk i{background:#FFF0C9;color:#7A4A00}
-.tl b{display:block;font-size:19px;font-weight:800}.tl small{display:block;font-size:16px;font-weight:600;color:var(--soft)}
-.tl.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;gap:14px}.tl.wide i{flex:none}
-.unlock{min-height:58px;border-radius:29px;margin:12px 0 4px}
-#home .sig{margin-top:18px}
-/* زر الإغلاق في الجهة نفسها دائماً */
-.pgh .x,.bar .x{order:9}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.acts .say,.acts .learn{margin:0;flex:1 1 130px;justify-content:center;min-height:48px;border-radius:24px;font-size:17px;font-weight:800;white-space:nowrap}
-.sig{min-height:44px;line-height:32px!important}
-@media(max-height:720px){.score{width:150px;height:150px}#score{font-size:60px}#score small{font-size:19px}#end{padding-top:calc(16px + env(safe-area-inset-top))}#end h2{font-size:25px;margin-top:10px}#end .sum{margin:12px 0 16px;padding:10px 20px}#end .sum p{margin:3px 0;font-size:18px;line-height:1.6}#end .go{width:146px;height:146px}#end .go .in{width:116px;height:116px;font-size:23px!important}#back{margin-top:8px}}
-/* الزر الأساسي برتقالي في كل الشاشات، والثانوي أخضر فاتح */
-.foot button{min-height:60px;border-radius:30px;background:var(--orange);color:#2B1500;font-weight:900;box-shadow:0 5px 0 #CF6410}.foot button:active{box-shadow:0 1px 0 #CF6410}
-.learn{background:#DDF3EF;color:#07544F}
-.top{margin-bottom:10px}.qb{border-radius:26px;padding:18px}
-.cardw,.st{border-radius:26px;padding:18px;margin-bottom:16px}.st{margin-bottom:28px;padding-bottom:6px}.st:not(:last-of-type)::after{bottom:-28px;height:28px;right:38px}
-.pg .in2>.cardw:first-child{margin-top:4px}
-.sh{gap:12px;margin-bottom:10px}.sh h2{font-size:21px}
-.nd>button{min-height:68px;gap:12px}.kind{padding:1px 10px}
-.box,.part,.warn{border-radius:22px!important}#why{margin-top:24px}#why .box{padding:14px 18px}
-@media(max-height:690px){.view{min-height:140px}.view>svg{inset:0 0 34px;height:calc(100% - 34px)}.mapc{margin-top:12px;padding:9px 14px}.mapc>i{width:46px;height:46px}.ph{margin:14px 0 8px}.pick{gap:8px}}
-@media(min-width:700px){.view{min-height:260px}.sheet{padding-bottom:30px}.tl{min-height:140px}}
-</style>
 <main id="map" class="pg" hidden>
-  <div class="pgh"><h1>خريطة طريقي</h1><button class="x bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+  <div class="pgh"><h1>خريطة طريقي</h1><button class="x bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
   <div class="in2" id="mapB"></div>
 </main>
 <main id="speak" class="pg" hidden>
-  <div class="pgh"><h1>قلها بصوتك</h1><button class="x" id="spX" aria-label="رجوع إلى الخريطة"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+  <div class="pgh"><h1>قلها بصوتك</h1><button class="x" id="spX" aria-label="رجوع إلى الخريطة"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
   <div class="in2" id="spB"></div>
 </main>
 <main id="report" class="pg" hidden>
-  <div class="pgh"><h1>تقرير نقاط الضعف</h1><button class="x bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+  <div class="pgh"><h1>تقرير نقاط الضعف</h1><button class="x bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
   <div class="in2" id="repB"></div>
 </main>
 <main id="mock" class="pg" hidden>
-  <div class="pgh" style="padding-bottom:10px"><button class="x" id="mX" aria-label="الخروج وحفظ الاختبار"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button><div class="num" id="mN" style="flex:1"></div><div class="clock" id="mC" role="timer"></div></div>
+  <div class="pgh" style="padding-bottom:10px"><button class="x" id="mX" aria-label="الخروج وحفظ الاختبار"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button><div class="num" id="mN" style="flex:1"></div><div class="clock" id="mC" role="timer"></div></div>
   <div class="thin"><i id="mP"></i></div>
-  <div class="in2" style="padding-bottom:110px"><div class="qb" id="mQ"></div><div id="mO" style="display:grid;gap:11px;margin-top:16px"></div></div>
+  <div class="in2" style="padding-bottom:110px"><div id="mQ"></div><div id="mO"></div></div>
   <div class="foot"><div class="mv"><button class="b2" id="mB">السابق</button><button id="mF">التالي</button></div></div>
 </main>
 <main id="mres" class="pg" hidden>
-  <div class="pgh"><h1>نتيجة الاختبار</h1><button class="x bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#23383A" stroke-width="3.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
+  <div class="pgh"><h1>نتيجة الاختبار</h1><button class="x bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button></div>
   <div class="in2" id="mR"></div>
 </main>
 
@@ -420,18 +368,15 @@ function pick(){
 function show(v){for(const i of['home','quiz','end','report','mock','mres','map','speak'])$(i).hidden=i!==v;scrollTo(0,0);hush()}
 
 /* ---- البداية ---- */
-const CAMP=[[60,445],[316,384],[116,318],[262,236],[210,100]];
 const left=(n,d)=>(d?'باقي ':'')+(n===1?'سؤال':n===2?'سؤالان':`<b>${n}</b> أسئلة`);
 function home(){
-  $('trees').innerHTML=[[24,408,1],[366,440,1.1],[350,300,.8],[40,300,.8],[204,430,.9],[188,268,.6],[330,345,.8]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v14h-6z" fill="#8A5A33"/><path d="m0-46 17 26h-8l12 20h-42l12-20h-8Z" fill="#2E8F67"/></g>`).join('');
-  $('camps').innerHTML=CAMP.map(([x,y],i)=>i+1===S.lv?`<path d="M${x} ${y}v-46" stroke="#5B3A1C" stroke-width="5" stroke-linecap="round"/><path d="M${x+2} ${y-46}l32 11-32 12Z" fill="#FF8B2C"/><circle cx="${x}" cy="${y}" r="10" fill="#FF8B2C" stroke="#fffdf6" stroke-width="4"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="${i+1<S.lv?'#FFD84D':'#fffdf6'}" stroke="#0C7F78" stroke-width="4"/>`).join('');
   const d=S.r?S.r.res.length:0;
   $('goT').textContent=d?'أكمل':'ابدأ';$('goS').innerHTML=left(RN()-d,d);$('goS').hidden=d>=RN();
   $('ring').style.strokeDasharray=`${d*100/RN()} 100`;$('ring').style.opacity=d?1:0;
-  $('note').textContent=LV[S.lv];
+  $('note').textContent='مستواك: '+LV[S.lv];
   const nx=nextN(),all=Object.values(ND),okN=all.filter(n=>nState(n)==='ok').length;
-  $('mapS').innerHTML=nx?`التالي: ${words(nx.t)}`:'أتقنت كل المواضيع المفتوحة';$('mapP').style.width=Math.max(4,okN*100/all.length)+'%';
-  $('pick').innerHTML=SEC.map(([k,t,w])=>`<button data-k="${k}" class="${w?'w':''}" aria-pressed="${S.sel.includes(k)}"><svg viewBox="0 0 20 20" fill="none" stroke="#0C7F78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 4.500 4.500 8.500-10"/></svg>${k==='step'?(PRO()?'ستيب فقط':'ستيب: 20 مجاناً'):t}</button>`.replace('4.500 4.500 8.500','4.5 4.5 8.5')).join('');
+  $('mapS').innerHTML=nx?`التالي: ${words(nx.t)}`:'أتقنت كل المواضيع المفتوحة';$('mapP').textContent=`${okN} من ${all.length}`;
+  $('pick').innerHTML=SEC.map(([k,t,w])=>`<button data-k="${k}" aria-pressed="${S.sel.includes(k)}">${k==='step'?'ستيب فقط':t}</button>`).join('');
   full();
   show('home');
 }
@@ -447,7 +392,7 @@ function draw(){
   const r=S.r,c=r.cur,q=BY.get(c.id),done=c.a!==null,k=r.res.length-(done?1:0);
   $('dots').innerHTML=Array.from({length:RN()},(_,i)=>`<i class="${r.res[i]?(r.res[i][1]?'ok':'no'):i===k?'now':''}"></i>`).join('');
   $('num').innerHTML=`<bdi dir="ltr">${k+1} / ${RN()}</bdi>`;
-  $('topic').textContent=(c.back?'سؤال عاد إليك · ':'')+q[2]+(q[8]?' · ستيب':'');
+  $('topic').textContent=(c.back?'سؤال عاد إليك: ':'')+q[2]+(q[8]?' (ستيب)':'');
   $('learn').hidden=!LES[q[2]];$('learnT').textContent=TIPS.includes(q[2])?'كيف أحلها؟':'اقرأ القاعدة';
   $('ask').textContent=q[3];$('ask').className=isAr(q[3])?'':'en';
   const st=$('stem');st.innerHTML=stemHTML(q,done);st.className='stem '+(isAr(q[4])?'ar':'en')+(q[2]==='قراءة قصيرة'?' read':q[4].length>110?' long':'');
@@ -483,13 +428,13 @@ function answer(j){
 }
 
 /* ---- شرح القاعدة ---- */
-const LES=window.LESSONS||{},TIPS=['قراءة قصيرة','كلمات في جملة','الكلمة المناسبة','عبارات يومية'],SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="#0C7F78"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg>';
+const LES=window.LESSONS||{},TIPS=['قراءة قصيرة','كلمات في جملة','الكلمة المناسبة','عبارات يومية'],SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9Z" fill="currentColor"/><path d="M18 8.5a5 5 0 0 1 0 7"/></svg>';
 function lesson(t,back,op){
   const c=S.r&&S.r.cur;t=t||BY.get(c.id)[2];const L=LES[t],all=JSON.stringify(L);if(!L)return;
   hush();$('lesT').textContent=t;
   const ex=([e,a])=>`<div class="ex"><div><span class="en">${esc(e).replace(/\*([^*]+)\*/g,'<b>$1</b>')}</span><span class="tr">${words(a)}</span></div>${voice?`<button data-say="${esc(e.replace(/\*/g,''))}" aria-label="استمع إلى المثال">${SPK}</button>`:''}</div>`;
   $('lesB').innerHTML=`<p>${mix(L.i)}</p>${/V[123]|adj/.test(all)?`<div class="keys">${[['V1','المصدر: go'],['V2','الماضي: went'],['V3','التصريف الثالث: gone'],['adj','صفة: big']].filter(k=>all.includes(k[0])).map(k=>`<span>${words(k[0]+' = '+k[1]).replace('</bdi> = ','</bdi>\u200f = ')}</span>`).join('')}</div>`:''}`+
-   L.p.map(([h,x,es])=>{const b=`${x?`<p>${mix(x)}</p>`:''}${es.map(ex).join('')}`;return L.fold?`<details class="part"><summary><span>${words(h)}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C7F78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>${b}</details>`:`<section class="part"><h3>${words(h)}</h3>${b}</section>`}).join('')+`<div class="warn"><h3>انتبه</h3><p>${mix(L.t)}</p></div>`;
+   L.p.map(([h,x,es])=>{const b=`${x?`<p>${mix(x)}</p>`:''}${es.map(ex).join('')}`;return L.fold?`<details class="part"><summary><span>${words(h)}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>${b}</details>`:`<section class="part"><h3>${words(h)}</h3>${b}</section>`}).join('')+`<div class="warn"><h3>انتبه</h3><p>${mix(L.t)}</p></div>`;
   $('lesB').querySelectorAll('details').forEach((d,i)=>{d.ontoggle=fit;if(op){if(op.includes(i))d.open=true;else d.hidden=true}});
   $('lesOk').textContent=back||(c.a===null?'فهمت، أعود إلى السؤال':'رجوع إلى الشرح');
   $('les').showModal();$('lesB').scrollTop=0;$('lesB').focus({preventScroll:true});fit();
@@ -505,12 +450,12 @@ $('les').onclick=e=>{if(e.target===$('les'))return shut();const b=e.target.close
 /* ---- النتيجة ---- */
 function finish(){
   const r=S.r,N=RN(),ok=r.res.filter(x=>x[1]).length,bad=[...new Set(r.res.filter(x=>!x[1]).map(x=>BY.get(x[0])[2]))];
-  $('score').innerHTML=`${ok}<small>${'/ '+N}</small>`;$('arc').style.strokeDasharray=`${ok*100/N} 100`;$('arc').style.opacity=ok?1:0;
+  $('score').innerHTML=`${ok}<small>من ${N}</small>`;
   $('msg').textContent=ok===N?'جولة كاملة بلا خطأ':ok>=N*.8?'جولة ممتازة':ok>=N*.5?'جولة جيدة':'كل سؤال هنا علّمك شيئاً';
   $('sum').innerHTML=(r.node?nodeSum(r):r.only?`<p>تدرّبت على: <b>${r.only}</b></p>`:S.lv>r.from?`<p>صعدت إلى مستوى: <b>${LV[S.lv]}</b></p>`:`<p>أنت في مستوى: <b>${LV[S.lv]}</b></p>`)+(bad.length?`<p>راجع: <b>${bad.join('، ')}</b></p><p>الأسئلة التي أخطأت فيها ستعود إليك في الجولات القادمة.</p>`:'');
   if(!PRO()&&S.sel[0]==='step'&&!r.only&&[...FREE].every(k=>S.seen.includes(k)))$('sum').innerHTML+='<p><b>أنهيت أسئلة ستيب المجانية. الباقي في النسخة الكاملة.</b></p>';
   S.rounds++;AFTER=r.day?'day':r.node?'node:'+r.node:r.only?'only:'+r.only:'';dayMark(r);
-  $('again').lastElementChild.innerHTML=r.day?'الخطوة<br>التالية':'جولة<br>أخرى';$('back').textContent=r.day||r.node?'رجوع إلى الخريطة':r.only?'رجوع إلى التقرير':'تغيير الأقسام أو الإنهاء';
+  $('again').textContent=r.day?'الخطوة التالية':'جولة أخرى';$('back').textContent=r.day||r.node?'رجوع إلى الخريطة':r.only?'رجوع إلى التقرير':'تغيير الأقسام أو الإنهاء';
   S.r=null;save();show('end');
 }
 
@@ -534,17 +479,13 @@ $('next').onclick=()=>{hush();S.r.cur=null;scrollTo(0,0);ask()};
 $('opts').onclick=e=>{const b=e.target.closest('.o');if(b&&!b.disabled)answer(+b.dataset.j)};
 addEventListener('keydown',e=>{if($('quiz').hidden||$('les').open||e.ctrlKey||e.metaKey)return;const c=S.r&&S.r.cur;if(!c)return;if(c.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=c.o.length)answer(c.o[e.key-1]);else if(c.a!==null&&e.key==='Enter'&&!/^(BUTTON|SUMMARY)$/.test(document.activeElement.tagName)){e.preventDefault();$('next').click()}});
 /* ==== النسخة الكاملة ==== */
-const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/></svg>',TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.500 5.500 10.500-12"/></svg>'.replaceAll('.500','.5'),
- CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M9.500 2.500h5"/></svg>'.replaceAll('.500','.5'),
- BARS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M5 19v-5M12 19V5M19 19V10"/></svg>',
- ALLQ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5ZM3 12.500l9 5 9-5M3 17l9 5 9-5"/></svg>'.replaceAll('.500','.5');
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/></svg>',TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.500 5.500 10.500-12"/></svg>'.replaceAll('.500','.5');
 const STEPN=Q.filter(q=>q[8]).length,MN=30,MT=25*60;
 /* الأقسام الثلاثة المدفوعة */
-const FC=[['mock',CLK,'اختبار محاكٍ',`${MN} سؤالاً في 25 دقيقة`],['report',BARS,'تقرير نقاط الضعف','يحدد مواضعك الضعيفة ويدربك عليها','ماذا تراجع؟'],['steps',ALLQ,'كل أسئلة ستيب',`${STEPN} سؤالاً مع الشرح`]];
+const GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',FC=[['mock','اختبار تجريبي',`${MN} سؤالاً في 25 دقيقة`],['report','تقرير نقاط الضعف','يحدد ما تراجعه ويدربك عليه'],['steps','كل أسئلة ستيب',`${STEPN} سؤالاً مع الشرح`]];
 function full(){
   const live=S.m&&!S.m.end,o=PRO();
-  $('full').innerHTML=`<div class="hd"><h2>${PAID?'النسخة الكاملة':'اختبر نفسك'}</h2>${PAID?`<span class="pill ${o?'on':''}">${o?'مفتوحة':'مقفلة'}</span>`:''}</div><div class="tools">`+
-   FC.filter(x=>PAID||x[0]!=='steps').map(([k,i,t,d,s])=>`<button class="tl ${o?'':'lk'} ${k==='steps'?'wide':''}" data-f="${k}"><i>${o?i:LOCK}</i><span><b>${t}</b><small>${k==='mock'&&live&&o?'أكمل اختبارك':s||d}</small></span></button>`).join('')+'</div>'+
+  $('full').innerHTML=FC.filter(x=>PAID||x[0]!=='steps').map(([k,t,d])=>`<button class="row" data-f="${k}"><span><b>${t}</b><small>${k==='mock'&&live&&o?'أكمل اختبارك':d}</small></span>${o?'':'<em>مقفل</em>'}${o?GO:LOCK}</button>`).join('')+
    (!PAID?'':o?`<button class="relock" id="relock">للتجربة: أعد القفل لترى ما يراه الطالب</button>`:`<button class="unlock" data-f="offer">افتح النسخة الكاملة</button>`);
 }
 $('full').onclick=e=>{
@@ -562,16 +503,15 @@ function nTally(id,ok){const k=NODE.get(id);if(!k)return;const a=S.N[k]=S.N[k]||
 /* الإتقان: 8 من آخر 10 إجابات، أو النسبة نفسها إن كانت أسئلة الموضوع أقل من 10 */
 const need=n=>Math.min(10,nq(n).length),nState=n=>{const a=S.N[n.k]||[],g=a.reduce((x,y)=>x+y,0);return !a.length?'new':a.length>=need(n)&&g>=a.length*.8?'ok':'on'};
 const nextN=f=>Object.values(ND).find(n=>!nLock(n)&&nState(n)!=='ok'&&(!f||f(n)));
-const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.500v13l10-6.500Z" fill="currentColor"/></svg>'.replaceAll('.500','.5'),HALF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>'.replace('.800','.8'),DOT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg>';
 function map(){
   const nx=nextN();if(!openN||openN!=='-'&&nLock(ND[openN]))openN=nx?nx.k:'';
   const D=day(),left=D.steps.filter(x=>!x.done).length;
-  $('mapB').innerHTML=`<div class="cardw"><h2>جلسة اليوم</h2><p style="font-size:18px">${left?'كلمات، ثم قاعدة، ثم قراءة، ثم صوتك.':'أكملت جلسة اليوم. أحسنت، نلتقي غداً.'}</p>${D.steps.map((x,i)=>`<button class="dy ${x.done?'d':''}" data-d="${i}" ${x.done?'disabled':''}><i>${x.done?TICK:''}</i><span>${x.t}<small>${x.s}</small></span></button>`).join('')}${left?`<button class="unlock" data-d="next" style="margin-top:10px">${left===D.steps.length?'ابدأ جلسة اليوم':'أكمل جلسة اليوم'}</button>`:''}</div>
-   <div class="st"><div class="sh"><i>0</i><h2>الأصوات والحروف<small>لمن لا يقرأ الإنجليزية بعد</small></h2></div><div class="nd"><div class="bt" style="padding-top:12px"><a class="lnk" href="https://ahmedchoices.com/English/">افتح نادي اللغة الإنجليزية</a></div></div></div>`+
+  $('mapB').innerHTML=`<div class="cardw"><h2>جلسة اليوم</h2><p>${left?'كلمات، ثم قاعدة، ثم قراءة، ثم صوتك.':'أكملت جلسة اليوم. أحسنت، نلتقي غداً.'}</p>${D.steps.map((x,i)=>`<button class="dy ${x.done?'d':''}" data-d="${i}" ${x.done?'disabled':''}><i>${x.done?TICK:''}</i><span>${x.t}<small>${x.s}</small></span></button>`).join('')}${left?`<button class="unlock" data-d="next" style="margin-top:10px">${left===D.steps.length?'ابدأ جلسة اليوم':'أكمل جلسة اليوم'}</button>`:''}</div>
+   <div class="st"><div class="sh"><h2>الأصوات والحروف<small>لمن لا يقرأ الإنجليزية بعد</small></h2></div><a class="lnk" href="https://ahmedchoices.com/English/">افتح نادي اللغة الإنجليزية</a></div>`+
   MAP.map((s,i)=>{const N=s[2].map(n=>ND[n[0]]),k=N.filter(n=>nState(n)==='ok').length,lk=nLock(N[0]);
-   return `<section class="st"><div class="sh"><i>${i+1}</i><h2>${s[0]}<small><bdi class="cef" dir="ltr">${CEF[i]}</bdi> ${lk?'للنسخة الكاملة':s[1]}</small></h2><span class="pill ${k===N.length?'on':''}"><bdi dir="ltr">${k} / ${N.length}</bdi></span></div>`+
-   N.map(n=>{const z=nState(n),a=S.N[n.k]||[],g=a.reduce((x,y)=>x+y,0),c=lk?'':z==='ok'?'ok':z==='on'?'on':n===nx?'go1':'';
-    return `<div class="nd ${c}"><button data-n="${n.k}" aria-expanded="${openN===n.k&&!lk}"><i>${lk?LOCK:z==='ok'?TICK:z==='on'?HALF:n===nx?MIC:DOT}</i><span><b>${words(n.t)}</b><small>${lk?'مقفل':z==='ok'?'أتقنته':z==='on'?`تتدرّب عليه: ${g} من آخر ${a.length}`:n===nx?'خطوتك التالية':'لم يبدأ'}</small></span><em class="kind">${n.kind}</em></button>${openN===n.k&&!lk?`<div class="bt"><button data-g="${n.k}">${z==='ok'?'راجع':'تدرّب'}</button><button data-r="${n.k}">${n.kind==='قواعد'?'اقرأ القاعدة':'كيف أحلها؟'}</button></div>`:''}</div>`}).join('')+`</section>`}).join('')+`<p style="font-size:17px;text-align:center;color:var(--soft)">تتقن الموضوع إذا أجبت صواباً عن 8 من آخر 10 أسئلة فيه.<br>الرموز A1 حتى B2 تقدير تقريبي للمستوى.</p><div class="sig2" style="text-align:center">أحمد بن سالم</div>`;
+   return `<section class="st"><div class="sh"><h2>${i+1}. ${s[0]}<small>${words(CEF[i])}، ${lk?'للنسخة الكاملة':s[1]}</small></h2><span>${k} من ${N.length}</span></div>`+
+   N.map((n,j)=>{const z=nState(n),a=S.N[n.k]||[],g=a.reduce((x,y)=>x+y,0),c=lk?'':z==='ok'?'ok':z==='on'?'on':n===nx?'go1':'';
+    return `<div class="nd ${c}${j?'':' f'}${j===N.length-1?' z':''}"><button data-n="${n.k}" aria-expanded="${openN===n.k&&!lk}"><i>${lk?LOCK:z==='ok'?TICK:''}</i><span><b>${words(n.t)}</b><small>${lk?'مقفل':z==='ok'?'أتقنته':z==='on'?`تتدرّب عليه: ${g} من آخر ${a.length}`:n===nx?'خطوتك التالية':''}</small></span><em class="kind">${n.kind}</em></button>${openN===n.k&&!lk?`<div class="bt"><button data-g="${n.k}">${z==='ok'?'راجع':'تدرّب'}</button><button data-r="${n.k}">${n.kind==='قواعد'?'اقرأ القاعدة':'كيف أحلها؟'}</button></div>`:''}</div>`}).join('')+`</section>`}).join('')+`<p class="hint">تتقن الموضوع إذا أجبت صواباً عن 8 من آخر 10 أسئلة فيه.<br>الرموز A1 حتى B2 تقدير تقريبي للمستوى.</p><div class="sig2" style="text-align:center">أحمد بن سالم</div>`;
   show('map');
 }
 $('mapB').onclick=e=>{
@@ -607,14 +547,14 @@ $('spB').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datase
 
 /* ---- التقرير ---- */
 function tally(t,ok){const x=S.T[t]=S.T[t]||[0,0];x[0]+=ok?1:0;x[1]++}
-const col=p=>p<50?'#E07A2B':p<80?'#F0B93A':'#36B36B',lbl=p=>p<50?'يحتاج إلى تدريب':p<80?'جيد، ويحتاج إلى مراجعة':'متقن';
+const col=p=>p<50?'#C4622D':p<80?'#E0A83A':'#1F7A4A',lbl=p=>p<50?'يحتاج إلى تدريب':p<80?'جيد، ويحتاج إلى مراجعة':'متقن';
 const cnt=n=>n===1?'سؤال واحد':n===2?'سؤالين':n<11?`${n} أسئلة`:`${n} سؤالاً`;
-const tpRow=([t,[a,b]],btn)=>{const p=Math.round(a*100/b);return `<div class="tp"><div class="l"><span>${t}</span><bdi dir="ltr">${p}%</bdi></div><div class="bar2"><i style="width:${Math.max(p,3)}%;background:${col(p)}"></i></div>${btn?`<p style="font-size:17px;margin:0 0 9px">${lbl(p)} · أجبت صواباً عن ${a} من ${b}</p><div class="bt"><button data-t="${t}">تدرّب عليه</button><button data-l="${t}">اقرأ القاعدة</button></div>`:''}</div>`};
+const tpRow=([t,[a,b]],btn)=>{const p=Math.round(a*100/b);return `<div class="tp"><div class="l"><span>${t}</span><bdi dir="ltr">${p}%</bdi></div><div class="bar2"><i style="width:${Math.max(p,3)}%;background:${col(p)}"></i></div>${btn?`<p style="font-size:17px;margin:0 0 9px">${lbl(p)}. أجبت صواباً عن ${a} من ${b}</p><div class="bt"><button data-t="${t}">تدرّب عليه</button><button data-l="${t}">اقرأ القاعدة</button></div>`:''}</div>`};
 function report(){
   const all=Object.entries(S.T),ready=all.filter(x=>x[1][1]>=3).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]),few=all.filter(x=>x[1][1]<3),tot=all.reduce((s,x)=>s+x[1][1],0);
   const weak=ready.filter(x=>x[1][0]/x[1][1]<.8);
-  $('repB').innerHTML=!ready.length?`<div class="cardw"><h2>لم يكتمل التقرير بعد</h2><p>أجبت حتى الآن عن ${tot?cnt(tot):'صفر من الأسئلة'}. يظهر كل موضوع في التقرير بعد أن تجيب فيه عن 3 أسئلة. العب جولتين أو ثلاثاً، أو ابدأ بالاختبار المحاكي.</p><button class="unlock" id="repGo">ابدأ جولة</button></div>`:
-   `<div class="cardw"><h2>${weak.length?`ابدأ بـ: ${weak[0][0]}`:'كل مواضيعك متقنة'}</h2><p>${weak.length?'هذا أضعف موضوع عندك الآن. اقرأ قاعدته، ثم تدرّب عليه.':'واصل التدريب لتثبت مستواك.'}</p></div>
+  $('repB').innerHTML=!ready.length?`<div class="cardw"><h2>لم يكتمل التقرير بعد</h2><p>أجبت حتى الآن عن ${tot?cnt(tot):'صفر من الأسئلة'}. يظهر كل موضوع في التقرير بعد أن تجيب فيه عن 3 أسئلة. العب جولتين أو ثلاثاً، أو ابدأ بالاختبار التجريبي.</p><button class="unlock" id="repGo">ابدأ جولة</button></div>`:
+   `<div class="cardw"><h2>${weak.length?`ابدأ بهذا الموضوع: ${weak[0][0]}`:'كل مواضيعك متقنة'}</h2><p>${weak.length?'هذا أضعف موضوع عندك الآن. اقرأ قاعدته، ثم تدرّب عليه.':'واصل التدريب لتثبت مستواك.'}</p></div>
     <div class="cardw">${ready.map(x=>tpRow(x,1)).join('')}</div>${few.length?`<div class="cardw"><h2>تحتاج إلى أسئلة أكثر للحكم عليها</h2><p>${few.map(x=>x[0]).join('، ')}</p></div>`:''}`;
   show('report');
 }
@@ -626,7 +566,7 @@ $('repB').onclick=e=>{
 };
 function only(t){const n=Math.min(N,Q.filter(q=>q[2]===t&&isOpen(q)).length);S.r={res:[],back:0,lastBack:0,from:S.lv,cur:null,only:t,n};save();start()}
 
-/* ---- الاختبار المحاكي ---- */
+/* ---- الاختبار التجريبي ---- */
 let tick=0;
 function mockIntro(){
   if(S.m&&!S.m.end)return mock();
@@ -635,7 +575,7 @@ function mockIntro(){
    <div class="li">${TICK}<div><b>بلا شرح أثناء الحل</b><span>تظهر النتيجة والشرح في النهاية.</span></div></div>
    <div class="li">${TICK}<div><b>يمكنك الرجوع</b><span>وتغيير إجابتك قبل انتهاء الوقت.</span></div></div>
    <p style="margin:12px 0">هذا تدريب مستقل، وليس الاختبار الرسمي. ولا يشمل الاستماع حالياً.</p><button class="unlock" id="mGo">ابدأ الاختبار</button></div>`;
-  $('mres').querySelector('h1').textContent='اختبار محاكٍ';show('mres');$('mGo').onclick=()=>{
+  $('mres').querySelector('h1').textContent='اختبار تجريبي';show('mres');$('mGo').onclick=()=>{
     const P=Q.filter(q=>q[8]),was=new Set(S.mSeen||[]),fresh=l=>[...shuffle(l.filter(q=>!was.has(q[0]))),...shuffle(l.filter(q=>was.has(q[0])))];
     const read=fresh(P.filter(q=>secOf(q)==='read')).slice(0,8),g={};fresh(P.filter(q=>secOf(q)!=='read')).forEach(q=>(g[q[2]]=g[q[2]]||[]).push(q));
     const rest=[];for(let i=0;rest.length<MN-8;i++)for(const k of shuffle(Object.keys(g)))if(g[k][i]&&rest.length<MN-8)rest.push(g[k][i]);
@@ -669,11 +609,11 @@ function mEnd(){
   save();
   const ok=m.a.filter(x=>x===0).length,used=Math.min(MT,Math.round((m.end-m.t0)/1000)),T={};
   m.ids.forEach((k,i)=>{const t=BY.get(k)[2],x=T[t]=T[t]||[0,0];x[1]++;if(m.a[i]===0)x[0]++});
-  const bad=m.ids.map((k,i)=>[BY.get(k),m.a[i]]).filter(x=>x[1]!==0),p=ok*100/MN,mins=Math.max(1,Math.round(used/60));
+  const bad=m.ids.map((k,i)=>[BY.get(k),m.a[i]]).filter(x=>x[1]!==0),mins=Math.max(1,Math.round(used/60));
   $('mres').querySelector('h1').textContent='نتيجة الاختبار';
-  $('mR').innerHTML=`<div class="cardw" style="text-align:center"><div class="score" style="margin:0 auto 10px"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="84" fill="none" stroke="#FFD9AE" stroke-width="14"/><circle cx="95" cy="95" r="84" fill="none" stroke="#36B36B" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" opacity="${ok?1:0}"/></svg><div class="big">${ok}<small>/ ${MN}</small></div></div>
+  $('mR').innerHTML=`<div class="cardw"><div class="big" style="margin-bottom:12px">${ok}<small>من ${MN}</small></div>
     <p>أنهيته في ${mins===1?'دقيقة واحدة':mins===2?'دقيقتين':mins<11?mins+' دقائق':mins+' دقيقة'}.</p><p style="font-size:17px;color:var(--soft)">هذه نتيجة تدريب، ولا تعني درجتك في الاختبار الرسمي.</p><button class="unlock" id="toRep">افتح تقرير نقاط الضعف</button></div>
-   <div class="cardw"><h2>نتيجتك في كل موضوع</h2>${Object.entries(T).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([t,[a,b]])=>`<div class="li" style="justify-content:space-between"><b>${t}</b><bdi dir="ltr" style="font-weight:800">${a} / ${b}</bdi></div>`).join('')}</div>
+   <div class="cardw"><h2>نتيجتك في كل موضوع</h2>${Object.entries(T).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).map(([t,[a,b]])=>`<div class="li" style="justify-content:space-between"><b>${t}</b><bdi dir="ltr" style="font-weight:600">${a} / ${b}</bdi></div>`).join('')}</div>
    ${bad.length?`<div class="cardw"><h2>راجع أخطاءك</h2>${bad.map(([q,a])=>`<div class="rv"><span class="topic">${q[2]}</span>${secOf(q)==='read'?`<details><summary>اعرض النص</summary><span class="en">${esc(q[4])}</span></details><b class="en">${esc(q[3])}</b>`:`<b class="en">${stemHTML(q,1)}</b>`}
      <p>${a===null?'لم تجب عنه.':`اختيارك: <bdi class="en">${esc(q[5][a])}</bdi>`}<br>الصحيح: <bdi class="en" style="color:var(--ok)">${esc(q[5][0])}</bdi></p>${a===null?'':`<div class="box b"><p>${mix(q[7][a-1])}</p></div>`}<div class="box g"><p>${mix(q[6])}</p></div></div>`).join('')}</div>`:''}`;
   $('toRep').onclick=report;show('mres');fit();
