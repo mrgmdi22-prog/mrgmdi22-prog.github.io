@@ -267,9 +267,9 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>.maint-note{display:none}
-.maint .feat,.maint #tests .art,.maint #tests .more,.maint #tests .ht>span{display:none}
-.maint #tests .maint-note{display:block;text-align:center;font-size:21px;line-height:1.8;padding:18px 8px}
-.maint #tests .maint-note b{display:block;font-size:25px;color:var(--c)}</style>
+.maint .feat,.maint :is(#tests,#club) :is(.art,.more,.ht>span){display:none}
+.maint :is(#tests,#club) .maint-note{display:block;text-align:center;font-size:21px;line-height:1.8;padding:18px 8px}
+.maint-note b{display:block;font-size:25px;color:var(--c)}</style>
 </head>
 <body>
 
@@ -402,7 +402,7 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
       <a class="art" href="https://arabic.ahmedchoices.com/"><img src="assets/art/camels-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">مرافئ العربية</span><span class="en">Arabic Harbours</span></b><i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i></span></a>
     </div></div></div>
   </div>
-  <div class="row c5">
+  <div class="row c5" id="club">
     <button class="head" type="button" aria-expanded="false">
       <span class="strip" style="background-image:url('assets/art/places-800.jpg')"></span>
       <span class="chip"><svg><use href="#i-en"/></svg></span>
@@ -410,6 +410,7 @@ html[lang="en"] .choice{background:linear-gradient(to right,var(--w),var(--card)
       <span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
     </button>
     <div class="panel"><div class="inner"><div class="pad">
+      <div class="maint-note"><b><span class="ar">تحت الصيانة</span><span class="en">Under maintenance</span></b><span class="ar">نعود إليكم قريباً إن شاء الله.</span><span class="en">We will be back soon.</span></div>
       <div class="art static"><img src="assets/art/places-800.jpg" alt="" loading="lazy"><span class="cap"><b><span class="ar">اختر ناديك</span><span class="en">Choose your club</span></b></span></div>
       <div class="more">
   <a class="choice c5" href="https://ahmedchoices.com/English/">
