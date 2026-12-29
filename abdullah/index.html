@@ -28,6 +28,7 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .sheet{padding:22px 0 calc(16px + env(safe-area-inset-bottom));text-align:center}.sheet .w{display:grid;gap:14px}.sheet .bar{height:12px}
 .sheet small{font-size:16px;font-weight:700;color:var(--soft)}
 /* الدرس */
+.slo{--tb:#eef3f1;display:flex;align-items:center;gap:7px;flex:none;min-height:46px;padding:0 14px;border-radius:23px;background:var(--tb);color:var(--soft);font-size:17px;font-weight:700}.slo svg{width:27px;height:22px}.slo[aria-pressed=true]{--tb:#4b7a26;color:#fff}
 #stn{min-height:100vh;min-height:100dvh}
 .top{position:sticky;top:0;background:#fff;z-index:2;padding:calc(10px + env(safe-area-inset-top)) 0 8px}.top .w{display:flex;align-items:center;gap:12px}
 .x{width:46px;height:46px;display:grid;place-items:center;flex:none}
@@ -43,7 +44,7 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .hold{width:150px;height:150px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;margin:auto;touch-action:none;user-select:none;-webkit-touch-callout:none}.hold svg{width:66px;height:66px;pointer-events:none}.hold.rec{animation:pul 1s infinite}@keyframes pul{50%{transform:scale(1.1);box-shadow:0 0 0 16px #c94a1433}}
 .tag{display:inline-block;padding:2px 16px;border-radius:20px;background:#fff;font-weight:700;font-size:18px;margin-top:6px}
 /* الصوت */
-.au{display:flex;gap:14px;align-items:center}.au button{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--sky);color:#0b5f73}.au .tu{background:#e0f0d2;color:#4b7a26}.au svg{width:34px;height:34px}.au button.pg{box-shadow:0 0 0 5px var(--sun)}
+.au{display:flex;gap:14px;align-items:center}.au button{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--sky);color:#0b5f73}.au svg{width:34px;height:34px}.au button.pg{box-shadow:0 0 0 5px var(--sun)}
 .au.big{justify-content:center;gap:26px;padding-block:8px}.au.big button{width:96px;height:96px}.au.big svg{width:54px;height:54px}
 .card{text-align:center;padding-top:6vh;display:grid;gap:12px;justify-items:center}.card .wrd{font-size:46px;font-weight:800;line-height:1.3;direction:ltr}.card .mn{font-size:27px;font-weight:700;color:var(--teal)}.card .ex{font-size:22px;direction:ltr;line-height:1.6;max-width:24em}
 .toks{display:flex;flex-wrap:wrap;gap:10px;direction:ltr}.tk{min-height:56px;padding:8px 16px;border-radius:14px;background:var(--mint);font-size:22px;font-weight:700;text-align:left}
@@ -58,7 +59,7 @@ button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 </style></head><body>
 <main id="home"><div class="hero"><div class="w"><h1>ورشة عبدالله</h1><span class="tag" id="lv"></span></div><svg class="sc" style="margin-bottom:0;flex:none" id="car" viewBox="0 0 640 300" role="img"></svg></div>
 <div class="sheet"><div class="w"><h2 id="ln"></h2><div class="bar"><i id="pb"></i></div><button class="btn" id="go"></button><button class="lnk" id="pv">الدروس السابقة</button><small>أحمد بن سالم</small></div></div></main>
-<main id="stn" hidden><div class="top"><div class="w"><button class="x" id="cl" aria-label="الخروج"><svg width="24" height="24" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button><div class="seg" id="sg"></div></div></div>
+<main id="stn" hidden><div class="top"><div class="w"><button class="x" id="cl" aria-label="الخروج"><svg width="24" height="24" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button><div class="seg" id="sg"></div><button class="slo" id="slo" aria-pressed="false" aria-label="صوت بطيء"></button></div></div>
 <div class="w" id="st"></div><div class="ft" id="ft" hidden><div class="w"><button class="btn" id="fb"></button></div></div></main>
 <script>
 {
@@ -118,14 +119,17 @@ const sid=k=>{let h=2166136261,g=5381;for(const c of k){const n=c.codePointAt(0)
 const AB='am_michael',KH='am_puck',TE='af_heart',OT='am_fenrir',vo=b=>b==='Mother'||b==='Woman'?'af_sarah':b==='Tourist'||b==='Guide'?'bm_george':OT;
 const url=([v,t])=>'a/'+sid(v+'|'+t)+'.mp3',A=new Audio(),SN=[];let tok=0,onb=null;
 const hush=()=>{tok++;try{A.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(onb)onb.classList.remove('pg');onb=null};
-function play(list,slow,o={}){hush();const me=tok,b=o.btn;if(b){onb=b;b.classList.add('pg')}let i=0;
+/* خيار واحد للبطء يسري على كل الأصوات */
+const rate=()=>{A.defaultPlaybackRate=A.playbackRate=S.slow?.68:1};
+function play(list,o={}){hush();const me=tok,b=o.btn;if(b){onb=b;b.classList.add('pg')}let i=0;
  const nx=()=>{if(me!==tok)return;if(o.mark)o.mark(i<list.length?i:-1);if(i>=list.length){hush();if(o.end)o.end();return}
   const c=list[i++];let went=false;const go=()=>{if(went||me!==tok)return;went=true;setTimeout(nx,i<list.length?320:0)};
-  const alt=()=>{if(me!==tok||went)return;if(!window.speechSynthesis)return go();const u=new SpeechSynthesisUtterance(c[1]);u.lang='en-US';u.rate=slow?.6:.9;u.onend=go;u.onerror=go;speechSynthesis.speak(u)};
-  A.onended=go;A.onerror=alt;A.src=url(c);A.defaultPlaybackRate=A.playbackRate=slow?.68:1;A.preservesPitch=A.webkitPreservesPitch=true;const p=A.play();if(p)p.catch(e=>{if(me!==tok)return;if(e.name==='NotAllowedError')hush()});
+  const alt=()=>{if(me!==tok||went)return;if(!window.speechSynthesis)return go();const u=new SpeechSynthesisUtterance(c[1]);u.lang='en-US';u.rate=S.slow?.6:.9;u.onend=go;u.onerror=go;speechSynthesis.speak(u)};
+  A.onended=go;A.onerror=alt;A.src=url(c);rate();A.preservesPitch=A.webkitPreservesPitch=true;const p=A.play();if(p)p.catch(e=>{if(me!==tok)return;if(e.name==='NotAllowedError')hush()});
   if(list[i]){const f=new Audio();f.preload='auto';f.src=url(list[i])}};nx()}
-const SP='<svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 12h6l8-7v22l-8-7H4Z"/><path d="M22 11q4 5 0 10M25.500 7.500q7 8.500 0 17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',TU='<svg viewBox="0 0 40 32" fill="currentColor"><path d="M6 21Q7 7 19 7T32 21Z"/><path d="M12 20l4-12M19 20V7M26 20 22 8" stroke="#e0f0d2" stroke-width="1.800" fill="none"/><path d="M31 21q0-8 4.500-8Q40 13 39 17.500T31 23Z"/><rect x="8" y="21" width="6" height="6" rx="2.500"/><rect x="24" y="21" width="6" height="6" rx="2.500"/><path d="M6 19 1 23l6 0Z"/><circle cx="36" cy="16.500" r="1.100" fill="#fff"/></svg>';
-const au=(list,o={})=>{SN.push([list,o]);const n=SN.length-1;return`<div class="au${o.big?' big':''}"><button data-n="${n}" aria-label="استمع">${SP}</button><button class="tu" data-n="${n}" data-slow="1" aria-label="استمع ببطء">${TU}</button></div>`};
+const SP='<svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 12h6l8-7v22l-8-7H4Z"/><path d="M22 11q4 5 0 10M25.500 7.500q7 8.500 0 17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',TU='<svg viewBox="0 0 40 32" fill="currentColor"><path d="M6 21Q7 7 19 7T32 21Z"/><path d="M12 20l4-12M19 20V7M26 20 22 8" style="stroke:var(--tb)" stroke-width="1.800" fill="none"/><path d="M31 21q0-8 4.500-8Q40 13 39 17.500T31 23Z"/><rect x="8" y="21" width="6" height="6" rx="2.500"/><rect x="24" y="21" width="6" height="6" rx="2.500"/><path d="M6 19 1 23l6 0Z"/><circle cx="36" cy="16.500" r="1.100" fill="#fff"/></svg>';
+const au=(list,o={})=>{SN.push([list,o]);const n=SN.length-1;return`<div class="au${o.big?' big':''}"><button data-n="${n}" aria-label="استمع">${SP}</button></div>`};
+$('slo').innerHTML=TU+'بطيء';const slo=()=>$('slo').setAttribute('aria-pressed',!!S.slow);slo();$('slo').onclick=()=>{S.slow=!S.slow;save();slo();rate();fx('tap')};
 /* مؤثرات صوتية واهتزاز */
 let AC=null;const tone=(f,t,d,g,ty)=>{const o=AC.createOscillator(),v=AC.createGain(),n=AC.currentTime+t;o.type=ty||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(g,n+.012);v.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(v).connect(AC.destination);o.start(n);o.stop(n+d+.03)};
 const FX={tap:[[[520,0,.07,.07]],8],pick:[[[380,0,.08,.09]],12],drop:[[[300,0,.09,.13],[450,.05,.09,.1]],15],ok:[[[659,0,.16,.12],[988,.1,.28,.12]],[25,40,25]],no:[[[220,0,.16,.12,'triangle'],[175,.12,.22,.12,'triangle']],[70,50,70]],win:[[[523,0,.18,.12],[659,.12,.18,.12],[784,.24,.18,.12],[1047,.36,.5,.13]],[40,60,40,60,120]]};
@@ -233,7 +237,7 @@ function end(){hush();fx('win');const n=next(),d=ORD.filter(full).length;paint(`
 function boss(l,n){tab='v';const I=LV[l][1],W=Object.values(I.flatMap(i=>M[i].w).reduce((o,w)=>(o[w[0]]=o[w[0]]||w,o),{})),q=shuf(W),F=shuf(I).slice(0,5).map(i=>[M[i],M[i].f[Math.random()*3|0]]);let k=0;
  const fix=()=>{hush();if(k>=F.length){fx('win');paint(`<div class="endp"><h1>أنهيت المستوى ${l+1}</h1><p style="font-size:22px">${LV[l][0]}</p><div style="font-size:0;margin-top:30px">${I.map(pic).join('')}</div><p style="margin-top:24px">التالي: ${LV[l+1][0]}</p></div>`,1);document.querySelectorAll('.endp div svg').forEach(x=>x.style.cssText='width:72px;height:60px;margin:6px');return foot('ابدأ المستوى التالي',()=>start(n))}fixer(F[k++][1],1,fix)};
  paint(`<div class="card"><h1>تحدي المستوى ${l+1}</h1><p>توصيل كلمات، ثم إصلاح خمس جمل.</p></div>`,1);foot('ابدأ',()=>connect(uniq(q,4),1,()=>connect(uniq(q.slice(8),4),1,fix)))}
-$('st').onclick=e=>{const b=e.target.closest('button');if(!b||Date.now()-skip<60)return;if(b.dataset.a&&b.dataset.a!=='op')fx('tap');if(b.dataset.n){if(b===onb)return hush();const [l,o]=SN[+b.dataset.n];return play(l,!!b.dataset.slow,{...o,btn:b})}const a=b.dataset.a;if(H[a])H[a](b)};
+$('st').onclick=e=>{const b=e.target.closest('button');if(!b||Date.now()-skip<60)return;if(b.dataset.a&&b.dataset.a!=='op')fx('tap');if(b.dataset.n){if(b===onb)return hush();const [l,o]=SN[+b.dataset.n];return play(l,{...o,btn:b})}const a=b.dataset.a;if(H[a])H[a](b)};
 const near=e=>{const r=e.getBoundingClientRect(),d=r.bottom-(innerHeight-120);if(d>0)scrollBy({top:Math.min(d,r.top-80),behavior:'smooth'})};
 /* سؤال اختيار: الصواب هو العنصر الأول */
 function ask(el,opts,why,nx,after){const o=shuf(opts.map((_,i)=>i));el.innerHTML=o.map(i=>`<button class="op en" data-a="op" data-i="${i}"${opts[i]==='—'?' style="direction:rtl;text-align:right"':''}>${opts[i]==='—'?'احذف الكلمة':esc(opts[i])}</button>`).join('')+'<div class="wy" aria-live="polite" style="margin-top:14px"></div>';
