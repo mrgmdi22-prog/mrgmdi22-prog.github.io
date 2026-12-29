@@ -1,66 +1,65 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ورشة عبدالله</title>
-<meta name="claude:search" content="برنامج تفاعلي بالعربية لتعلّم الإنجليزية من خلال خمس ورش: الحاسوب والسيارات والطائرات والساعات والأجهزة المنزلية. ثمانية وثلاثون درساً، في كل درس كلمات ومحادثات للاستماع وقاعدة وتمارين وحوار تفاعلي، وكل درس يكتمل يلوّن قطعة في الرسم. واجهة فاتحة بمشهد مدينة. English vocabulary, conversation and grammar course.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="تعلّم الإنجليزية بالاستماع والمحادثة والتدريب، خطوة بعد خطوة.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c9ecf5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ورشة عبدالله">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#c9ecf5;--ink:#1f3330;--soft:#526661;--teal:#0b7d72;--or:#c94a14;--sun:#ffd34d;--line:#dbe5e2;--mint:#e6f5f1;--peach:#ffede3}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:18px/1.75 Cairo,Tajawal,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,50px);line-height:1.3;font-weight:800}h2{font-size:25px;line-height:1.5;font-weight:800}h3{font-size:21px;line-height:1.6;font-weight:700}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;overscroll-behavior:none}
+body{margin:0;min-height:100%;background:#fff;color:var(--ink);color-scheme:light;font:19px/1.75 Cairo,Tajawal,"Segoe UI",sans-serif;overflow-x:clip;touch-action:manipulation}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.4;font-weight:800}h2{font-size:25px;line-height:1.5;font-weight:800}h3{font-size:21px;line-height:1.6;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;user-select:none;-webkit-user-select:none}
 button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.w{max-width:760px;margin:auto;padding-inline:20px}[hidden]{display:none!important}
+.w{max-width:620px;margin:auto;padding-inline:20px;width:100%}[hidden]{display:none!important}
 .en{direction:ltr;unicode-bidi:isolate;text-align:left}bdi{unicode-bidi:isolate}.soft{color:var(--soft)}
-.btn{display:block;width:100%;min-height:56px;padding:8px 22px;border-radius:14px;background:var(--teal);color:#fff;font-weight:700;font-size:20px;text-align:center}
-.sig{padding:40px 0 30px;text-align:center;font-weight:700}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<main id="home">
-<style>
-.hero{background:linear-gradient(var(--sky),#f3fbfd 62%);overflow:hidden;padding-top:26px}
-.hero p{max-width:30em}.hero svg{display:block;width:100%;max-width:640px;margin:8px auto 0;overflow:visible}
+.btn{display:block;width:100%;min-height:62px;padding:8px 22px;border-radius:18px;background:var(--teal);color:#fff;font-weight:800;font-size:23px;text-align:center;box-shadow:0 4px 0 #075b53}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #075b53}
+.lnk{min-height:46px;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:5px}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
 .off *{fill:#ffffffa6;stroke:#5f7f77;stroke-width:2.2;stroke-dasharray:6 6}
-.ws{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}.ws button{flex:1 0 auto;min-width:30%;padding:0 14px;min-height:54px;border-radius:14px;background:var(--mint);font-weight:700;text-align:center}.ws [aria-pressed=true]{background:var(--sun)}
-.cta{padding-block:18px 6px;display:grid;gap:12px}.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
-.list{margin-top:22px}.rv{display:block;width:100%;min-height:52px;margin-top:6px;border-radius:14px;background:var(--mint);font-weight:700;text-align:center}.it{display:flex;align-items:center;gap:16px;width:100%;min-height:92px;padding:10px 0;border-bottom:1.5px solid var(--line)}
-.it svg{flex:none;width:76px;height:58px}.it span{flex:1}.it b{display:block;font-size:21px;line-height:1.5}.it small{display:block;font-size:17px;line-height:1.55;color:var(--soft)}
-.it em{flex:none;font-style:normal;font-weight:700;font-size:17px;color:var(--teal)}
-</style>
-<div class="hero"><div class="w"><h1>ورشة عبدالله</h1><p>تعلّم الإنجليزية بالاستماع والمحادثة والتدريب.</p></div><svg id="car" viewBox="0 0 640 300" role="img"></svg></div>
-<div class="w"><div class="ws" id="ws" role="group" aria-label="اختر الورشة"></div><div class="cta"><p id="prog"></p><div class="bar"><i id="pb"></i></div><button class="btn" id="go"></button></div>
-<button class="rv" id="rv"></button><div class="list"><h2>الدروس</h2><div id="list"></div></div><div class="sig">أحمد بن سالم</div></div>
-</main>
-<main id="mis" hidden>
-<style>
-.mh{background:var(--sky);padding-block:14px 24px}.lnk{min-height:46px;font-weight:700;color:var(--teal);text-decoration:underline;text-underline-offset:5px}
-.mh .r{display:flex;align-items:center;gap:18px}.mh .r div{flex:1}.mh svg{flex:none;width:108px;height:84px}
-.sp{display:flex;align-items:center;gap:16px;width:100%;min-height:80px;padding:10px 0;border-bottom:1.5px solid var(--line)}
-.sp i{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid #9db4ae;display:grid;place-items:center;color:#fff}.sp i svg{width:18px;height:18px}.sp.d i{background:var(--teal);border-color:var(--teal)}.sp.nx i{background:var(--sun);border-color:var(--sun)}
-.sp b{display:block;font-size:20px;line-height:1.5}.sp small{display:block;font-size:17px;line-height:1.55;color:var(--soft)}
-.fld{background:var(--mint);border-radius:16px;padding:18px 20px;margin-top:26px}.fld p+p,.fld .lnk{margin-top:8px}
-</style>
-<div class="mh"><div class="w"><button class="lnk" id="bk">كل الدروس</button><div class="r"><div><h1 id="mt" style="font-size:32px"></h1><p id="mg"></p></div><span id="mi"></span></div></div></div>
-<div class="w" id="mb"></div>
-</main>
-<main id="stn" hidden>
-<style>
-.top{position:sticky;top:0;background:#fff;z-index:2;padding-block:10px}.top .w{display:flex;align-items:center;gap:14px}.top .bar{flex:1}.top .bar i{background:var(--teal)}.x{width:46px;height:46px;display:grid;place-items:center;flex:none}
-#st{padding-block:8px 130px}#st>*+*{margin-top:16px}.need{font-size:22px;font-weight:700;line-height:1.6}
-.ft{position:fixed;inset:auto 0 0;background:#fff;border-top:1.5px solid var(--line);padding:12px 0 max(12px,env(safe-area-inset-bottom))}
-.toks{display:flex;flex-wrap:wrap;gap:10px;direction:ltr}.tk{min-height:54px;padding:8px 16px;border-radius:12px;background:var(--mint);font-size:21px;font-weight:700;text-align:left}
+.sc{display:block;width:100%;max-width:640px;margin:auto;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* الرئيسية */
+#home{height:100vh;height:100dvh;min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.hero{flex:1;background:linear-gradient(var(--sky),#f3fbfd 80%);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding-top:calc(28px + env(safe-area-inset-top));text-align:center}
+.hero h1{font-size:clamp(34px,9vw,46px)}
+.sheet{padding:22px 0 calc(16px + env(safe-area-inset-bottom));text-align:center}.sheet .w{display:grid;gap:14px}.sheet .bar{height:12px}
+.sheet small{font-size:16px;font-weight:700;color:var(--soft)}
+/* الدرس */
+#stn{min-height:100vh;min-height:100dvh}
+.top{position:sticky;top:0;background:#fff;z-index:2;padding:calc(10px + env(safe-area-inset-top)) 0 8px}.top .w{display:flex;align-items:center;gap:12px}
+.x{width:46px;height:46px;display:grid;place-items:center;flex:none}
+.seg{flex:1;display:flex;gap:5px}.seg span{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.seg i{display:block;height:100%;background:var(--teal);transition:width .3s}
+#st{padding-block:10px 140px}#st>*+*{margin-top:18px}.need{font-size:23px;font-weight:800;line-height:1.55}
+.ft{position:fixed;inset:auto 0 0;background:#fff;border-top:1.5px solid var(--line);padding:12px 0 calc(16px + env(safe-area-inset-bottom))}
+/* الألعاب */
+[data-drag],.cn{touch-action:none}.ghost{position:fixed;z-index:9;pointer-events:none;margin:0;opacity:.96;box-shadow:0 10px 24px #1f333040;transform:scale(1.08) rotate(-2deg)}.held{opacity:.25}
+.bin{min-height:150px;border:3px dashed #9db4ae;border-radius:22px;display:grid;place-items:center;text-align:center;font-size:21px;font-weight:700;color:var(--soft);padding:14px}.bin.hot,.slot.hot,.gap.hot{border-color:var(--or);background:#fff6d6}.bin.ok{border:3px solid var(--teal);background:var(--mint);color:var(--teal);font-size:32px}
+.gap{border:3px dashed var(--or);background:#fff;color:transparent;min-width:84px}
+.conn{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px 74px;direction:ltr}.conn svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.cn{min-height:70px;padding:8px 10px;border-radius:16px;background:var(--mint);font-size:21px;font-weight:700;text-align:center;line-height:1.4}.cn.r{background:#fff3cf;direction:rtl}.cn.on{box-shadow:0 0 0 4px var(--sun)}.cn.ok{background:var(--teal);color:#fff}
+.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.hold{width:150px;height:150px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;margin:auto;touch-action:none;user-select:none;-webkit-touch-callout:none}.hold svg{width:66px;height:66px;pointer-events:none}.hold.rec{animation:pul 1s infinite}@keyframes pul{50%{transform:scale(1.1);box-shadow:0 0 0 16px #c94a1433}}
+.tag{display:inline-block;padding:2px 16px;border-radius:20px;background:#fff;font-weight:700;font-size:18px;margin-top:6px}
+/* الصوت */
+.au{display:flex;gap:14px;align-items:center}.au button{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--sky);color:#0b5f73}.au .tu{background:#e0f0d2;color:#4b7a26}.au svg{width:34px;height:34px}.au button.pg{box-shadow:0 0 0 5px var(--sun)}
+.au.big{justify-content:center;gap:26px;padding-block:8px}.au.big button{width:96px;height:96px}.au.big svg{width:54px;height:54px}
+.card{text-align:center;padding-top:6vh;display:grid;gap:12px;justify-items:center}.card .wrd{font-size:46px;font-weight:800;line-height:1.3;direction:ltr}.card .mn{font-size:27px;font-weight:700;color:var(--teal)}.card .ex{font-size:22px;direction:ltr;line-height:1.6;max-width:24em}
+.toks{display:flex;flex-wrap:wrap;gap:10px;direction:ltr}.tk{min-height:56px;padding:8px 16px;border-radius:14px;background:var(--mint);font-size:22px;font-weight:700;text-align:left}
 .tk.on{background:var(--teal);color:#fff}.tk.bad{background:var(--peach);box-shadow:inset 0 0 0 2.5px var(--or)}.tk.seen:not(.on){box-shadow:inset 0 0 0 2px var(--teal)}
-.slot{min-height:80px;padding:12px;border:2px dashed #9db4ae;border-radius:14px}
-.box{background:var(--mint);border-radius:14px;padding:14px 18px}.box.no{background:var(--peach)}.box p+p{margin-top:8px}
-.fo .en{display:block;font-size:20px;font-weight:700;padding:3px 0}
-.op{display:block;width:100%;min-height:60px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;font-weight:600;font-size:20px;line-height:1.5;margin-top:10px}.op.y{border-color:var(--teal);background:var(--mint)}.op.n{border-color:var(--or);background:var(--peach)}
-.wd{border-bottom:1.5px solid var(--line);padding:8px 0}.wd>button{display:flex;justify-content:space-between;direction:ltr;width:100%;min-height:48px;align-items:center;gap:12px;font-size:22px;font-weight:700}.wd>button bdi{font-size:18px;color:var(--teal)}
-.pl{background:var(--sky);border-radius:18px;padding:20px;display:grid;gap:14px}.sps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sps button{min-height:48px;border-radius:12px;background:#fff;font-weight:600;text-align:center}.sps [aria-pressed=true]{background:var(--sun)}
-.ch{display:grid;gap:10px}.bb{max-width:88%;border-radius:18px;padding:10px 16px;background:#edf1f0;justify-self:end;font-size:19px;line-height:1.6}.bb.a{background:#d5efe9;justify-self:start}.bb.on{box-shadow:0 0 0 3px var(--sun)}.bb small{display:block;font-size:15px;font-weight:700;color:var(--soft)}
-</style>
-<div class="top"><div class="w"><button class="x" id="cl" aria-label="الخروج من التمرين"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button><div class="bar"><i id="sb"></i></div><b id="sn"></b></div></div>
-<div class="w" id="st"></div><div class="ft" id="ft" hidden><div class="w"><button class="btn" id="fb"></button></div></div>
-</main>
+.slot{min-height:84px;padding:13px;border:2px dashed #9db4ae;border-radius:16px}
+.box{background:var(--mint);border-radius:16px;padding:14px 18px}.box.no{background:var(--peach)}.box p+p{margin-top:8px}.box .au{margin-top:10px}
+.fo .en{display:block;font-size:21px;font-weight:700;padding:3px 0}
+.op{display:block;width:100%;min-height:64px;padding:13px 18px;border:2.5px solid var(--line);border-radius:16px;font-weight:600;font-size:21px;line-height:1.5;margin-top:12px}.op.y{border-color:var(--teal);background:var(--mint)}.op.n{border-color:var(--or);background:var(--peach)}
+.ch{display:grid;gap:10px}.bb{max-width:88%;border-radius:18px;padding:10px 16px;background:#edf1f0;justify-self:end;font-size:20px;line-height:1.6}.bb.a{background:#d5efe9;justify-self:start}.bb.on{box-shadow:0 0 0 3px var(--sun)}.bb small{display:block;font-size:16px;font-weight:700;color:var(--soft)}
+.endp{text-align:center}.endp .sc{border-radius:20px}.new{animation:pop .7s .2s both;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:none}}
+.it{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;padding:10px 0;border-bottom:1.5px solid var(--line);font-size:21px;font-weight:700}.it svg{flex:none;width:72px;height:54px}
+</style></head><body>
+<main id="home"><div class="hero"><div class="w"><h1>ورشة عبدالله</h1><span class="tag" id="lv"></span></div><svg class="sc" style="margin-bottom:0;flex:none" id="car" viewBox="0 0 640 300" role="img"></svg></div>
+<div class="sheet"><div class="w"><h2 id="ln"></h2><div class="bar"><i id="pb"></i></div><button class="btn" id="go"></button><button class="lnk" id="pv">الدروس السابقة</button><small>أحمد بن سالم</small></div></div></main>
+<main id="stn" hidden><div class="top"><div class="w"><button class="x" id="cl" aria-label="الخروج"><svg width="24" height="24" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 4 14 14M18 4 4 18"/></svg></button><div class="seg" id="sg"></div></div></div>
+<div class="w" id="st"></div><div class="ft" id="ft" hidden><div class="w"><button class="btn" id="fb"></button></div></div></main>
 <script>
 {
 const M=[
@@ -105,21 +104,41 @@ const M=[
 ];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ar=s=>esc(s).replace(/[A-Za-z](?:[A-Za-z0-9’', -]|\. (?=[A-Z]))*[A-Za-z0-9]|[A-Za-z]/g,m=>`<bdi dir="ltr">${m}</bdi>`);
-const KEY='istp_workshop',CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
-const ST=[['w','الكلمات','تعرّف على ثماني كلمات ثم اختبر نفسك'],['q','الاستماع','استمع إلى المحادثة وأجب عن أربعة أسئلة'],['e','محادثة ثانية','استمع إلى حوار جديد وأجب عن ثلاثة أسئلة'],['d','تفكيك الجملة','اكتشف وظيفة كل جزء في الجملة'],['f','إصلاح الأخطاء','أصلح ثلاث جمل فيها خطأ'],['b','تركيب الجمل','رتّب كلمات ثلاث جمل'],['s','المحادثة','اختر ردك المناسب في حوار جديد']];
-let S={done:{},last:null,rate:.75,ws:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const nm=x=>x==='—'?'الحذف':`<bdi dir="ltr">${esc(x)}</bdi>`;
+/* مراحل الدرس بالترتيب */
+const KEY='istp_workshop',ST=['w','q','d','f','b','e','s'];
+const LV=[['الأساس',[0,1,2,24,30,31,12,25,26,13,14]],['الوصف والماضي',[3,27,4,15,35,5,16,37,17]],['النصيحة والخطط',[6,32,7,18,36,34,19,33]],['التعبير المتقدم',[8,28,20,9,10,29,21,22,11,23]]],ORD=LV.flatMap(l=>l[1]),lvl=i=>LV.findIndex(l=>l[1].includes(i));
+let S={done:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const has=(i,k)=>!!(S.done[i]||{})[k],sts=i=>ST.filter(s=>s[0]!=='e'||M[i].e),cnt=i=>sts(i).filter(s=>has(i,s[0])).length,full=i=>cnt(i)===sts(i).length;
-let cur=0,tab='w',step=0,errs=0,play=0,H={};
+const has=(i,k)=>!!(S.done[i]||{})[k],full=i=>ST.every(k=>has(i,k)),next=()=>ORD.find(i=>!full(i));
+let cur=0,tab='w',step=0,H={},redo=false;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-/* الصوت */
-const syn=window.speechSynthesis;let vs=[];const lv=()=>{try{vs=syn.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}};if(syn){lv();if(syn.addEventListener)syn.addEventListener('voiceschanged',lv)}
-const hush=()=>{play++;try{if(syn)syn.cancel()}catch(e){}};
-function say(list,mark){hush();const me=play,no=()=>{if($('vn'))$('vn').hidden=false};if(!syn||!window.SpeechSynthesisUtterance)return no();
- let i=0,ok=false;const nx=()=>{if(me!==play)return;if(mark)mark(i<list.length?i:-1);if(i>=list.length)return;const [t,p]=list[i++],u=new SpeechSynthesisUtterance(t),v=vs.find(v=>/US/.test(v.lang))||vs[0];u.lang='en-US';if(v)u.voice=v;u.rate=S.rate;u.pitch=p||1;u.onstart=()=>{ok=true};u.onend=nx;syn.speak(u)};
- nx();setTimeout(()=>{if(!ok&&me===play)no()},3000)}
-const VN='<p class="box no" id="vn" hidden>الصوت لا يعمل هنا. افتح الرابط في متصفح جوالك، أو أظهر النص واقرأه.</p>';
-/* الحاسوب */
+/* الصوت: مقاطع مسجّلة، وصوت الجهاز احتياط عند تعذّر التحميل */
+const sid=k=>{let h=2166136261,g=5381;for(const c of k){const n=c.codePointAt(0);h=Math.imul(h^n,16777619)>>>0;g=(Math.imul(g,33)^n)>>>0}return h.toString(36)+g.toString(36).slice(0,4)};
+const AB='am_michael',KH='am_puck',TE='af_heart',OT='am_fenrir',vo=b=>b==='Mother'||b==='Woman'?'af_sarah':b==='Tourist'||b==='Guide'?'bm_george':OT;
+const url=([v,t])=>'a/'+sid(v+'|'+t)+'.mp3',A=new Audio(),SN=[];let tok=0,onb=null;
+const hush=()=>{tok++;try{A.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(onb)onb.classList.remove('pg');onb=null};
+function play(list,slow,o={}){hush();const me=tok,b=o.btn;if(b){onb=b;b.classList.add('pg')}let i=0;
+ const nx=()=>{if(me!==tok)return;if(o.mark)o.mark(i<list.length?i:-1);if(i>=list.length){hush();if(o.end)o.end();return}
+  const c=list[i++];let went=false;const go=()=>{if(went||me!==tok)return;went=true;setTimeout(nx,i<list.length?320:0)};
+  const alt=()=>{if(me!==tok||went)return;if(!window.speechSynthesis)return go();const u=new SpeechSynthesisUtterance(c[1]);u.lang='en-US';u.rate=slow?.6:.9;u.onend=go;u.onerror=go;speechSynthesis.speak(u)};
+  A.onended=go;A.onerror=alt;A.src=url(c);A.defaultPlaybackRate=A.playbackRate=slow?.68:1;A.preservesPitch=A.webkitPreservesPitch=true;const p=A.play();if(p)p.catch(e=>{if(me!==tok)return;if(e.name==='NotAllowedError')hush()});
+  if(list[i]){const f=new Audio();f.preload='auto';f.src=url(list[i])}};nx()}
+const SP='<svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 12h6l8-7v22l-8-7H4Z"/><path d="M22 11q4 5 0 10M25.500 7.500q7 8.500 0 17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',TU='<svg viewBox="0 0 40 32" fill="currentColor"><path d="M6 21Q7 7 19 7T32 21Z"/><path d="M12 20l4-12M19 20V7M26 20 22 8" stroke="#e0f0d2" stroke-width="1.800" fill="none"/><path d="M31 21q0-8 4.500-8Q40 13 39 17.500T31 23Z"/><rect x="8" y="21" width="6" height="6" rx="2.500"/><rect x="24" y="21" width="6" height="6" rx="2.500"/><path d="M6 19 1 23l6 0Z"/><circle cx="36" cy="16.500" r="1.100" fill="#fff"/></svg>';
+const au=(list,o={})=>{SN.push([list,o]);const n=SN.length-1;return`<div class="au${o.big?' big':''}"><button data-n="${n}" aria-label="استمع">${SP}</button><button class="tu" data-n="${n}" data-slow="1" aria-label="استمع ببطء">${TU}</button></div>`};
+/* مؤثرات صوتية واهتزاز */
+let AC=null;const tone=(f,t,d,g,ty)=>{const o=AC.createOscillator(),v=AC.createGain(),n=AC.currentTime+t;o.type=ty||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(g,n+.012);v.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(v).connect(AC.destination);o.start(n);o.stop(n+d+.03)};
+const FX={tap:[[[520,0,.07,.07]],8],pick:[[[380,0,.08,.09]],12],drop:[[[300,0,.09,.13],[450,.05,.09,.1]],15],ok:[[[659,0,.16,.12],[988,.1,.28,.12]],[25,40,25]],no:[[[220,0,.16,.12,'triangle'],[175,.12,.22,.12,'triangle']],[70,50,70]],win:[[[523,0,.18,.12],[659,.12,.18,.12],[784,.24,.18,.12],[1047,.36,.5,.13]],[40,60,40,60,120]]};
+const hap=document.createElement('label');hap.style.cssText='position:fixed;left:-99px;opacity:0;pointer-events:none';hap.setAttribute('aria-hidden','true');hap.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.append(hap);
+const fx=k=>{const [n,v]=FX[k];try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();n.forEach(a=>tone(...a))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(v);else hap.click()}catch(e){}};
+/* السحب والإفلات: اللمسة القصيرة تبقى ضغطة عادية */
+let DG=null,skip=0;
+addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-drag]');if(!el||el.disabled||DG)return;const r=el.getBoundingClientRect();DG={el,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width}});
+const zone=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest('[data-drop]')};
+addEventListener('pointermove',e=>{const d=DG;if(!d||e.pointerId!==d.id)return;if(!d.g){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;d.g=d.el.cloneNode(true);d.g.classList.add('ghost');d.g.style.width=d.w+'px';document.body.append(d.g);d.el.classList.add('held');fx('pick')}
+ d.g.style.left=e.clientX-d.dx+'px';d.g.style.top=e.clientY-d.dy+'px';const z=zone(e.clientX,e.clientY);if(z!==d.z){if(d.z)d.z.classList.remove('hot');if(z)z.classList.add('hot');d.z=z}});
+const dropEnd=e=>{const d=DG;if(!d||e.pointerId!==d.id)return;DG=null;if(!d.g)return;d.g.remove();d.el.classList.remove('held');if(d.z)d.z.classList.remove('hot');skip=Date.now();const z=e.type==='pointerup'&&zone(e.clientX,e.clientY);if(z){fx('drop');H.drop(d.el,z,e.clientX,e.clientY)}};
+addEventListener('pointerup',dropEnd);addEventListener('pointercancel',dropEnd);
 const fn=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x} ${y}m0 ${-r*.78}a${r*.4} ${r*.4} 0 0 1 0 ${r*.78}a${r*.4} ${r*.4} 0 0 1 0 ${r*.78}M${x-r*.78} ${y}a${r*.4} ${r*.4} 0 0 0 ${r*.78} 0a${r*.4} ${r*.4} 0 0 0 ${r*.78} 0" fill="#eef3f1"/><circle cx="${x}" cy="${y}" r="${r*.2}" fill="#33413d"/>`;
 const P=['<rect x="72" y="208" width="98" height="46" rx="5" fill="#d9531e"/>'+fn(102,231,18,'#a93f12')+'<rect x="130" y="220" width="30" height="8" rx="3" fill="#ffd9c8"/>',
 '<rect x="76" y="34" width="158" height="164" rx="6" fill="#0fa294"/><path d="M90 186h44v-20M220 186h-40v-14M90 48h20v14M222 140h-14v14" fill="none" stroke="#bfeee6" stroke-width="4"/><rect x="82" y="66" width="12" height="54" rx="3" fill="#33413d"/>',
@@ -183,80 +202,98 @@ const CITY='<circle cx="592" cy="34" r="26" fill="#ffd34d"/>'+[-1280,-640,0,640,
 const WS=[['الحاسوب',0,12,[2,1,3,6,4,7,0,5,10,11,8,9]],['السيارات',12,12,[2,3,8,1,0,7,6,10,9,11,4,5]],['الطائرات',24,6,[4,2,3,0,5,1]],['الساعات',30,4,[0,1,3,2]],['الأجهزة المنزلية',34,4,[0,1,2,3]]];
 const pic=i=>`<svg viewBox="${V[i]}" aria-hidden="true">${P[i]}</svg>`;
 const GR=[['#e6b877','#cf9c58'],['#c9d0ce','#b4bdba'],['#cfd6d3','#b3bdb9'],['#e6b877','#cf9c58'],['#e4ddcd','#cfc5b0']];
-const show=v=>{hush();for(const k of ['home','mis','stn'])$(k).hidden=k!==v;scrollTo(0,0)};
-function home(){show('home');const [nm,a,n,z]=WS[S.ws],I=[...Array(n).keys()].map(i=>i+a),k=I.filter(full).length,g=GR[S.ws];
- $('ws').innerHTML=WS.map((w,i)=>`<button data-w="${i}" aria-pressed="${i===S.ws}">${w[0]}</button>`).join('');
- $('car').setAttribute('aria-label',`ورشة ${nm}: اكتمل ${k} من ${n} درساً`);
- $('car').innerHTML=CITY+`<rect x="-900" y="262" width="2440" height="40" fill="${g[0]}"/><rect x="-900" y="284" width="2440" height="18" fill="${g[1]}"/>`+BASE[S.ws]+z.map(i=>`<g class="${full(i+a)?'':'off'}">${P[i+a]}</g>`).join('');
- $('pb').style.width=I.reduce((s,i)=>s+cnt(i)/sts(i).length,0)/n*100+'%';
- $('prog').textContent=k===n?'أكملت دروس هذه الورشة. يمكنك إعادة أي درس.':`الدروس المكتملة: ${k} من ${n}`;
- const f=I.find(i=>!full(i)),x=I.includes(S.last)&&!full(S.last)?S.last:f===undefined?a:f;
- $('go').textContent=(k===n?'أعد: ':cnt(x)?'أكمل: ':'ابدأ: ')+M[x].ar;$('go').onclick=()=>mission(x);
- const kn=known();$('rv').hidden=kn.length<8;$('rv').textContent=`راجع كلماتك (${kn.length})`;
- $('list').innerHTML=I.map(i=>{const m=M[i],c=cnt(i);return`<button class="it" data-m="${i}">${pic(i)}<span><b>${m.ar}</b><small>${m.g}</small></span><em>${full(i)?'مكتمل':c?`${c} من ${sts(i).length}`:''}</em></button>`}).join('')}
-const known=()=>{const o={};M.forEach((m,i)=>{if(has(i,'w'))m.w.forEach(w=>{o[w[0]]=o[w[0]]||w})});return Object.values(o)};
-$('ws').onclick=e=>{const b=e.target.closest('[data-w]');if(b){S.ws=+b.dataset.w;save();const y=scrollY;home();scrollTo(0,y)}};$('rv').onclick=()=>review();
-$('list').onclick=e=>{const b=e.target.closest('[data-m]');if(b)mission(+b.dataset.m)};$('bk').onclick=home;
-function review(){tab='v';step=0;errs=0;show('stn');$('sn').textContent='مراجعة الكلمات';const K=known(),Q=shuf(K).slice(0,10);
- const nx=()=>{if(step>=Q.length){paint(`<div style="text-align:center;padding-top:40px"><h1 style="font-size:32px">انتهت المراجعة</h1><p>إجاباتك الصحيحة: ${Q.length-errs} من ${Q.length}</p></div>`,1);return foot('العودة إلى الدروس',home)}
-  const w=Q[step],o=[w,...shuf(K.filter(x=>x[0]!==w[0]&&x[1]!==w[1])).slice(0,2)];paint(`<p class="soft">الكلمة ${step+1} من ${Q.length}</p><p class="need">ما الكلمة التي تعني «${esc(w[1])}»؟</p>${VN}<div id="qz"></div>`,(step+.5)/Q.length);
-  ask($('qz'),o.map(x=>x[0]),(i,g)=>`<p>${g?'<b>إجابة صحيحة.</b>':`<b>اختيارك ${nm(o[i][0])}</b> يعني: ${esc(o[i][1])}.`}</p><p>${nm(w[0])}: ${esc(w[1])}</p><p class="en">${esc(w[2])}</p><button class="lnk" data-a="say" data-t="${esc(w[0]+'. '+w[2])}">استمع</button>`,()=>{hush();step++;nx()})};nx()}
-function mission(i){cur=i;S.last=i;save();show('mis');const m=M[i],n=sts(i).find(s=>!has(i,s[0]));
- $('mt').textContent=m.ar;$('mg').textContent='القاعدة: '+m.g;$('mi').innerHTML=pic(i);
- $('mb').innerHTML=`<p style="padding-block:20px 14px">${esc(m.set)}</p>${n?`<button class="btn" data-s="${n[0]}">${cnt(i)?'أكمل':'ابدأ'}: ${n[1]}</button>`:'<div class="box"><h3>أكملت الدرس.</h3><p>بقي تدريب الكتابة والكلام أدناه.</p></div>'}
- <div style="margin-top:14px">${sts(i).map(s=>`<button class="sp${has(i,s[0])?' d':n&&s[0]===n[0]?' nx':''}" data-s="${s[0]}"><i>${has(i,s[0])?CK:''}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></button>`).join('')}</div>
- <div class="fld"><h2>تدريب الكتابة والكلام</h2><p>${ar(m.x[0])}</p><button class="lnk" id="mo">أظهر مثالاً</button><p class="en" id="mx" hidden>${esc(m.x[1])}</p></div>
- ${n?'':'<button class="btn" id="hm" style="margin-top:20px">العودة إلى الدروس</button>'}<div class="sig">أحمد بن سالم</div>`;
- $('mo').onclick=()=>{$('mx').hidden=!$('mx').hidden;$('mo').textContent=$('mx').hidden?'أظهر مثالاً':'أخفِ المثال'};if($('hm'))$('hm').onclick=home}
-$('mb').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(b.dataset.s)};
-$('cl').onclick=()=>tab==='v'?home():mission(cur);
-function go(t){tab=t;step=0;errs=0;show('stn');$('sn').textContent=ST.find(s=>s[0]===t)[1];R[t]()}
-const foot=(t,f)=>{$('ft').hidden=!t;if(t){$('fb').textContent=t;$('fb').onclick=f}};
-const paint=(h,p)=>{$('st').innerHTML=h;$('sb').style.width=p*100+'%';foot();scrollTo(0,0)};
-function finish(){(S.done[cur]=S.done[cur]||{})[tab]=1;save();const n=sts(cur).find(s=>!has(cur,s[0]));
- paint(`<div style="text-align:center;padding-top:26px">${pic(cur).replace('<svg','<svg style="width:190px;height:150px"')}<h1 style="font-size:32px;margin-top:10px">${n?'أحسنت، أنهيت التمرين':'أكملت درس: '+M[cur].ar}</h1><p>${errs?'عدد الأخطاء: '+errs+'. أعد التمرين إن أردت تثبيته.':'أنهيته دون أخطاء.'}</p><button class="lnk" data-a="redo">أعد التمرين</button></div>`,1);
- if(n)foot('التالي: '+n[1],()=>go(n[0]));else foot('تدريب الكتابة والكلام',()=>{mission(cur);document.querySelector('.fld').scrollIntoView()})}
-$('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
- if(b.dataset.r){S.rate=+b.dataset.r;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
- if(a==='redo')return go(tab);if(a==='say')return say([[b.dataset.t]]);if(H[a])H[a](b)};
-const near=e=>{const r=e.getBoundingClientRect(),d=r.bottom-(innerHeight-100);if(d>0)scrollBy({top:Math.min(d,r.top-70),behavior:'smooth'})};
+
+const scene=(i,neo)=>{const w=WS.findIndex(w=>i>=w[1]&&i<w[1]+w[2]),[,a,n,z]=WS[w],g=GR[w];return CITY+`<rect x="-1280" y="262" width="3200" height="40" fill="${g[0]}"/><rect x="-1280" y="284" width="3200" height="18" fill="${g[1]}"/>`+BASE[w]+z.map(k=>`<g class="${full(k+a)?'':'off'}">${neo&&k+a===i?`<g class="new">${P[k+a]}</g>`:P[k+a]}</g>`).join('')};
+const show=v=>{hush();for(const k of ['home','stn'])$(k).hidden=k!==v;scrollTo(0,0)};
+function home(){show('home');const n=next(),i=n===undefined?ORD[ORD.length-1]:n,d=ORD.filter(full).length;
+ $('car').innerHTML=scene(i);$('lv').textContent=`المستوى ${lvl(i)+1}: ${LV[lvl(i)][0]}`;$('ln').textContent=n===undefined?'أكملت كل الدروس':`الدرس ${ORD.indexOf(i)+1}: ${M[i].ar}`;
+ $('pb').style.width=d/ORD.length*100+'%';$('pb').parentNode.setAttribute('aria-label',`اكتمل ${d} من ${ORD.length} درساً`);
+ $('go').textContent=n===undefined?'راجع كلماتك':ST.some(k=>has(i,k))||d?'أكمل':'ابدأ';$('go').onclick=()=>n===undefined?review(home):start(i);
+ $('pv').hidden=!d&&location.hash!=='#all'}
+$('pv').onclick=()=>{show('stn');$('sg').innerHTML='';paint('<h1>الدروس السابقة</h1><div>'+ORD.filter(i=>full(i)||location.hash==='#all').map(i=>`<button class="it" data-a="old" data-i="${i}">${pic(i)}${M[i].ar}</button>`).join('')+'</div>');H.old=b=>start(+b.dataset.i,true)};
+addEventListener('hashchange',home);$('cl').onclick=home;
+function start(i,again){cur=i;redo=!!again;show('stn');go(again?ST[0]:ST.find(k=>!has(i,k)))}
+function go(t){tab=t;step=0;hush();R[t]()}
+const foot=(t,f)=>{$('ft').hidden=!t;if(t){$('fb').textContent=t;$('fb').onclick=()=>{fx('tap');f()}}};
+const seg=p=>{const n=ST.indexOf(tab);$('sg').innerHTML=ST.map((k,j)=>`<span><i style="width:${j<n||n<0?100:j===n?Math.max(6,p*100):0}%"></i></span>`).join('')};
+const paint=(h,p)=>{$('st').innerHTML=h;if(p!==undefined)seg(p);foot();scrollTo(0,0)};
+/* نهاية المرحلة تنقل إلى التي بعدها مباشرة */
+function finish(){(S.done[cur]=S.done[cur]||{})[tab]=1;save();const n=redo?ST[ST.indexOf(tab)+1]:ST.find(k=>!has(cur,k));if(n)go(n);else talk()}
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.500 21h7"/></svg>';
+let RP=null;
+function talk(){hush();tab='x';const m=M[cur],can=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);paint(`<p class="need">دورك الآن. قلها بصوتك</p><p class="en" style="font-size:24px;font-weight:700;line-height:1.6">${esc(m.x[1])}</p>${au([[TE,m.x[1]]])}${can?`<button class="hold" id="hd" aria-label="اضغط باستمرار وتكلم">${MIC}</button><p id="hs" style="text-align:center;font-weight:700" aria-live="polite">اضغط باستمرار وتكلم، ثم ارفع إصبعك لتسمع صوتك</p>`:''}`,1);
+ foot('التالي',task);if(!can)return;const h=$('hd'),t=$('hs');let mr=null,on=false,st=null;h.oncontextmenu=e=>e.preventDefault();
+ h.onpointerdown=async e=>{e.preventDefault();if(on)return;on=true;hush();if(RP)RP.pause();try{h.setPointerCapture(e.pointerId)}catch(_){}try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){on=false;t.textContent='لم يُسمح بالميكروفون. قل الجملة بصوتك ثم تابع.';return}
+  if(!on){st.getTracks().forEach(x=>x.stop());t.textContent='الميكروفون جاهز. اضغط باستمرار وتكلم';return}const C=[];mr=new MediaRecorder(st);mr.ondataavailable=x=>C.push(x.data);mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());h.classList.remove('rec');if(tab!=='x')return;RP=new Audio(URL.createObjectURL(new Blob(C,{type:mr.mimeType})));t.textContent='هذا صوتك. قارنه بالنموذج، وأعد إن أردت';RP.play().catch(()=>{})};mr.start();fx('pick');h.classList.add('rec');t.textContent='أسمعك... ارفع إصبعك عند الانتهاء'};
+ h.onpointerup=h.onpointercancel=()=>{on=false;if(mr&&mr.state==='recording')mr.stop()}}
+function task(){hush();if(RP)RP.pause();paint(`<p class="need">مهمة صغيرة خارج الشاشة</p><p style="font-size:22px">${ar(M[cur].x[0])}</p>`,1);foot('أنهيت',end)}
+function end(){hush();fx('win');const n=next(),d=ORD.filter(full).length;paint(`<div class="endp"><h1>أحسنت!</h1><p style="font-size:22px">أكملت درس ${M[cur].ar}</p><div style="overflow:hidden;border-radius:20px;background:linear-gradient(var(--sky),#f3fbfd);margin-top:16px;padding-top:20px"><svg class="sc" viewBox="0 0 640 300" aria-hidden="true">${scene(cur,true)}</svg></div></div>`,1);
+ if(redo||n===undefined)foot('الرئيسية',home);else foot(lvl(n)!==lvl(cur)?'تحدي المستوى':'الدرس التالي',()=>lvl(n)!==lvl(cur)?boss(lvl(cur),n):d%3===0?review(()=>start(n)):start(n))}
+/* تحدي نهاية المستوى: كلمات للتوصيل ثم جمل للإصلاح */
+function boss(l,n){tab='v';const I=LV[l][1],W=Object.values(I.flatMap(i=>M[i].w).reduce((o,w)=>(o[w[0]]=o[w[0]]||w,o),{})),q=shuf(W),F=shuf(I).slice(0,5).map(i=>[M[i],M[i].f[Math.random()*3|0]]);let k=0;
+ const fix=()=>{hush();if(k>=F.length){fx('win');paint(`<div class="endp"><h1>أنهيت المستوى ${l+1}</h1><p style="font-size:22px">${LV[l][0]}</p><div style="font-size:0;margin-top:30px">${I.map(pic).join('')}</div><p style="margin-top:24px">التالي: ${LV[l+1][0]}</p></div>`,1);document.querySelectorAll('.endp div svg').forEach(x=>x.style.cssText='width:72px;height:60px;margin:6px');return foot('ابدأ المستوى التالي',()=>start(n))}fixer(F[k++][1],1,fix)};
+ paint(`<div class="card"><h1>تحدي المستوى ${l+1}</h1><p>توصيل كلمات، ثم إصلاح خمس جمل.</p></div>`,1);foot('ابدأ',()=>connect(uniq(q,4),1,()=>connect(uniq(q.slice(8),4),1,fix)))}
+$('st').onclick=e=>{const b=e.target.closest('button');if(!b||Date.now()-skip<60)return;if(b.dataset.a&&b.dataset.a!=='op')fx('tap');if(b.dataset.n){if(b===onb)return hush();const [l,o]=SN[+b.dataset.n];return play(l,!!b.dataset.slow,{...o,btn:b})}const a=b.dataset.a;if(H[a])H[a](b)};
+const near=e=>{const r=e.getBoundingClientRect(),d=r.bottom-(innerHeight-120);if(d>0)scrollBy({top:Math.min(d,r.top-80),behavior:'smooth'})};
 /* سؤال اختيار: الصواب هو العنصر الأول */
-function ask(el,opts,why,next,after){const o=shuf(opts.map((_,i)=>i));el.innerHTML=o.map(i=>`<button class="op en" data-a="op" data-i="${i}"${opts[i]==='—'?' style="direction:rtl;text-align:right"':''}>${opts[i]==='—'?'لا نضع شيئاً: احذف الكلمة':esc(opts[i])}</button>`).join('')+'<div class="wy" aria-live="polite" style="margin-top:14px"></div>';
- H.op=b=>{const i=+b.dataset.i,g=!i;if(!g)errs++;el.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('y')});if(!g)b.classList.add('n');const y=el.querySelector('.wy');y.innerHTML=`<div class="box${g?'':' no'}">${why(i,g)}</div>`;if(after)after(g);foot('التالي',next);near(y)}}
-const nm=x=>x==='—'?'الحذف':`<bdi dir="ltr">${esc(x)}</bdi>`;
-const three=(list,i,g)=>`${g?'<p><b>إجابة صحيحة.</b></p>':`<p><b>اختيارك:</b> ${ar(list[i][1])}</p>`}<p><b>الصواب ${nm(list[0][0])}:</b> ${ar(list[0][1])}</p>${list.map((x,j)=>j&&j!==i?`<p>${nm(x[0])}: ${ar(x[1])}</p>`:'').join('')}`;
-function listen(c,A,B){const N=c.q.length,pl=()=>say(c.l.map(l=>[l[1],l[0]==='A'?.85:1.2]),i=>c.l.forEach((_,j)=>{const x=$('l'+j);if(x)x.classList.toggle('on',j===i)}));
- const chat=`<div class="ch" id="tx" hidden>${c.l.map((l,i)=>`<div class="bb en${l[0]==='A'?' a':''}" id="l${i}"><small>${esc(l[2]||(l[0]==='A'?A:B))}</small>${esc(l[1])}</div>`).join('')}</div>`,sh='<button class="lnk" data-a="tx">أظهر النص</button>';
- H.tx=b=>{const t=$('tx');t.hidden=!t.hidden;b.textContent=t.hidden?'أظهر النص':'أخفِ النص'};H.pl=pl;H.sp=hush;
- paint(`<p>${esc(c.set)}</p><p class="need">استمع مرة دون النص، ثم مرة معه.</p><div class="pl"><button class="btn" data-a="pl">شغّل المحادثة</button><div class="sps" role="group" aria-label="سرعة الصوت">${[[1,'طبيعي'],[.75,'وسط'],[.6,'بطيء']].map(r=>`<button data-r="${r[0]}" aria-pressed="${S.rate===r[0]}">${r[1]}</button>`).join('')}</div><button class="lnk" data-a="sp" style="text-align:center">أوقف الصوت</button></div>${VN}${sh}${chat}`,.08);
- const nx=()=>{if(step>=N)return finish();const q=c.q[step];paint(`<p class="soft">السؤال ${step+1} من ${N}</p><h2 class="en">${esc(q[0])}</h2><div id="qz"></div><p style="display:flex;gap:22px"><button class="lnk" data-a="pl">استمع مرة أخرى</button>${sh}</p>${VN}${chat}`,(step+.5)/N);
-  ask($('qz'),q[1],(i,g)=>`<p>${g?'<b>إجابة صحيحة.</b>':`<b>الصواب:</b> ${nm(q[1][0])}`}</p><p>${ar(q[2])}</p>${g?'':`<p>${nm(q[1][i])}: لا يوافق ما ورد في المحادثة.</p>`}`,()=>{hush();step++;nx()})};
- foot('انتقل إلى الأسئلة',()=>{hush();nx()})}
+function ask(el,opts,why,nx,after){const o=shuf(opts.map((_,i)=>i));el.innerHTML=o.map(i=>`<button class="op en" data-a="op" data-i="${i}"${opts[i]==='—'?' style="direction:rtl;text-align:right"':''}>${opts[i]==='—'?'احذف الكلمة':esc(opts[i])}</button>`).join('')+'<div class="wy" aria-live="polite" style="margin-top:14px"></div>';
+ H.op=b=>{const i=+b.dataset.i,g=!i;el.querySelectorAll('.op').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('y')});fx(g?'ok':'no');if(!g)b.classList.add('n','shake');const y=el.querySelector('.wy');y.innerHTML=`<div class="box${g?'':' no'}">${why(i,g)}</div>`;foot('التالي',nx);if(after)after(g);near(y)}}
+const three=(l,i,g)=>g?`<p><b>إجابة صحيحة.</b> ${ar(l[0][1])}</p>`:`<p><b>اختيارك ${nm(l[i][0])}:</b> ${ar(l[i][1])}</p><p><b>الصواب ${nm(l[0][0])}:</b> ${ar(l[0][1])}</p>${l.map((x,j)=>j&&j!==i?`<p>${nm(x[0])}: ${ar(x[1])}</p>`:'').join('')}`;
+function wordQ(w,pool,p,nx){const o=[w,...shuf(pool.filter(x=>x[0]!==w[0]&&x[1]!==w[1])).slice(0,2)];paint(`<p class="need">اختر كلمة «${esc(w[1])}»</p><div id="qz"></div>`,p);
+ ask($('qz'),o.map(x=>x[0]),(i,g)=>`${g?'<p><b>إجابة صحيحة.</b></p>':`<p><b>${nm(o[i][0])}</b> تعني: ${esc(o[i][1])}.</p>`}<p>${nm(w[0])} تعني: ${esc(w[1])}.</p>${au([[TE,w[0]]])}`,()=>nx(true),g=>{if(!g)$('fb').onclick=()=>nx(false);play([[TE,w[0]]])})}
+const uniq=(a,n)=>{const o=[];for(const w of a)if(o.length<n&&!o.some(x=>x[1]===w[1]||x[0]===w[0]))o.push(w);return o};
+function connect(P0,p,nx,say=true,title='وصّل كل كلمة بمعناها'){hush();const Rr=shuf(P0.map((_,i)=>i)),L=shuf(P0.map((_,i)=>i));let sel=null,left=P0.length,busy=null;
+ paint(`<p class="need">${title}</p><div class="conn" id="cx">${L.map((a,k)=>`<button class="cn" data-a="cn" data-s="l" data-i="${a}">${esc(P0[a][0])}</button><button class="cn r" data-a="cn" data-s="r" data-i="${Rr[k]}">${esc(P0[Rr[k]][1])}</button>`).join('')}<svg aria-hidden="true"></svg></div>`,p);
+ const bx=$('cx'),sv=bx.querySelector('svg'),pt=(b)=>{const q=bx.getBoundingClientRect(),r=b.getBoundingClientRect();return[(b.dataset.s==='l'?r.right:r.left)-q.left,r.top+r.height/2-q.top]};
+ const line=(a,b,c)=>{const l=document.createElementNS('http://www.w3.org/2000/svg','path');const h=(b[0]-a[0])/2;l.setAttribute('d',`M${a}C${a[0]+h} ${a[1]} ${b[0]-h} ${b[1]} ${b}`);l.setAttribute('stroke',c);l.setAttribute('stroke-width',6);l.setAttribute('fill','none');l.setAttribute('stroke-linecap','round');sv.append(l);return l};
+ const join=(a,b)=>{if(!b||a.dataset.s===b.dataset.s||b.classList.contains('ok'))return;if(a.dataset.i===b.dataset.i){[a,b].forEach(x=>{x.classList.add('ok');x.disabled=true});line(pt(a),pt(b),'#0b7d72');fx('ok');if(say)play([[TE,P0[+a.dataset.i][0]]]);if(!--left)foot('التالي',nx)}else{fx('no');[a,b].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')})}};
+ H.cn=b=>{if(b.disabled)return;if(sel&&sel!==b&&sel.dataset.s!==b.dataset.s){const a=sel;a.classList.remove('on');sel=null;join(a,b)}else{if(sel)sel.classList.remove('on');sel=b;b.classList.add('on')}};
+ bx.onpointerdown=e=>{const b=e.target.closest('.cn');if(!b||b.disabled||busy)return;busy={b,x:e.clientX,y:e.clientY,l:null};try{bx.setPointerCapture(e.pointerId)}catch(_){}};
+ bx.onpointermove=e=>{if(!busy||(!busy.l&&Math.hypot(e.clientX-busy.x,e.clientY-busy.y)<9))return;if(!busy.l)fx('pick');else busy.l.remove();const q=bx.getBoundingClientRect();busy.l=line(pt(busy.b),[e.clientX-q.left,e.clientY-q.top],'#c94a14')};
+ bx.onpointerup=bx.onpointercancel=e=>{const c=busy;busy=null;if(!c)return;if(c.l){c.l.remove();if(sel)sel.classList.remove('on');sel=null;skip=Date.now();const t=document.elementFromPoint(e.clientX,e.clientY);join(c.b,t&&t.closest('.cn'))}else if(e.type==='pointerup'){skip=Date.now();fx('tap');H.cn(c.b)}}}
+function catcher(w,pool,p,nx){hush();const o=shuf([w,...shuf(pool.filter(x=>x[0]!==w[0])).slice(0,3)]);let miss=false;
+ paint(`<p class="need">استمع، ثم اسحب الكلمة إلى الصندوق</p>${au([[TE,w[0]]],{big:1})}<div class="bin" data-drop id="bn">أفلت الكلمة هنا</div><div class="toks" style="justify-content:center">${o.map(x=>`<button class="tk" data-drag data-a="ct" data-w="${esc(x[0])}">${esc(x[0])}</button>`).join('')}</div>`,p);play([[TE,w[0]]]);let done=false;
+ const put=b=>{if(done)return;if(b.dataset.w===w[0]){done=true;b.style.visibility='hidden';$('bn').className='bin ok';$('bn').innerHTML=`<div><span class="en">${esc(w[0])}</span><br><span style="font-size:23px">${esc(w[1])}</span></div>`;fx('ok');foot('التالي',()=>nx(!miss))}else{miss=true;fx('no');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}};H.ct=put;H.drop=b=>put(b)}
+function review(then){tab='v';show('stn');const K=Object.values(M.reduce((o,m,i)=>{if(has(i,'w'))m.w.forEach(w=>o[w[0]]=o[w[0]]||w);return o},{})),Q=shuf(K).slice(0,8);let n=0;
+ const nx=()=>{if(n>=Q.length)return then();const w=Q[n];wordQ(w,K,1,g=>{hush();n++;if(!g&&Q.length<12)Q.push(w);nx()})};
+ paint('<div class="card"><h1>مراجعة سريعة</h1><p>كلمات من دروسك السابقة.</p></div>',1);foot('ابدأ',nx)}
+function listen(c,A,B){const N=c.q.length,L=c.l.map(l=>[l[0]==='A'?AB:A==='Abdullah'&&B==='Khalid'?KH:vo(B),l[1]]);const mark=i=>c.l.forEach((_,j)=>{const x=$('l'+j);if(x){x.classList.toggle('on',j===i);if(j===i&&!$('tx').hidden)near(x)}});
+ const open=()=>{if($('tx')){$('tx').hidden=false;$('tb').hidden=true}};
+ paint(`<p>${esc(c.set)}</p><p class="need" style="text-align:center">استمع إلى المحادثة</p>${au(L,{big:1,mark,end:open})}<p style="text-align:center"><button class="lnk" id="tb" data-a="tx">أظهر النص</button></p><div class="ch" id="tx" hidden>${c.l.map((l,i)=>`<div class="bb en${l[0]==='A'?' a':''}" id="l${i}"><small>${esc(l[0]==='A'?A:B)}</small>${esc(l[1])}</div>`).join('')}</div>`,.05);H.tx=open;
+ const nx=()=>{hush();if(step>=N)return finish();const q=c.q[step];paint(`<p class="need en">${esc(q[0])}</p>${au(L)}<div id="qz"></div>`,(step+1)/(N+1));
+  ask($('qz'),q[1],(i,g)=>`<p>${g?'<b>إجابة صحيحة.</b>':`<b>الصواب:</b> ${nm(q[1][0])}`}</p><p>${ar(q[2])}</p>${g?'':`<p>${nm(q[1][i])}: لا يوافق ما ورد في المحادثة.</p>`}`,()=>{step++;nx()})};foot('التالي',nx)}
+/* إصلاح جملة: المس الخطأ ثم اسحب التصحيح إلى مكانه */
+function fixer(f,p,nx){const tk=f[0].split(' ');let ok=false;
+ paint(`<p class="need" id="nd">المس الكلمة الخاطئة</p><p>${esc(f[4])}</p><div class="toks">${tk.map((t,i)=>`<button class="tk" data-a="tk" data-i="${i}">${esc(t)}</button>`).join('')}</div><div id="ms" aria-live="polite"></div><div id="qz"></div>`,p);
+ H.tk=b=>{if(ok)return;if(+b.dataset.i!==f[1]){fx('no');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('ms').innerHTML='<p class="box no">ليست هذه. حاول مرة ثانية.</p>';return}
+  ok=true;fx('ok');const pu=(tk[f[1]].match(/[.,?!]+$/)||[''])[0],o=shuf([0,1,2]);b.classList.add('gap');b.dataset.drop='1';$('nd').textContent='اسحب التصحيح إلى الفراغ';$('ms').innerHTML='';
+  $('qz').innerHTML=`<div class="toks" style="justify-content:center;padding-top:10px">${o.map(i=>`<button class="tk" data-drag data-a="op" data-i="${i}">${f[3][i][0]==='—'?'<bdi dir="rtl">بلا كلمة</bdi>':esc(f[3][i][0])}</button>`).join('')}</div><div class="wy" style="margin-top:18px" aria-live="polite"></div>`;let end=false;
+  const put=x=>{if(end)return;end=true;const i=+x.dataset.i,g=!i;fx(g?'ok':'no');b.classList.remove('gap');delete b.dataset.drop;$('qz').querySelectorAll('.tk').forEach(y=>{y.disabled=true;y.removeAttribute('data-drag');if(y.dataset.i==='0')y.classList.add('on')});if(!g)x.classList.add('bad','shake');
+   if(f[2]==='—'){b.remove();if(!f[1]){const y=$('st').querySelector('.tk');y.textContent=y.textContent[0].toUpperCase()+y.textContent.slice(1)}}else{b.textContent=f[2]+pu;b.className='tk on'}
+   const y=$('qz').querySelector('.wy');y.innerHTML=`<div class="box${g?'':' no'}">${three(f[3],i,g)}</div>`;foot('التالي',nx);near(y)};H.op=put;H.drop=put}}
 const R={
-w(){const m=M[cur];paint(`<p class="need">المس كل كلمة لترى معناها ومثالها.</p>${VN}<div>${m.w.map((w,i)=>`<div class="wd"><button data-a="wd" data-i="${i}" aria-expanded="false">${esc(w[0])}<bdi id="m${i}" dir="rtl" hidden>${esc(w[1])}</bdi></button><div id="wd${i}" hidden><p class="en">${esc(w[2])}</p><button class="lnk" data-a="say" data-t="${esc(w[0]+'. '+w[2])}">استمع</button></div></div>`).join('')}</div>`,.05);
- H.wd=b=>{const i=b.dataset.i,h=!$('wd'+i).hidden;$('wd'+i).hidden=$('m'+i).hidden=h;b.setAttribute('aria-expanded',!h)};
- const o=shuf(m.w.map((_,i)=>i)),nx=()=>{if(step>=8)return finish();const k=o[step],w=m.w[k],c=[k,...shuf(o.filter(x=>x!==k)).slice(0,2)];paint(`<p class="soft">الكلمة ${step+1} من 8</p><p class="need">ما الكلمة التي تعني «${esc(w[1])}»؟</p><div id="qz"></div>`,(step+.5)/8);
-  ask($('qz'),c.map(i=>m.w[i][0]),(i,g)=>`<p>${g?'<b>إجابة صحيحة.</b>':`<b>اختيارك ${nm(m.w[c[i]][0])}</b> يعني: ${esc(m.w[c[i]][1])}.`}</p><p>${nm(w[0])}: ${esc(w[1])}</p><p class="en">${esc(w[2])}</p>`,()=>{step++;nx()})};foot('اختبر نفسك',nx)},
+w(){const m=M[cur],a=m.w.slice(0,4),b=m.w.slice(4),Q=[...a.map(w=>['c',w]),['g'],...b.map(w=>['c',w]),...shuf(b).map(w=>['s',w]),...shuf(a).slice(0,2).map(w=>['t',w])];let n=0,ex=0;
+ const nx=()=>{hush();if(n>=Q.length)return finish();const [q,w]=Q[n],p=n/Q.length,ad=g=>{n++;if(!g&&ex++<3)Q.push(['t',w]);nx()};
+  if(q==='g')return connect(a,p,()=>{n++;nx()});if(q==='s')return catcher(w,m.w,p,ad);if(q==='t')return wordQ(w,m.w,p,ad);
+  paint(`<div class="card"><div class="wrd">${esc(w[0])}</div><div class="mn">${esc(w[1])}</div>${au([[TE,w[0]]],{big:1})}<div class="ex">${esc(w[2])}</div>${au([[TE,w[2]]])}</div>`,p);play([[TE,w[0]]]);foot('التالي',()=>{n++;nx()})};nx()},
 q(){listen(M[cur],'Abdullah','Khalid')},e(){listen(M[cur].e,'Abdullah',M[cur].e.B)},
-d(){const m=M[cur],d=m.d,seen=new Set();paint(`<p class="need">المس كل جزء لتعرف وظيفته.</p><p>بعد لمس الأجزاء كلها تظهر القاعدة.</p>${VN}<div class="toks">${d.s.map((t,i)=>`<button class="tk" data-a="tk" data-i="${i}">${esc(t[0])}</button>`).join('')}</div><div id="inf" aria-live="polite"></div><div id="rl"></div>`,.1);
- H.tk=b=>{const i=+b.dataset.i;seen.add(i);$('st').querySelectorAll('.tk').forEach(x=>x.classList.remove('on'));b.classList.add('on','seen');$('sb').style.width=seen.size/d.s.length*90+'%';$('inf').innerHTML=`<div class="box"><h3>${d.s[i][1]}</h3><p>${ar(d.s[i][2])}</p></div>`;
-  if(seen.size===d.s.length&&!$('rl').innerHTML){$('rl').innerHTML=`<p>${esc(d.ar)}</p><button class="lnk" data-a="say" data-t="${esc(d.s.map(t=>t[0]).join(' '))}">استمع إلى الجملة</button><h2 style="margin-top:12px">القاعدة</h2><p>${ar(m.r)}</p><div class="fo" style="margin-top:8px">${m.fo.map(f=>`<span class="en">${ar(f)}</span>`).join('')}</div>`;foot('فهمت القاعدة',finish)}}},
-f(){const m=M[cur];if(step>=3)return finish();const f=m.f[step],tk=f[0].split(' ');let ok=false;
- paint(`<p class="soft">الجملة ${step+1} من 3</p><p class="need" id="nd">في الجملة كلمة خاطئة. المسها.</p><p>المعنى المقصود: ${esc(f[4])}</p><div class="toks">${tk.map((t,i)=>`<button class="tk" data-a="tk" data-i="${i}">${esc(t)}</button>`).join('')}</div><div id="ms" aria-live="polite"></div><div id="qz"></div>`,(step+.3)/3);
- H.tk=b=>{if(ok)return;if(+b.dataset.i!==f[1]){errs++;$('ms').innerHTML='<p class="box no">الخطأ في كلمة أخرى. اقرأ الجملة ببطء وحاول مرة ثانية.</p>';return}
-  ok=true;b.classList.add('bad');$('ms').innerHTML='';$('nd').textContent='هذه هي. اختر ما يصحّحها.';const pu=(tk[f[1]].match(/[.,?!]+$/)||[''])[0];
-  ask($('qz'),f[3].map(x=>x[0]),(i,g)=>three(f[3],i,g),()=>{step++;R.f()},()=>{if(f[2]==='—'){b.remove();if(!f[1]){const x=$('st').querySelector('.tk');x.textContent=x.textContent[0].toUpperCase()+x.textContent.slice(1)}}else{b.textContent=f[2]+pu;b.className='tk on'}})}},
-b(){const m=M[cur];if(step>=3)return finish();const [s,a]=m.b[step],tk=s.split(' ');let po;do{po=shuf(tk.map((_,i)=>i))}while(po.map(i=>tk[i]).join(' ')===s);let pk=[],lock=false;
- paint(`<p class="soft">الجملة ${step+1} من 3</p><p class="need">رتّب الكلمات لتكوّن هذه الجملة:</p><h3>${esc(a)}</h3>${VN}<div class="toks slot" id="sl"></div><div class="toks" id="pl"></div><div id="ms" aria-live="polite"></div>`,(step+.3)/3);
- const dr=()=>{$('sl').innerHTML=pk.map((i,n)=>`<button class="tk on" data-a="un" data-n="${n}">${esc(tk[i])}</button>`).join('');$('pl').innerHTML=po.filter(i=>!pk.includes(i)).map(i=>`<button class="tk" data-a="ad" data-i="${i}">${esc(tk[i])}</button>`).join('')};dr();
- H.un=b=>{if(lock)return;pk.splice(+b.dataset.n,1);$('ms').innerHTML='';dr()};
- H.ad=b=>{pk.push(+b.dataset.i);dr();if(pk.length<tk.length)return;const l=pk.map(i=>tk[i]),w=l.findIndex((x,i)=>x!==tk[i]);
-  if(w<0){lock=true;$('ms').innerHTML=`<div class="box"><p><b>ترتيب صحيح.</b></p><p class="en">${esc(s)}${/^(What|How|Where|When|Which|Why|Did|Is|Should)\b/.test(s)?'?':'.'}</p><button class="lnk" data-a="say" data-t="${esc(s)}">استمع</button></div>`;foot('التالي',()=>{hush();step++;R.b()})}
-  else{errs++;$('sl').children[w].className='tk bad';$('ms').innerHTML=`<div class="box no"><p>${w?`الترتيب صحيح حتى ${nm(tk[w-1])}. غيّر الكلمة التي بعدها.`:'ابدأ بالكلمة التي أولها حرف كبير.'}</p><p>المس أي كلمة في الإطار لتعيدها إلى مكانها.</p></div>`}near($('ms'))}},
-s(){const [who,sit,T]=M[cur].p,log=[];const bub=(t,a)=>`<div class="bb en${a?' a':''}"><small dir="rtl" style="text-align:left">${a?'أنت':esc(who)}</small>${esc(t)}</div>`;
- const nx=()=>{if(step>=T.length){paint(`<p class="need">هذا حوارك كاملاً. اقرأ ردودك بصوت مسموع.</p>${VN}<div class="ch">${log.join('')}</div><button class="lnk" data-a="all">استمع إلى الحوار</button>`,1);H.all=()=>say(T.flatMap(t=>[[t[0],1.2],[t[1],.85]]));return foot('إنهاء',finish)}
-  const t=T[step];log.push(bub(t[0]));paint(`${step?'':`<p>${esc(sit)}</p>`}<p class="need">اختر الرد الأنسب.</p>${VN}<div class="ch">${log.slice(-3).join('')}</div><button class="lnk" data-a="say" data-t="${esc(t[0])}">استمع إلى السؤال</button><div id="qz"></div>`,(step+.5)/T.length);
-  const o=[[t[1],t[2]],[t[3],t[4]],[t[5],t[6]]];ask($('qz'),o.map(x=>x[0]),(i,g)=>three(o,i,g),()=>{hush();log.push(bub(t[1],1));step++;nx()})};nx()}
+d(){const m=M[cur],d=m.d,seen=new Set(),full=d.s.map(t=>t[0]).join(' ');paint(`<p class="need">المس كل جزء لتعرف وظيفته</p><div class="toks">${d.s.map((t,i)=>`<button class="tk" data-a="tk" data-i="${i}">${esc(t[0])}</button>`).join('')}</div><div id="inf" aria-live="polite"></div><div id="rl"></div>`,.1);
+ H.tk=b=>{const i=+b.dataset.i;seen.add(i);$('st').querySelectorAll('.tk').forEach(x=>x.classList.remove('on'));b.classList.add('on','seen');seg(seen.size/d.s.length*.9);$('inf').innerHTML=`<div class="box"><h3>${d.s[i][1]}</h3><p>${ar(d.s[i][2])}</p></div>`;
+  if(seen.size===d.s.length&&!$('rl').innerHTML){$('rl').innerHTML=`<p>${esc(d.ar)}</p>${au([[TE,full]])}<h2 style="margin-top:14px">القاعدة</h2><p>${ar(m.r)}</p><div class="fo" style="margin-top:8px">${m.fo.map(f=>`<span class="en">${ar(f)}</span>`).join('')}</div>`;foot('التالي',()=>connect(uniq(d.s.map(t=>[t[0].replace(/[,?.]$/,''),t[1]]),4),.95,finish,false,'وصّل كل جزء بوظيفته'));play([[TE,full]])}}},
+f(){if(step>=3)return finish();fixer(M[cur].f[step],step/3,()=>{step++;R.f()})},
+b(){hush();const m=M[cur];if(step>=3)return finish();const [s,a]=m.b[step],tk=s.split(' ');let po;do{po=shuf(tk.map((_,i)=>i))}while(po.map(i=>tk[i]).join(' ')===s);let pk=[],lock=false;
+ paint(`<p class="need">اسحب الكلمات لترتّب الجملة</p><h3>${esc(a)}</h3><div class="toks slot" data-drop id="sl"></div><div class="toks" id="pl"></div><div id="ms" aria-live="polite"></div>`,step/3);
+ const dr=()=>{$('sl').innerHTML=pk.map((i,n)=>`<button class="tk on" data-drag data-a="un" data-k="${n}">${esc(tk[i])}</button>`).join('');$('pl').innerHTML=po.filter(i=>!pk.includes(i)).map(i=>`<button class="tk" data-drag data-a="ad" data-i="${i}">${esc(tk[i])}</button>`).join('')};dr();
+ H.un=b=>{if(lock)return;pk.splice(+b.dataset.k,1);$('ms').innerHTML='';dr()};
+ H.ad=b=>{if(lock)return;pk.push(+b.dataset.i);chk()};
+ H.drop=(b,z,x,y)=>{if(lock)return;const mv=b.dataset.a==='un',v=mv?pk[+b.dataset.k]:+b.dataset.i;let at=[...$('sl').children].findIndex(c=>{const r=c.getBoundingClientRect();return y<r.top||(y<r.bottom&&x<r.left+r.width/2)});if(at<0)at=pk.length;if(mv){const k=+b.dataset.k;pk.splice(k,1);if(at>k)at--}pk.splice(at,0,v);$('ms').innerHTML='';chk()};
+ const chk=()=>{dr();if(pk.length<tk.length)return;const l=pk.map(i=>tk[i]),w=l.findIndex((x,i)=>x!==tk[i]);
+  if(w<0){lock=true;fx('ok');$('ms').innerHTML=`<div class="box"><p><b>ترتيب صحيح.</b></p><p class="en">${esc(s)}${/^(What|How|Where|When|Which|Why|Who|Did|Do|Is|Are|Should|Would|Will|Could|Can|Have)\b/.test(s)?'?':'.'}</p>${au([[TE,s]])}</div>`;foot('التالي',()=>{step++;R.b()});play([[TE,s]])}
+  else{fx('no');$('sl').children[w].className='tk bad shake';$('ms').innerHTML=`<div class="box no"><p>${w?`الترتيب صحيح حتى ${nm(tk[w-1])}. المس الكلمة التي بعدها لتعيدها.`:'ابدأ بالكلمة التي أولها حرف كبير. المس الكلمة لتعيدها.'}</p></div>`}near($('ms'))}},
+s(){const [who,sit,T]=M[cur].p,log=[],bub=(t,a)=>`<div class="bb en${a?' a':''}"><small dir="rtl" style="text-align:left">${a?'أنت':esc(who)}</small>${esc(t)}</div>`;
+ const nx=()=>{hush();if(step>=T.length){paint(`<p class="need">هذا حوارك كاملاً. ردّد مع الصوت.</p>${au(T.flatMap(t=>[[OT,t[0]],[AB,t[1]]]),{big:1,mark:i=>document.querySelectorAll('.bb').forEach((x,j)=>{x.classList.toggle('on',i===j);if(i===j)near(x)})})}<div class="ch">${log.join('')}</div>`,1);return foot('التالي',finish)}
+  const t=T[step];log.push(bub(t[0]));paint(`${step?'':`<p>${esc(sit)}</p>`}<p class="need">اختر ردك</p><div class="ch">${log.slice(-1).join('')}</div>${au([[OT,t[0]]])}<div id="qz"></div>`,step/T.length);play([[OT,t[0]]]);
+  const o=[[t[1],t[2]],[t[3],t[4]],[t[5],t[6]]];ask($('qz'),o.map(x=>x[0]),(i,g)=>three(o,i,g),()=>{log.push(bub(t[1],1));step++;nx()},()=>play([[AB,t[1]]]))};nx()}
 };
 home();
 }
