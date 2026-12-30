@@ -3,7 +3,7 @@
    o  = اختيار (الأول هو الصحيح، والترتيب يُخلط)      tf = صح أو خطأ
    ord= ترتيب كلمات لتكوين جملة                      m  = توصيل
    it = تصنيف في مجموعات                              pk = اختيار كل الصحيح
-   sp = تركيب حروف                                    say= سؤال محادثة
+   sp = تركيب حروف                                    say= سؤال محادثة     wr= خطوة كتابة
    ar = الترجمة   y = لماذا هذا صحيح   w = لماذا كل خيار خاطئ */
 
 /* الكلمة : [المعنى، الصورة، جملة، ترجمتها] ، الصورة التي تبدأ بـ # مرسومة في index.html */
@@ -236,6 +236,14 @@ const UNITS = [
   {say:"Say what you ate for dinner yesterday.", ar:"قولي ماذا أكلتِ على العشاء أمس.", start:"Yesterday, I ate …"},
   {say:"Say what you do on Saturdays.", ar:"قولي ماذا تفعلين أيام السبت.", start:"On Saturdays, I …"},
   {say:"Say a state verb and use it in a sentence.", ar:"قولي فعل شعور وضعيه في جملة.", start:"I love …"}
+ ]},
+ { k:"w", t:"اكتبي بنفسك: اهتمامك المميز", p:19, ex:"Write an email about your special interest", mail:{top:[["Subject","My Special Interest"]],hi:"Hello!",bye:"Bye!\nLujain"}, items:[
+  {wr:"My interest", ar:"ما اهتمامك المميز؟ اكتبي اسمه.", start:"My special interest is "},
+  {wr:"What it is", ar:"ما هو؟ اشرحيه في جملة قصيرة.", start:"It is "},
+  {wr:"How I started", ar:"كيف بدأتِ؟ تذكّري: البداية في الماضي، فالفعل ماضٍ.", start:"I started "},
+  {wr:"When and where I do it", ar:"متى تمارسينه؟ أين؟ تذكّري: عادة، فالفعل مضارع.", start:"I do it "},
+  {wr:"Why I like it", ar:"لماذا تحبينه؟ because معناها لأن.", start:"I love it because "},
+  {wr:"An unusual result", ar:"ما النتيجة الغريبة أو غير المتوقعة لهذا الاهتمام؟", start:"An unusual result of doing "}
  ]}
  ]},
 
@@ -362,6 +370,12 @@ const UNITS = [
   {say:"Decide what you will do after class.", ar:"قرري الآن ماذا ستفعلين بعد الدرس. (will)", start:"I will …"},
   {say:"Tell your partner what plans you have for the weekend.", ar:"ما خططك لعطلة نهاية الأسبوع؟ (going to)", start:"I am going to …"},
   {say:"Look at the weather and decide what you won’t do today.", ar:"انظري إلى الطقس وقرري ما لن تفعليه اليوم.", start:"I won’t …"}
+ ]},
+ { k:"w", t:"اكتبي بنفسك: غرفة أحلامك", p:31, ex:"Write an email to Young Architects", mail:{top:[["To","architect@youngarchitects.com"],["Subject","Redesigning my bedroom!"]],hi:"",bye:"Thank you!\nLujain"}, items:[
+  {wr:"Say hi", ar:"سلّمي وعرّفي بنفسك.", start:"Hi! My name is "},
+  {wr:"Windows", ar:"ماذا ستغيّرين في النوافذ؟ خطة مرتبة، فنستخدم going to.", start:"I’m going to change "},
+  {wr:"Walls", ar:"ماذا ستفعلين بالجدران؟ فكرة جاءت الآن، فنستخدم will.", start:"I think I will "},
+  {wr:"I won’t need …", ar:"ما الشيء الذي لن تحتاجيه في غرفتك؟", start:"I won’t need "}
  ]}
  ]},
 
@@ -501,6 +515,11 @@ const UNITS = [
   {say:"Write a very unlikely future plan for yourself.", ar:"قولي خطة احتمالها ضعيف جداً لك.", start:"I might …"},
   {say:"Say this sentence to check information: “Your mom is an engineer, isn’t she?”", ar:"قولي هذه الجملة لتتأكدي من معلومة.", start:"Your mom is an engineer, isn’t she?"},
   {say:"Say this sentence to confirm the information: “You’re new here, aren’t you?”", ar:"قولي هذه الجملة لتتأكدي من معلومة.", start:"You’re new here, aren’t you?"}
+ ]},
+ { k:"w", t:"اكتبي بنفسك: أنا بعد 15 سنة", p:43, ex:"Write about your plans for the future", mail:{ttl:"Me 15 Years from Now",top:[],hi:"",bye:"Lujain"}, items:[
+  {wr:"100%", ar:"خطة أنتِ متأكدة منها. أضيفي السبب بعد because.", start:"I’m going to "},
+  {wr:"50%", ar:"شيء ممكن، ربما يحدث.", start:"I may ", alt:["I may not "]},
+  {wr:"30%", ar:"شيء احتماله قليل.", start:"I might ", alt:["I might not "]}
  ]}
  ]},
 
@@ -627,6 +646,14 @@ const UNITS = [
   {say:"Tell your partner something they shouldn’t do when cooking.", ar:"قولي شيئاً لا ينبغي فعله أثناء الطبخ.", start:"You had better not …"},
   {say:"Tell your partner what foods to eat if they don’t eat meat.", ar:"ماذا يأكل من لا يأكل اللحم؟", start:"If you don’t eat meat, eat …"},
   {say:"Explain why breakfast is important.", ar:"اشرحي لماذا الفطور مهم.", start:"Breakfast is important because …"}
+ ]},
+ { k:"w", t:"اكتبي بنفسك: نصائح لرياضي", p:55, ex:"Write your article: Food Advice for a Local Sports Person", mail:{top:[],hi:"",bye:"Lujain"}, items:[
+  {wr:"Advice for", ar:"لمن هذه النصائح؟ اكتبي اسم الرياضي أو الرياضية.", start:"Food Advice for ", np:1},
+  {wr:"Dos", ar:"ماذا ينبغي أن يأكل أو يشرب؟ She للبنت، He للولد.", start:"She should ", alt:["He should "]},
+  {wr:"Dos", ar:"تحذير مهم: ماذا يجدر به أن يفعل؟", start:"She had better ", alt:["He had better "]},
+  {wr:"Don’ts", ar:"ماذا لا ينبغي أن يأكل؟", start:"She shouldn’t ", alt:["He shouldn’t "]},
+  {wr:"Don’ts", ar:"تحذير: ما الذي يجدر به ألّا يفعله؟", start:"She had better not ", alt:["He had better not "]},
+  {wr:"Don’t forget", ar:"ذكّريه بشيء مهم في النهاية.", start:"Don’t forget "}
  ]}
  ]}
 ];
