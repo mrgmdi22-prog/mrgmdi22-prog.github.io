@@ -40,7 +40,7 @@ const DICT = {
   entrance:["مدخل","🚪","This is the entrance.","هذا هو المدخل."],
   fridge:["ثلاجة","#fridge","See what’s in the fridge.","انظري ماذا في الثلاجة."],
   gate:["بوابة","#gate","The gate is locked.","البوابة مقفلة."],
-  key:["مفتاح","🔑","The key is in the lockbox.","المفتاح في صندوق الأقفال."],
+  key:["مفتاح","🔑","The key is in the lockbox.","المفتاح في صندوق المفاتيح."],
   layout:["مخطط البيت","#layout","This is the layout of the house.","هذا مخطط البيت."],
   materials:["مواد البناء","🧱🪵","The house has strong materials.","في البيت مواد قوية."],
   measurements:["قياسات","📏","These are the measurements.","هذه هي القياسات."],
@@ -174,7 +174,7 @@ const UNITS = [
  ]},
  { k:"r", t:"قصة الصديقات الثلاث", p:14, ex:"Listen and read the story", read:"افتحي كتابك صفحة 14، واقرئي قصة Chloe مع صديقتيها.", items:[
   {q:"Choose a title.", o:["Making New Friends","Losing a Friend","The Video Game Tournament"], ar:"اختاري عنواناً للقصة.", y:"في القصة تتعرف Lia على صديقة جديدة اسمها Ava، فالعنوان عن تكوين صداقات جديدة.", w:["معناه «فقدان صديقة»، لكن Chloe بقيت صديقتها.","معناه «بطولة ألعاب الفيديو»، ولا توجد بطولة في القصة."]},
-  {q:"What kind of relationship do Lia and Chloe have?", o:["They have a very special friendship.","They are sisters.","They are not friends."], ar:"ما نوع العلاقة بين Lia مع Chloe؟", y:"تقول القصة إنهما أعز صديقتين وبينهما صداقة مميزة جداً.", w:["لم تقل القصة إنهما أختان.","بالعكس، هما أعز صديقتين."]},
+  {q:"What kind of relationship do Lia and Chloe have?", o:["They have a very special friendship.","They are sisters.","They are not friends."], ar:"ما نوع العلاقة بين الصديقتين Lia، Chloe؟", y:"تقول القصة إنهما أعز صديقتين وبينهما صداقة مميزة جداً.", w:["لم تقل القصة إنهما أختان.","بالعكس، هما أعز صديقتين."]},
   {q:"Why was Lia upset?", o:["Chloe met a new friend at school.","She lost a game.","Her house was messy."], ar:"لماذا كانت Lia منزعجة؟", y:"لأن Chloe قابلت صديقة جديدة ودعتها في وقتهما الخاص.", w:["لم تخسر Lia أي لعبة.","البيت الذي يكون فوضوياً عادة هو بيت Chloe، وليس سبب الانزعاج."]},
   {q:"How was Chloe’s house different from normal?", o:["It was tidy.","It was noisy.","It was enormous."], ar:"كيف كان بيت Chloe مختلفاً عن المعتاد؟", y:"قالت Lia: كل شيء مرتب! بيتك عادة فوضوي.", w:["لم تذكر القصة أي ضجيج.","لم تتحدث القصة عن حجم البيت."]},
   {q:"How did Ava react when she met Lia?", o:["She said hi and smiled.","She was unfriendly.","She left the room."], ar:"كيف تصرفت Ava عندما قابلت Lia؟", y:"سلّمت Ava عليها وصافحتها مبتسمة.", w:["كانت Ava ودودة. التي لم تبتسم هي Lia.","بالعكس، دخلت Ava الغرفة."]},
@@ -215,7 +215,7 @@ const UNITS = [
   {q:"Toy voyaging is ___.", o:["a popular hobby","a kind of soap","an old art form in Saudi Arabia"], ar:"السفر مع الألعاب هو …", y:"هي هواية مشهورة يصوّر فيها الناس ألعابهم في أماكن مميزة.", w:["الصابون مع تايلاند.","هذا وصف السدو."]},
   {q:"Toy voyaging might have started ___.", o:["with a French movie","in Texas","three years ago"], ar:"ربما بدأ السفر مع الألعاب …", y:"يعتقد بعض الناس أن البداية كانت من فيلم فرنسي.", w:["في تكساس بدأ تزيين الخيوط.","هذه مدة هواية Rose صفحة 18."]},
   {q:"In Thailand, you can ___.", o:["see amazing art made from soap","make Al Sadu","ride a camel"], ar:"في تايلاند يمكنك أن …", y:"ينحت بعض الناس في تايلاند فناً مذهلاً من الصابون.", w:["السدو من تراث السعودية.","لم يذكر النص الجمال."]},
-  {q:"Al Sadu is one of ___.", o:["the oldest art forms in Saudi Arabia","the newest hobbies in France","the biggest cities"], ar:"السدو واحد من …", y:"السدو من أقدم الفنون في المملكة العربية السعودية.", w:["السدو قديم، وهو سعودي.","السدو فن، وليس مدينة."]},
+  {q:"Al Sadu is one of ___.", o:["the oldest art forms in Saudi Arabia","the newest hobbies in France","the biggest cities"], ar:"السدو من …", y:"السدو من أقدم الفنون في المملكة العربية السعودية.", w:["السدو قديم، وهو سعودي.","السدو فن، وليس مدينة."]},
   {q:"Al Sadu designs use bright ___.", o:["and dark colors","soap and water","toys and photos"], ar:"تصاميم السدو تستخدم ألواناً زاهية …", y:"السدو يخلط الألوان الزاهية مع الداكنة.", w:["الصابون في تايلاند.","هذه هواية السفر مع الألعاب."]}
  ]},
  { k:"b", t:"تحدي مراجعة الوحدة", p:21, ex:"Unit Review: Play and answer", items:[
@@ -252,10 +252,10 @@ const UNITS = [
  st:[
  { k:"v", t:"كلمات البيت", p:22, words:["architect","basement","design","entrance","fridge","gate","key","layout","materials","measurements","oven","phone","screen","Wi-Fi"] },
  { k:"v", t:"انظري واكتشفي الكلمة", p:23, ex:"Look and write", items:[
-  {pic:"key", q:"The ___ is in the lockbox.", o:["key","gate","screen"], ar:"المفتاح في صندوق الأقفال.", y:"الصورة لمفتاح، نفتح به الباب: key."},
+  {pic:"key", q:"The ___ is in the lockbox.", o:["key","gate","screen"], ar:"المفتاح في صندوق المفاتيح.", y:"الصورة لمفتاح، نفتح به الباب: key."},
   {pic:"oven", q:"This is an ___.", o:["oven","entrance","architect"], ar:"هذا فرن.", y:"نطبخ الطعام ونخبز فيه، فهو oven."},
-  {pic:"Wi-Fi", q:"This is the ___.", o:["Wi-Fi","fridge","key"], ar:"هذا جهاز الواي فاي.", y:"الجهاز الذي يوصلنا بالإنترنت دون أسلاك هو Wi-Fi."},
-  {pic:"phone", q:"This is a ___.", o:["phone","gate","layout"], ar:"هذا هاتف.", y:"نتصل به على الآخرين، فهو phone."},
+  {pic:"Wi-Fi", q:"This is the ___.", o:["Wi-Fi","fridge","key"], ar:"هذا جهاز الواي فاي.", y:"الجهاز الذي يصلنا بالإنترنت دون أسلاك هو Wi-Fi."},
+  {pic:"phone", q:"This is a ___.", o:["phone","gate","layout"], ar:"هذا هاتف.", y:"نستخدمه للاتصال بالآخرين، فهو phone."},
   {pic:"materials", q:"These are strong ___.", o:["materials","measurements","screens"], ar:"هذه مواد قوية.", y:"الطوب مع الخشب نبني بهما البيت، فهي materials.", w:["measurements معناها القياسات، وهي أرقام.","screens معناها شاشات."]},
   {pic:"layout", q:"This is the ___ of the house.", o:["layout","oven","gate"], ar:"هذا مخطط البيت.", y:"رسمة توزيع الغرف من الأعلى نسميها layout."},
   {pic:"screen", q:"This is a TV ___.", o:["screen","fridge","basement"], ar:"هذه شاشة تلفاز.", y:"نشاهد عليها الأفلام، فهي screen."},
@@ -292,7 +292,7 @@ const UNITS = [
   {q:"Then we ___ look around the neighborhood. — Great!", o:["will","won’t"], ar:"ثم سنتجول في الحي. — رائع!", y:"الرد كان Great! أي أن الخطة جميلة وستحدث: will.", w:["won’t معناها لن نتجول، ولا يناسبها رد «رائع»."]}
  ]},
  { k:"g", t:"ركّبي الجملة", p:25, ex:"Complete using will or won’t", items:[
-  {clue:"This pizza was awful! (buy / again)", pic:"🍕🤢", ord:["I","won’t","buy it","again!"], ar:"هذه البيتزا فظيعة! لن أشتريها مرة أخرى!", y:"البيتزا سيئة، فلن نشتريها: won’t ثم الفعل buy كما هو."},
+  {clue:"This pizza was awful! (buy / again)", pic:"🍕🤢", ord:["I","won’t","buy it","again!"], ar:"كانت هذه البيتزا فظيعة! لن أشتريها مرة أخرى!", y:"البيتزا سيئة، فلن نشتريها: won’t ثم الفعل buy كما هو."},
   {clue:"I can’t find the keys! (look / entrance)", pic:"🔑❓", ord:["I","will","look","in the entrance."], ar:"لا أجد المفاتيح! سأبحث في المدخل.", y:"قرار الآن: will ثم الفعل look كما هو."},
   {clue:"It’s so hot here! (wear / coat)", pic:"🥵🧥", ord:["I","won’t","wear","my coat."], ar:"الجو حار جداً! لن ألبس معطفي.", y:"الجو حار، فلا نحتاج المعطف: won’t."},
   {clue:"The gate is locked. (get / keys)", pic:"🔒", ord:["I","will","get","the keys."], ar:"البوابة مقفلة. سأحضر المفاتيح.", y:"البوابة مقفلة، فنحتاج المفاتيح: will."},
