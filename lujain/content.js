@@ -31,7 +31,7 @@ const DICT = {
   unfriendly:["غير ودود","😠","The racoons were unfriendly.","كانت حيوانات الراكون غير ودودة."],
   unkind:["غير لطيف","💔","Some kids were unkind to me.","كان بعض الأطفال غير لطفاء معي."],
   unlucky:["غير محظوظ","🌧️","He was unlucky.","كان غير محظوظ."],
-  untidy:["غير مرتب","🧦","I have a very untidy room.","غرفتي غير مرتبة أبداً."],
+  untidy:["غير مرتب","🧦","I have a very untidy room.","غرفتي غير مرتبة على الإطلاق."],
   unusual:["غير معتاد، غريب","🦄","People have unusual interests.","لدى الناس اهتمامات غير معتادة."],
   // Unit 2
   architect:["مهندس معماري","📐👩‍💼","The architect made the perfect home.","صمّم المعماري البيت المثالي."],
@@ -134,7 +134,7 @@ const UNITS = [
  ]},
  { k:"l", t:"القاعدة: الآن أم في الماضي؟", p:12, slides:[
   {h:"المضارع البسيط", en:"Simple Present", pic:"🔁", tx:"نستخدمه لشيء نفعله **دائماً أو كل يوم**، أو لشعور وحقيقة ثابتة.", ex:[["I *love* playing hockey.","أحب لعب الهوكي."],["I *win* a lot of football games.","أفوز في كثير من مباريات كرة القدم."]]},
-  {h:"انتبهي: مع هي أو هو نضيف s", en:"she / he / it → s", pic:"➕", tx:"إذا كان الفاعل **هي أو هو أو شيئاً واحداً** نضيف حرف s في آخر الفعل.", ex:[["She *paints* wonderful pictures.","هي ترسم لوحات رائعة."]]},
+  {h:"انتبهي: مع هي أو هو نضيف s", en:"she / he / it → s", pic:"➕", tx:"إذا كان الفاعل **هي أو هو أو شيئاً واحداً** نضيف حرف s في آخر الفعل، وأحياناً es مثل: go → goes", ex:[["She *paints* wonderful pictures.","هي ترسم لوحات رائعة."]]},
   {h:"الماضي البسيط", en:"Simple Past", pic:"⏪", tx:"نستخدمه لشيء **حدث وانتهى**. الكلمات yesterday (أمس)، last week (الأسبوع الماضي) تخبرك أن الجملة في الماضي.", ex:[["I *loved* the game on Saturday.","أحببت المباراة يوم السبت."],["She *painted* an amazing landscape yesterday.","رسمت منظراً مذهلاً أمس."]]},
   {h:"أفعال مشاغبة تغيّر شكلها", en:"win → won", pic:"🔀", tx:"أغلب الأفعال نضيف في آخرها ed، لكن بعضها **يتغيّر كله**، فنحفظه جيداً.", ex:[["My team *won* last Saturday.","فاز فريقي السبت الماضي."],["win → *won*, go → *went*, have → *had*, run → *ran*","يفوز، يذهب، يملك، يركض"]]},
   {h:"كيف نقول «لا»؟", en:"don’t / didn’t", pic:"🙅‍♀️", tx:"في المضارع نستخدم don’t. في الماضي نستخدم didn’t، **ثم يعود الفعل إلى أصله**.", ex:[["I *don’t watch* movies on Mondays.","لا أشاهد الأفلام يوم الاثنين."],["I *didn’t watch* the movie because I was busy.","لم أشاهد الفيلم لأنني كنت مشغولة."]]},
@@ -172,7 +172,7 @@ const UNITS = [
   {clue:"This morning …", pic:"👧🥣🧃", sug:1, ord:["This morning,","she","had","breakfast."], ar:"هذا الصباح تناولت فطورها.", y:"الفطور انتهى، فالفعل في الماضي: have → had"},
   {clue:"Every morning, …", pic:"⏰🛏️", sug:1, ord:["Every morning,","he","wakes up","early."], ar:"كل صباح يستيقظ مبكراً.", y:"Every تعني عادة، فنستخدم المضارع، ومع he نضيف s: wakes"}
  ]},
- { k:"r", t:"قصة الصديقات الثلاث", p:14, ex:"Listen and read the story", read:"افتحي كتابك صفحة 14، واقرئي قصة Chloe مع صديقاتها.", items:[
+ { k:"r", t:"قصة الصديقات الثلاث", p:14, ex:"Listen and read the story", read:"افتحي كتابك صفحة 14، واقرئي قصة Chloe مع صديقتيها.", items:[
   {q:"Choose a title.", o:["Making New Friends","Losing a Friend","The Video Game Tournament"], ar:"اختاري عنواناً للقصة.", y:"في القصة تتعرف Lia على صديقة جديدة اسمها Ava، فالعنوان عن تكوين صداقات جديدة.", w:["معناه «فقدان صديقة»، لكن Chloe بقيت صديقتها.","معناه «بطولة ألعاب الفيديو»، ولا توجد بطولة في القصة."]},
   {q:"What kind of relationship do Lia and Chloe have?", o:["They have a very special friendship.","They are sisters.","They are not friends."], ar:"ما نوع العلاقة بين Lia مع Chloe؟", y:"تقول القصة إنهما أعز صديقتين وبينهما صداقة مميزة جداً.", w:["لم تقل القصة إنهما أختان.","بالعكس، هما أعز صديقتين."]},
   {q:"Why was Lia upset?", o:["Chloe met a new friend at school.","She lost a game.","Her house was messy."], ar:"لماذا كانت Lia منزعجة؟", y:"لأن Chloe قابلت صديقة جديدة ودعتها في وقتهما الخاص.", w:["لم تخسر Lia أي لعبة.","البيت الذي يكون فوضوياً عادة هو بيت Chloe، وليس سبب الانزعاج."]},
@@ -202,7 +202,7 @@ const UNITS = [
   {q:"What is Rose’s special interest?", o:["Rose’s special interest is origami.","Rose’s special interest is cooking.","Rose’s special interest is football."], ar:"ما اهتمام Rose المميز؟", y:"بدأت رسالتها بأن اهتمامها المميز هو origami.", w:["cooking يعني الطبخ، ولم تذكره.","football يعني كرة القدم، ولم تذكرها."]},
   {q:"What is origami?", o:["making models with paper","painting pictures","riding a bike"], ar:"ما هو الأوريغامي؟", y:"هو فن نصنع فيه أشكالاً رائعة بالورق فقط.", w:["الرسم فن آخر يحتاج ألواناً.","هذه رياضة، وليست فناً بالورق."]},
   {q:"How did Rose’s interest start?", o:["She found a book about origami.","Her teacher helped her.","She saw a movie."], ar:"كيف بدأ اهتمام Rose؟", y:"بعد يوم فظيع وجدت كتاباً عن الأوريغامي على الرصيف.", w:["لم تذكر معلمة.","لم تذكر فيلماً."]},
-  {q:"What are two benefits of origami?", o:["It is relaxing and helps her to be tidy.","It is noisy and messy.","It is easy and cheap."], ar:"ما فائدتان للأوريغامي؟", y:"قالت إنه مريح جداً، وإنه ساعدها لتصبح مرتبة.", w:["noisy ثم messy معناهما مزعج ثم فوضوي، وهاتان ليستا فائدتين.","لم تتحدث عن السهولة أو السعر."]},
+  {q:"What are two benefits of origami?", o:["It is relaxing and helps her to be tidy.","It is noisy and messy.","It is easy and cheap."], ar:"اذكري فائدتين للأوريغامي.", y:"قالت إنه مريح جداً، وإنه ساعدها لتصبح مرتبة.", w:["noisy ثم messy معناهما مزعج ثم فوضوي، وهاتان ليستا فائدتين.","لم تتحدث عن السهولة أو السعر."]},
   {q:"What can Rose do at the origami club?", o:["make shapes and watch videos about origami","play football","bake cookies"], ar:"ماذا تفعل Rose في النادي؟", y:"مع صديقاتها تصنع أشكالاً مختلفة وتشاهد مقاطع عن الأوريغامي.", w:["كرة القدم ليست في نادي الأوريغامي.","الخبز في الوحدة الرابعة."]}
  ]},
  { k:"v", t:"سرّ un", p:19, ex:"Read and write", hint:"المقطع un في أول الكلمة يقلب معناها: لطيف ← غير لطيف", items:[
@@ -351,7 +351,7 @@ const UNITS = [
   {q:"Architects will change the layout of the football stadium.", tf:1, ar:"سيغيّر المعماريون مخطط الملعب.", y:"صح، ذكر النص أنهم سيغيّرون مخطط الملعب: layout."},
   {q:"The stadiums won’t look different.", tf:0, ar:"لن تبدو الملاعب مختلفة.", y:"خطأ، سيغيّرون واجهة الملعب لتصبح أجمل، فستبدو مختلفة."},
   {q:"Jeddah Tower is empty inside for now.", tf:1, ar:"برج جدة فارغ من الداخل حتى الآن.", y:"صح، لا أحد يسكن فيه بعد لأن العمال ما زالوا يبنونه."},
-  {q:"The tower will be built with traditional materials, like wood.", tf:0, ar:"سيُبنى البرج بمواد تقليدية مثل الخشب.", y:"خطأ، المواد حديثة وقوية: خرسانة، حديد، زجاج."},
+  {q:"The tower will be built with traditional materials, like wood.", tf:0, ar:"سيُبنى البرج بمواد تقليدية مثل الخشب.", y:"خطأ، المواد حديثة وقوية: خرسانة، فولاذ، زجاج."},
   {q:"There will be more people living in cities in 2030.", tf:1, ar:"سيزيد عدد سكان المدن في عام 2030.", y:"صح، ستكبر المدن لأن الناس ينتقلون إليها."},
   {q:"In the Farmhouse, people will grow their own food.", tf:1, ar:"في مبنى Farmhouse سيزرع الناس طعامهم بأنفسهم.", y:"صح، سيزرعون طعامهم بدلاً من شرائه."}
  ]},
@@ -427,7 +427,7 @@ const UNITS = [
   {q:"My brother ___ graduate as a journalist next year.", o:["is going to","are going to","am going to"], ar:"سيتخرج أخي صحفياً العام القادم.", y:"My brother شخص واحد (هو)، فنستخدم is.", w:["are مع you أو we أو they.","am مع I فقط."]},
   {q:"I think I ___ ask him for his opinion.", o:["may","is going to","are going to"], ar:"أظن أنني قد أسأله عن رأيه.", y:"I think معناها أظن، أي ليس أكيداً، فنستخدم may. (وكلمة might صحيحة أيضاً)", w:["is لا تأتي مع I.","are لا تأتي مع I."]},
   {q:"There is a journalist here. You ___ get some answers from her, too.", o:["may","is going to","am going to"], ar:"توجد صحفية هنا. ربما تحصل على إجابات منها أيضاً.", y:"شيء ممكن وليس أكيداً، فنستخدم may. (وكلمة might صحيحة أيضاً)", w:["is لا تأتي مع you.","am لا تأتي مع you."]},
-  {q:"Oh, wait. I don’t think we ___ have much time.", o:["are going to","is going to","am going to"], ar:"انتظر. لا أظن أن لدينا وقتاً كثيراً.", y:"مع we نستخدم are. وأمّها قادمة بعد 15 دقيقة.", w:["is مع she أو he أو it.","am مع I فقط."]},
+  {q:"Oh, wait. I don’t think we ___ have much time.", o:["are going to","is going to","am going to"], ar:"انتظر. لا أظن أن لدينا وقتاً كثيراً.", y:"مع we نستخدم are. فالأم ستصل بعد 15 دقيقة.", w:["is مع she أو he أو it.","am مع I فقط."]},
   {q:"We ___ do this quickly then. Come on!", o:["are going to","am going to","is going to"], ar:"إذن سنفعل هذا بسرعة. هيا!", y:"مع we نستخدم are، والقرار أكيد: هيا!", w:["am مع I فقط.","is مع she أو he أو it."]}
  ]},
  { k:"g", t:"اقرئي العلامة", p:37, ex:"Look at the pictures and write sentences", hint:"✔ أكيد    ❓ ربما    ✘ لن يحدث", items:[
@@ -452,7 +452,7 @@ const UNITS = [
   {pic:"gallery", q:"Sometimes they may perform in an art ___ during an exhibit.", o:["gallery","airport","job"], ar:"أحياناً قد يؤدون عرضاً في معرض فني.", y:"art gallery معناها معرض فني."},
   {pic:"📺🗞️", q:"You may listen to the ___ on TV.", o:["news","stage","office"], ar:"قد تستمعين إلى الأخبار في التلفاز.", y:"نشاهد في التلفاز نشرة الأخبار: news."},
   {pic:"factory", q:"My dad works in a ___.", o:["factory","news","job"], ar:"يعمل أبي في مصنع.", y:"المبنى الذي تُصنع فيه الأشياء هو factory."},
-  {pic:"office", q:"He has an ___.", o:["office","stage","work"], ar:"لديه مكتب.", y:"قبل الفراغ an، فالكلمة تبدأ بصوت علة: office."},
+  {pic:"office", q:"He has an ___.", o:["office","stage","work"], ar:"لديه مكتب.", y:"قبل الفراغ an، فالكلمة التالية تبدأ بحرف متحرك (a, e, i, o, u): office."},
   {pic:"meetings", q:"… where he has many ___ every day.", o:["meetings","airport","stage"], ar:"… حيث لديه اجتماعات كثيرة كل يوم.", y:"many معناها كثير، فنحتاج كلمة جمع: meetings."},
   {q:"My parents are flight attendants. They ___ long hours.", o:["work","office","news"], ar:"والداي مضيفا طيران. يعملان ساعات طويلة.", y:"بعد They نحتاج فعلاً: work أي يعملون."},
   {pic:"airport", q:"They also wait at the ___ for a long time.", o:["airport","gallery","factory"], ar:"ينتظران أيضاً في المطار وقتاً طويلاً.", y:"الطائرات في المطار: airport."},
@@ -494,9 +494,9 @@ const UNITS = [
   {q:"How many months will it take for most university graduates to start working?", o:["6 months","34 months","47 months"], ar:"كم شهراً يحتاج أكثر الخريجين ليبدؤوا العمل؟", y:"سيبدأ أكثرهم العمل خلال 6 أشهر من التخرج.", w:["34 هو عمر، وليس أشهراً.","47 نسبة مئوية."]},
   {q:"What percentage (%) of workers are younger than 34 years old?", o:["47%","34%","15%"], ar:"ما نسبة العاملين الأصغر من 34 سنة؟", y:"كُتب في الصفحة: حوالي 47%.", w:["34 هو العمر، وليس النسبة.","15 من رقم 15,000 وظيفة."]},
   {q:"The workforce refers to everyone who has a ___ or is looking for work.", o:["job","factory","future"], ar:"القوى العاملة هي كل من لديه وظيفة أو يبحث عن عمل.", y:"من يعمل فإن لديه job أي وظيفة.", w:["factory معناها مصنع.","future معناها مستقبل."]},
-  {q:"Jobs can change because of new technology and what businesses ___.", o:["need","job","managers"], ar:"تتغير الوظائف بسبب التقنية الجديدة وما تحتاجه الشركات.", y:"بعد businesses نحتاج فعلاً: need أي تحتاج.", w:["job اسم معناه وظيفة، ونحن نحتاج فعلاً.","managers اسم معناه مدراء، ونحن نحتاج فعلاً."]},
-  {q:"More people are working as doctors, engineers, and ___.", o:["managers","technology","factory"], ar:"يعمل المزيد من الناس أطباء ومهندسين ومدراء.", y:"القائمة كلها أسماء مهن بالجمع، فنختار managers.", w:["technology تقنية، وليست مهنة.","factory مصنع، وليس مهنة."]},
-  {q:"There will be more jobs in ___, like artificial intelligence.", o:["technology","need","managers"], ar:"ستوجد وظائف أكثر في التقنية، مثل الذكاء الاصطناعي.", y:"الذكاء الاصطناعي نوع من التقنية: technology.", w:["need فعل معناه يحتاج.","managers معناها مدراء."]},
+  {q:"Jobs can change because of new technology and what businesses ___.", o:["need","job","managers"], ar:"تتغير الوظائف بسبب التقنية الجديدة وما تحتاجه الشركات.", y:"بعد businesses نحتاج فعلاً: need أي تحتاج.", w:["job اسم معناه وظيفة، ونحن نحتاج فعلاً.","managers اسم معناه مديرون، ونحن نحتاج فعلاً."]},
+  {q:"More people are working as doctors, engineers, and ___.", o:["managers","technology","factory"], ar:"يعمل المزيد من الناس أطباء ومهندسين ومديرين.", y:"القائمة كلها أسماء مهن بالجمع، فنختار managers.", w:["technology تقنية، وليست مهنة.","factory مصنع، وليس مهنة."]},
+  {q:"There will be more jobs in ___, like artificial intelligence.", o:["technology","need","managers"], ar:"ستوجد وظائف أكثر في التقنية، مثل الذكاء الاصطناعي.", y:"الذكاء الاصطناعي نوع من التقنية: technology.", w:["need فعل معناه يحتاج.","managers معناها مديرون."]},
   {q:"People who work in a ___ may need to learn new skills.", o:["factory","technology","managers"], ar:"من يعمل في مصنع قد يحتاج إلى تعلم مهارات جديدة.", y:"قبل الفراغ a، ونحتاج مكان عمل واحداً: factory.", w:["technology لا تأتي قبلها a هنا.","managers جمع، ولا تأتي قبله a."]},
   {q:"Workers need to keep learning to be ready for the ___.", o:["future","factory","need"], ar:"يحتاج العاملون أن يستمروا في التعلم ليستعدوا للمستقبل.", y:"نستعد لما سيأتي، أي المستقبل: future.", w:["نتعلم لنستعد للمستقبل، لا للمصنع وحده.","need فعل، وبعد the نحتاج اسماً."]}
  ]},
@@ -564,13 +564,13 @@ const UNITS = [
  ]},
  { k:"g", t:"ركّبي الجملة", p:48, ex:"Read and write full sentences", items:[
   {clue:"Should / use / sugar / mixture?", pic:"#sugar", ord:["Should","I","use","sugar","in the mixture?"], ar:"هل أستخدم السكر في الخليط؟", y:"في السؤال تأتي Should أولاً، ثم I، ثم الفعل."},
-  {clue:"We / better / add / more / water.", pic:"💧", ord:["We","had better","add","more water."], ar:"يجدر بنا أن نضيف ماءً أكثر.", y:"لا ننسى had قبل better، ثم الفعل كما هو: add."},
+  {clue:"We / better / add / more / water.", pic:"💧", ord:["We","had better","add","more water."], ar:"يجدر بنا أن نضيف المزيد من الماء.", y:"لا ننسى had قبل better، ثم الفعل كما هو: add."},
   {clue:"You / better / turn / oven / off / when / finish.", pic:"#oven", ord:["You","had better","turn","the oven off","when you finish."], ar:"يجدر بكِ أن تطفئي الفرن عندما تنتهين.", y:"had better ثم turn كما هو. turn off معناها أطفئي."},
   {clue:"You / should / not / mix / water / milk.", pic:"💧🥛", ord:["You","should not","mix","water","with milk."], ar:"لا ينبغي أن تخلطي الماء مع الحليب.", y:"should not معناها لا ينبغي، ثم الفعل كما هو: mix."},
   {clue:"We / better / not / forget / add / chocolate.", pic:"🍫", ord:["We","had better","not","forget","to add chocolate."], ar:"يجدر بنا ألّا ننسى إضافة الشوكولاتة.", y:"not تأتي بعد better مباشرة، ثم الفعل forget."},
   {clue:"Should / make / pancakes?", pic:"🥞", ord:["Should","we","make","pancakes?"], ar:"هل نصنع الفطائر؟", y:"سؤال، فتأتي Should أولاً، ثم الفاعل، ثم الفعل."}
  ]},
- { k:"g", t:"دائرة أم خط؟", p:49, ex:"Circle the advice and underline the warnings", items:[
+ { k:"g", t:"صنّفي: نصيحة أم تحذير؟", p:49, ex:"Circle the advice and underline the warnings", items:[
   {q:"Advice or warning?", ar:"should أو shouldn’t نصيحة، أما ’d better فتحذير.", bins:["💡 advice","⚠️ warning"], it:[["You should buy all your ingredients before you begin.",0,"فيها should، فهي نصيحة."],["You’d better wash your hands.",1,"فيها ’d better، فهي تحذير."],["You’d better not forget the sugar.",1,"فيها ’d better not، فهي تحذير من النسيان."],["You shouldn’t add too much, though.",0,"فيها shouldn’t، فهي نصيحة بعدم الفعل."],["You should bake the cake in the oven.",0,"فيها should، فهي نصيحة."],["You’d better watch the clock.",1,"فيها ’d better، فهي تحذير: راقبي الساعة!"]]}
  ]},
  { k:"r", t:"تجربة Layla", p:50, ex:"Story: read and scan", read:"افتحي كتابك صفحة 50، واقرئي قصة Layla.", items:[

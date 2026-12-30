@@ -97,7 +97,7 @@ h1,h2,h3,p{margin:0}.en{direction:ltr;unicode-bidi:isolate;font-family:Fredoka,C
 .conf{position:fixed;top:-24px;width:14px;height:20px;border-radius:4px;pointer-events:none;z-index:9;animation:fall linear forwards}
 .play:has(.in>.nav){padding-bottom:0}
 </style></head><body><div id="app"></div>
-<script src="content.js?v=6"></script><script src="correct.js?v=1"></script>
+<script src="content.js?v=7"></script><script src="correct.js?v=2"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app');
@@ -267,7 +267,7 @@ function review(){const g=G0,m=g.s.mail,st=g.s.items,T=st.map((_,i)=>wtxt(i).tri
 /* نتيجة السؤال مع الشرح */
 function good(x,clean,spoken,wrongs){const g=G0;if(g.test)return mark(x,clean);if(clean){g.streak++;if(!g.again)g.first++}else{g.streak=0;if(!g.again){g.miss.push(x._||x);g.wrong?.push(x._||x)}}
  snd.ok();if(clean&&g.streak%5===0){confetti(24)}
- const h=!clean?'الآن فهمناها!':g.streak>=3?`${g.streak} إجابات متتالية يا لجين! ⚡`:pick(YES);
+ const h=!clean?'الآن فهمناها!':g.streak>=3?`${g.streak} ${g.streak>10?'إجابة متتالية':'إجابات متتالية'} يا لجين! ⚡`:pick(YES);
  sheet('',h,`<div class="why">✅ ${fmt(x.y)}</div>${wrongs&&wrongs.length?`<ul class="wr">${wrongs.map(w=>`<li>✖ ${fmt(w)}</li>`).join('')}</ul>`:''}`,'التالي',next);
  const a=$('.q .ar');if(a)a.hidden=false;$('#tr')?.remove();if(spoken){const v=turn;setTimeout(()=>{if(turn===v)say(spoken)},450);$('.play .hr')?.remove();$('.sheet .tx').insertAdjacentHTML('beforeend','<div class="hr" style="justify-content:flex-start"><button class="mini">🔈 أعيديها</button><button class="mini">🐢 ببطء</button></div>');$$('.sheet .mini').forEach((b,i)=>b.onclick=()=>say(spoken,i===1))}
  $('.prog i').style.width=(g.k+1)/g.q.length*100+'%'}
@@ -309,9 +309,9 @@ function slide(s){const g=G0;shell(`<div class="card less"><div class="t"><span 
 
 function finish(){keep({t:'u',u:G0.u.id});const g=G0,was=done(g.u)===g.u.st.length,r=g.browse?1:g.first/g.n,n=r>=.85?3:r>=.55?2:1,id=sid(g.u,g.i);S.st[id]=Math.max(S.st[id]||0,n);save();snd.win();confetti();
  const full=!was&&done(g.u)===g.u.st.length,nx=g.u.st.findIndex((_,i)=>i>g.i&&!got(g.u,i));
- app.innerHTML=`<main class="play"><div class="in end">${full?`<div class="badge">${g.u.badge}</div><h2>مبروك يا لجين!</h2><p>أنتِ الآن ${g.u.hero}</p>`:`${fox('h')}<div class="big">${stars(n)}</div><h2>${n===3?'مذهلة يا لجين!':n===2?'رائعة يا لجين!':'أحسنتِ يا لجين!'}</h2><p>${g.s.k==='w'?'كتبتِ نصاً كاملاً بالإنجليزية بنفسك! أريه لمعلمك أو لأهلك.':g.browse?'أنهيتِ البطاقات كلها. الآن جرّبي التحدي!':`أجبتِ ${g.first} من ${g.n} من أول محاولة.${n<3?' أعيديها لتجمعي النجوم الثلاث!':''}`}</p>`}<div class="nav" style="flex-wrap:wrap">${full&&allDone()?'<button class="btn" id="ct">🏅 شهادتي</button>':nx>=0?'<button class="btn" id="go">المحطة التالية</button>':''}${n<3?'<button class="btn w" id="re">أعيديها</button>':''}<button class="btn w" id="mp">محطات الوحدة</button><button class="btn w" id="hm">🏠 الرئيسية</button></div></div></main>`;$('#hm').onclick=home;
+ app.innerHTML=`<main class="play"><div class="in end">${full?`<div class="badge">${g.u.badge}</div><h2>مبروك يا لجين!</h2><p>أنتِ الآن ${g.u.hero}</p>`:`${fox('h')}<div class="big">${stars(n)}</div><h2>${n===3?'مذهلة يا لجين!':n===2?'رائعة يا لجين!':'أحسنتِ يا لجين!'}</h2><p>${g.s.k==='w'?'كتبتِ نصاً كاملاً بالإنجليزية بنفسك! أريه لمعلمك أو لأهلك.':g.browse?'أنهيتِ البطاقات كلها. الآن جرّبي التحدي!':`عدد إجاباتك الصحيحة من أول محاولة: ${g.first} من ${g.n}.${n<3?' أعيديها لتجمعي النجوم الثلاث!':''}`}</p>`}<div class="nav" style="flex-wrap:wrap">${full&&allDone()?'<button class="btn" id="ct">🏅 شهادتي</button>':nx>=0?'<button class="btn" id="go">المحطة التالية</button>':''}${n<3?'<button class="btn w" id="re">أعيديها</button>':''}<button class="btn w" id="mp">محطات الوحدة</button><button class="btn w" id="hm">🏠 الرئيسية</button></div></div></main>`;$('#hm').onclick=home;
  $('#go')&&($('#go').onclick=()=>start(g.u,nx));$('#re')&&($('#re').onclick=()=>start(g.u,g.i));$('#ct')&&($('#ct').onclick=cert);$('#mp').onclick=()=>full?home():unit(g.u)}
-function cert(){snd.win();confetti(70);app.innerHTML=`<main class="play" style="--l:#D8F6F1"><div class="in"><div class="cert"><h2>شهادة البطلة</h2><p>تُمنح هذه الشهادة إلى</p><div class="n">لجين</div><p>لأنها أنهت أسئلة الوحدات الأربع بشجاعة، وجمعت <bdi class="en">${total()}</bdi> نجمة.</p><div class="bd">${UNITS.map(u=>u.badge).join(' ')}</div><p class="sig" style="display:inline-block;margin-top:14px;font-size:22px">أحمد بن سالم</p></div><button class="btn" id="mp">🏠 الرئيسية</button></div></main>`;$('#mp').onclick=home}
+function cert(){snd.win();confetti(70);app.innerHTML=`<main class="play" style="--l:#D8F6F1"><div class="in"><div class="cert"><h2>شهادة البطلة</h2><p>تُمنح هذه الشهادة إلى</p><div class="n">لجين</div><p>لأنها أنهت أسئلة الوحدات الأربع بشجاعة. عدد نجومها: <bdi class="en">${total()}</bdi></p><div class="bd">${UNITS.map(u=>u.badge).join(' ')}</div><p class="sig" style="display:inline-block;margin-top:14px;font-size:22px">أحمد بن سالم</p></div><button class="btn" id="mp">🏠 الرئيسية</button></div></main>`;$('#mp').onclick=home}
 paint(UNITS[0]);
 /* بعد تحديث الصفحة نرجع إلى الوحدة نفسها */
 restore();

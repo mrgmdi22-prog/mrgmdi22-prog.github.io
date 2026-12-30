@@ -36,21 +36,23 @@ function rules(src){const t=src.replace(/’/g,"'"),o=[],add=(a,b,fix,type,msg)=
    if(pastTime&&(f.t==='base'||f.t==='s')&&!/^(like|love|want|need|know|prefer|have|enjoy)$/.test(f.b)&&V[f.b].past!==n.w&&!t.slice(0,x.a).toLowerCase().includes('because')){add(n.a,n.b,V[f.b].past,G,'الجملة عن وقت مضى، فالفعل ماضٍ: '+f.b+' → '+V[f.b].past);return}
    if(/^(he|she|it)$/.test(x.w)&&f.t==='base'&&!/^(read|cut|put)$/.test(n.w)&&!(x.w==='it'&&n.w==='like')){add(n.a,n.b,V[n.w].s,G,'مع he أو she أو it نضيف s إلى الفعل: '+n.w+' → '+V[n.w].s);return}
    if(/^(i|we|they|you)$/.test(x.w)&&f.t==='s'){add(n.a,n.b,f.b,G,'مع I أو you أو we أو they لا نضيف s إلى الفعل: '+n.w+' → '+f.b);return}
-   if(f.b==='be'&&(x.w==='i'&&/^(is|are|were)$/.test(n.w)||/^(we|they|you)$/.test(x.w)&&/^(is|am|was)$/.test(n.w)||/^(he|she|it)$/.test(x.w)&&/^(are|am|were)$/.test(n.w))){const past=/w/.test(n.w[0]);add(n.a,n.b,x.w==='i'?(past?'was':'am'):/^(we|they|you)$/.test(x.w)?(past?'were':'are'):past?'was':'is',G,'I am ، he / she / it is ، we / you / they are')}}
+   if(f.b==='be'&&(x.w==='i'&&/^(is|are|were)$/.test(n.w)||/^(we|they|you)$/.test(x.w)&&/^(is|am|was)$/.test(n.w)||/^(he|she|it)$/.test(x.w)&&/^(are|am|were)$/.test(n.w))){const past=/w/.test(n.w[0]);add(n.a,n.b,x.w==='i'?(past?'was':'am'):/^(we|they|you)$/.test(x.w)?(past?'were':'are'):past?'was':'is',G,'نختار حسب الفاعل: '+(x.w==='i'?'I':x.w)+' → '+(x.w==='i'?(past?'was':'am'):/^(we|they|you)$/.test(x.w)?(past?'were':'are'):past?'was':'is'))}}
  });
  each(/\blot of\b/gi,(m,i)=>{if(!/\b(a|whole)\s+$/i.test(t.slice(0,i)))add(i,i+m[0].length,'a lot of',W,'نقول a lot of، ولا ننسى حرف a.')});
  for(const c of CAP)each(new RegExp('\\b'+c+'s?\\b','g'),(m,i)=>add(i,i+m[0].length,m[0][0].toUpperCase()+m[0].slice(1),P,'الأيام والشهور واللغات والمدن تبدأ بحرف كبير.'));
  each(/(^|\s)i(?=\s|'|[.,!?]|$)/g,(m,i)=>{const a=i+m[1].length;add(a,a+1,'I',P,'كلمة I (أنا) تُكتب دائماً بحرف كبير.')});
  each(/([.!?]\s+|^\s*)([a-z])([a-z']*)/g,(m,i)=>{const a=i+m[1].length;if(m[2]+m[3]!=='i')add(a,a+1+m[3].length,m[2].toUpperCase()+m[3],P,'أول كلمة في الجملة تبدأ بحرف كبير.')});
- each(/ {2,}/g,(m,i)=>{if(i+m[0].length<t.length)add(i,i+m[0].length,' ',P,'مسافة واحدة تكفي بين الكلمتين.')});
+ each(/ {2,}/g,(m,i)=>{if(i&&i+m[0].length<t.length)add(i,i+m[0].length,' ',P,'مسافة واحدة تكفي بين الكلمتين.')});
  return o}
 let H;const load=()=>H=H||(async()=>{const [m,b]=await Promise.all([import('./harper/index.js'),import('./harper/slimBinary.js')]);const l=new m.LocalLinter({binary:b.slimBinary,dialect:m.Dialect.American});await l.setup();return l})().catch(e=>{H=null;throw e});
 const KIND={Spelling:[S,'هذه الكلمة ليست مكتوبة بشكل صحيح. اختاري الكلمة التي تقصدينها.'],Typo:[S,'خطأ في الكتابة.'],Agreement:[G,'الفعل لا يناسب الفاعل.'],Grammar:[G,'تركيب الجملة هنا غير صحيح. هذه الصيغة أصح.'],Capitalization:[P,'هذه الكلمة تبدأ بحرف كبير.'],Punctuation:[P,'علامة الترقيم هنا تحتاج إلى تعديل.'],Repetition:[W,'الكلمة مكررة.'],BoundaryError:[S,'انتبهي إلى الكلمات الملتصقة أو المفصولة.'],Usage:[W,'الأفضل أن نقولها هكذا.'],WordChoice:[W,'توجد كلمة أنسب هنا.'],Nonstandard:[W,'هذه الصيغة غير مستخدمة في الكتابة الصحيحة.'],Miscellaneous:[W,'الأفضل أن نكتبها هكذا.'],Eggcorn:[W,'العبارة الصحيحة مختلفة قليلاً.'],Malapropism:[W,'توجد كلمة أنسب هنا.']};
 async function check(text,{noPeriod}={}){let o=rules(text),ready=true;
  if(/[A-Za-z]/.test(text))try{const l=await load();for(const x of await l.lint(text.replace(/’/g,"'"),{language:'plaintext'})){const s=x.span(),bad=text.slice(s.start,s.end),k=KIND[x.lint_kind()];if(!k)continue;
    if(x.lint_kind()==='Spelling'&&/^[A-Z]/.test(bad)&&/[^.!?\s]\s*$/.test(text.slice(0,s.start)))continue; /* اسم شخص أو مكان */
+   if(/^(ok|lujain|kai|origami|mutabbaq|kabsa|sadu)$/i.test(bad))continue;
+   const name=x.lint_kind()==='Spelling'&&/^[A-Z]/.test(bad);
    const fix=x.suggestions().filter(z=>z.kind()===0||z.kind()===1).map(z=>z.kind()===1?'':z.get_replacement_text()).slice(0,3);if(!fix.length)continue;
-   const art=/indefinite article/i.test(x.message());o.push({a:s.start,b:s.end,bad,fix,type:art?G:k[0],msg:art?'نستخدم an قبل كلمة تبدأ بصوت علة مثل an apple، ونستخدم a قبل غيرها.':k[1]})}}catch(e){ready=false}
+   const art=/indefinite article/i.test(x.message());o.push({a:s.start,b:s.end,bad,fix,type:art?G:k[0],msg:name?'هل هذه الكلمة اسم شخص أو مكان؟ إذن اتركيها كما هي. وإلا فاختاري الكلمة التي تقصدينها.':art?'نستخدم an قبل كلمة تبدأ بصوت متحرك مثل: an apple. ونستخدم a قبل غيرها مثل: a book':k[1]})}}catch(e){ready=false}
  /* عند التداخل نقدّم شرح قواعد الوحدات */
  const r=[];for(const x of o)if(!r.some(y=>x.a<y.b&&y.a<x.b))r.push(x);
  const e=text.trimEnd();if(e&&!noPeriod&&!/[.!?]["”]?$/.test(e))r.push({a:e.length,b:e.length,bad:'',fix:['.'],type:P,msg:'ضعي نقطة في آخر الجملة.'});
