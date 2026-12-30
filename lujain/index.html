@@ -51,6 +51,11 @@ h1,h2,h3,p{margin:0}.en{direction:ltr;unicode-bidi:isolate;font-family:Fredoka,C
 .sta:active{transform:translateY(4px)}.sta.next{animation:pulse 1.8s infinite}
 .sta .ic{width:66px;height:66px;border-radius:20px;background:var(--l);display:grid;place-items:center;font-size:36px;flex:none}
 .sta b{display:block;font-size:21px;font-weight:800;line-height:1.35}.sta small{font-size:16px;color:#3C6670}.sta .st{font-size:24px;line-height:1.1}
+.exam{display:block;margin:10px auto 6px;padding-block:12px 14px;max-width:calc(100% - 24px);background:#FFD84A;box-shadow:0 6px 0 #C99A00;font-size:27px;line-height:1.35}.exam small{display:block;font-size:18px;font-weight:600}.list .exam{margin:0 auto 20px}.src{font-size:18px;font-weight:700;text-align:center;line-height:1.5}.src .en{font-weight:600;display:block}
+/* تنسيق الجوال: لا تداخل، وأزرار التنقل ثابتة أسفل الشاشة */
+.play .in>.nav{position:sticky;bottom:0;z-index:3;width:100%;padding:10px 0 8px;background:linear-gradient(#0000,var(--l) 22%)}
+.wr li,.why,.q,.op,.chip,.card,.tag,.bub span{overflow-wrap:break-word}.bub b{white-space:nowrap}
+@media(max-width:640px){.top{padding:8px 12px;gap:10px}.rnd{width:46px;height:46px;font-size:21px}.play{padding-bottom:0}.card{padding:16px 16px 18px;border-radius:28px}.less h3{font-size:24px}.less .pic{font-size:50px;line-height:1.1}.less .t{gap:10px}.less .f{font-size:19px;padding:2px 12px}.less p{font-size:20px;margin:10px 0}.exm{padding:9px 13px}.exm .en{font-size:22px}.exm small{font-size:18px}.card .w{font-size:42px}.card .m{font-size:26px}.card .s{font-size:21px}.pic{font-size:72px}.pic svg{width:112px}.q{padding:13px 14px}.q>.en{font-size:24px}.q .ar{font-size:18px}.opts{gap:11px}.op{min-height:60px;font-size:21px}.op.big{font-size:25px}.opts:has(.big){grid-template-columns:1fr 1fr}.chip{font-size:21px;min-height:52px;padding:7px 14px}.tray{gap:9px}.bins{gap:10px}.bin{font-size:21px;padding:8px;min-height:104px}.bin i{font-size:16px;padding:2px 8px;overflow-wrap:anywhere}.now{font-size:21px;padding:10px 16px}.bub{align-items:flex-start;gap:7px}.bub b{font-size:16px;padding:2px 9px}.bub span{font-size:18px;padding:7px 12px}.play>.in{gap:12px}.exam{font-size:23px}.sheet{padding:12px 14px}.sheet h3{font-size:21px}.why{font-size:18px;line-height:1.65}.wr{font-size:17px}.grid{gap:12px}.list{padding:14px}.sta{min-height:88px;padding:10px 14px}.sta .ic{width:56px;height:56px;font-size:30px}}
 /* write */
 .ta{width:100%;border:4px solid var(--c);border-radius:24px;background:#fff;color:var(--ink);padding:14px 20px;font:500 27px/1.5 Fredoka,Cairo,sans-serif;resize:none;user-select:text;-webkit-user-select:text}.ta:focus{outline:4px solid var(--ink);outline-offset:2px}
 #hn{width:100%}#hn li{background:#FFF1A8;font-size:21px}#hn:empty{display:none}.card.mail{max-width:820px;text-align:left}.mail h3{font-size:30px;text-align:center}.mail p{font-size:24px;font-weight:500;margin:8px 10px}.mh{font-size:20px;font-weight:500;border-bottom:2px solid #DCE8EA;padding:4px 10px;overflow-wrap:anywhere}.ln{display:block;width:100%;text-align:inherit;font-size:25px;font-weight:500;line-height:1.45;border-radius:14px;padding:5px 10px;overflow-wrap:anywhere}.ln:active{background:var(--l)}.mail h3 .ln{font-size:30px;font-weight:700}
@@ -82,14 +87,14 @@ h1,h2,h3,p{margin:0}.en{direction:ltr;unicode-bidi:isolate;font-family:Fredoka,C
 .bins{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;direction:ltr}.bin{background:#fff;border:4px solid var(--c);border-radius:26px;padding:12px;min-height:140px;font-size:26px;font-weight:700;display:flex;flex-direction:column;gap:8px;align-items:center}.bin i{font-style:normal;font-size:18px;font-weight:500;background:var(--okbg);border-radius:12px;padding:2px 12px;line-height:1.45}.bin:active{background:var(--l)}
 .now{background:var(--c);border-radius:24px;padding:14px 26px;font-size:clamp(23px,3vw,31px);font-weight:600;text-align:center;direction:ltr;line-height:1.4}.now mark,.hl{background:#FFE36B;color:inherit;border-radius:8px;padding:0 6px}
 .card{background:#fff;border-radius:36px;padding:22px 30px;width:100%;max-width:640px;text-align:center;box-shadow:0 8px 0 #0001}.card .w{font-size:clamp(42px,7vw,64px);font-weight:700;line-height:1.25}.card .m{font-size:31px;font-weight:800;color:var(--d)}.card .s{font-size:24px;font-weight:500}
-.less{max-width:820px;text-align:start}.less h3{font-size:31px;font-weight:900;line-height:1.4}.less .t{display:flex;gap:16px;align-items:center}.less .pic{font-size:68px}.less .f{display:inline-block;background:var(--c);border-radius:14px;padding:3px 16px;font-size:23px}.less p{font-size:22px;margin:12px 0;font-weight:500}.less p b{font-weight:900}
+.less{max-width:820px;text-align:start}.less h3{font-size:31px;font-weight:900;line-height:1.4}.less .t{display:flex;gap:16px;align-items:center}.less .pic{font-size:68px;flex:none}.less .t>div{flex:1}.less .f{display:inline-block;background:var(--c);border-radius:14px;padding:3px 16px;font-size:23px}.less p{font-size:22px;margin:12px 0;font-weight:500}.less p b{font-weight:900}
 .exm{display:block;width:100%;text-align:left;direction:ltr;background:var(--l);border-radius:20px;padding:11px 18px;margin-top:10px}.exm .en{display:block;font-size:26px;font-weight:500;line-height:1.4}.exm small{display:block;direction:rtl;text-align:right;font-size:19px;color:#2F5A64}
 .nav{display:flex;gap:16px;align-items:center;justify-content:center}
 .end{text-align:center}.end .big{font-size:clamp(64px,12vw,110px);line-height:1.1}.end h2{font-size:clamp(32px,5vw,46px);font-weight:900;line-height:1.35}.end .badge{font-size:120px;line-height:1.2;background:#fff;border:10px solid var(--c);border-radius:50%;width:210px;height:210px;display:grid;place-items:center;animation:pop .6s var(--e)}
 .cert{background:#fff;border:12px solid #F2B705;outline:5px solid #12B5A6;outline-offset:-24px;border-radius:30px;padding:46px 34px 34px;text-align:center;max-width:820px;width:100%}.cert h2{font-size:clamp(32px,5vw,48px);font-weight:900}.cert .n{font-size:clamp(50px,9vw,84px);font-weight:900;color:#B8480A;line-height:1.35}.cert .bd{font-size:50px}
 .conf{position:fixed;top:-24px;width:14px;height:20px;border-radius:4px;pointer-events:none;z-index:9;animation:fall linear forwards}
 </style></head><body><div id="app"></div>
-<script src="content.js?v=2"></script>
+<script src="content.js?v=5"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app');
@@ -103,7 +108,7 @@ const pick=a=>a[Math.random()*a.length|0];
 /* ---------- الحفظ ---------- */
 const KEY='lujain-topgoal-v1';let S={st:{},mute:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-S.w=S.w||{};
+S.w=S.w||{};S.x=S.x||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const sid=(u,i)=>u.id+'-'+i, got=(u,i)=>S.st[sid(u,i)]||0;
 const done=u=>u.st.filter((_,i)=>got(u,i)).length, total=()=>UNITS.reduce((n,u)=>n+u.st.reduce((m,_,i)=>m+got(u,i),0),0);
@@ -115,8 +120,16 @@ let AC;const tone=(f,t=0,d=.14,v=.16,ty='triangle')=>{if(S.mute)return;try{AC=AC
 const snd={ok(){[523,659,784].forEach((f,i)=>tone(f,i*.08))},no(){tone(260,0,.18,.1);tone(210,.12,.2,.1)},tap(){tone(660,0,.05,.07)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.22))}};
 let voice;const setV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/samantha|google|aria|jenny|natural/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))}catch(e){}};
 if('speechSynthesis' in window){setV();speechSynthesis.addEventListener?.('voiceschanged',setV)}
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[*“”]/g,'').replace(/→/g,', ').replace(/ist$/,'ist').replace(/_+/g,' ... '));u.lang='en-US';if(voice)u.voice=voice;u.rate=.82;speechSynthesis.speak(u)}catch(e){}};
-const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+/* النطق: تسجيلات جاهزة في مجلد audio، واسم كل ملف بصمة نصه. وما تكتبه لجين يقرؤه صوت الجهاز */
+const clean=t=>String(t).replace(/[*“”]/g,'').replace(/’/g,"'").replace(/→/g,', ').replace(/\s+/g,' ').trim();
+const clip=t=>{let h=0x811c9dc5;for(const c of clean(t))h=Math.imul(h^c.charCodeAt(0)&255,0x01000193)>>>0;return 'audio/'+h.toString(16).padStart(8,'0')+'.mp3'};
+const P=new Audio();P.preload='auto';let turn=0;
+const device=(t,slow)=>{try{const u=new SpeechSynthesisUtterance(clean(t).replace(/_+/g,' ... '));u.lang='en-US';if(voice)u.voice=voice;u.rate=slow?.6:.82;speechSynthesis.speak(u)}catch(e){}};
+const hush=()=>{turn++;P.pause();try{speechSynthesis.cancel()}catch(e){}};
+const say=(t,slow,own)=>{hush();const n=turn;if(own)return device(t,slow);
+ P.onerror=()=>{if(n===turn)device(t,slow)};P.src=clip(t);P.preservesPitch=P.webkitPreservesPitch=true;P.defaultPlaybackRate=P.playbackRate=slow?.7:1;P.play().catch(()=>{})};
+/* أول لمسة تسمح للتابلت بتشغيل الصوت لاحقاً */
+document.addEventListener('pointerup',()=>{if(!P.src){P.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';P.play().catch(()=>{})}},{once:true});
 
 /* ---------- الرسوم ---------- */
 const R=(b)=>`<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`;
@@ -154,37 +167,47 @@ const YES=['رائعة يا لجين!','ممتازة يا بطلة!','أحسنت
 const ICON={v:'🔤',l:'💡',g:'🧩',r:'📖',b:'🏆',s:'🎙️',w:'✏️'},KIND={v:'كلمات',l:'شرح القاعدة',g:'قواعد',r:'قراءة',b:'مراجعة',s:'محادثة',w:'كتابة'};
 const paint=u=>{for(const k of 'cld')document.documentElement.style.setProperty('--'+k,u[k])};
 const muteB=()=>`<button class="rnd" data-mute aria-label="المؤثرات الصوتية">${S.mute?'🔇':'🔊'}</button>`;
-document.addEventListener('click',e=>{const m=e.target.closest('[data-mute]');if(m){S.mute=!S.mute;save();m.textContent=S.mute?'🔇':'🔊'}const s=e.target.closest('[data-say]');if(s)say(s.dataset.say)});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mute]');if(m){S.mute=!S.mute;save();m.textContent=S.mute?'🔇':'🔊'}const s=e.target.closest('[data-say]');if(s)say(s.dataset.say,s.dataset.slow!=null)});
 
 /* ---------- الشاشات ---------- */
 function home(){hush();const fin=allDone(),t=total(),mx=UNITS.reduce((n,u)=>n+u.st.length*3,0);
  app.innerHTML=`<main class="home"><svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120Q300 0 620 110T1200 70V300H0z" fill="#B9E8A0"/><path d="M0 200Q260 110 560 190T1200 160V300H0z" fill="#97DA7C"/></svg>
  <div class="tot">⭐ <bdi class="en">${t} / ${mx}</bdi></div><div class="bar">${muteB()}</div>
  <div class="hero">${fox('h')}<div><h1>مغامرة لجين</h1><p>${t?'أهلاً بعودتك يا بطلة! أكملي رحلتك.':'أنا فنك! اختاري عالماً لنبدأ المغامرة.'}</p></div></div>
+ <button class="btn exam" id="ex">🎯 مراجعة الامتحان <small>20 سؤالاً من الكتاب${S.best?` · أفضل نتيجة ${S.best}%`:''}</small></button>
  <div class="worlds">${UNITS.map((u,i)=>`<button class="world" data-u="${i}" style="--c:${u.c};--l:${u.l};--d:${u.d}">${SCENE[u.id]}<div><b>${u.ar}${done(u)===u.st.length?' '+u.badge:''}</b><span class="en">Unit ${u.id}: ${u.en}</span><div class="pb"><i style="width:${done(u)/u.st.length*100}%"></i></div></div></button>`).join('')}</div>
  <div class="foot">${fin?'<button class="btn" id="cert" style="--c:#F2B705">🏅 شهادتي</button>':'<span>أكملي العوالم الأربعة لتفوزي بالشهادة 🏅</span>'}<span class="sig">أحمد بن سالم</span></div></main>`;
- $$('[data-u]').forEach(b=>b.onclick=()=>{snd.tap();unit(UNITS[b.dataset.u])});if(fin)$('#cert').onclick=cert}
+ $$('[data-u]').forEach(b=>b.onclick=()=>{snd.tap();unit(UNITS[b.dataset.u])});$('#ex').onclick=()=>{snd.tap();exam(UNITS)};if(fin)$('#cert').onclick=cert}
 
 function unit(u){hush();paint(u);const nx=u.st.findIndex((_,i)=>!got(u,i));
  app.innerHTML=`<header class="top"><button class="rnd" id="bk" aria-label="رجوع">🏠</button><h2>${u.ar} <span class="en">Unit ${u.id}: ${u.en}</span></h2>${muteB()}</header>
- <main class="list"><div class="grid">${u.st.map((s,i)=>`<button class="sta${i===nx?' next':''}" data-s="${i}"><span class="ic">${ICON[s.k]}</span><span><small>${KIND[s.k]} · صفحة ${s.p}</small><b>${fmt(s.t)}</b>${stars(got(u,i))}</span></button>`).join('')}</div></main>`;
- $('#bk').onclick=home;$$('[data-s]').forEach(b=>b.onclick=()=>{snd.tap();start(u,+b.dataset.s)});if(nx>3)$('.next').scrollIntoView({block:'center'})}
+ <main class="list"><button class="btn exam" id="ex">🎯 مراجعة الوحدة ${u.id} للامتحان <small>20 سؤالاً من الكتاب</small></button><div class="grid">${u.st.map((s,i)=>`<button class="sta${i===nx?' next':''}" data-s="${i}"><span class="ic">${ICON[s.k]}</span><span><small>${KIND[s.k]} · صفحة ${s.p}</small><b>${fmt(s.t)}</b>${stars(got(u,i))}</span></button>`).join('')}</div></main>`;
+ $('#bk').onclick=home;$('#ex').onclick=()=>{snd.tap();exam([u])};$$('[data-s]').forEach(b=>b.onclick=()=>{snd.tap();start(u,+b.dataset.s)});if(nx>3)$('.next').scrollIntoView({block:'center'})}
 
 let G0; /* حالة اللعب */
 function start(u,i){const s=u.st[i];const cards=s.words?s.words.map(w=>({card:w})):s.slides?s.slides.map(x=>({slide:x})):s.k==='w'?[...s.items,{rev:1}]:s.items;
  G0={u,i,s,q:[...cards],n:cards.length,k:0,first:0,miss:[],again:0,streak:0,browse:!!(s.words||s.slides||s.k==='w')};
  if(s.read)intro();else show()}
-const shell=(body)=>{const g=G0,all=g.n+g.miss0||g.n;app.innerHTML=`<header class="top"><button class="rnd" id="bk" aria-label="خروج">✖️</button><div class="prog"><i style="width:${g.k/g.q.length*100}%"></i></div>${g.streak>1?`<span class="stk">⚡ ${g.streak}</span>`:''}${muteB()}</header><main class="play"><div class="in">${body}</div></main><div id="sh"></div>`;$('#bk').onclick=()=>unit(g.u)};
+const shell=(body)=>{const g=G0,all=g.n+g.miss0||g.n;app.innerHTML=`<header class="top"><button class="rnd" id="bk" aria-label="خروج">✖️</button><div class="prog"><i style="width:${g.k/g.q.length*100}%"></i></div>${g.streak>1?`<span class="stk">⚡ ${g.streak}</span>`:''}${muteB()}</header><main class="play"><div class="in">${body}</div></main><div id="sh"></div>`;$('#bk').onclick=()=>g.x&&g.us.length>1?home():unit(g.u)};
+/* مراجعة الامتحان: 20 سؤالاً من تمارين الكتاب نفسها، والأقل ظهوراً يأتي أولاً */
+const PLAN={g:8,v:7,r:3,b:2};
+function exam(us){const all=[];us.forEach(u=>u.st.forEach((s,i)=>(s.items||[]).forEach((x,n)=>{if(!x.say&&!x.wr)all.push({...x,_s:s,_u:u,_id:u.id+'-'+i+'-'+n,_o:(S.x[u.id+'-'+i+'-'+n]||0)+Math.random()})})));
+ const q=[];for(const k in PLAN)q.push(...all.filter(x=>x._s.k===k).sort((a,b)=>a._o-b._o).slice(0,PLAN[k]));
+ G0={u:us[0],us,x:1,i:-1,s:{k:'x',t:'مراجعة الامتحان'},q:shuf(q),n:q.length,k:0,first:0,miss:[],wrong:[],again:0,streak:0};show()}
+function examEnd(){const g=G0,pc=Math.round(g.first/g.n*100),pg=[...new Map(g.wrong.map(x=>[x._u.id+x._s.t,x])).values()];snd.win();if(pc>=70)confetti();S.best=Math.max(S.best||0,pc);save();
+ app.innerHTML=`<main class="play"><div class="in end">${fox('h')}<div class="big en">${g.first} / ${g.n}</div><h2>${pc>=90?'جاهزة للامتحان يا لجين!':pc>=70?'رائعة! اقتربتِ كثيراً يا لجين!':'بداية جيدة يا لجين، لنراجع قليلاً!'}</h2>${pg.length?`<p>راجعي هذه التمارين من كتابك:</p><div class="grid" style="width:100%">${pg.map(x=>`<button class="sta" data-r="${x._id}"><span class="ic">${ICON[x._s.k]}</span><span><small>الوحدة ${x._u.id} · صفحة ${x._s.p}</small><b>${fmt(x._s.t)}</b></span></button>`).join('')}</div>`:'<p>أجبتِ عن كل الأسئلة من أول محاولة!</p>'}<div class="nav" style="flex-wrap:wrap"><button class="btn" id="re">🎯 مراجعة جديدة</button><button class="btn w" id="mp">الخريطة</button></div></div></main>`;
+ $$('[data-r]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.r.split('-');const u=UNITS.find(z=>z.id==a);paint(u);start(u,+c)});$('#re').onclick=()=>exam(g.us);$('#mp').onclick=()=>g.us.length>1?home():unit(g.u)}
 function intro(){const s=G0.s;shell(`<div class="card less"><div class="t"><span class="pic">📖</span><div><h3>${fmt(s.t)}</h3><span class="f">صفحة ${s.p}</span></div></div><p>${fmt(s.read)}</p><p>خذي وقتك، ثم ارجعي إليّ لنحل الأسئلة معاً.</p></div><button class="btn" id="go">قرأتها، هيا نبدأ!</button>`);$('#go').onclick=show}
 
-const tag=()=>{const s=G0.s;return `<div class="tag">${G0.again?'🔁 نعيدها معاً حتى نتقنها':`${fmt(s.hint||'')||fmt(s.t)}`}</div>`};
-const qbox=(x,html)=>`<div class="q${/\w___/.test(x.q||'')?' first':''}">${html}${x.ar?`<div class="ar" ${x.o||x.tf!=null?'hidden':''}>${fmt(x.ar)}</div>`:''}<div class="hr">${x.q&&!x.sp&&!x.bins?`<button class="mini" data-say="${E(x.q).replace(/"/g,'&quot;')}">🔈 استمعي</button>`:''}${x.ar&&(x.o||x.tf!=null)?'<button class="mini" id="tr">ترجمة</button>':''}</div></div>`;
+/* فوق كل سؤال: صفحته في الكتاب وعنوان التمرين كما كُتب في الكتاب */
+const tag=()=>{const s=G0.q[G0.k]._s||G0.s;return `<div class="src">📘 صفحة ${s.p}${s.ex?` <bdi class="en">${E(s.ex)}</bdi>`:''}</div>${G0.again?'<div class="tag">🔁 نعيدها معاً حتى نتقنها</div>':s.hint?`<div class="tag">${fmt(s.hint)}</div>`:''}`};
+const qbox=(x,html)=>`<div class="q${/\w___/.test(x.q||'')?' first':''}">${html}${x.ar?`<div class="ar" ${x.o||x.tf!=null?'hidden':''}>${fmt(x.ar)}</div>`:''}<div class="hr">${x.q&&!x.sp&&!x.bins?`<button class="mini" data-say="${E(x.q).replace(/"/g,'&quot;')}">🔈 استمعي</button><button class="mini" data-slow data-say="${E(x.q).replace(/"/g,'&quot;')}">🐢 ببطء</button>`:''}${x.ar&&(x.o||x.tf!=null)?'<button class="mini" id="tr">ترجمة</button>':''}</div></div>`;
 const blankH=(q,a)=>E(q).replace(/([A-Za-z]?)___/g,(m,l)=>a!=null?`<span class="blank f">${E(a)}</span>`:`${l}<span class="blank"></span>`);
 const fill=(q,a)=>/___/.test(q)?q.replace(/([A-Za-z]?)___/g,()=>a):null;
 const ctxH=c=>c?`<div class="ctx">${c.map(([n,t])=>`<div class="bub"><b>${E(n)}</b><span>${E(t)}</span></div>`).join('')}</div>`:'';
 
-function show(){const g=G0;hush();if(g.k>=g.q.length){if(g.miss.length&&!g.again){g.q=g.miss;g.miss=[];g.k=0;g.again=1;return show()}return finish()}
- const x=g.q[g.k];if(x.card)card(x.card);else if(x.slide)slide(x.slide);else if(x.o)mcq(x);else if(x.tf!=null)tf(x);else if(x.ord)order(x);else if(x.m)match(x);else if(x.it)sort(x);else if(x.pk)pickAll(x);else if(x.sp)spell(x);else if(x.say)talk(x);else if(x.wr)write(x);else if(x.rev)review();
+function show(){const g=G0;hush();if(g.k>=g.q.length){if(g.miss.length&&!g.again){g.q=g.miss;g.miss=[];g.k=0;g.again=1;return show()}return g.x?examEnd():finish()}
+ const x=g.q[g.k];if(x._u){paint(x._u);if(!g.again){S.x[x._id]=(S.x[x._id]||0)+1;save()}}if(x.card)card(x.card);else if(x.slide)slide(x.slide);else if(x.o)mcq(x);else if(x.tf!=null)tf(x);else if(x.ord)order(x);else if(x.m)match(x);else if(x.it)sort(x);else if(x.pk)pickAll(x);else if(x.sp)spell(x);else if(x.say)talk(x);else if(x.wr)write(x);else if(x.rev)review();
  const t=$('#tr');if(t)t.onclick=()=>{$('.q .ar').hidden=false;t.remove()}}
 const next=()=>{G0.k++;show()};
 /* الكتابة: خطوات، ثم مراجعة وقراءة بالصوت. المسودة تُحفظ في هذا الجهاز فقط */
@@ -195,17 +218,17 @@ function write(x){const g=G0,k=g.k;shell(`<div class="tag">✏️ الخطوة <
  const t=$('#ta'),ps=[x.start,...(x.alt||[])];t.value=wtxt(k)||x.start;
  const up=()=>{S.w[wkey(k)]=t.value;save();$('#go').disabled=!enough(t.value,x)};up();t.oninput=()=>{$('#hn').innerHTML='';up()};
  $$('[data-p]').forEach(b=>b.onclick=()=>{const p=ps[b.dataset.p],old=ps.find(q=>t.value.startsWith(q));t.value=p+(old?t.value.slice(old.length):t.value);up();t.focus();t.setSelectionRange(t.value.length,t.value.length)});
- $('#ls').onclick=()=>say(t.value);if(k)$('#pv').onclick=()=>{g.k--;show()};
+ $('#ls').onclick=()=>say(t.value,0,1);if(k)$('#pv').onclick=()=>{g.k--;show()};
  let warned=0;$('#go').onclick=()=>{const h=hints(t.value,x);if(h.length&&!warned){warned=1;snd.tap();$('#hn').innerHTML=h.map(z=>`<li>💡 ${fmt(z)}</li>`).join('');$('#go').textContent='متابعة';return}snd.ok();next()}}
 function review(){const g=G0,m=g.s.mail,st=g.s.items,T=st.map((_,i)=>wtxt(i).trim()),np=st[0].np,ttl=np?T[0]:m.ttl,body=np?T.slice(1):T;
  shell(`<div class="tag">اقرئي ما كتبتِه، ثم استمعي إليه. لتعديل جملة، المسيها.</div><div class="card mail en" dir="ltr">${m.top.map(([a,b])=>`<div class="mh"><b>${E(a)}:</b> ${E(b)}</div>`).join('')}${ttl?`<h3>${np?`<button class="ln" data-e="0">${E(ttl)}</button>`:E(ttl)}</h3>`:''}${m.hi?`<p>${E(m.hi)}</p>`:''}${body.map((t,i)=>`<button class="ln" data-e="${i+(np?1:0)}">${E(t)}</button>`).join('')}<p>${E(m.bye).replace('\n','<br>')}</p></div><div class="nav"><button class="btn w" id="ls">🔈 استمعي</button><button class="btn" id="go">أنهيت الكتابة ✔</button></div>`);
- $('#ls').onclick=()=>say([ttl||'',m.hi,...body,m.bye].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 '));$$('[data-e]').forEach(b=>b.onclick=()=>{g.k=+b.dataset.e;show()});$('#go').onclick=()=>{snd.ok();next()}}
+ $('#ls').onclick=()=>say([ttl||'',m.hi,...body,m.bye].filter(Boolean).join('. ').replace(/([.!?])\. /g,'$1 '),0,1);$$('[data-e]').forEach(b=>b.onclick=()=>{g.k=+b.dataset.e;show()});$('#go').onclick=()=>{snd.ok();next()}}
 /* نتيجة السؤال مع الشرح */
-function good(x,clean,spoken,wrongs){const g=G0;if(clean){g.streak++;if(!g.again)g.first++}else{g.streak=0;if(!g.again)g.miss.push(x)}
+function good(x,clean,spoken,wrongs){const g=G0;if(clean){g.streak++;if(!g.again)g.first++}else{g.streak=0;if(!g.again){g.miss.push(x._||x);g.wrong?.push(x._||x)}}
  snd.ok();if(clean&&g.streak%5===0){confetti(24)}
  const h=!clean?'الآن فهمناها!':g.streak>=3?`${g.streak} إجابات متتالية يا لجين! ⚡`:pick(YES);
  sheet('',h,`<div class="why">✅ ${fmt(x.y)}</div>${wrongs&&wrongs.length?`<ul class="wr">${wrongs.map(w=>`<li>✖ ${fmt(w)}</li>`).join('')}</ul>`:''}`,'التالي',next);
- const a=$('.q .ar');if(a)a.hidden=false;$('#tr')?.remove();if(spoken)setTimeout(()=>say(spoken),420);
+ const a=$('.q .ar');if(a)a.hidden=false;$('#tr')?.remove();if(spoken){const v=turn;setTimeout(()=>{if(turn===v)say(spoken)},450);$('.play .hr')?.remove();$('.sheet .tx').insertAdjacentHTML('beforeend','<div class="hr" style="justify-content:flex-start"><button class="mini">🔈 أعيديها</button><button class="mini">🐢 ببطء</button></div>');$$('.sheet .mini').forEach((b,i)=>b.onclick=()=>say(spoken,i===1))}
  $('.prog i').style.width=(g.k+1)/g.q.length*100+'%'}
 function sheet(cls,h,body,btn,fn){$('#sh').innerHTML=`<section class="sheet ${cls}" aria-live="polite"><div class="r">${fox(cls?'':'h')}<div class="tx"><h3>${h}</h3>${body}</div>${btn?`<button class="btn" id="nx">${btn}</button>`:''}</div></section>`;if(btn){$('#nx').onclick=fn;$('#nx').focus({preventScroll:true})}}
 const oops=(t,h)=>{snd.no();sheet('bad',h||pick(AGAIN),t?`<div class="why">${fmt(t)}</div>`:'')};
@@ -237,8 +260,8 @@ function spell(x){const L=[...x.sp];let k=1,bad=0;const pool=shuf(L.slice(1));
  shell(tag()+(x.pic?picOf(x.pic):'')+qbox(x,`<span class="en">${blankH(x.q)}</span>`)+`<div class="slot"></div><div class="tray">${pool.map(l=>`<button class="chip lt">${l}</button>`).join('')}</div>`);
  const d=()=>{$('.slot').innerHTML=L.map((l,i)=>`<span class="chip lt${i<k?' ok':''}">${i<k?l:'&nbsp;'}</span>`).join('')};d();
  $$('.tray .chip').forEach(b=>b.onclick=()=>{if(b.textContent===L[k]){k++;b.classList.add('u');snd.tap();$('#sh').innerHTML='';d();if(k===L.length)good(x,bad<2,fill(x.q,x.sp)||x.sp)}else{bad++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);oops(bad>2?`الحرف التالي هو: ${L[k]}`:'ليس هذا الحرف. انطقي الكلمة ببطء وفكّري في الصوت التالي.')}})}
-function talk(x){shell(tag()+`<span class="pic">🎙️</span>`+qbox({q:x.say,ar:x.ar},`<span class="en">${E(x.say)}</span>`)+`<div class="tag">ابدئي هكذا:</div><button class="now" data-say="${E(x.start)}">${E(x.start)}</button><button class="btn" id="go">قلتها بصوتي ✔</button>`);$('#go').onclick=()=>{G0.first++;G0.streak++;snd.ok();next()}}
-function card(w){const d=DICT[w],g=G0;shell(`<div class="tag"><bdi class="en">${g.k+1} / ${g.q.length}</bdi></div><div class="card">${picOf(w)}<div class="w en">${E(w)}</div><div id="mean"><button class="btn w" id="rev">ما معناها؟ خمّني ثم المسي</button></div><div class="hr"><button class="mini" data-say="${E(w)}">🔈 الكلمة</button><button class="mini" data-say="${E(d[2])}">🔈 في جملة</button></div></div><div class="nav">${g.k?'<button class="btn w" id="pv">السابقة</button>':''}<button class="btn" id="go">${g.k+1<g.q.length?'التالية':'أنهيت الكلمات!'}</button></div>`);
+function talk(x){shell(tag()+`<span class="pic">🎙️</span>`+qbox({q:x.say,ar:x.ar},`<span class="en">${E(x.say)}</span>`)+`<div class="tag">ابدئي هكذا:</div><button class="now" data-say="${E(x.start)}">${E(x.start)}</button><div class="nav"><button class="btn" id="go">قلتها بصوتي ✔</button></div>`);$('#go').onclick=()=>{G0.first++;G0.streak++;snd.ok();next()}}
+function card(w){const d=DICT[w],g=G0;shell(`<div class="tag"><bdi class="en">${g.k+1} / ${g.q.length}</bdi></div><div class="card">${picOf(w)}<div class="w en">${E(w)}</div><div id="mean"><button class="btn w" id="rev">ما معناها؟ خمّني ثم المسي</button></div><div class="hr"><button class="mini" data-say="${E(w)}">🔈 الكلمة</button><button class="mini" data-slow data-say="${E(w)}">🐢 ببطء</button><button class="mini" data-say="${E(d[2])}">🔈 في جملة</button></div></div><div class="nav">${g.k?'<button class="btn w" id="pv">السابقة</button>':''}<button class="btn" id="go">${g.k+1<g.q.length?'التالية':'أنهيت الكلمات!'}</button></div>`);
  $('#rev').onclick=()=>{snd.tap();$('#mean').innerHTML=`<div class="m">${d[0]}</div><div class="s en">${E(d[2])}</div><div>${fmt(d[3])}</div>`};$('#go').onclick=()=>{snd.tap();next()};if(g.k)$('#pv').onclick=()=>{g.k--;show()};say(w)}
 function slide(s){const g=G0;shell(`<div class="card less"><div class="t"><span class="pic">${s.pic}</span><div><h3>${fmt(s.h)}</h3><span class="f en" dir="ltr">${E(s.en)}</span></div></div><p>${fmt(s.tx)}</p>${s.ex.map(e=>`<button class="exm" data-say="${E(e[0])}"><span class="en">🔈 ${enH(e[0])}</span><small>${fmt(e[1])}</small></button>`).join('')}</div><div class="nav">${g.k?'<button class="btn w" id="pv">السابق</button>':''}<button class="btn" id="go">${g.k+1<g.q.length?'فهمت!':'أنا جاهزة للتحدي!'}</button></div>`);
  $('#go').onclick=()=>{snd.tap();next()};if(g.k)$('#pv').onclick=()=>{g.k--;show()}}
@@ -251,6 +274,6 @@ function cert(){snd.win();confetti(70);app.innerHTML=`<main class="play" style="
 paint(UNITS[0]);
 /* بعد تحديث الصفحة نرجع إلى الوحدة نفسها */
 home();
-window.__t={start,UNITS,DICT,whyNot,get g(){return G0},show};
+window.__t={exam,say,clip,P,start,UNITS,DICT,whyNot,get g(){return G0},show};
 }
 </script></body></html>

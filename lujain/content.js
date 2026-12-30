@@ -134,7 +134,7 @@ const UNITS = [
  ]},
  { k:"l", t:"القاعدة: الآن أم في الماضي؟", p:12, slides:[
   {h:"المضارع البسيط", en:"Simple Present", pic:"🔁", tx:"نستخدمه لشيء نفعله **دائماً أو كل يوم**، أو لشعور وحقيقة ثابتة.", ex:[["I *love* playing hockey.","أحب لعب الهوكي."],["I *win* a lot of football games.","أفوز في كثير من مباريات كرة القدم."]]},
-  {h:"انتبهي: مع هي أو هو نضيف s", en:"she / he / it → s", pic:"🐍", tx:"إذا كان الفاعل **هي أو هو أو شيئاً واحداً** نضيف حرف s في آخر الفعل.", ex:[["She *paints* wonderful pictures.","هي ترسم لوحات رائعة."]]},
+  {h:"انتبهي: مع هي أو هو نضيف s", en:"she / he / it → s", pic:"➕", tx:"إذا كان الفاعل **هي أو هو أو شيئاً واحداً** نضيف حرف s في آخر الفعل.", ex:[["She *paints* wonderful pictures.","هي ترسم لوحات رائعة."]]},
   {h:"الماضي البسيط", en:"Simple Past", pic:"⏪", tx:"نستخدمه لشيء **حدث وانتهى**. الكلمات yesterday (أمس)، last week (الأسبوع الماضي) تخبرك أن الجملة في الماضي.", ex:[["I *loved* the game on Saturday.","أحببت المباراة يوم السبت."],["She *painted* an amazing landscape yesterday.","رسمت منظراً مذهلاً أمس."]]},
   {h:"أفعال مشاغبة تغيّر شكلها", en:"win → won", pic:"🔀", tx:"أغلب الأفعال نضيف في آخرها ed، لكن بعضها **يتغيّر كله**، فنحفظه جيداً.", ex:[["My team *won* last Saturday.","فاز فريقي السبت الماضي."],["win → *won*, go → *went*, have → *had*, run → *ran*","يفوز، يذهب، يملك، يركض"]]},
   {h:"كيف نقول «لا»؟", en:"don’t / didn’t", pic:"🙅‍♀️", tx:"في المضارع نستخدم don’t. في الماضي نستخدم didn’t، **ثم يعود الفعل إلى أصله**.", ex:[["I *don’t watch* movies on Mondays.","لا أشاهد الأفلام يوم الاثنين."],["I *didn’t watch* the movie because I was busy.","لم أشاهد الفيلم لأنني كنت مشغولة."]]},
