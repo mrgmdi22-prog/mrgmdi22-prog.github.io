@@ -19,7 +19,7 @@ const home=()=>{
   const nx=LES.find(l=>!S.done[l]);$('next').href='#'+(nx||'exam');$('next').textContent=!nx?'أنهيت الدروس، ابدأ الاختبار':nx=='tot'?'ابدأ بدرس TOT':'أكمل: المعيار '+nx.slice(1);
 };
 
-$('links').innerHTML=`<a href="#gist" style="background:var(--sun)">الزبدة: للحفظ والمواقف والعمل</a><a href="#tot">TOT: كيف تصير مدرباً؟</a>`+NAMES.map((n,i)=>`<a href="#s${i+1}">${i+1}. ${n}</a>`).join('')+`<a href="#world">المعايير الدولية</a>`;
+$('links').innerHTML=`<a href="#gist" style="background:var(--sun)">الزبدة: للحفظ والمواقف والعمل</a><a href="#guide" style="background:var(--sun)">شرح أسئلة الدليل الرسمي</a><a href="#tot">TOT: كيف تصير مدرباً؟</a>`+NAMES.map((n,i)=>`<a href="#s${i+1}">${i+1}. ${n}</a>`).join('')+`<a href="#world">المعايير الدولية</a>`;
 
 // one-button question. seen[i] = [times asked, right answers in a row, turn last asked]
 let A=null;S.turn??=0;
@@ -48,7 +48,7 @@ $('planbox').onchange=e=>{S.plan[e.target.id.slice(1)]=e.target.checked;save()};
 // lessons
 const W=['انظر وارسم','اشرح بصوتك','اكتب','طبّق'];
 all('.do').forEach(d=>d.innerHTML='<b>ثبّت الدرس بأربع طرق</b><ul>'+d.dataset.l.split('|').map((t,i)=>`<li><b style="color:inherit">${W[i]}:</b> ${t}</li>`).join('')+'</ul>');
-const ends=()=>all('.end:not(#v-gist .end)').forEach(e=>{
+const ends=()=>all('.end:not(#v-gist .end,#v-guide .end)').forEach(e=>{
   const id=e.closest('.v').id.slice(2),i=LES.indexOf(id),n=LES[i+1];
   e.innerHTML=`<button class="go" data-done="${id}">${S.done[id]?'أنهيته ✓':'أنهيت الدرس'}</button>`+(i?`<button data-prac="${i}">أسئلة هذا المعيار</button>`:'')+`<a class="btn" href="#${n||'world'}">${n?'الدرس التالي':'المعايير الدولية'}</a>`;
 });
@@ -112,10 +112,10 @@ all('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.to).scr
 const route=()=>{
   let h=location.hash.slice(1);if(!$('v-'+h))h='ask';
   all('.v').forEach(v=>v.hidden=v.id!='v-'+h);
-  all('nav a').forEach(a=>{const t=a.hash.slice(1),on=t==h||(t=='home'&&/^(s\d+|tot|world|gist)$/.test(h));a.classList.toggle('on',on);});
+  all('nav a').forEach(a=>{const t=a.hash.slice(1),on=t==h||(t=='home'&&/^(s\d+|tot|world|gist|guide)$/.test(h));a.classList.toggle('on',on);});
   $('foot').hidden=h=='ask';if(h=='ask')ask();if(h=='home')home();if(h=='exam')draw();scrollTo(0,0);
 };
 all('.v[id^="v-s"] h2').forEach(h=>{const n=+h.closest('.v').id.slice(3);h.insertAdjacentHTML('beforebegin',`<div class="pick" style="margin-bottom:22px">${NAMES.map((x,i)=>`<a class="btn ${i+1==n?'go':''}" style="padding:4px 14px" href="#s${i+1}" aria-label="المعيار ${i+1}: ${x}">${i+1}</a>`).join('')}</div>`)});
-all('.v[id^="v-s"],#v-tot,#v-gist').forEach(v=>{const L=ytFind([v.innerHTML]),e=[...v.querySelectorAll('.end')].pop();if(!L.length)return;const h=`<details class="ytd"><summary>فيديوهات يوتيوب لهذه الصفحة (${L.length})</summary>${L.map(n=>ytRow(n)).join('')}</details>`;e?e.insertAdjacentHTML('beforebegin',h):v.querySelector('.w').insertAdjacentHTML('beforeend',h)});
+all('.v[id^="v-s"],#v-tot,#v-gist,#v-guide').forEach(v=>{const L=ytFind([v.innerHTML]),e=[...v.querySelectorAll('.end')].pop();if(!L.length)return;const h=`<details class="ytd"><summary>فيديوهات يوتيوب لهذه الصفحة (${L.length})</summary>${L.map(n=>ytRow(n)).join('')}</details>`;e?e.insertAdjacentHTML('beforebegin',h):v.querySelector('.w').insertAdjacentHTML('beforeend',h)});
 ends();cards();route();addEventListener('hashchange',route);
 }
